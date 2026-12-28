@@ -81,6 +81,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PAPER_SCOUT_INTEREST_RUN: ${{ steps.open.outputs.owner }}
         run: python -m paper_scout.interest_run score
+      - name: Add papers that are already reviewed
+        # The list above is made and stored. Nothing that happens here may keep it from being published.
+        if: steps.score.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAPER_SCOUT_INTEREST_RUN: ${{ steps.open.outputs.owner }}
+        run: python -m paper_scout.interest_run reviewed
       - name: Release the unused share and save every receipt
         id: final
         if: always() && steps.checkpoint.outcome == 'success'

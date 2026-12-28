@@ -654,10 +654,31 @@ new, shows the authors' own words and says why. Publication stops if such a stat
 appear again. The match is by exact wording, so list only distinctive statements. A paraphrase
 of the same error is not recognised. The original output stays in the private state for audits.
 
-**What stays separate.** Each card shows the authors' finding, the AI texts, reading
-relevance, methodological limitations and the independent scientific assessment as
-separate fields. The full-text review never moves a paper in
-this list, and doubts never remove one.
+**What stays separate.** Each card shows the authors' finding, the AI texts, relevance to
+the reader, methodological limitations and the scientific assessment as separate fields,
+and what each of the two AI readers said. The full-text review never moves a new paper in
+this list, and doubts never remove one. A paper that nobody has assessed, whose review
+failed for a technical reason or whose version changed is *awaiting assessment*. That is
+missing evidence and is never worded like *disputed* or *did not pass*, which are findings.
+
+**Reviewed papers.** A second section
+([`interest_reviewed.py`](paper_scout/interest_reviewed.py)) names up to three papers that
+two AI readers have already read in full. Only results on the public Radar are used, and
+nothing is reviewed for it. A paper needs a relevance of 80 of 100. Each has its own topic.
+One of the three may be disputed, if its novelty or its ideas are among the best fifth, and
+it gets the last place when it fits almost as well as the next paper. A paper that a list
+has shown returns only when its assessment has changed, at most one a day. The
+section is a workflow step of its own after the list and its report are stored, so not even
+a crash there can change, cost or hold back the list. A second run of the day keeps the
+papers that the first one chose. Choosing is free. The explanations of its cards are written
+and checked like all others, from what the list left of its share and for at most $0.25 a
+day. While the list may need a second run, $0.50 stays free for it, and after a list that
+was cut short nothing is asked. Related papers come from the local encoder. Papers listed in
+[`interest_held.json`](config/interest_held.json) wait.
+
+**What changed since the last visit.** The page carries the present assessment of every
+paper on a list of the last two weeks. The reader's own browser remembers what it showed
+and names the papers assessed since. Nothing is sent anywhere.
 
 The normal daily run starts the [workflow](.github/workflows/interest-feed.yml) at its
 end, whether or not it succeeded. The fallback cron is a second try. It spends only the

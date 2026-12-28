@@ -390,8 +390,10 @@ def candidates(db, today, reference):
     """Scored papers of the last week that no earlier list contained, with their ranks."""
     since = str(today - timedelta(days=PICK_DAYS))
     shown = set()
-    for row in db.execute("SELECT feed FROM interest_feeds_v1 WHERE day<?", (str(today),)):
-        shown |= {p["paper"] for p in json.loads(row["feed"])["papers"]}
+    for row in db.execute("SELECT day,feed FROM interest_feeds_v1 WHERE day<=?", (str(today),)):
+        feed = json.loads(row["feed"])
+        # A second run of today makes today's list anew. The reviewed papers below it stay.
+        shown |= {p["paper"] for p in (feed["papers"] if row["day"] < str(today) else []) + feed.get("reviewed", [])}
     votes, result = _votes(db), {}
     steps = {}
     for row in db.execute("SELECT paper,step,day,result FROM interest_scores_v1 WHERE version=?", (interest.VERSION,)):
@@ -463,11 +465,11 @@ def similarity(papers):
 
 # --- Explanations ---------------------------------------------------------------------
 
-def _checked(client, paper, text):
+def _checked(client, paper, text, keep):
     """The receipt of the check, the words it rejected and its reasons. No answer and an unreadable one give no verdict."""
     for quick in (False, True):
         body, parts = interest.check_request(paper, text, quick=quick)
-        answer = client.call("check", body, [paper["paper"]])
+        answer = client.call("check", body, [paper["paper"]], keep=keep)
         if answer:
             try:
                 return answer[0], interest.refused(answer[1], text), interest.verdict_problems(answer[1], parts)
@@ -476,7 +478,7 @@ def _checked(client, paper, text):
     return None
 
 
-def explain(client, paper, today):
+def explain(client, paper, today, *, keep=0):
     """Write, check and repair once. The result is copied from the abstract by code, never written by a model.
 
     A statement that fails twice is left out. Without a quotation that can stand alone there is no card.
@@ -489,7 +491,7 @@ def explain(client, paper, today):
     def examine(attempt):
         """Whether a check gave its verdict. What one rejected stays rejected, even if the next one lets it pass."""
         text = attempt["text"]
-        verdict = _checked(client, paper, {k: v for k, v in text.items() if k not in attempt["dropped"]})
+        verdict = _checked(client, paper, {k: v for k, v in text.items() if k not in attempt["dropped"]}, keep)
         attempt["asked"] = True
         if not verdict:
             return False
@@ -501,7 +503,7 @@ def explain(client, paper, today):
 
     for last in (False, True):
         answer = client.call("write", interest.write_request(paper, consequence=consequence, rejected=problems),
-                             [paper["paper"]])
+                             [paper["paper"]], keep=keep)
         if not answer and judged():
             break
         if not answer:
@@ -669,10 +671,11 @@ def write_feed(path, today, feed, *, stopped=None):
         if papers:
             # A later run brings better papers, so its list wins unless the run was cut short or found fewer.
             old = db.execute("SELECT feed FROM interest_feeds_v1 WHERE day=?", (str(today),)).fetchone()
-            before = json.loads(old["feed"])["papers"] if old else []
+            old = json.loads(old["feed"]) if old else {}
+            before = old.get("papers")
             if not before or (not stopped and len(papers) >= len(before)):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
-                           (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers))))
+                           (str(today), interest.VERSION, now().isoformat(), json.dumps(old | dict(papers=papers))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
                 partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))
@@ -704,7 +707,7 @@ def announce(owner, reasons, expected=frozenset(EXPECTED)):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("intake", "open", "score", "close", "publish"))
+    parser.add_argument("step", choices=("intake", "open", "score", "reviewed", "close", "publish"))
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
     path = args.root / STATE_PATHS[0]
@@ -729,6 +732,13 @@ def main(argv=None):
         with connect(path) as db, db:
             db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)", (owner, str(today), json.dumps(report)))
         print(json.dumps(report))
+    elif args.step == "reviewed":
+        # A step of its own in the workflow. Whatever happens here, the list is made and will be published.
+        try:
+            from paper_scout.interest_reviewed import run
+            print(json.dumps(run(args.root, os.environ["PAPER_SCOUT_INTEREST_RUN"], now().date())))
+        except Exception as exc:
+            print(f"::warning::The list has no new reviewed papers today ({type(exc).__name__}).", file=sys.stderr)
     elif args.step == "close":
         try:
             interest_budget.InterestLedger(path, os.environ["PAPER_SCOUT_INTEREST_RUN"]).close()

@@ -99,7 +99,9 @@ class TrialCase(unittest.TestCase):
 
     def open(self, usage=(0, None)):
         self.reasons = []
-        return trial.open_run(self.path, self.plan, router_usage=usage, reasons=self.reasons)
+        contexts = {c["case"]: (self.context, self.coverage, "raw") for c in self.plan["cases"]}
+        return trial.open_run(self.path, self.plan, trial.largest(contexts, trial.now().date()),
+                              router_usage=usage, reasons=self.reasons)
 
     def cycle(self, provider, usage=(0, None)):
         owner = self.open(usage)
@@ -228,6 +230,48 @@ class MoneyTests(TrialCase):
         trial.Runner(self.path, owner, self.plan, provider).run(self.contexts)
         self.assertEqual(provider.sent, [])
 
+    def test_a_late_run_holds_nothing_for_requests_it_could_never_send(self):
+        """On 27 December a delayed second run held 18 cents for 36 requests that all cost more than that at most."""
+        self.production(DAY + timedelta(days=1), google=5.45, router=2.95)   # Five cents are left on each provider.
+        self.clock(DAY + timedelta(days=1), 20)
+        before = self.path.read_bytes()
+        with patch.object(trial, "bound", lambda *a: USD // 20 + 1):
+            self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["no_money_left_today"])
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM gate_trial_runs_v1"), [(0,)])
+        # A paper that is short enough is still read, and only that one can count as tried if the run is lost.
+        costs = {"G01": USD, "G02": USD // 20, "G03": USD}
+        self.path.write_bytes(before)
+        owner = trial.open_run(self.path, self.plan, lambda role, case, *_: costs[case], router_usage=(0, None))
+        self.assertEqual(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner),
+                         [(json.dumps([["primary", "G02", 0, 1], ["adjudicator", "G02", 0, 1]]),)])
+
+    def test_the_random_order_picks_the_days_papers_and_the_longest_is_read_first(self):
+        self.plan["cases"] = [dict(self.plan["cases"][1], case=f"G{i:02d}") for i in range(1, 13)]
+        cents = dict(zip((c["case"] for c in self.plan["cases"]), (5, 9, 30, 7, 9, 58, 6, 8, 10, 12, 59, 40)))
+        owner = trial.open_run(self.path, self.plan, lambda role, case, *_: cents[case] * USD // 100, router_usage=(0, None))
+        planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner)[0][0])
+        self.assertEqual([p[1] for p in planned if p[0] == "adjudicator"],   # Equal ones keep the random order.
+                         ["G06", "G03", "G10", "G09", "G02", "G05", "G08", "G04", "G07", "G01"])
+        self.assertEqual([p[1] for p in planned if p[0] == "primary"], [f"G{i:02d}" for i in range(1, 13)])
+
+    def test_a_second_trigger_on_the_same_day_asks_nothing_twice(self):
+        provider = Provider(self.context)
+        self.cycle(provider)
+        sent, paid = len(provider.sent), self.google()
+        for hour in (13, 20, 21):
+            self.clock(DAY, hour)
+            self.assertIsNone(self.open())
+            self.assertEqual(self.reasons, ["nothing_pending"])
+        self.assertEqual((len(provider.sent), self.google()), (sent, paid))
+        for moment in (22, 23):
+            self.clock(DAY, moment)
+            self.assertIsNone(self.open())
+            self.assertEqual(self.reasons, ["too_late_today"])
+        self.clock(DAY + timedelta(days=1), 0)   # It crossed midnight, and the new day's production has not run.
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["science_has_not_run_today"])
+
     def test_an_interrupted_run_counts_its_whole_hold_and_its_requests_as_tried(self):
         self.open()
         held = self.rows("SELECT google_hold+openrouter_hold FROM gate_trial_runs_v1")[0][0]
@@ -262,7 +306,8 @@ class MoneyTests(TrialCase):
         for usage, held in ((None, 0), ((2.95, None), 0.05), ((0, 0.01), 0.01)):
             with self.subTest(usage):
                 self.setUp()
-                self.open(usage)
+                with patch.object(trial, "bound", lambda *a: USD // 100):
+                    self.open(usage)
                 self.assertAlmostEqual(self.rows("SELECT openrouter_hold FROM gate_trial_runs_v1")[0][0] / USD, held)
 
 

@@ -153,8 +153,16 @@ def _google_room(db, day, observed=0):
         max(0, interest_budget.SCIENCE - science) + max(0, interest_budget.share(day) - lane) + interest_budget.RECOVERY)
 
 
-def open_run(path, plan, *, router_usage=None, reasons=None):
-    """Hold money for today's requests, or return nothing and say why."""
+def largest(contexts, day):
+    """The most that one planned request could cost."""
+    def cost(role, case, repeat, attempt):
+        context, coverage, _ = contexts[case]
+        return bound(form.PROVIDER[role], form.request(role, context, coverage, retry=attempt > 1), day)
+    return cost
+
+
+def open_run(path, plan, cost, *, router_usage=None, reasons=None):
+    """Hold money for today's requests, or return nothing and say why. ``cost`` gives a request's largest cost."""
     def refuse(reason):
         if reasons is not None:
             reasons.append(reason)
@@ -186,18 +194,27 @@ def open_run(path, plan, *, router_usage=None, reasons=None):
                               AND attempt=1""", (str(day),)).fetchone()
         wanted["adjudicator"] = wanted["adjudicator"][:max(0, ROUTER_PER_DAY - sent)]
         wanted["primary"] = wanted["primary"][:GOOGLE_PER_RUN]
+        nothing = not any(wanted.values())
+
+        def affordable(role, held):
+            """A request above the whole hold can never be sent. Holding money for it would only count it as tried."""
+            wanted[role] = [item for item in wanted[role] if cost(role, *item) <= held]
+            return held if wanted[role] else 0
         left = CAP - committed(db)
         google = min(HOLD["google"], _google_room(db, day, router_usage[0] if router_usage else 0), left) if wanted["primary"] else 0
-        google = max(0, google)
+        google = affordable("primary", google)
         router = 0
         if wanted["adjudicator"] and router_usage is not None:
             observed, available = router_usage
             router = min(HOLD["openrouter"], left - google,
                          LIMIT["openrouter"] - math.ceil(max(row[0], observed) * USD),
                          *([] if available is None else [math.floor(available * USD)]))
-            router = max(0, router)
+            router = affordable("adjudicator", router)
+            # The random order still picks the day's papers. Within the day the longest goes first, because each
+            # request has to fit into what the earlier ones left. Otherwise only long papers would stay unread.
+            wanted["adjudicator"].sort(key=lambda item: -cost("adjudicator", *item))
         if not google and not router:
-            return refuse("nothing_pending" if not any(wanted.values()) else "no_money_left_today")
+            return refuse("nothing_pending" if nothing else "no_money_left_today")
         owner = uuid4().hex
         planned = [(role, *item) for role, held in (("primary", google), ("adjudicator", router)) if held
                    for item in wanted[role]]
@@ -424,7 +441,7 @@ def main(command, path=STATE):
         except (OSError, KeyError, ValueError, TypeError, StopIteration):
             usage = None   # Without the provider's own figure DeepSeek waits for another day.
             print("::notice::OpenRouter's usage could not be read, so no DeepSeek request is planned.", file=sys.stderr)
-        owner = open_run(path, plan, router_usage=usage, reasons=reasons)
+        owner = open_run(path, plan, largest(load(".", plan), now().date()), router_usage=usage, reasons=reasons)
         if reasons:
             print(f"::notice::Gate trial: {reasons[0]}", file=sys.stderr)
         print("owner=" + (owner or ""))

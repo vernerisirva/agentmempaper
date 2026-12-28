@@ -344,7 +344,8 @@ def render(data, navigation):
     # Nothing in this block can end it early: a "<" of a title is written as an escape.
     body += '<script type="application/json" id="followed">' + json.dumps(data["followed"], ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     template = Template((Path(__file__).parent / "templates/today.html").read_text())
-    return template.substitute(navigation=navigation, date=f"{day:%A %-d %B}", count=f"{data['scored']:,}", body=body)
+    return template.substitute(navigation=navigation, date=f"{day:%A %-d %B}", count=f"{data['scored']:,}", body=body,
+                               also=", and reviewed papers worth your time" if reviewed else "")
 
 
 def publish(root):

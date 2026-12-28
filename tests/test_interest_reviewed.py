@@ -616,7 +616,11 @@ class ShownTests(SectionCase):
             html = self.html()
             self.assertNotIn('href="#reviewed"', html)
             self.assertNotIn('id="reviewed"', html)
+            self.assertNotIn("reviewed papers worth your time", html)
             self.add()
+        self.older(101)
+        self.add()
+        self.assertIn("newly scored ones, and reviewed papers worth your time.", self.html())
 
     def test_a_withdrawal_reaches_the_section_and_its_older_papers(self):
         self.a_list()

@@ -210,9 +210,10 @@ def open_run(path, plan, cost, *, router_usage=None, reasons=None):
                          LIMIT["openrouter"] - math.ceil(max(row[0], observed) * USD),
                          *([] if available is None else [math.floor(available * USD)]))
             router = affordable("adjudicator", router)
-            # The random order still picks the day's papers. Within the day the longest goes first, because each
-            # request has to fit into what the earlier ones left. Otherwise only long papers would stay unread.
-            wanted["adjudicator"].sort(key=lambda item: -cost("adjudicator", *item))
+            # The random order still picks the day's papers. Among the day's first readings the longest goes first,
+            # because each request has to fit into what the earlier ones left. Otherwise only long papers would stay
+            # unread. Repeats and retries stay behind the first readings.
+            wanted["adjudicator"].sort(key=lambda item: (item[1], item[2], -cost("adjudicator", *item)))
         if not google and not router:
             return refuse("nothing_pending" if nothing else "no_money_left_today")
         owner = uuid4().hex

@@ -1,7 +1,8 @@
 """The gate trial's money, identity and order, with a scripted provider and a temporary private ledger."""
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
 from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import random
@@ -254,6 +255,34 @@ class MoneyTests(TrialCase):
         self.assertEqual([p[1] for p in planned if p[0] == "adjudicator"],   # Equal ones keep the random order.
                          ["G06", "G03", "G10", "G09", "G02", "G05", "G08", "G04", "G07", "G01"])
         self.assertEqual([p[1] for p in planned if p[0] == "primary"], [f"G{i:02d}" for i in range(1, 13)])
+
+    def test_a_long_retry_or_repeat_waits_for_the_first_readings(self):
+        self.plan["cases"] = self.plan["cases"][:2]
+        self.cycle(Provider(self.context))
+        self.plan["cases"].append(dict(self.plan["cases"][1], case="G04"))
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        cents = dict(G01=50, G04=10)   # G01 is only read again. It costs more, and still goes last.
+        owner = trial.open_run(self.path, self.plan, lambda role, case, *_: cents[case] * USD // 100, router_usage=(0, None))
+        planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner)[0][0])
+        self.assertEqual([p[1:3] for p in planned if p[0] == "adjudicator"], [["G04", 0], ["G01", 1]])
+
+    def test_the_largest_cost_uses_the_days_price_and_the_longer_retry(self):
+        now, later = (trial.largest(self.contexts, day) for day in (date(2026, 12, 30), date(2026, 12, 31)))
+        self.assertEqual(later("primary", "G01", 0, 1), 2 * now("primary", "G01", 0, 1))
+        for role in form.MODELS:
+            self.assertGreater(now(role, "G01", 0, 2), now(role, "G01", 0, 1))
+            payload = form.request(role, self.context, self.coverage)
+            self.assertEqual(now(role, "G01", 0, 1), trial.bound(form.PROVIDER[role], payload, date(2026, 12, 30)))
+
+    def test_the_workflow_step_compares_the_real_costs_with_the_hold(self):
+        with (patch.object(trial, "manifest", lambda: self.plan), patch.object(trial, "load", lambda *_: self.contexts),
+              patch.object(trial.daily_budget, "provider_daily_budget", lambda: (0, None)), redirect_stderr(io.StringIO())):
+            for maximum, held in ((2 * USD, False), (USD // 100, True)):
+                with patch.object(trial, "bound", lambda *a: maximum), redirect_stdout(io.StringIO()) as out:
+                    trial.main("open", self.path)
+                self.assertEqual(out.getvalue() != "owner=\n", held)
 
     def test_a_second_trigger_on_the_same_day_asks_nothing_twice(self):
         provider = Provider(self.context)

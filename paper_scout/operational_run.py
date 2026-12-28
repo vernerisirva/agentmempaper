@@ -443,7 +443,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 continue
             prior = {index: payload for alias in aliases
                      for index, payload in history.get(alias, {}).items()}
-            state = retry_state(paper.canonical_id, prior.values(), now=now)
+            state = retry_state(paper.canonical_id, prior.values(), now=now,
+                                arxiv=any(alias.startswith("arxiv:") for alias in aliases))
             if publication is not None:
                 publication[key] = {"retry": state.reason, "outcome": state.last_outcome}
             if state.completed:

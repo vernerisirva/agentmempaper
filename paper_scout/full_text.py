@@ -8,6 +8,7 @@ import json
 import logging
 from pathlib import Path
 import re
+import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from typing import Protocol
@@ -21,6 +22,12 @@ from paper_scout.models import PaperCandidate
 LOGGER = logging.getLogger(__name__)
 USER_AGENT = "Paper-Scout/1.0 (+https://github.com/vernerisirva/agentmempaper)"
 EXTRACTION_GAP = "[Extraction gap: source text omitted]"
+#: Larger files are read by ``pdf_worker`` in a process with its own limits. Up to this size,
+#: the only size allowed before 29 December 2026, nothing about the reading changed.
+IN_PROCESS_BYTES = 20 * 1024 * 1024
+#: ``timeout_seconds`` bounds one silence of the server, not a slow download as a whole.
+DOWNLOAD_SECONDS = 120
+_BLOCK = 256 * 1024
 
 
 def _source_characters(text: str) -> int:
@@ -160,7 +167,10 @@ def fetch_and_extract_pdf(url: str, settings: FullTextSettings, refresh: bool = 
     else:
         if not _plausible_pdf(payload, content_type):
             raise ValueError("full-text response was not a plausible PDF")
-        document = _extract_pdf(payload, url, settings.max_pages, settings.max_extracted_characters)
+        read = _extract_pdf
+        if len(payload) > IN_PROCESS_BYTES:
+            from paper_scout.pdf_worker import extract_large_pdf as read
+        document = read(payload, url, settings.max_pages, settings.max_extracted_characters)
     _write_cached_document(cache_path, document)
     return document
 
@@ -362,10 +372,17 @@ def _download_pdf(url: str, timeout_seconds: int, max_pdf_megabytes: int) -> tup
             content_length = response.headers.get("Content-Length")
             if content_length and int(content_length) > limit:
                 raise ManuscriptTooLarge(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
-            payload = response.read(limit + 1)
-            if len(payload) > limit:
-                raise ManuscriptTooLarge(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
-            return payload, str(response.headers.get("Content-Type") or "")
+            payload = bytearray()
+            deadline = time.monotonic() + DOWNLOAD_SECONDS
+            while block := response.read1(min(_BLOCK, limit + 1 - len(payload))):
+                payload += block
+                if len(payload) > limit:
+                    raise ManuscriptTooLarge(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
+                if time.monotonic() > deadline:
+                    raise TimeoutError(f"download took longer than {DOWNLOAD_SECONDS} seconds")
+            if content_length and len(payload) < int(content_length):
+                raise TimeoutError("the server closed the connection before the end of the file")
+            return bytes(payload), str(response.headers.get("Content-Type") or "")
     except (HTTPError, URLError, TimeoutError) as exc:
         raise RuntimeError(f"full-text download failed: {exc}") from exc
 

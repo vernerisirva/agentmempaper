@@ -391,7 +391,8 @@ def candidates(db, today, reference):
     since = str(today - timedelta(days=PICK_DAYS))
     shown = set()
     for row in db.execute("SELECT feed FROM interest_feeds_v1 WHERE day<?", (str(today),)):
-        shown |= {p["paper"] for p in json.loads(row["feed"])["papers"]}
+        feed = json.loads(row["feed"])
+        shown |= {p["paper"] for p in feed["papers"] + feed.get("reviewed", [])}
     votes, result = _votes(db), {}
     steps = {}
     for row in db.execute("SELECT paper,step,day,result FROM interest_scores_v1 WHERE version=?", (interest.VERSION,)):
@@ -463,11 +464,11 @@ def similarity(papers):
 
 # --- Explanations ---------------------------------------------------------------------
 
-def _checked(client, paper, text):
+def _checked(client, paper, text, keep):
     """The receipt of the check, the words it rejected and its reasons. No answer and an unreadable one give no verdict."""
     for quick in (False, True):
         body, parts = interest.check_request(paper, text, quick=quick)
-        answer = client.call("check", body, [paper["paper"]])
+        answer = client.call("check", body, [paper["paper"]], keep=keep)
         if answer:
             try:
                 return answer[0], interest.refused(answer[1], text), interest.verdict_problems(answer[1], parts)
@@ -476,7 +477,7 @@ def _checked(client, paper, text):
     return None
 
 
-def explain(client, paper, today):
+def explain(client, paper, today, *, keep=0):
     """Write, check and repair once. The result is copied from the abstract by code, never written by a model.
 
     A statement that fails twice is left out. Without a quotation that can stand alone there is no card.
@@ -489,7 +490,7 @@ def explain(client, paper, today):
     def examine(attempt):
         """Whether a check gave its verdict. What one rejected stays rejected, even if the next one lets it pass."""
         text = attempt["text"]
-        verdict = _checked(client, paper, {k: v for k, v in text.items() if k not in attempt["dropped"]})
+        verdict = _checked(client, paper, {k: v for k, v in text.items() if k not in attempt["dropped"]}, keep)
         attempt["asked"] = True
         if not verdict:
             return False
@@ -501,7 +502,7 @@ def explain(client, paper, today):
 
     for last in (False, True):
         answer = client.call("write", interest.write_request(paper, consequence=consequence, rejected=problems),
-                             [paper["paper"]])
+                             [paper["paper"]], keep=keep)
         if not answer and judged():
             break
         if not answer:
@@ -688,6 +689,13 @@ def metrics(path, owner, result, covered):
                 usd=round(sum(c["usd"] for c in calls.values()), 6), **{k: v for k, v in result.items() if k != "owner"})
 
 
+def record(path, owner, today, result):
+    report = metrics(path, owner, result, coverage(path, today))
+    with connect(path) as db, db:
+        db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)", (owner, str(today), json.dumps(report)))
+    return report
+
+
 #: Reasons to skip a run that need nobody's attention.
 EXPECTED = {"todays_normal_run_has_not_started", "todays_list_is_complete", "interest_share_unavailable"}
 
@@ -725,9 +733,15 @@ def main(argv=None):
     elif args.step == "score":
         owner, today = os.environ["PAPER_SCOUT_INTEREST_RUN"], now().date()
         result = score(args.root, owner, today=today)
-        report = metrics(path, owner, result, coverage(path, today))
-        with connect(path) as db, db:
-            db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)", (owner, str(today), json.dumps(report)))
+        report = record(path, owner, today, result)
+        # The list of new papers and its report are stored now. What follows can only add to them.
+        try:
+            from paper_scout import interest_reviewed
+            reviewed = interest_reviewed.add(args.root, owner, today)
+            reviewed["usd"] = round(metrics(path, owner, result, {})["usd"] - report["usd"], 6)
+            report = record(path, owner, today, result | dict(reviewed=reviewed))
+        except Exception as exc:
+            print(f"::warning::The list has no reviewed papers today ({type(exc).__name__}).", file=sys.stderr)
         print(json.dumps(report))
     elif args.step == "close":
         try:

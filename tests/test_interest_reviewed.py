@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 import numpy as np
 
 from paper_scout import interest, interest_budget, interest_history, interest_page as page, interest_reviewed as reviewed, interest_run as run
+from paper_scout import preliminary_pilot
 from paper_scout.provider_budget import USD
 from paper_scout.runtime_snapshot import STATE_PATHS
 from test_interest_run import FLAT, GOOD, TODAY, FakeGemini, FeedCase, listing, paper
@@ -33,7 +34,8 @@ class SectionCase(FeedCase):
 
     def setUp(self):
         super().setUp()
-        self.enterContext(patch.object(reviewed, "reserved", lambda root: lambda p: p["paper"] in self.hidden))
+        # The real test for reserved papers, because it reads more fields than a stand-in would.
+        self.enterContext(patch.object(preliminary_pilot, "exclusion_index", lambda root, claims: ({}, self.hidden, None)))
         self.enterContext(patch.object(reviewed, "HELD", self.root / "held.json"))
         self.rows_of_radar = {}
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -308,6 +310,23 @@ class ChoiceTests(SectionCase):
         self.assertEqual((self.numbers(), self.section()[0]["text"]), ([101], None))
         self.assertIsNotNone(self.section()[0]["abstract"])
 
+    def test_a_finished_text_is_kept_when_the_run_ends_during_the_next_one(self):
+        self.a_list()
+        self.older(101)
+        self.older(102)
+        original, done = run.explain, []
+        class Killed(BaseException):
+            pass
+        def explain(client, paper, today, *, keep):
+            if done:
+                raise Killed
+            done.append(paper["paper"])
+            return original(client, paper, today, keep=keep)
+        with patch.object(reviewed, "explain", explain), patch.object(reviewed, "WORKERS", 1), self.assertRaises(Killed):
+            self.add()
+        self.assertEqual([(p["paper"], bool(p["text"])) for p in self.section()], [(p["paper"], p["paper"] in done) for p in self.section()])
+        self.assertEqual(len(done), 1)
+
     def by_title(self, n, title, only=True):
         """Give a paper a record without an arXiv number. Its Radar row is found by the title."""
         self.radar(n, PASSED | dict(manuscript="https://openreview.net/forum?id=1"), title)
@@ -353,6 +372,10 @@ class ChoiceTests(SectionCase):
             self.assertEqual({p["paper"] for p in self.section()} & {"arxiv:2612.00101", "doi:10.1/x"}, {"arxiv:2612.00101"})
             with closing(sqlite3.connect(self.path)) as db, db:
                 db.execute("UPDATE interest_feeds_v1 SET feed=json_remove(feed,'$.reviewed')")
+            # The hold knows one key only.
+            reviewed.HELD.write_text(json.dumps(dict(prefixes=[sha256(b"arxiv:2612.00101").hexdigest()[:3]])))
+            self.add(encode=near)
+            self.assertEqual([p["paper"] for p in self.section()], ["arxiv:2612.00102"])
             self.hidden = {"arxiv:2612.00101"}
             self.add(encode=near)
         self.assertEqual([p["paper"] for p in self.section()], ["arxiv:2612.00102"])
@@ -364,10 +387,9 @@ class ChoiceTests(SectionCase):
         self.older(102, relevance=98)
         self.older(103, relevance=97)
         self.hidden = {"arxiv:2612.00101"}
-        (self.root / "held.json").write_text(json.dumps(dict(prefixes=[sha256(b"arxiv:2612.00102").hexdigest()[:3]])))
+        reviewed.HELD.write_text(json.dumps(dict(prefixes=[sha256(b"arxiv:2612.00102").hexdigest()[:3]])))
         near = lambda texts: np.array([[1.0, 0], [.7, .7], [.7, .7], [.7, .7]])[:len(texts)]
-        with patch.object(reviewed, "held", lambda f=reviewed.held: f(self.root / "held.json")):
-            self.add(encode=near)
+        self.add(encode=near)
         self.assertEqual(self.numbers(), [103])
         self.assertNotIn("2612.00101", json.dumps(self.section()))
         data = json.loads((page.Path(page.__file__).parents[1] / "config/interest_held.json").read_text())
@@ -511,6 +533,16 @@ class CostTests(SectionCase):
         self.older(101)
         with patch.object(reviewed, "TIME", -1):
             self.assertEqual((self.add()["stopped"], self.section_model.sent), ("time_is_up", []))
+
+    def test_a_repeated_request_has_the_same_name(self):
+        self.a_list()
+        self.older(101)
+        busy = iter([HTTPError("u", 503, "busy", {}, None)])
+        good = FakeGemini(write=lambda c: next(busy, None) or GOOD | dict(
+            first=1, last=2, limit=3, idea_quote="We study one thing", concern="It used one seed.", concern_quote="We used one seed"))
+        self.assertEqual(self.add(good)["explained"], 1)
+        self.assertEqual(self.rows("SELECT step,COUNT(*) FROM interest_calls_v1 WHERE owner=? GROUP BY 1 ORDER BY 1", self.owner),
+                         [("reviewed_check", 1), ("reviewed_write", 2)])
 
     def test_every_run_of_a_day_counts_against_the_same_share(self):
         self.a_list()

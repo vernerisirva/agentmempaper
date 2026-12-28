@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -104,9 +105,9 @@ def radar(root):
     return find
 
 
-def held(path=HELD):
+def held():
     """Papers that wait outside this section for now. The file holds short prefixes and names nobody."""
-    prefixes = set(json.loads(path.read_text())["prefixes"]) if path.is_file() else set()
+    prefixes = set(json.loads(HELD.read_text())["prefixes"]) if HELD.is_file() else set()
     return lambda paper: sha256(paper["paper"].encode()).hexdigest()[:3] in prefixes
 
 
@@ -262,7 +263,7 @@ def _for_the_list(root, today):
 
 class _Client(Client):
     def call(self, step, *args, **kwargs):
-        return super().call(STEP + step, *args, **kwargs)
+        return super().call(STEP + step.removeprefix(STEP), *args, **kwargs)   # a repeat arrives with the full name
 
     def spent(self, today):
         with connect(self.path) as db:
@@ -288,7 +289,7 @@ def add(root, owner, today, *, stopped=None, transport=send, encode=None, refere
             "SELECT paper,result FROM interest_scores_v1 WHERE version=? AND step='score'", (interest.VERSION,))}
         found = pool(everyone.values(), scores, _votes(db), before, feed["papers"], find, blocked, reference)
         vectors = Vectors([*everyone.values()], encode)
-        rows = [r for r in feed.get("reviewed", []) if r["paper"] in everyone and not blocked(r)]
+        rows = [r for r in feed.get("reviewed", []) if r["paper"] in everyone and not blocked(everyone[r["paper"]])]
         rows = rows or [_row(p, None) for p in choose(found, [*feed["papers"], *(x["row"] for x in before.values())], vectors.similar)]
         new = []
         for row in rows:
@@ -300,10 +301,12 @@ def add(root, owner, today, *, stopped=None, transport=send, encode=None, refere
     for row in feed["papers"]:
         row["assessment"] = assessment(find(row))["state"]
 
+    lock = threading.Lock()
+
     def store():
-        with connect(path) as db, db:
+        with lock, connect(path) as db, db:
             db.execute("UPDATE interest_feeds_v1 SET feed=? WHERE day=?", (json.dumps(feed | dict(reviewed=rows)), str(today)))
-    store()   # If the run ends while a text is written, the choice is kept.
+    store()   # If the run ends early, the choice and every finished text are kept.
     client = _Client(path, owner, transport, pause, until=time.monotonic() + TIME)
     client.stopped = stopped
     # Never zero: an empty share must not count as a failed provider.
@@ -313,11 +316,11 @@ def add(root, owner, today, *, stopped=None, transport=send, encode=None, refere
         paper = everyone[row["paper"]]
         try:
             row["text"] = interest.shown(explain(client, paper, today, keep=keep), paper["abstract"])
+            store()
         except Exception as exc:   # The authors' own abstract is shown instead.
             print(f"::warning::One explanation was not used ({type(exc).__name__}).", file=sys.stderr)
     with ThreadPoolExecutor(WORKERS) as workers:
         list(workers.map(write, new))
-    store()
     return dict(eligible=len(found), chosen=len(rows), disputed=sum(r["assessment"] == "disputed" for r in rows),
                 returned=sum(bool(r["returned"]) for r in rows), explained=sum(bool(r["text"]) for r in rows),
                 stopped=client.stopped)

@@ -22,10 +22,11 @@ from paper_scout.models import PaperCandidate
 LOGGER = logging.getLogger(__name__)
 USER_AGENT = "Paper-Scout/1.0 (+https://github.com/vernerisirva/agentmempaper)"
 EXTRACTION_GAP = "[Extraction gap: source text omitted]"
-#: Larger files are read by ``pdf_worker`` in a process with its own limits. Up to this size,
-#: the only size allowed before 29 December 2026, nothing about the reading changed.
+#: Larger PDFs are read by ``pdf_worker`` in a process with its own limits. Up to this size,
+#: the only size allowed before 29 December 2026, nothing about the reading changed. XML is
+#: always parsed in this process, so it keeps this size as its limit.
 IN_PROCESS_BYTES = 20 * 1024 * 1024
-#: ``timeout_seconds`` bounds one silence of the server, not a slow download as a whole.
+#: ``timeout_seconds`` bounds one silence of the server, not a slow file as a whole.
 DOWNLOAD_SECONDS = 120
 _BLOCK = 256 * 1024
 
@@ -146,7 +147,7 @@ def locate_full_text_urls(candidate: PaperCandidate, direct_pdf_url: str | None 
 
 
 class ManuscriptTooLarge(ValueError):
-    """This particular download exceeds the configured byte ceiling."""
+    """This particular download exceeds the byte ceiling, or cannot be read within the limits for large files."""
 
 
 def arxiv_pdf_key(url: str) -> str | None:
@@ -161,7 +162,10 @@ def fetch_and_extract_pdf(url: str, settings: FullTextSettings, refresh: bool = 
     cached = None if refresh else _load_cached_document(cache_path)
     if cached is not None:
         return FullTextDocument(**{**cached.__dict__, "cache_hit": True})
-    payload, content_type = _download_pdf(url, settings.timeout_seconds, settings.max_pdf_megabytes)
+    megabytes = settings.max_pdf_megabytes
+    if _public_jats_url(url):
+        megabytes = min(megabytes, IN_PROCESS_BYTES // 1024 ** 2)
+    payload, content_type = _download_pdf(url, settings.timeout_seconds, megabytes)
     if _public_jats_url(url):
         document = _extract_jats(payload, url, settings.max_pages, settings.max_extracted_characters)
     else:
@@ -380,7 +384,8 @@ def _download_pdf(url: str, timeout_seconds: int, max_pdf_megabytes: int) -> tup
                     raise ManuscriptTooLarge(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
                 if time.monotonic() > deadline:
                     raise TimeoutError(f"download took longer than {DOWNLOAD_SECONDS} seconds")
-            if content_length and len(payload) < int(content_length):
+            # With a transfer encoding the stated length means nothing.
+            if content_length and not response.headers.get("Transfer-Encoding") and len(payload) < int(content_length):
                 raise TimeoutError("the server closed the connection before the end of the file")
             return bytes(payload), str(response.headers.get("Content-Type") or "")
     except (HTTPError, URLError, TimeoutError) as exc:

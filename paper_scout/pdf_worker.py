@@ -3,8 +3,10 @@
 A PDF is untrusted input, and a large one can hold far more than it shows. Files above
 ``full_text.IN_PROCESS_BYTES`` are therefore read here: the child gets no credentials, a
 fixed amount of memory and a fixed time, and is killed when it exceeds them. The reading
-itself is the same function that smaller files use, so the text and its coverage record
-do not depend on which side did the work.
+itself is the same function that smaller files use.
+
+A failure is a ``ManuscriptTooLarge``, so the same file is not fetched again under its other
+address.
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ ENVIRONMENT = ("PATH", "LANG", "LC_ALL", "SYSTEMROOT", "VIRTUAL_ENV")
 
 
 def extract_large_pdf(payload: bytes, url: str, max_pages: int, max_characters: int, *, seconds: float = SECONDS):
-    from paper_scout.full_text import ExtractedPage, FullTextDocument
+    from paper_scout.full_text import ExtractedPage, FullTextDocument, ManuscriptTooLarge
 
     command = [sys.executable, "-m", "paper_scout.pdf_worker", url, str(max_pages), str(max_characters)]
     try:
@@ -31,9 +33,9 @@ def extract_large_pdf(payload: bytes, url: str, max_pages: int, max_characters: 
                                 timeout=seconds, cwd=Path(__file__).resolve().parent.parent,
                                 env={k: os.environ[k] for k in ENVIRONMENT if k in os.environ})
     except subprocess.TimeoutExpired as exc:
-        raise RuntimeError(f"large PDF was not read within {seconds} seconds") from exc
+        raise ManuscriptTooLarge(f"large PDF was not read within {seconds} seconds") from exc
     if result.returncode:
-        raise RuntimeError("large PDF could not be read within its limits")
+        raise ManuscriptTooLarge("large PDF could not be read within its limits")
     data = json.loads(result.stdout)
     return FullTextDocument(**{**data, "pages": [ExtractedPage(**page) for page in data["pages"]]})
 

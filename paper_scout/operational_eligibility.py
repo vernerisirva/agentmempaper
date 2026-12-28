@@ -78,8 +78,8 @@ MAX_OPERATIONAL_ATTEMPTS = 3
 #: A failed attempt is not retried until the cooldown elapses, so one provider outage
 #: cannot consume the whole budget inside a single hour.
 RETRY_COOLDOWN_HOURS = 20
-#: Until this moment, PDFs above 20 MB were refused, and on arXiv that was the reason for every
-#: "manuscript unavailable" that was checked (45 of 45 on 28 December 2026). The stored rows
+#: Until this moment, PDFs above 20 MB were refused, and on arXiv that was the reason for nearly
+#: every "manuscript unavailable" (74 of 76 papers checked on 28 December 2026). The stored rows
 #: stay as they are, but such attempts use up at most all but one of a paper's attempts.
 LARGER_PDF_SINCE = datetime(2026, 12, 29, tzinfo=UTC)
 

@@ -1,8 +1,12 @@
 """The larger PDF limit: what it lets in, what still stops it, and who gets one new attempt."""
 
-from datetime import timedelta
+from dataclasses import replace
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 import os
+import socket
+import threading
+import time
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -11,6 +15,8 @@ from paper_scout import full_text, pdf_worker
 from paper_scout.config import load_config
 from paper_scout.full_text import ManuscriptTooLarge, _download_pdf, _extract_pdf, fetch_and_extract_pdf
 from paper_scout.operational_eligibility import LARGER_PDF_SINCE, retry_state
+import test_automatic_assessment as automatic
+from test_scientific_priority import paper
 
 URL = "https://arxiv.org/pdf/2612.11111"
 
@@ -35,9 +41,9 @@ def pdf(*texts):
 
 
 class Download(unittest.TestCase):
-    def fetch(self, body, length=None, megabytes=1):
+    def fetch(self, body, length=None, megabytes=1, **headers):
         response = BytesIO(body)
-        response.headers = {"Content-Length": length}
+        response.headers = {"Content-Length": length} | headers
         with patch("paper_scout.full_text.build_opener") as opener:
             opener.return_value.open.return_value = response
             return _download_pdf(URL, 10, megabytes)
@@ -54,12 +60,39 @@ class Download(unittest.TestCase):
             self.fetch(b"a" * (size + 1))
 
     def test_a_server_that_only_drips_is_left_after_the_total_time(self):
-        with patch.object(full_text, "DOWNLOAD_SECONDS", -1), self.assertRaisesRegex(RuntimeError, "longer than"):
-            self.fetch(b"a" * 10)
+        """Over a real connection: waiting for a full block would wait for as long as the server likes."""
+        def drip(server):
+            connection, _ = server.accept()
+            with connection:
+                connection.recv(4096)
+                connection.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n")
+                try:
+                    for _ in range(100):
+                        connection.sendall(b"a")
+                        time.sleep(.05)
+                except OSError:  # The client has left.
+                    pass
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            thread = threading.Thread(target=drip, args=(server,), daemon=True)
+            thread.start()
+            started = time.monotonic()
+            with patch.object(full_text, "DOWNLOAD_SECONDS", .2), self.assertRaisesRegex(RuntimeError, "longer than"):
+                _download_pdf(f"http://127.0.0.1:{server.getsockname()[1]}/x.pdf", 10, 1)
+            self.assertLess(time.monotonic() - started, 3)
+            thread.join(10)
 
     def test_a_cut_off_file_is_a_failure_not_a_shorter_manuscript(self):
         with self.assertRaisesRegex(RuntimeError, "before the end"):
             self.fetch(b"a" * 10, "11")
+        self.assertEqual(len(self.fetch(b"a" * 10, "11", **{"Transfer-Encoding": "chunked"})[0]), 10)
+
+    def test_xml_keeps_the_old_limit(self):
+        settings = SimpleNamespace(cache_dir=None, timeout_seconds=1, max_pdf_megabytes=50, max_pages=80, max_extracted_characters=9999)
+        for url, megabytes in ((URL, 50), ("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC1/fullTextXML", 20)):
+            with (patch.object(full_text, "_cache_path"), patch.object(full_text, "_load_cached_document", return_value=None),
+                  patch.object(full_text, "_download_pdf", side_effect=RuntimeError) as download, self.assertRaises(RuntimeError)):
+                fetch_and_extract_pdf(url, settings)
+            self.assertEqual(download.call_args.args[2], megabytes)
 
 
 class Reading(unittest.TestCase):
@@ -84,16 +117,27 @@ class Reading(unittest.TestCase):
     def test_the_child_gets_no_credentials(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": "secret", "GH_TOKEN": "secret"}), patch("subprocess.run") as run:
             run.return_value.returncode = 1
-            with self.assertRaises(RuntimeError):
+            with self.assertRaises(ManuscriptTooLarge):
                 pdf_worker.extract_large_pdf(b"", URL, 1, 1)
         self.assertNotIn("secret", run.call_args.kwargs["env"].values())
         self.assertLessEqual(set(run.call_args.kwargs["env"]), set(pdf_worker.ENVIRONMENT))
 
     def test_a_broken_or_endless_file_is_an_ordinary_failure(self):
-        with self.assertRaisesRegex(RuntimeError, "within its limits"):
+        # ManuscriptTooLarge also keeps the same file from being fetched again under its other address.
+        with self.assertRaisesRegex(ManuscriptTooLarge, "within its limits"):
             pdf_worker.extract_large_pdf(b"%PDF-1.4 broken", URL, 80, 600000)
-        with self.assertRaisesRegex(RuntimeError, "not read within"):
+        with self.assertRaisesRegex(ManuscriptTooLarge, "not read within"):
             pdf_worker.extract_large_pdf(pdf("text"), URL, 80, 600000, seconds=.001)
+
+    def test_the_child_limits_its_own_time_and_memory(self):
+        try:
+            import resource
+        except ImportError:
+            self.skipTest("no resource limits on this system")
+        with patch.object(resource, "setrlimit") as limit:
+            pdf_worker._limit()
+        self.assertEqual({c.args[0]: c.args[1][1] for c in limit.call_args_list},
+                         {resource.RLIMIT_CPU: 120, resource.RLIMIT_AS: 2 * 1024 ** 3})
 
 
 class OneNewAttempt(unittest.TestCase):
@@ -118,6 +162,17 @@ class OneNewAttempt(unittest.TestCase):
         self.assertEqual(self.state(0, 3).reason, "retry_budget_exhausted")
         self.assertTrue(self.state(2).eligible)
         self.assertFalse(self.state(2, 1).eligible)
+
+    def test_the_daily_selection_grants_it_to_the_arxiv_paper_only(self):
+        """The selection tests have their clock at 16 October 2026."""
+        rows = [{"assessor_type": "llm", "assessment_scope": "metadata", "quality_status": "uncertain",
+                 "assessed_at": f"2026-10-1{i}T00:00:00+00:00", "execution": {"outcome": "manuscript_unavailable", "calls": []}} for i in range(3)]
+        papers = [replace(paper("ours", title="One"), arxiv_id="2610.00001"), paper("other", title="Two")]
+        for since, expected in ((datetime(2026, 10, 15, tzinfo=timezone.utc), ["ours"]), (datetime(2026, 10, 1, tzinfo=timezone.utc), [])):
+            with patch("paper_scout.operational_eligibility.LARGER_PDF_SINCE", since), patch("paper_scout.operational_run.SemanticScreen") as screen:
+                screen.return_value.classify.return_value = SimpleNamespace(decision="relevant", score=96, tags=["Agentic AI"])
+                chosen, _ = automatic.AutomaticSelection().select({"t": papers}, screen_automatic=True, stored={"ours": rows, "other": rows})
+            self.assertEqual([c.canonical_id for c in chosen], expected)
 
 
 if __name__ == "__main__":

@@ -252,5 +252,12 @@ towards the $8.70.
 
 ## Changes after freezing
 
-None is planned. A technical fix that alters a request needs a new version, and it will be listed here with
-the reason and the number of answers seen before it.
+A technical fix that alters a request needs a new version, and it will be listed here with the reason and the
+number of answers seen before it.
+
+**28 December 2026, the sending order within a day.** 40 Gemini and 10 DeepSeek answers had arrived. Nobody had
+looked at any of them, only at counts, costs and failures. The random order still picks each day's ten DeepSeek
+papers, but the longest of them is now sent first. A request has to fit into what the earlier ones left of the
+day's money. In queue order the last long paper often did not fit, so mostly long papers would have stayed
+unread, and the unsent papers would not have been the random part that "Missing answers" describes. No question,
+request, sample, rule or limit changed. All other text here is as it was frozen in commit 37ca82115955.

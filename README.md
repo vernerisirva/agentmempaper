@@ -966,6 +966,25 @@ matches exact report filenames to GitHub events and attempts, the
 and the December 19 individual recovery. Original reports remain unchanged.
 Unmatched historical cases retain unknown attribution.
 
+### Order by reading score (switched off)
+
+[`interest_queue.py`](paper_scout/interest_queue.py) can order the scientific reviews by the
+reading score. It is prepared and tested, and [`queue_policy.json`](config/queue_policy.json)
+keeps it off. Reviews waiting for their second reader and fresh Tier 1 papers come first. The
+other turns repeat a pattern of twenty: nine for new papers with 80 points or more, nine for the
+best score of any age, one drawn at random and one for the longest wait. Eligibility, limits,
+budgets, reviewers and the promotion decision are the same in both orders, and no paper loses
+its place in the queue.
+
+**Switching it on** is the owner's decision, after the gate trial has ended and the owner's own
+blind test supports it. Change `"current"` to `"interest"`. The next daily run uses it, never
+before 4 January 2027. The run report then counts `attempts_by_lane`, and every nominated paper
+carries its lane, its score and, in the random lane, the chance of the draw.
+
+**Switching it off** is the same word back. Nothing is stored that the current order would have
+to undo. If the scores are missing, cover less than half of the queue or cannot be read, the run
+says so and uses the current order by itself.
+
 ## User-Friendly Daily Reading
 
 Do not watch individual GitHub Actions run pages for daily reading. Actions are useful for debugging failed runs, but the reading surfaces are, in order:

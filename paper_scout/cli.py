@@ -660,12 +660,15 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
     # and skipped_before_model is grouped across runs.
     consumed: dict[str, str] = {}
     from collections import deque
-    backlog = deque(c for c in selected if c.queue == "backlog")
-    recent = deque(c for c in selected if c.queue != "backlog")
+    # The order by reading score already contains every turn, so its papers are walked as they come.
+    backlog = deque(c for c in selected if c.queue == "backlog" and not c.lane)
+    recent = deque(c for c in selected if c.queue != "backlog" or c.lane)
     attempted_identities: set[str] = set()
 
     def consume_slot(candidate) -> None:
         metrics.queue_attempts[candidate.queue] += 1
+        if candidate.lane:
+            metrics.lane_attempts[candidate.lane] += 1
         if budget.assessed_per_track.get(candidate.track, 0) >= budget.max_per_track:
             consumed[candidate.track] = "track_slot_consumed"
 

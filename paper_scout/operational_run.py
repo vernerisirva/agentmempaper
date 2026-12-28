@@ -27,7 +27,7 @@ walk, against papers that actually contact a model.
 """
 from __future__ import annotations
 
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from contextlib import closing
 from dataclasses import dataclass, field, replace
 from calendar import monthrange
@@ -38,6 +38,7 @@ from itertools import groupby, islice
 from pathlib import Path
 import sqlite3
 
+from paper_scout import interest_queue
 from paper_scout.batch_population import identities, paper_identities, ranked_candidates, _row_identities
 from paper_scout.config import ScoutConfig
 from paper_scout.coverage_operations import first_discovery
@@ -88,9 +89,14 @@ class OperationalCandidate:
     #: A fresh Tier 1 paper that is still in the recent queue but missed its 48-hour
     #: slot. It keeps a core turn after every on-time core paper, oldest first.
     core_debt: bool = False
+    #: Set only by the order in ``interest_queue``, which is switched off.
+    lane: str = ""
+    lane_chance: float | None = None
+    interest: float | None = None
 
     def to_dict(self) -> dict:
-        return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
+        extra = {"lane": self.lane, "lane_chance": self.lane_chance, "interest": self.interest} if self.lane else {}
+        return extra | {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
                 "screen_topics": list(self.topics), "fresh_priority": self.fresh_priority,
                 "fresh_core": self.fresh_core, "core_wait_seconds": self.core_wait_seconds,
@@ -551,6 +557,21 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 urgent[group] = wait
         eligible_by_track[track] = eligible
 
+    if automatic and interest_queue.enabled(now.date()):
+        try:
+            selected = _interest_order(eligible_by_track, track_order, components, urgent, sources["agent_memory"],
+                                       now.date(), limit, budget.prior_daily_attempts)
+        except Exception as exc:  # An order must never cost the day its reviews.
+            print(f"::warning::The order by reading score failed ({type(exc).__name__}: {exc}). The current order is used.")
+        else:
+            for candidate in selected:
+                summaries[candidate.track].candidates.append(candidate)
+            if publication is not None:
+                for track, eligible in eligible_by_track.items():
+                    for _, c in eligible:
+                        publication[track, c.canonical_id]["queue"] = c.queue
+            return selected, summaries
+
     for track in track_order:
         # A core match on another eligible copy carries across aliases. An
         # overflowing track must not take away the other copy's paid turn.
@@ -637,6 +658,40 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     return selected, summaries
 
 
+def _interest_order(eligible_by_track, track_order, components, urgent, scores_path, day, limit, start):
+    """The same eligible papers in the order of ``interest_queue``, each manuscript once, ``limit`` per track."""
+    def component(c):
+        return components.get(c.identities[0], c.identities) if c.identities else (c.canonical_id,)
+
+    pool, waited = [], {}
+    for track in track_order:
+        for seen, c in eligible_by_track[track]:
+            if c.queue == "recent" and component(c) in urgent:
+                c = replace(c, fresh_core=True, core_wait_seconds=urgent[component(c)])
+            pool.append(c)
+            waited[c.canonical_id] = min(seen, waited.get(c.canonical_id, seen))
+    # Of several copies the one with a paid first review or a deadline keeps the turn.
+    pool.sort(key=lambda c: (c.retry.reason != "adjudication_deferred", not c.fresh_core, not c.core_debt))
+    taken, once = set(), []
+    for c in pool:
+        if taken.isdisjoint(component(c)):
+            taken.update(component(c))
+            once.append(c)
+
+    def early(c):
+        return c.retry.reason == "adjudication_deferred" or c.fresh_core or c.core_debt
+
+    first = [replace(c, lane="second review" if c.retry.reason == "adjudication_deferred" else "fresh Tier 1")
+             for c in _priority_order([c for c in once if early(c)])]
+    result, count = [], Counter()
+    for c in interest_queue.arrange(first, [c for c in once if not early(c)], interest_queue.totals(scores_path),
+                                    waited, day, start):
+        if count[c.track] < limit:
+            count[c.track] += 1
+            result.append(c)
+    return result
+
+
 def audit_history(paths) -> dict:
     """Every stored audit of a primary uncertain judgment, across runs and tracks.
 
@@ -700,6 +755,8 @@ class OperationalMetrics:
     assessment_candidates: int = 0
     papers_attempted: int = 0
     queue_attempts: dict[str, int] = field(default_factory=lambda: {"recent": 0, "trending": 0, "backlog": 0})
+    #: Empty unless the order by reading score is on.
+    lane_attempts: Counter = field(default_factory=Counter)
     queue_results: dict = field(default_factory=lambda: {
         lane: dict(walked=0, completed=0, promoted=0, known_openrouter_usd=0.0)
         for lane in ("recent", "trending", "backlog")})
@@ -807,6 +864,7 @@ class OperationalMetrics:
                 "papers_walked": self.papers_walked,
                 "papers_attempted": self.papers_attempted,
                 "attempts_by_queue": dict(self.queue_attempts),
+                **({"attempts_by_lane": dict(self.lane_attempts)} if self.lane_attempts else {}),
                 "results_by_queue": self.queue_results,
                 "skipped_before_model": self.skipped_before_model,
                 "nominees_missing_from_store": self.nominees_missing_from_store,

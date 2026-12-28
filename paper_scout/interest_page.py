@@ -101,10 +101,10 @@ def _current(db, paper):
     """A stored list keeps what was generated then. The page leaves out an explanation withdrawn since, and
     shows the authors' sentences where an older one had a generated summary of the result."""
     kept = paper.get("text")
-    row = kept and db.execute("""SELECT text,abstract FROM interest_texts_v1 LEFT JOIN interest_papers_v1 USING(paper)
+    row = db.execute("""SELECT text,abstract FROM interest_texts_v1 LEFT JOIN interest_papers_v1 USING(paper)
                                  WHERE paper=? AND version=? AND verified=1""", (paper["paper"], interest.VERSION)).fetchone()
     stored = json.loads(row["text"]) if row else {}
-    notice = interest.withdrawal(kept) or interest.withdrawal(stored)   # a list may hold only a part of the stored text
+    notice = interest.withdrawal(kept) or interest.withdrawal(stored)   # a list may hold a part of the stored text, or none
     if kept and "finding" not in kept and not notice:
         kept = interest.shown(stored | kept, row["abstract"]) if row and row["abstract"] else None
     if kept and not notice:

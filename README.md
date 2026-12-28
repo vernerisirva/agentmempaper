@@ -667,11 +667,14 @@ two AI readers have already read in full. Only results on the public Radar are u
 nothing is reviewed for it. A paper needs a relevance of 80 of 100. Each has its own topic.
 One of the three may be disputed, if its novelty or its ideas are among the best fifth, and
 it gets the last place when it fits almost as well as the next paper. A paper that a list
-has shown returns only when its assessment has changed, at most one a day. The section is
-chosen after the day's new papers are stored, so it cannot change or cost them. Choosing is
-free. The explanations of its cards are written and checked like all others, from what the
-list left of its share and for at most $0.25 a day. Related papers come from the local
-encoder. Papers listed in [`interest_held.json`](config/interest_held.json) wait.
+has shown returns only when its assessment has changed, at most one a day. The
+section is a workflow step of its own after the list and its report are stored, so not even
+a crash there can change, cost or hold back the list. A second run of the day keeps the
+papers that the first one chose. Choosing is free. The explanations of its cards are written
+and checked like all others, from what the list left of its share and for at most $0.25 a
+day. While the list may need a second run, $0.50 stays free for it, and after a list that
+was cut short nothing is asked. Related papers come from the local encoder. Papers listed in
+[`interest_held.json`](config/interest_held.json) wait.
 
 **What changed since the last visit.** The page carries the present assessment of every
 paper on a list of the last two weeks. The reader's own browser remembers what it showed

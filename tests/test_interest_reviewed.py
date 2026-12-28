@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 
 import numpy as np
 
-from paper_scout import interest, interest_budget, interest_page as page, interest_reviewed as reviewed, interest_run as run
+from paper_scout import interest, interest_budget, interest_history, interest_page as page, interest_reviewed as reviewed, interest_run as run
 from paper_scout.provider_budget import USD
 from paper_scout.runtime_snapshot import STATE_PATHS
 from test_interest_run import FLAT, GOOD, TODAY, FakeGemini, FeedCase, listing, paper
@@ -66,13 +66,13 @@ class SectionCase(FeedCase):
                            day=self.moment.date() - timedelta(days=1))]), today=self.moment.date())
         self.score()
 
-    def add(self, model=None, encode=None):
+    def add(self, model=None, encode=None, stopped=None):
         self.section_model = model or FakeGemini(write=lambda c: GOOD | dict(
             first=1, last=2, limit=3, idea_quote="We study one thing", concern="It used one seed.", concern_quote="We used one seed"))
         self.owner = interest_budget.open_run(self.path)
         try:
             with redirect_stderr(io.StringIO()):
-                return reviewed.add(self.root, self.owner, self.moment.date(), transport=self.section_model, reference=FLAT, pause=0,
+                return reviewed.add(self.root, self.owner, self.moment.date(), transport=self.section_model, reference=FLAT, pause=0, stopped=stopped,
                                     encode=encode or (lambda texts: np.eye(len(texts))))
         finally:
             interest_budget.InterestLedger(self.path, self.owner).close()
@@ -266,6 +266,98 @@ class ChoiceTests(SectionCase):
         self.radar(924, PASSED, title=self.feed()[0]["title"])
         self.assertEqual((self.add()["eligible"], self.section()), (0, []))
 
+    def test_a_second_run_of_the_day_keeps_the_section(self):
+        self.a_list()
+        for n in range(101, 104):
+            self.older(n)
+        self.add()
+        first = self.section()
+        self.older(100)   # It would now come first.
+        self.score()
+        self.assertEqual(self.section(), first)   # The new list alone does not remove it.
+        self.assertEqual((self.add()["chosen"], self.section(), self.section_model.sent), (3, first, []))
+        self.tomorrow()
+        self.add()
+        self.assertEqual(self.numbers(), [100])
+
+    def test_a_second_run_drops_a_paper_that_was_reserved_since(self):
+        self.a_list()
+        self.older(101)
+        self.older(102)
+        self.add()
+        self.hidden = {"arxiv:2612.00101"}
+        self.add()
+        self.assertEqual(self.numbers(), [102])
+
+    def test_a_second_list_of_the_day_does_not_offer_a_reviewed_paper_as_new(self):
+        self.a_list()
+        feed = self.feed()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.row_factory = sqlite3.Row
+            self.assertIn(feed[0]["paper"], run.candidates(db, TODAY, FLAT))
+            db.execute("UPDATE interest_feeds_v1 SET feed=?", (json.dumps(dict(papers=[], reviewed=feed)),))
+            self.assertNotIn(feed[0]["paper"], run.candidates(db, TODAY, FLAT))
+
+    def test_the_choice_is_kept_when_the_run_ends_while_a_text_is_written(self):
+        self.a_list()
+        self.older(101)
+        class Killed(BaseException):
+            pass
+        with patch.object(reviewed, "explain", side_effect=Killed), self.assertRaises(Killed):
+            self.add()
+        self.assertEqual((self.numbers(), self.section()[0]["text"]), ([101], None))
+        self.assertIsNotNone(self.section()[0]["abstract"])
+
+    def by_title(self, n, title, only=True):
+        """Give a paper a record without an arXiv number. Its Radar row is found by the title."""
+        self.radar(n, PASSED | dict(manuscript="https://openreview.net/forum?id=1"), title)
+        old, new = f"2612.{n:05d}", "doi:10.1/x"
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT OR REPLACE INTO papers SELECT ?,?,abstract,source,source_id,NULL,?,url,published_date,relevance_decision,"
+                       "first_seen_at FROM papers LIMIT 1", (new, title, new))
+            db.execute("INSERT OR REPLACE INTO interest_scores_v1 SELECT ?,version,step,day,reference,result FROM interest_scores_v1 "
+                       "WHERE paper=?", (new, "arxiv:" + old))
+            if only:
+                db.execute("DELETE FROM papers WHERE canonical_key=?", ("key-" + old,))
+
+    def test_a_new_title_does_not_bring_a_paper_back(self):
+        self.a_list()
+        self.older(101)
+        self.by_title(101, "A long title that names one study only")
+        self.add()
+        self.assertEqual([p["paper"] for p in self.section()], ["doi:10.1/x"])
+        self.by_title(101, "Another long title that names the same study")
+        self.tomorrow()
+        self.assertEqual((self.add()["eligible"], self.section()), (0, []))
+
+    def test_a_title_that_two_papers_share_or_a_short_one_gives_no_result(self):
+        self.a_list()
+        self.older(101)
+        self.by_title(101, "Agents")
+        self.assertEqual(self.add()["eligible"], 0)
+        self.by_title(101, "A long title that names two studies")
+        self.radar(102, PASSED | dict(manuscript="https://openreview.net/forum?id=2"), "A long title that names two studies")
+        self.assertEqual(self.add()["eligible"], 0)
+
+    def test_a_blocked_paper_is_blocked_under_every_record(self):
+        self.a_list()
+        self.older(101, title="A long title that names one study only")
+        self.older(102, title="A second title that names another study")
+        near = lambda texts: np.array([[1.0, 0] if "second" in t else [.7, .714] if "one study" in t else [0, 0] for t in texts])
+        self.by_title(101, "A long title that names one study only", only=False)
+        # One page of the site for both records.
+        self.rows_of_radar[901] = self.rows_of_radar[101] | dict(manuscript="https://arxiv.org/abs/2612.00101", title="Its arXiv title")
+        self.radar(102, PASSED, "A second title that names another study")
+        with patch.object(reviewed, "COUNT", 9):
+            self.add(encode=near)
+            self.assertEqual({p["paper"] for p in self.section()} & {"arxiv:2612.00101", "doi:10.1/x"}, {"arxiv:2612.00101"})
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute("UPDATE interest_feeds_v1 SET feed=json_remove(feed,'$.reviewed')")
+            self.hidden = {"arxiv:2612.00101"}
+            self.add(encode=near)
+        self.assertEqual([p["paper"] for p in self.section()], ["arxiv:2612.00102"])
+        self.assertEqual(self.section()[0]["related"], [])
+
     def test_reserved_and_held_papers_never_appear_and_the_file_names_nobody(self):
         self.a_list()
         self.older(101)
@@ -332,6 +424,21 @@ class CostTests(SectionCase):
             result = self.add()
         self.assertEqual(([s for s, _ in self.section_model.sent], result["explained"], result["stopped"]), (["write"], 0, None))
 
+    def test_a_list_that_needs_a_second_run_comes_first(self):
+        self.a_list()
+        self.older(101)
+        with closing(sqlite3.connect(self.path)) as db, db:   # what a complete day reports
+            db.execute("INSERT INTO interest_reports_v1 VALUES('x',?,?)",
+                       (str(TODAY), json.dumps(dict(listed=1, stopped=None, unscored=0, listings=dict(complete=True)))))
+        left = interest_history.SECOND_LIST + USD // 1000   # less than a request can cost, beyond what a second run needs
+        with patch.object(interest_budget.InterestLedger, "remaining", lambda self: left), \
+                patch.object(interest_budget.InterestLedger, "_left", lambda self, db: left):
+            with patch.object(reviewed, "finished", return_value=False):
+                self.assertEqual((self.add()["explained"], self.section_model.sent), (0, []))
+            with patch.object(interest_history, "left_by_the_list", return_value=None):
+                self.assertEqual((self.add()["explained"], self.section_model.sent), (0, []))
+            self.assertEqual(self.add()["explained"], 1)
+
     def test_a_nearly_empty_share_is_no_provider_failure(self):
         self.a_list()
         self.older(101)
@@ -357,30 +464,68 @@ class CostTests(SectionCase):
         self.assertEqual((result["chosen"], result["explained"], result["stopped"]), (1, 0, "provider_unavailable"))
 
     def command(self, **patches):
+        """The two steps of the workflow, one after the other."""
         self.intake(paper(44))
         self.owner = interest_budget.open_run(self.path)
         model, original = FakeGemini(), run.score
-        out, err = io.StringIO(), io.StringIO()
-        with patch.dict(os.environ, PAPER_SCOUT_INTEREST_RUN=self.owner), redirect_stdout(out), redirect_stderr(err), \
+        err = io.StringIO()
+        report = lambda: json.loads(self.rows("SELECT report FROM interest_reports_v1 WHERE owner=?", self.owner)[0][0])
+        with patch.dict(os.environ, PAPER_SCOUT_INTEREST_RUN=self.owner), redirect_stdout(io.StringIO()), redirect_stderr(err), \
                 patch.object(run, "score", lambda root, owner, today: original(
                     root, owner, transport=model, today=today, similar=lambda papers: lambda a, b: 0.0, reference=FLAT, pause=0)), \
-                patch.object(reviewed, "add", **patches):
+                patch.object(reviewed, "add", **patches) as add:
             run.main(["score", "--root", str(self.root)])
-        report, = self.rows("SELECT report FROM interest_reports_v1 WHERE owner=?", self.owner)
-        return json.loads(report[0]), err.getvalue()
+            before = report()
+            run.main(["reviewed", "--root", str(self.root)])
+        return before, report(), err.getvalue(), add
 
     def test_a_failure_here_leaves_the_list_and_the_report_of_the_day(self):
-        report, warned = self.command(side_effect=RuntimeError("private words"))
+        before, report, warned, _ = self.command(side_effect=RuntimeError("private words"))
         self.assertEqual((report["listed"], report["stopped"], len(self.feed())), (1, None, 1))
-        self.assertNotIn("reviewed", report)
-        self.assertIn("no reviewed papers today (RuntimeError)", warned)
+        self.assertEqual(report, before)
+        self.assertIn("no new reviewed papers today (RuntimeError)", warned)
         self.assertNotIn("private words", warned)
 
     def test_the_report_says_what_the_section_added(self):
-        report, _ = self.command(return_value=dict(chosen=2, explained=1, stopped="provider_unavailable"))
+        before, report, _, add = self.command(return_value=dict(chosen=2, explained=1, stopped="provider_unavailable"))
         self.assertEqual(report["reviewed"], dict(chosen=2, explained=1, stopped="provider_unavailable", usd=0))
-        # The library's scoring reads this field. Only the list of new papers may set it.
-        self.assertIsNone(report["stopped"])
+        # The library's scoring reads the other fields. Only the list of new papers may set them.
+        self.assertEqual({k: v for k, v in report.items() if k != "reviewed"}, before)
+        self.assertIsNone(add.call_args.kwargs["stopped"])
+
+    def test_nothing_is_asked_after_a_list_that_was_cut_short_or_took_long(self):
+        self.a_list()
+        self.older(101)
+        for facts, reason in ((dict(stopped="provider_unavailable", seconds=9), "provider_unavailable"),
+                              (dict(stopped=None, seconds=reviewed.LATE + 1), "time_is_up")):
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES('x',?,?)", (str(TODAY), json.dumps(facts)))
+            with patch.object(reviewed, "add", return_value={}) as add:
+                reviewed.run(self.root, "x", TODAY)
+            self.assertEqual(add.call_args.kwargs["stopped"], reason)
+            result = self.add(stopped=reason)
+            self.assertEqual((result["chosen"], result["explained"], self.section_model.sent), (1, 0, []))
+
+    def test_no_request_starts_after_its_time(self):
+        self.a_list()
+        self.older(101)
+        with patch.object(reviewed, "TIME", -1):
+            self.assertEqual((self.add()["stopped"], self.section_model.sent), ("time_is_up", []))
+
+    def test_every_run_of_a_day_counts_against_the_same_share(self):
+        self.a_list()
+        for n in range(101, 104):
+            self.older(n)
+        costs = lambda: self.rows("""SELECT SUM(c.debit) FROM interest_calls_v1 i JOIN operational_provider_calls c USING(reference)
+                                     WHERE i.step LIKE 'reviewed%'""")[0][0]
+        share, spent = USD // 20, []
+        with patch.object(reviewed, "SHARE", share), patch.object(run, "_checked", return_value=None):
+            while not spent or self.section_model.sent and len(spent) < 60:   # Without a verdict nothing is stored, so each run asks again.
+                self.add()
+                spent.append(costs())
+        self.assertGreater(len(spent), 2)
+        self.assertLess(len(spent), 60)
+        self.assertLessEqual(max(spent), share)
 
 
 class StateTests(unittest.TestCase):
@@ -508,6 +653,39 @@ class ShownTests(SectionCase):
                                          statements=[interest.fingerprint(GOOD["idea"])])]))
         with patch.object(interest, "WITHDRAWN", path):
             self.assertIsNone(self.data()["lists"][0]["reviewed"][0]["about"])
+
+    def test_a_text_withdrawn_before_the_paper_was_chosen_is_named_as_withdrawn(self):
+        self.a_list()
+        self.older(101)
+        self.add()
+        with closing(sqlite3.connect(self.path)) as db, db:
+            feed = json.loads(db.execute("SELECT feed FROM interest_feeds_v1").fetchone()[0])
+            feed["reviewed"][0]["text"] = None
+            db.execute("UPDATE interest_feeds_v1 SET feed=?", (json.dumps(feed),))
+        path = self.root / "withdrawn.json"
+        path.write_text(json.dumps([dict(paper="x", title="x", withdrawn=str(TODAY), reason="It was wrong.",
+                                         statements=[interest.fingerprint(GOOD["idea"])])]))
+        with patch.object(interest, "WITHDRAWN", path):
+            self.assertEqual(self.data()["lists"][0]["reviewed"][0]["withdrawn"], dict(day=str(TODAY), reason="It was wrong."))
+            self.assertNotIn(GOOD["idea"], self.html())
+
+    def test_words_from_outside_are_never_markup(self):
+        bad = "<img src=x onerror=alert(1)>"
+        known = dict(state="disputed", name="Disputed", note=bad, readers=["yes", "no"], then=None, day=None, impression="top 1%", detail='p"><i>',
+                     voices=[dict(who="First AI reader", verdict="passed it", text=bad), dict(who="Second AI reader", verdict="was not convinced", text=bad)])
+        card = dict(paper="x", title=bad, url='https://x.org/"><i>', manuscript=None, published=bad, place="reviewed", topic=bad, second=bad, about=bad,
+                    reported=[bad], abstract=None, withdrawn=None, earlier=False, field=bad, returned=None, assessment=known,
+                    relevance=dict(score=1, fit="x", novelty="x", ideas="x", why=bad, idea=bad, terms_only=False),
+                    limitations=[dict(source=page.ABSTRACT_NOTE, text=bad), dict(source="First AI reader of the full text", text=bad)],
+                    related=[dict(title=bad, detail='q"><i>', state="Passed")])
+        plain = card | dict(reported=[], abstract=bad, withdrawn=dict(day="2026-12-28", reason=bad))
+        for one in (card, card | dict(place="pick"), card | dict(place="wildcard"), plain):
+            html = page._card(one)
+            self.assertNotIn("<img", html)
+            self.assertNotIn("<i>", html)
+            self.assertGreater(html.count("&lt;img"), 8)
+        script = (page.Path(page.__file__).parent / "templates/today.html").read_text()
+        self.assertNotRegex(script, "innerHTML|insertAdjacentHTML|document.write")
 
     def test_related_papers_are_linked_with_their_assessment_and_only_safe_addresses_are(self):
         self.a_list()

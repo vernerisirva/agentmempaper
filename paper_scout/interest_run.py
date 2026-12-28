@@ -390,9 +390,10 @@ def candidates(db, today, reference):
     """Scored papers of the last week that no earlier list contained, with their ranks."""
     since = str(today - timedelta(days=PICK_DAYS))
     shown = set()
-    for row in db.execute("SELECT feed FROM interest_feeds_v1 WHERE day<?", (str(today),)):
+    for row in db.execute("SELECT day,feed FROM interest_feeds_v1 WHERE day<=?", (str(today),)):
         feed = json.loads(row["feed"])
-        shown |= {p["paper"] for p in feed["papers"] + feed.get("reviewed", [])}
+        # A second run of today makes today's list anew. The reviewed papers below it stay.
+        shown |= {p["paper"] for p in (feed["papers"] if row["day"] < str(today) else []) + feed.get("reviewed", [])}
     votes, result = _votes(db), {}
     steps = {}
     for row in db.execute("SELECT paper,step,day,result FROM interest_scores_v1 WHERE version=?", (interest.VERSION,)):
@@ -670,10 +671,11 @@ def write_feed(path, today, feed, *, stopped=None):
         if papers:
             # A later run brings better papers, so its list wins unless the run was cut short or found fewer.
             old = db.execute("SELECT feed FROM interest_feeds_v1 WHERE day=?", (str(today),)).fetchone()
-            before = json.loads(old["feed"])["papers"] if old else []
+            old = json.loads(old["feed"]) if old else {}
+            before = old.get("papers")
             if not before or (not stopped and len(papers) >= len(before)):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
-                           (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers))))
+                           (str(today), interest.VERSION, now().isoformat(), json.dumps(old | dict(papers=papers))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
                 partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))
@@ -687,13 +689,6 @@ def metrics(path, owner, result, covered):
                      JOIN operational_provider_calls c USING(reference) WHERE i.owner=? GROUP BY 1""", (owner,))}
     return dict(version=interest.VERSION, listings=covered, steps=calls,
                 usd=round(sum(c["usd"] for c in calls.values()), 6), **{k: v for k, v in result.items() if k != "owner"})
-
-
-def record(path, owner, today, result):
-    report = metrics(path, owner, result, coverage(path, today))
-    with connect(path) as db, db:
-        db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)", (owner, str(today), json.dumps(report)))
-    return report
 
 
 #: Reasons to skip a run that need nobody's attention.
@@ -712,7 +707,7 @@ def announce(owner, reasons, expected=frozenset(EXPECTED)):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("intake", "open", "score", "close", "publish"))
+    parser.add_argument("step", choices=("intake", "open", "score", "reviewed", "close", "publish"))
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
     path = args.root / STATE_PATHS[0]
@@ -733,16 +728,17 @@ def main(argv=None):
     elif args.step == "score":
         owner, today = os.environ["PAPER_SCOUT_INTEREST_RUN"], now().date()
         result = score(args.root, owner, today=today)
-        report = record(path, owner, today, result)
-        # The list of new papers and its report are stored now. What follows can only add to them.
-        try:
-            from paper_scout import interest_reviewed
-            reviewed = interest_reviewed.add(args.root, owner, today)
-            reviewed["usd"] = round(metrics(path, owner, result, {})["usd"] - report["usd"], 6)
-            report = record(path, owner, today, result | dict(reviewed=reviewed))
-        except Exception as exc:
-            print(f"::warning::The list has no reviewed papers today ({type(exc).__name__}).", file=sys.stderr)
+        report = metrics(path, owner, result, coverage(path, today))
+        with connect(path) as db, db:
+            db.execute("INSERT OR REPLACE INTO interest_reports_v1 VALUES(?,?,?)", (owner, str(today), json.dumps(report)))
         print(json.dumps(report))
+    elif args.step == "reviewed":
+        # A step of its own in the workflow. Whatever happens here, the list is made and will be published.
+        try:
+            from paper_scout.interest_reviewed import run
+            print(json.dumps(run(args.root, os.environ["PAPER_SCOUT_INTEREST_RUN"], now().date())))
+        except Exception as exc:
+            print(f"::warning::The list has no new reviewed papers today ({type(exc).__name__}).", file=sys.stderr)
     elif args.step == "close":
         try:
             interest_budget.InterestLedger(path, os.environ["PAPER_SCOUT_INTEREST_RUN"]).close()

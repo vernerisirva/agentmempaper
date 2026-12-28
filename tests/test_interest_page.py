@@ -295,7 +295,8 @@ class PublicSiteTests(unittest.TestCase):
              "c77117c9643f9b8fc2dbe463dafeeaedbf0ef5cabe44587732479f72b812efec",
              "6d664430cf86f99ac78cef5fad5a20845265820eee6ae578ed9c60a8b129d7b2",
              "10b5ef5a9a2ad0e1cf6c10a191668f834f11af2f61d75a7da51fa940569e5d39",
-             "b4b945229e45645f3d70a9a0c054879695b155f751ba43d6b60da176811e7b4b"}
+             "b4b945229e45645f3d70a9a0c054879695b155f751ba43d6b60da176811e7b4b",
+             "68e73cedf6fb0e86e027d6ca00ec4c40b5816dd79b87be423887a55d18d22374"}
 
     @staticmethod
     def marks(html):

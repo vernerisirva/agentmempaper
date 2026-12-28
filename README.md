@@ -619,8 +619,13 @@ scales. Each score becomes a rank against a fixed set of 400 papers
 ([`interest_reference_v1.json`](config/interest_reference_v1.json)), so days stay
 comparable. The weights are relevance 35, novelty 25, inspiration 20, credibility 15
 and community 5. Agent evaluation, silent failure detection and epistemic calibration
-count as very high interests since 28 December 2026: their stored relevance moves from the
-prompt's 65-85 band to 80-100 when it is read, so no paper is scored again. Inspiration is the best two of transferable method, unexpected
+count as very high interests, although the prompt still calls them high: their stored
+relevance moves from the prompt's 65-85 band to 80-100 when it is read, so no paper is
+scored again. A stored list made with this names the three topics under `raised`. Older
+lists do not, and there the same paper has up to 8 points less, or up to 2 points less if it
+is on another topic and was compared side by side. The "top" share shown for topic fit compares
+the moved value with reference papers that were not moved, so it is generous for these three
+topics. Inspiration is the best two of transferable method, unexpected
 connection and open question, whatever the topic. Votes can only help. The best 36 are
 then compared side by side. The list holds five picks, five reserves and at most one
 wildcard, with two papers per topic and one per story. A wildcard must name people from

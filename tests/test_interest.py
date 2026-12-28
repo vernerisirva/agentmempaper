@@ -61,6 +61,7 @@ class ScoreTests(unittest.TestCase):
             self.assertFalse(I.outside(item(topic=topic, relevance=45)))
         for topic in set(I.TOPICS) - set(I.RAISED):
             self.assertEqual([I.raised(item(topic=topic, relevance=v)) for v in range(101)], list(range(101)))
+        self.assertEqual(I.raised(item(topic="World models", second="Agent evaluation", relevance=70)), 70)   # The first topic decides.
 
     def test_only_relevance_moves_and_the_reference_stays_as_the_prompt_gave_it(self):
         plain, up = item(topic="World models", relevance=70), item(topic="Agent evaluation", relevance=70)
@@ -73,6 +74,7 @@ class ScoreTests(unittest.TestCase):
         It then needs a new VERSION, a reference file made with it, and a decision on the stored scores.
         """
         self.assertEqual((I.VERSION, sha256("\n".join([I.SCORE, *I.TOPICS]).encode()).hexdigest()[:16]), ("interest-v1", "48b7eeb5e7a97fa3"))
+        self.assertEqual(sha256(I.COMPARE.encode()).hexdigest()[:16], "a9071b3b1ef6f92f")   # The side-by-side pass.
 
     def test_the_second_pass_reorders_within_the_same_spread(self):
         first = {p: dict.fromkeys(I.SCALES, v) for p, v in (("a", 60), ("b", 80), ("c", 100))}

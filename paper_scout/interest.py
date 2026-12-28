@@ -33,10 +33,10 @@ HIGH = ("Continual learning", "Knowledge transfer", "Latent reasoning", "Interna
         "JEPA", "Agent evaluation", "Silent failure detection", "Epistemic calibration")
 SECONDARY = ("Multi-agent systems", "Training stability", "Inference efficiency", "Novel LLM architectures")
 OUTSIDE = "Outside these topics"
-#: The owner moved these from HIGH to VERY HIGH on 28 December 2026. The lists above are part of the prompt,
+#: The owner asked on 28 December 2026 to move these from HIGH to VERY HIGH. The lists above are part of the prompt,
 #: and the prompt is the fixed instrument behind every stored score and the reference file. So it still says
-#: HIGH, and ``raised`` moves these papers up when a score is read. Old and new scores stay comparable, and
-#: no paper has to be scored again. Changing the prompt needs a new VERSION, reference file and scores.
+#: HIGH, and ``raised`` moves these papers up when a score is read. All stored scores stay in use, and no
+#: paper has to be scored again. Changing the prompt needs a new VERSION, reference file and scores.
 RAISED = ("Agent evaluation", "Silent failure detection", "Epistemic calibration")
 TOPICS = [*VERY_HIGH, *HIGH, *SECONDARY, OUTSIDE]
 FIELDS = ["Machine learning methods", "Language and speech", "Vision and graphics", "Robotics and control",

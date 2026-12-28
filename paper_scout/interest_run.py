@@ -674,7 +674,7 @@ def write_feed(path, today, feed, *, stopped=None):
             before = json.loads(old["feed"])["papers"] if old else []
             if not before or (not stopped and len(papers) >= len(before)):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
-                           (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers))))
+                           (str(today), interest.VERSION, now().isoformat(), json.dumps(dict(papers=papers, raised=interest.RAISED))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
                 partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))

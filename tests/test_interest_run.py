@@ -270,6 +270,8 @@ class RunTests(FeedCase):
         self.intake(paper(44, title="Hype study 44"))
         self.score()
         self.assertTrue(self.feed()[0]["terms_only"])
+        stored = json.loads(self.rows("SELECT feed FROM interest_feeds_v1")[0][0])
+        self.assertEqual(stored["raised"], list(run.interest.RAISED))     # Tells lists from before and after apart.
 
     def test_unanswered_papers_are_asked_again_in_smaller_groups(self):
         def cut(content):

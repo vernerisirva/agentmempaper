@@ -297,7 +297,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         args = SimpleNamespace(max_per_track=None, max_per_run=None, date=self.day.isoformat(),
                                build_time=None, dry_run=False, metrics=self.root / "metrics.json")
         priors = []
-        def walk(selected, configs, budget, metrics, summaries):
+        def walk(selected, configs, budget, metrics, summaries, **trial_hold):   # The run uses the real date, so a hold may apply.
             self.assertIs(active_run_budget.get(), budget)
             priors.append(budget.prior_daily_spend_usd)
             budget.record(c.track, openrouter_usd=.035)

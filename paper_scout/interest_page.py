@@ -16,7 +16,7 @@ import re
 from string import Template
 
 from paper_scout import authors, interest
-from paper_scout.interest_reviewed import NAMES, NO, YES, assessment, radar, shown, then
+from paper_scout.interest_reviewed import NAMES, NO, WAITING, YES, assessment, radar, shown, then
 from paper_scout.interest_run import CORE, LISTING_DAYS, SCORE_DAYS, connect, prepare
 from paper_scout.runtime_snapshot import STATE_PATHS
 
@@ -78,7 +78,8 @@ def describe(paper, find, created):
     related = [(r["title"], find(r)) for r in paper.get("related", ())]
     before = then(paper, row, created)
     return dict(
-        paper=paper["paper"], title=paper["title"], url=_link(paper["url"]), manuscript=_link(row.get("manuscript")),
+        paper=paper["paper"], title=paper["title"], url=_link(paper["url"]),
+        manuscript=_manuscript(paper["url"], row.get("manuscript")),
         published=paper["published"], place=paper["place"], topic=paper["topic"],
         second=None if paper["second"] in ("none", paper["topic"]) else paper["second"],
         about=text.get("about"), reported=[text[k] for k in ("finding", "limit") if text.get(k)],
@@ -95,6 +96,14 @@ def describe(paper, find, created):
 
 def _link(url):
     return url if str(url).startswith("https://") else None
+
+
+def _manuscript(url, manuscript):
+    """Keep the listed revision when Radar supplies a floating link for the same arXiv paper."""
+    listed = re.fullmatch(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(v[1-9]\d*)", str(url))
+    if listed and manuscript == "https://arxiv.org/pdf/" + listed[1]:
+        return manuscript + listed[2]
+    return _link(manuscript)
 
 
 def _current(db, paper):
@@ -226,7 +235,9 @@ def _limits(paper):
     rows = _said(full if full and paper["place"] == "reviewed" else paper["limitations"])
     rows = rows or "<p>No limitation is recorded yet. That does not mean there is none.</p>"
     if paper["assessment"]["state"] == "awaiting":
-        rows += _p("No full assessment of this version exists yet. That is missing evidence, not a finding against the paper.", "note")
+        pending = ("The current revision in Research Radar awaits assessment. The listed manuscript may be an earlier version."
+                   if paper["assessment"]["note"] == WAITING["revised"] else "No full assessment of this version exists yet.")
+        rows += _p(pending + " That is missing evidence, not a finding against the paper.", "note")
     return f'<div class="limits"><h4>Methodological limitations</h4>{rows}</div>'
 
 
@@ -246,7 +257,13 @@ def _readers(paper):
 
 
 def _links(paper):
-    links = [_a(paper["manuscript"] or paper["url"], "Manuscript", paper["title"])] if paper["manuscript"] or paper["url"] else []
+    url = paper["manuscript"] or paper["url"]
+    label = "Manuscript"
+    if paper["assessment"]["note"] == WAITING["revised"]:
+        pinned = re.fullmatch(r"https://arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(v[1-9]\d*)", str(url))
+        if pinned and paper["url"] == "https://arxiv.org/abs/" + pinned[1] + pinned[2]:
+            label += f" (listed {pinned[2]})"
+    links = [_a(url, label, paper["title"])] if url else []
     if paper["assessment"]["detail"]:
         links.append(_a(paper["assessment"]["detail"], "Full scientific assessment", paper["title"]))
     related = "".join(f'<li>{_a(r["detail"], escape(r["title"]))} <span class="note">{escape(r["state"])}</span></li>' for r in paper["related"])
@@ -332,7 +349,7 @@ def render(data, navigation):
     body += "".join(_card(p, lead=i == 0) for i, p in enumerate(groups["pick"])) + "</section>"
     if reviewed:
         body += f"""<section id="reviewed"><h2 class="part">Reviewed papers</h2>
-<p class="intro">Two AI readers have read each of these in full. They were chosen for their relevance to you and their scientific interest, and they can be older than a week. {_summary(reviewed)}</p>
+<p class="intro">These papers were selected after scientific review and can be older than a week. Each card shows the current assessment. A new revision may still await review. {_summary(reviewed)}</p>
 {"".join(map(_card, reviewed))}<p class="all"><a href="radar.html?review=independent">All reviewed papers in the Research Radar</a></p></section>"""
     if groups["wildcard"]:
         body += '<section class="wild"><h2 class="part">Outside your interests</h2>' + "".join(

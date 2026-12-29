@@ -610,6 +610,27 @@ class ShownTests(SectionCase):
         page.publish(self.root)
         return json.loads((self.root / "docs" / page.DATA).read_text())
 
+    def test_floating_pdf_tracks_the_listed_revision_only_for_the_same_paper(self):
+        url = "https://arxiv.org/abs/2612.11111v12"
+        pdf = "https://arxiv.org/pdf/2612.11111"
+        self.assertEqual(page._manuscript(url, pdf), pdf + "v12")
+        for unchanged in (pdf + "v1", pdf + "0", "https://arxiv.org/pdf/2612.11112", None):
+            self.assertEqual(page._manuscript(url, unchanged), unchanged)
+        self.assertEqual(page._manuscript(url.split("v12")[0], pdf), pdf)
+        self.assertIsNone(page._manuscript(url, "javascript:alert(1)"))
+
+    def test_reviewed_section_does_not_claim_a_new_revision_was_read(self):
+        self.a_list()
+        self.older(101, DISPUTED)
+        self.add()
+        data = self.data()
+        row, = data["lists"][0]["reviewed"]
+        row["assessment"].update(reviewed.assessment({"status": "revised"}), voices=[], day=None)
+        html = page.render(data, "")
+        self.assertIn("A new revision may still await review", html)
+        self.assertNotIn("Two AI readers have read each of these in full", html)
+        self.assertIn("earlier version", html)
+
     def test_a_card_keeps_the_six_things_apart(self):
         self.a_list()
         self.older(101, DISPUTED)

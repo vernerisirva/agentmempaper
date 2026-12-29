@@ -62,6 +62,26 @@ class PageTests(FeedCase):
                       "Scientific assessment", "Relevance to you", "That is missing evidence, not a finding against the paper."):
             self.assertIn(label, self.html())
 
+    def test_current_card_keeps_the_caveats_before_the_fold_and_links_after_it(self):
+        self.intake(paper(44))
+        self.score()
+        self.radar(self.review(44, "inconclusive", second="reader", agreement="disagree",
+                               concerns="The baseline is weak.", limitations="One seed only."))
+        row, = self.data()["lists"][0]["papers"]
+        for place in ("pick", "reviewed"):
+            card = row | dict(place=place)
+            html = page._card(card, compact=True)
+            head, rest = html.split('<details class="inner evidence"><summary>')
+            body, links = rest.rsplit("</details>", 1)
+            for block in (page._facts(card), page._limits(card), GOOD["about"], "The baseline is weak."):
+                self.assertIn(block, head)
+            for block in (page._reported(card), page._personal(card), page._readers(card)):
+                self.assertIn(block, body)
+            self.assertIn(GOOD["concern"], body if place == "reviewed" else head)
+            self.assertIn("Full scientific assessment", links)
+            self.assertNotIn('class="inner evidence"', page._card(card))
+        self.assertIn('class="inner evidence"', self.html())
+
     def test_radar_states_without_a_result_are_not_presented_as_one(self):
         self.intake(paper(44))
         self.score()
@@ -113,6 +133,7 @@ class PageTests(FeedCase):
         self.assertIn("How the authors begin", self.html())
         self.assertIn("We introduce a replay buffer", self.html())
         self.assertIn("none has passed the check against the abstract", self.html())
+        self.assertNotIn('class="inner evidence"', self.html())
         self.assertNotIn(GOOD["why"], self.html())
 
     def test_missing_listings_and_unscored_papers_are_admitted(self):
@@ -218,6 +239,7 @@ class PageTests(FeedCase):
         for gone in ("what", "condition", "idea"):
             self.assertNotIn(self.OLD[gone], json.dumps(row) + self.html())
         self.assertIn("written before 28 December 2026", self.html())
+        self.assertNotIn('class="inner evidence"', self.html())
         self.score()   # a run that makes the day's list again shows the same
         again, = self.data()["lists"][0]["papers"]
         self.assertEqual((again["reported"], again["earlier"]), ([source], True))

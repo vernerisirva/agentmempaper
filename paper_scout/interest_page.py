@@ -256,6 +256,11 @@ def _readers(paper):
         known["state"], "Why the first AI reader was not convinced" if one else "Why the two AI readers were not convinced"), said)
 
 
+def _related(paper):
+    related = "".join(f'<li>{_a(r["detail"], escape(r["title"]))} <span class="note">{escape(r["state"])}</span></li>' for r in paper["related"])
+    return _fold(f"Related papers ({len(paper['related'])})", f"<ul>{related}</ul>" if related else "")
+
+
 def _links(paper):
     url = paper["manuscript"] or paper["url"]
     label = "Manuscript"
@@ -266,12 +271,10 @@ def _links(paper):
     links = [_a(url, label, paper["title"])] if url else []
     if paper["assessment"]["detail"]:
         links.append(_a(paper["assessment"]["detail"], "Full scientific assessment", paper["title"]))
-    related = "".join(f'<li>{_a(r["detail"], escape(r["title"]))} <span class="note">{escape(r["state"])}</span></li>' for r in paper["related"])
-    return _fold(f"Related papers ({len(paper['related'])})", f"<ul>{related}</ul>" if related else "") + (
-        f'<p class="links">{" ".join(links)}</p>' if links else "")
+    return f'<p class="links">{" ".join(links)}</p>' if links else ""
 
 
-def _card(paper, *, lead=False):
+def _card(paper, *, lead=False, compact=False):
     """Everything on a card says whose word it is: the reader's fit, the authors' report, the review, or an AI suggestion."""
     known, old = paper["assessment"], paper["place"] == "reviewed"
     topic = paper["field"] if paper["place"] == "wildcard" else " · ".join(filter(None, (paper["topic"], paper["second"])))
@@ -284,17 +287,24 @@ def _card(paper, *, lead=False):
 <p class="meta">{escape(topic)} · {escape(_day(paper["published"]))}{read}</p>
 <h3 class="title">{title}</h3>
 {_facts(paper)}{back}"""
+    about = f'<div class="about"><h4>What it is about <span>AI description</span></h4>{_p(paper["about"])}</div>' if paper["about"] else ""
+    note = _said(x for x in paper["limitations"] if x["source"] == ABSTRACT_NOTE) if old else ""
+    # Fold only current cards with a description and a verified quotation.
+    # Keep withdrawals, fallback abstracts and older attribution warnings in view.
+    if compact and about and paper["reported"] and not paper["withdrawn"] and not paper["earlier"]:
+        summary = "Author quotes, reviews" if known["voices"] else "Author quotes"
+        summary += " and research ideas" if paper["relevance"]["idea"] else " and relevance"
+        body = f'{_reported(paper)}<dl>{_personal(paper)}</dl>{note}{_readers(paper)}{_related(paper)}'
+        return f"{head}{about}{_limits(paper)}{_fold(summary, body, 'inner evidence')}{_links(paper)}</article>"
     if old:
         about = f'<p class="said"><b>What it is about (AI description).</b> {escape(paper["about"])}</p>' if paper["about"] else ""
-        note = _said(x for x in paper["limitations"] if x["source"] == ABSTRACT_NOTE)
         return f"""{head}{_reported(paper)}{_limits(paper)}{_readers(paper)}
 {_fold("Why it might matter to you, and an idea to try <span>AI</span>" if paper["relevance"]["why"] else "More about the relevance to you <span>AI</span>",
        f'{about}<dl>{_personal(paper)}</dl>{note}')}
-{_links(paper)}</article>"""
-    about = f'<div class="about"><h4>What it is about <span>AI description</span></h4>{_p(paper["about"])}</div>' if paper["about"] else ""
+{_related(paper)}{_links(paper)}</article>"""
     return f"""{head}{about}{_reported(paper)}
 <dl>{_personal(paper)}</dl>
-{_limits(paper)}{_readers(paper)}{_links(paper)}</article>"""
+{_limits(paper)}{_readers(paper)}{_related(paper)}{_links(paper)}</article>"""
 
 
 _COUNT = "no one two three four five".split()
@@ -346,11 +356,11 @@ def render(data, navigation):
     body += '<div id="changed" class="changed" hidden></div><section id="new"><h2 class="part">New papers</h2>'
     if groups["pick"]:
         body += _p(_summary(groups["pick"]), "intro")
-    body += "".join(_card(p, lead=i == 0) for i, p in enumerate(groups["pick"])) + "</section>"
+    body += "".join(_card(p, lead=i == 0, compact=True) for i, p in enumerate(groups["pick"])) + "</section>"
     if reviewed:
         body += f"""<section id="reviewed"><h2 class="part">Reviewed papers</h2>
 <p class="intro">These papers were selected after scientific review and can be older than a week. Each card shows the current assessment. A new revision may still await review. {_summary(reviewed)}</p>
-{"".join(map(_card, reviewed))}<p class="all"><a href="radar.html?review=independent">All reviewed papers in the Research Radar</a></p></section>"""
+{"".join(_card(p, compact=True) for p in reviewed)}<p class="all"><a href="radar.html?review=independent">All reviewed papers in the Research Radar</a></p></section>"""
     if groups["wildcard"]:
         body += '<section class="wild"><h2 class="part">Outside your interests</h2>' + "".join(
             map(_card, groups["wildcard"])) + "</section>"

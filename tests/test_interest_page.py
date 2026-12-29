@@ -77,6 +77,18 @@ class PageTests(FeedCase):
         self.assertIn("Did not pass", self.html())
         self.assertNotIn("No full assessment of this version", self.html())
 
+    def test_pending_revision_is_distinct_from_the_listed_pdf(self):
+        self.intake(paper(44))
+        self.score()
+        self.radar(self.review(44, "revised"))
+        row, = self.data()["lists"][0]["papers"]
+        row.update(url="https://arxiv.org/abs/2612.30546v1", manuscript="https://arxiv.org/pdf/2612.30546v1")
+        self.assertIn("current revision in Research Radar awaits assessment", page._limits(row))
+        self.assertNotIn("No full assessment of this version", page._limits(row))
+        self.assertIn("Manuscript (listed v1)", page._links(row))
+        row.update(manuscript="https://arxiv.org/pdf/2612.30546v2")
+        self.assertNotIn("listed v1", page._links(row))
+
     def test_a_shared_title_does_not_borrow_another_papers_review(self):
         self.intake(paper(44))
         self.score()

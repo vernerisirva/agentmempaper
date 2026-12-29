@@ -16,7 +16,7 @@ import re
 from string import Template
 
 from paper_scout import authors, interest
-from paper_scout.interest_reviewed import NAMES, NO, YES, assessment, radar, shown, then
+from paper_scout.interest_reviewed import NAMES, NO, WAITING, YES, assessment, radar, shown, then
 from paper_scout.interest_run import CORE, LISTING_DAYS, SCORE_DAYS, connect, prepare
 from paper_scout.runtime_snapshot import STATE_PATHS
 
@@ -235,7 +235,9 @@ def _limits(paper):
     rows = _said(full if full and paper["place"] == "reviewed" else paper["limitations"])
     rows = rows or "<p>No limitation is recorded yet. That does not mean there is none.</p>"
     if paper["assessment"]["state"] == "awaiting":
-        rows += _p("No full assessment of this version exists yet. That is missing evidence, not a finding against the paper.", "note")
+        pending = ("The current revision in Research Radar awaits assessment. The listed manuscript may be an earlier version."
+                   if paper["assessment"]["note"] == WAITING["revised"] else "No full assessment of this version exists yet.")
+        rows += _p(pending + " That is missing evidence, not a finding against the paper.", "note")
     return f'<div class="limits"><h4>Methodological limitations</h4>{rows}</div>'
 
 
@@ -255,7 +257,13 @@ def _readers(paper):
 
 
 def _links(paper):
-    links = [_a(paper["manuscript"] or paper["url"], "Manuscript", paper["title"])] if paper["manuscript"] or paper["url"] else []
+    url = paper["manuscript"] or paper["url"]
+    label = "Manuscript"
+    if paper["assessment"]["note"] == WAITING["revised"]:
+        pinned = re.fullmatch(r"https://arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})(v[1-9]\d*)", str(url))
+        if pinned and paper["url"] == "https://arxiv.org/abs/" + pinned[1] + pinned[2]:
+            label += f" (listed {pinned[2]})"
+    links = [_a(url, label, paper["title"])] if url else []
     if paper["assessment"]["detail"]:
         links.append(_a(paper["assessment"]["detail"], "Full scientific assessment", paper["title"]))
     related = "".join(f'<li>{_a(r["detail"], escape(r["title"]))} <span class="note">{escape(r["state"])}</span></li>' for r in paper["related"])

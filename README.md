@@ -785,6 +785,38 @@ assessment inconclusive** (both models read it), and unavailable assessments fro
 possible topical matches. An inconclusive scientific result, primary-only or not, is
 retained, not repeatedly assessed until it passes.
 
+### Serving-provider monitoring
+
+The coverage page compares the latest reconciled scheduled or clock-driven science
+day with measured days in the previous 14 UTC dates for the same model pair and
+conditional policy. Manual dispatches, recovery, unknown workloads and experiments
+are excluded from this comparison. Historical reports without individual route
+judgment counters contribute only pooled decisions and available response counts.
+Missing or inconsistent breakdowns stay unknown. Public metrics use a fixed list
+of names. Unrecognized provider strings become “other” and missing names become
+“unattributed”. A previously anonymous bucket retains its original label.
+
+Each timed OpenRouter call counts once, including contract failures and retries.
+Only the successful adjudicator of a completed pair gets a scientific judgment.
+Objections divide withheld passes by completed required adjudications. Disagreements
+add uncertain-primary audits to the denominator and their disagreements to the
+numerator. Historical comparison uses the same server after 50 required judgments
+and falls back to the full earlier mix for smaller or unidentified routes. To check for differences
+in composition, the dashboard also applies earlier objection rates within each
+queue and prompt length band (below or at least 32,768 tokens) to current papers.
+It reports only common strata with at least five historical judgments. Topic, time,
+methodological difficulty and routing selection can still confound the comparison.
+
+Investigate a change in objection rate of at least 15 percentage points when the
+two 95% Wilson intervals do not overlap. Other flags cover a 30-point call-share
+shift, disappearance from a share of at least 15%, or a doubling or halving of mean
+cost or latency. The respective denominators must reach 15 current and 50 previous
+observations. Missing attribution and explicit no-endpoint refusals are diagnostic
+flags at any count. The latter can reflect price limits. These are exploratory
+warnings, without correction for repeated monitoring. A drop in traffic cannot establish
+an outage or a change in model quality. Flags never alter scientific
+decisions, routing, funding or retry behavior.
+
 ### Shared daily limits
 
 All scientific workflows use the same private UTC day claim. Persist the claim

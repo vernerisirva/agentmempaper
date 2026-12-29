@@ -745,6 +745,7 @@ class OperationalMetrics:
     audit_adjudications: int = 0
     audit_disagreements: int = 0
     adjudicator_vetoes: int = 0
+    route_judgments: dict = field(default_factory=dict)
     adjudications_deferred: int = 0
     adjudication_resumption_attempts: int = 0
     adjudications_resumed: int = 0
@@ -774,6 +775,7 @@ class OperationalMetrics:
             "audit_disagreements": self.audit_disagreements,
             "audit_disagreement_rate": _rate(self.audit_disagreements, self.audit_adjudications),
             "adjudicator_vetoes": self.adjudicator_vetoes,
+            "route_judgments_v1": self.route_judgments,
             "adjudications_deferred": self.adjudications_deferred,
             "adjudication_resumption_attempts": self.adjudication_resumption_attempts,
             "adjudications_resumed": self.adjudications_resumed,

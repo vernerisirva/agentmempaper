@@ -99,8 +99,7 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
     new_cache = {}
     if cache_enabled:
         # Invalidate both positive and negative decisions when model, code or policy changes.
-        version = sha256(Path(research.__file__).read_bytes() + research.SETTINGS.read_bytes()
-                         + research.HEAD.read_bytes()).digest()
+        version = research.screen_version()
         with store._connect() as db:
             db.execute("""CREATE TABLE IF NOT EXISTS monitor_screen_cache
                        (digest BLOB PRIMARY KEY, result TEXT NOT NULL, recorded TEXT NOT NULL)""")

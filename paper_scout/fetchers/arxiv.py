@@ -13,7 +13,8 @@ from paper_scout.query_planner import PlannedQuery
 LOGGER = logging.getLogger(__name__)
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV = "{http://arxiv.org/schemas/atom}"
-CATEGORIES = "(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA)"
+MONITOR_CATEGORIES = ("cs.AI", "cs.LG", "cs.CL", "cs.MA")
+CATEGORIES = "(" + " OR ".join(f"cat:{name}" for name in MONITOR_CATEGORIES) + ")"
 
 
 class ArxivFetcher:
@@ -151,6 +152,7 @@ def parse_arxiv_feed(xml_text: str) -> list[PaperCandidate]:
                 publication_date_source=published.source,
                 updated_date=_date_part(_text(entry, f"{ATOM}updated")),
                 raw={"entry_id": entry_id},
+                arxiv_categories=tuple(tag.get("term", "") for tag in entry.findall(f"{ATOM}category")),
             )
         )
     return papers

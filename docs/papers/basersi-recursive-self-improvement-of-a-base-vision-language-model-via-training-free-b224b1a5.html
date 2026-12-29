@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization</h1>
           <p class="hero-copy">Mingda Zhang, Yuanhao Dong, Qiang Huang, Rui Qian, Yanjin Li, Zhenyu Liu, Xiao Huang, Zihao Yang, Jian Wang, Pinjia He, Xiaoying Tang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,461 @@
             <p>Recursive self-improvement (RSI) is moving from the harness of prompts and tools around a base model toward the model itself. However, existing RSI still faces key challenges, including harness-bound gains that stay outside the base model, black-box supervision that reads only the model&#x27;s outputs, and imprecise edit...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>BaseRSI provides a well-defined conceptual and mathematical contribution to model self-improvement and parameter-efficient editing. Its comprehensive empirical validation, including cross-architecture generalization and thorough ablations, justifies inclusion.</p>
+      <p>The manuscript transparently discusses limitations such as rank saturation in weight editing, boundary behaviors in routing and scope detection, and specific architectural reliance on SwiGLU MLP key-value representations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-13T00:22:07.849239+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:16:31.734824+00:00.</p>
+        <p>Coverage: 147327 of 147327 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recursive self-improvement (RSI) is moving from the har-
+ness of prompts and tools around a base model toward
+the model itself. However, existing RSI still faces key
+challenges, includingharness-bound gainsthat stay out-
+side the base model,black-box supervisionthat reads only
+the model&#x27;s outputs, andimprecise editswhose site and
+strength are fixed in advance. To address these challenges,
+we propose BaseRSI, a new paradigm ofRecursive Harness
+Internalization: the base model improves its harness, then
+writes what the harness adds into its own weights through
+training-free edits, round after round on its own responses.
+To support this paradigm, we introduceReGap, a mecha-
+nism that supervises every transformer block with the high-
+dimensional activation difference that the harness makes
+at that block alone, and updates the block&#x27;s weights along
+this signal in a low-dimensional subspace. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on this
+mechanism, we further proposeReKey, an algorithm that
+writes this signal by regression into a few key–value neu-
+rons of every block, and measures the site and strength of
+each edit on the model&#x27;s own responses. Moreover, the base
+model fills every role of this recursion with forward passes
+alone, and its edits, written at different sites, compose in one
+checkpoint without refitting. Experimental results on ten vi-
+sual reasoning benchmarks show that BaseRSI consistently
+improves a base vision-language model both in distribu-
+tion and on held-out benchmarks. Our code is available at
+https://github.com/beita6969/BaseRSI.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one re-
+cursive loop that makes the base model itself stronger.
+We evaluate on five in-distribution and five held-out
+visual reasoning benchmarks across perception, counting,
+charts, spatial reasoning, and visual logic. Results show
+that BaseRSI outperforms prompting, visual zoom-in, har-
+ness evolution, and fine-tuning on every benchmark and car-
+ries over to other base models (RQ1, RQ2), that the edited
+checkpoint exceeds its own harness in the request while
+answering original requests on standard inference engines
+(RQ3), and that supervision inside the model and a mea-
+sured site and strength each add to the gain (RQ4, RQ5).
+These results mark a step toward base models that recur-
+sively improve their own weights.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The paradigm lets the base model keep what its harness
+learns. BaseRSI treats the harness as a fast system that
+records new experience and the weights as a slow system
+that consolidates it through replay [30, 43], and joins them
+in one cycle (Figure 3, top): an outer loop finds a gain in
+the harness, an inner loop moves it into the weights, and the
+next cycle looks for a further gain.
+Outer loop: harness evolution.The fast system has to
+supply gains that are worth keeping, so the base modelθ 0
+proposes entries from its own failures and an acceptance test
+keeps those whose gain generalizes:
+An =
+
+c:p gen(c) = maxb∈B p
+
+{db′(c)}b′̸=b
+
+≤α c
+
+,(3)
+whered b(c)is the paired accuracy gain of addingcon
+the validation questions of benchmarkbat an equal token
+budget,p(·)is the one-sided sign-flipp-value of the macro
+mean of its arguments, andα c is the Holm threshold over
+the candidates of </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generationn[25]. A general entry is thus
+kept only when its gain is significant with any one bench-
+mark left out, and an entry for one benchmark only when its
+gain there is significant and no other benchmark is signifi-
+cantly worse (Appendix B). Each accepted entry is tested
+on questions disjoint from those it was written from, so it
+hands the inner loop a verified target.
+Inner loop: internalization.A verified entryc∈ A n still
+acts through the request, so the inner loop moves it into the
+weights. The base model withcin the request is the teacher
+πcθ0 =p θ0 (· |c(q), y&lt;t), the same model on the original
+request is the studentπ θ0 =p θ0 (· |q, y&lt;t), and the edit
+makes the student match its own teacher on the responses
+that it generates by itself [36, 62]:
+en ∈arg min
+e∈E
+Eq∼Q Ey∼πe(·|q) KL
+
+πcθ0
+
+
+ πe,
+θn+1 =θ n ⊕e n,H n+1 = (Hn ∪ An)\ {c},
+(4)
+whereπ e =π θ0⊕e is the student that </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unedited base model, so the labels
+of all rounds describe one target and can be pooled. The refit
+replaces the previous edit and minimizes the summed loss
+of all rounds so far [53], and the last one ise n of Eq. (4).
+Proposition 1.Some round&#x27;s fit leaves a gap on its own
+student&#x27;s responses no larger than the smallest regularized
+gap any single linear readout leaves on the responses of all
+rounds, plus a margin that shrinks as rounds accumulate.
+Proof.Appendix A.4, via Lemmas A.10 and A.11 [53].
+
+ReGap is the mechanism of the inner loop: it states what the
+teacher teaches in every block, a high-dimensional signal,
+and in what form the student keeps it, a low-dimensional
+update of the block&#x27;s weights (Figure 3, bottom left).
+High-dimensional signal.The whole effect of an entry on
+a response is a set of additions, one per block. We define the
+gap of blocklby running the block on the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher&#x27;s states
+with and without the entry in the request, and treat it as an
+implicit update of the block&#x27;s MLP weights [13, 20, 42]:
+gl =F l
+
+scl−1;z cl−1 −F lscl−1;z l−1,(6)
+whereF l is the block map of Eq. (1) and the superscript
+cmarks the states of the teacher. Both terms take the same
+response states, sog l is what the entry adds at blocklalone,
+its direct effect [49], and gaps of different blocks share no
+part. For a procedure entry, the teacher&#x27;s attention layers
+read procedure tokens that the student&#x27;s request lacks, and
+gl is the part of the block&#x27;s output that they account for.
+Descent direction.The gap takes the place that the gradient
+has in training. It is the exact descent direction of the dis-
+tance between blockland its teacher [16, 40]: a unit step
+alongg l closes that distance, and it comes from forward
+passes, with no gradient propagated from the output. Every
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReKey is the algorithm that computes the update of Eq. (7)
+from forward passes alone: it first measures the site of an
+edit, then writes the gap by regression into a few key–value
+neurons of every block, and finally measures its strength, all
+on the model&#x27;s own responses (Figure 3, bottom right).
+Site.Before any fit, ReKey measures the site of an edit, the
+weights that an entry is written into. It replays the student&#x27;s
+own responses with the outputs of its linear-attention layers
+set to those of the teacher and measures the fraction of the
+divergence from the teacher that this patch removes [49]:
+η(c) = 1− KL
+
+πcθ
+
+ πlin←cθ  KLπcθ
+
+ πθ,(8)
+whereπ lin←cθ is the patched student. Linear attention car-
+ries the request as a running state, which converts exactly
+into bias terms [10], whereas full attention retrieves single
+image tokens. A high fraction therefore sends the entry to
+the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>arg min
+W
+EDl
+
+
+g−b l −W ⊤Plx
+
+2 +λ∥W∥ 2F ,(10)
+whereD l are the pairs of blocklover the replayed re-
+sponses,b l is the mean gap,P l removes the mean direction
+of the inputs (Lemma A.5), andλis the ridge weight. The fit
+is then reduced to therdirections that carry most of its pre-
+dictions over all responses [3, 27], so that it occupies only
+the few neurons a block can spare (Appendix A.2). Each di-
+rection fills one key–value neuron of Eq. (7) with a readout
+ul,i and a valuev l,i, and one more neuron carries the mean
+gapb l. Their keyk l is fitted by ridge regression to tell the
+response positions where the gap is present from all other
+positions (Appendix C); as a function of the block&#x27;s input,
+it carries the scope of an entry to unseen requests.
+Strength.Finally, the strength of an edit, its stepγ, is mea-
+sured by a line search on held-out student responses [16]:
+γj = arg </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>min
+γ∈Γ
+δj(γ), δ j(γ) = KL
+
+πcθ
+
+ πγe(j) , (11)
+whereγe (j) is the refitted edit with stepγin Eq. (7),Γis a
+small set of steps, andδ j is the divergence that remains.
+Proposition 3.On the fitted responses, therreadout–value
+pairs of a block reproduce the predictions of the ridge fit
+as closely as any linear readout throughrdimensions can.
+Proof.Appendix A.2, via Lemmas A.5–A.7 [15].</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate BaseRSI through the following research ques-
+tions (RQs).RQ1:How does BaseRSI compare with
+prompting, visual zoom-in, harness evolution, and fine-
+tuning in distribution?RQ2:Does its gain generalize to
+held-out (OOD) benchmarks and to other base models?
+RQ3:Does the base model alone keep the gain of its har-
+ness after internalization, and do rounds on its own re-
+sponses add to a one-shot edit (Section 4.1)?RQ4:Does
+supervision inside the model carry more of this gain into the
+weights than supervision at its output (Section 4.2)?RQ5:
+Do a measured site and strength make the edit more effec-
+tive than preset ones, and at what cost (Section 4.3)?
+Setup.Five in-distribution (ID) benchmarks, BabyVision
+[11], BLINK [17], CharXiv [66], VisuLogic [71], and
+VLMs Are Biased [63], supply the development questions;
+five out-of-distribution (OOD) benchmarks, ChartQAPro
+[41], </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HallusionBench [22], PerceptionBench [34], Spa-
+tialViz [64], and VisualPuzzles [57], are held out from every
+loop, and each test set has 128 questions on unseen images.
+We compare with prompting and sampling, visual zoom-in,
+5
+In-distribution (ID) Held-out (OOD)</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>65.9±3.9 69.0±3.5 67.3±1.2
+VideoHarness-RSI [70] 40.9 ±0.5 75.0±1.6 80.7±0.5 37.8±5.2 70.1±3.5 60.9±1.3 69.0±0.5 76.0±1.6 52.1±3.2 64.1±1.4 70.1±2.3 66.3±0.4
+RRSI [68] 42.4 ±3.0 75.5±0.5 81.3±2.1 42.7±2.5 83.6±3.6 65.1±1.3 69.8±0.9 79.9±1.6 54.9±5.3 65.4±4.4 71.4±4.0 68.3±2.0
+Fine-tuning
+SFT 39.3 ±1.6 72.4±1.6 79.7±2.3 37.0±1.2 76.3±3.0 60.9±0.7 68.8±2.7 75.3±2.3 57.0±3.6 63.3±0.8 61.2±2.0 65.1±1.0
+GRPO [54] 45.6 ±3.5 68.8±1.4 79.2±1.2 35.7±2.5 76.8±1.6 61.2±0.8 67.7±1.2 75.5±2.7 52.6±2.7 54.2±2.7 69.3±3.9 63.9±0.7
+PixelProof [50] 39.6 ±3.2 75.0±2.7 81.8±2.0 39.3±2.0 72.7±2.1 61.7±0.2 68.2±2.4 75.3±1.8 54.7±2.1 60.9±0.8 67.4±2.7 65.3±0.8
+LBS-27B [74] 49.0 ±2.0 71.9±1.4 80.5±5.4 41.9±3.5 70.1±4.8 62.7±2.6 67.7±3.5 75.8±1.4 52.3±4.1 61.5±7.5 64.1±2.7 64.3±0.2
+Harness internalization
+BaseRSI (ours) 60.7 ±2.4 76.6±1.4 87.5±1.4 44.8±2.0 91.1±1.2 72.1±0.4 74.0±1.6 81.3±2.1 59.1±2.7 66.1±2.5 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.9±1.6 70.7±0.4
+∆over base model+21.6+2.6+7.6+10.4+16.4+11.7+6.0+7.0+8.9+3.4+5.5+6.1
+Table 1. Main results on five in-distribution (ID) and five held-out (OOD) benchmarks: accuracy (%), mean ±std over three runs. All
+methods but the two closed-source reference models use Qwen3.8-27B with the same reasoning effort, token budget, and evaluator;
+BaseRSI (shaded) is the edited base model answering the original requests alone.∆: gain over the base model, from unrounded means.
+harness evolution, and fine-tuning on the same base model,
+Qwen3.8-27B, and list two closed-source models for ref-
+erence [4, 47] (Table 1). Over eight generations the base
+model proposes 269 candidates from its own failures, and
+the accepted entries, a finer view and a counting procedure,
+are internalized as the view edit and the procedure edit. We
+report accuracy over three runs and the restoration of an
+edit, the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fraction of the divergence from the teacher that it
+removes on held-out responses (Appendix D).
+Main results (RQ1, RQ2).BaseRSI has the highest mean
+accuracy on all ten benchmarks and raises the ID and OOD
+averages of the base model by 11.7 and 6.1 points (Ta-
+ble 1). Fine-tuning on the same development questions
+(SFT, GRPO) barely moves these averages, while the har-
+ness that the outer loop verifies lifts them, so the gain lies in
+what the harness learns rather than in fitting these questions.
+Prompting, zoom-in, and harness evolution act through the
+request, whereas BaseRSI writes this gain into the weights,
+where it is largest on the benchmarks of the internalized en-
+tries (Table 2). The acceptance test carries the gain to the
+held-out benchmarks: the finer view, which the base model
+proposes from its own failures, keeps its gain with any one
+benchmark left out, and testing the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>macro average alone
+lowers the OOD average (Figure 5a). The same loop, run
+from the original weights of Gemma-4-31B [61], Qwen3.6-
+27B, and Qwen3.5-9B, internalizes entries that differ in part
+from those of Qwen3.8-27B and raises every benchmark
+score of each model (Figure 4e, Appendix F).
+Recursive Harness Internalization (RQ3).The edited
+base model on original requests exceeds the same model
+with its harness in the request on all ten benchmarks and
+answers in one call (Figures 4a and 4h). Inside the en-
+try&#x27;s scope the two are level (Appendix E), and the surplus
+comes from the questions that the router leaves out: there
+the teacher&#x27;s request has no procedure, while the student
+carries it in its weights behind a key that reads its own state,
+the advantage of a student trained with privileged informa-
+tion [36, 62]. Its edits compose without refitting because
+each is fitted on the base </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weights at its own site, and to-
+gether they exceed the sum of their gains (Figure 4b). At
+the same view, the procedure edit gains on every bench-
+mark (Table 2), while the up-scaled image alone in the re-
+quest leaves the base model near the view edit (Figure 4h).
+Rounds on the student&#x27;s own responses make the edit hold
+on its own outputs, and three suffice (Figure 4c): a one-shot
+edit fitted on the teacher&#x27;s responses loses part of its effect
+6
+In-distribution (ID) Held-out (OOD)
+Variant
+Baby
+Vision BLINK CharXiv
+Visu
+Logic
+VLMs Are
+Biased Avg.
+ChartQA
+Pro
+Hallusion
+Bench
+Perception
+Bench
+Spatial
+Viz
+Visual
+Puzzles Avg.
+Qwen3.8-27B (base) 39.1 74.0 79.9 34.4 74.7 60.4 68.0 74.2 50.3 62.8 67.4 64.5
+view edit only 58.9 75.8 84.1 43.0 78.4 68.0 73.7 79.7 54.9 63.3 72.1 68.8
+Recursive Harness Internalization (Section 4.1)
+harness kept in the request 58.6 76.3 85.4 40.6 87.0 69.6 73.2 77.1 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.8 61.7 72.1 68.4
+one round 59.6 75.5 85.9 44.5 88.0 70.7 73.4 78.6 58.9 62.2 71.4 68.9
+teacher&#x27;s responses only 60.2 74.7 85.9 44.0 89.3 70.8 72.7 79.9 58.1 63.0 68.0 68.3
+ReGap (Section 4.2)
+output only (distillation) 62.2 75.8 83.3 42.4 80.7 68.9 72.9 78.1 55.2 65.1 68.0 67.9
+last block only 59.4 75.8 84.6 43.8 78.9 68.5 72.9 77.6 55.5 61.2 70.6 67.6
+direct difference as signal 59.6 74.7 82.3 40.9 89.3 69.4 73.4 80.5 54.7 64.3 71.6 68.9
+ReKey (Section 4.3)
+mean gap, no regression 60.2 76.0 84.4 42.4 79.7 68.5 74.0 78.4 57.0 63.5 72.7 69.1
+site preset (view in MLP) 38.3 73.4 81.3 38.0 81.8 62.6 67.7 76.8 52.6 61.2 67.7 65.2
+strength preset (1.0) 59.4 74.0 84.1 42.4 82.3 68.4 72.9 78.6 56.3 63.8 71.4 68.6
+constant key 60.4 76.3 85.4 43.2 89.8 71.0 71.9 80.7 56.5 63.3 72.7 69.0
+Null edits on top of the view edit
+random readouts 60.7 75.8 86.7 41.4 75.8 68.1 72.7 76.6 56.8 61.7 72.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.1
+random values 60.2 75.8 84.1 41.4 77.9 67.9 73.4 77.3 58.3 63.5 72.9 69.1
+BaseRSI 60.7 76.6 87.5 44.8 91.1 72.1 74.0 81.3 59.1 66.1 72.9 70.7
+Table 2. Ablations of the three components of BaseRSI, accuracy (%), mean of three runs. Each group replaces one choice of the section it
+names; procedure-edit variants are deployed on the view edit (row 2).Direct differenceuses the state difference of two runs as the signal;
+null edits keep the procedure edit&#x27;s neurons, key, and norms but randomize its readouts or values (Appendix D).
+0 5 10 15 20
+Gain over base model (points)
+BabyVision
+BLINK
+CharXiv
+VisuLogic
+VLMs Biased
+ID avg.
+ChartQA Pro
+Hallusion
+Perception
+SpatialViz
+VisPuzzles
+OOD avg.
++2.1
++0.3
++2.1
++4.2
++4.1
++2.5
++0.8
++4.2
++1.3
++4.4
++0.8
++2.3
+Δ
+harness in request BaseRSI (in weights)
+Request vs. Weights
+0 5 10 15 20
+Gain over base model </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>means. (f) In-scope accuracy with one choice of BaseRSI preset instead of measured;∆: against
+BaseRSI. (g) Share of responses that follow the steps; tick: VLMs Are Biased. (h) Tokens against ID accuracy; area: model calls.
+7
+Setting Restor. In sc. ID OOD Setting Restor. In sc. ID OOD
+base model – – 60.4 64.5 view edit only –+14.7 68.0 68.8
+Replayed responses (ours: three rounds, own responses) Signal and positions (ours: per-block gap, up to 512 positions)
+one round 0.583+16.3 70.7 68.9 last-block state 0.271+12.1 68.6 67.7
+two rounds 0.590+17.6 71.2 69.1 tail + 64 positions 0.575+16.3 70.7 68.4
+base model&#x27;s only 0.515+17.3 70.5 67.9 16 responses 0.541+17.3 70.8 68.0
+Acceptance (ours: leave one benchmark out)64 responses 0.578+19.0 70.4 69.5
+macro average only 0.545+16.7 71.1 68.8Readouts and neurons (ours: fitted, least active)
+Blocks written (ours: all 64)mean gap only 0.075+14.1 68.5 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>69.1
+last block 0.005+14.4 68.5 67.6 regression-matrix directions 0.576+16.7 70.5 68.0
+last 16 0.304+14.1 68.9 67.4 random directions 0.250+16.0 69.1 69.3
+first 32 0.055+16.7 69.5 68.2 random neurons 0.474+17.3 71.0 67.9
+48 linear-attention 0.093+14.4 69.4 68.8 most active neurons−2.119+13.7 65.1 65.3
+16 full-attention 0.580+14.7 70.0 67.1BaseRSI 0.593+19.0 72.1 70.7
+(a) Fine-grained ablations of the procedure edit
+0 50 100 150 200 250
+GPU hours to improve
+none
+0.1M
+1M
+10M
+100MAPI tokens
+45.5 h
+BaseRSI
+Meta-Harness
+RRSI
+ACE VideoHarness-RSI
+SkillOpt
+GRPO
+GEPA
+SFT
+input output
+Cost to Improve (b) Cost of improving
+−4 −2 0 2 4
+Distillation: gain (points)
+0
+4
+8
+12ReGap: gain (points)
+VLMs Biased
+VisPuzzles
+BabyVision
+ReGap gains
+more on 9 of
+10 benchmarks
+mean gain
+ID:  0.9 vs. 4.1
+OOD: −0.9 vs. 1.9
+distillation gains more
+ID benchmark OOD benchmark
+Output vs. Every Block
+0 0.5 1
+Step </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>removes the
+divergence from the teacher, while gaps that are negated,
+shuffled, or taken from another block leave it (Figure 5d),
+and the direct difference of the two runs&#x27; states as the sig-
+nal scores lower (Table 2). Supervision at the output alone,
+distilling the same teacher, gains less than half of what Re-
+Gap gains, also when it trains only the neurons that BaseRSI
+writes (Figure 5c, Appendix D), since its signal travels back
+through every block from a few hundred responses. On
+these neurons, gradient training toward the per-block gaps
+comes close to the closed-form solve, while the output loss
+restores nothing (Appendix E), so the gain comes from the
+signal. Null edits with the same neurons, key, and norms
+leave the ID average unchanged (Table 2), and the diver-
+gence falls only as all blocks&#x27; gaps are added (Figure 5e),
+so the fitted readouts of every block carry the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and splits.The five ID benchmarks supply
+640 development questions, split by image into 270 fitting
+and 370 validation questions (54 and 74 per benchmark),
+and an ID test of 640 questions on disjoint images. The pro-
+cedure edit is fitted on the 57 fitting questions that the router
+sends to the counting entry, and its key is fitted against 75
+that it does not. The five OOD benchmarks supply 640 test
+questions and are held out from the proposer, the acceptance
+test, and every fit. Each test set has 128 questions, and a test
+score is the accuracy on them, averaged over three runs. The
+regression uses the fitting questions alone. A held-out fold
+of them, drawn by a hash of the question identifier, selects
+the ridge weight of each block, and the step and the restora-
+tion are measured on responses to further fitting questions
+held out from the regression. The validation questions </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the released code.
+Metrics.Accuracy is scored by one rule-based grader
+shared by all methods: it reads the final answer of a re-
+sponse, matches option letters, yes or no, and normalized
+short text, and matches numbers exactly. The standard de-
+viation in Table 1 is the sample standard deviation of the
+accuracy over the three runs of a method. Restoration is the
+fraction of the divergence from the teacher that an edit re-
+moves on a held-out response, averaged over the responses
+of a set (defined in Appendix C).
+Significance.Table 5 tests the gain of BaseRSI over the
+base model on the two averages of Table 1. Each run of
+BaseRSI is paired with the run of the base model on the
+same sampling seed. Every paired run gains 10.6 to 12.8
+points in distribution and 5.3 to 6.6 points held out, so both
+gains are significant under the two-sided pairedt-test.
+17</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The procedure is learned.On the 102 in-scope valida-
+tion questions the edited model alone answers 89.9% right,
+against 90.2% for the teacher and 70.9% for the base model,
+and it gives the teacher&#x27;s final answer on 89.9% of them (Ta-
+ble 7). On the 266 test questions that the router sends to the
+entry, it answers 81.2% right, against 80.2% for the teacher
+and 65.5% for the base model. A judge, the base model
+reading the steps of the entry and one response, decides
+whether the response carries the steps out; its wording was
+fixed on a calibration set of 40 responses and agrees with
+18
+Improving the base model GPU hours API input tokens API output tokens Backward passes Weights changed
+BaseRSI 45.5 0 0 no 0.23%+patch embedding
+Meta-Harness 51.4 34.0 M 0.83 M no none
+RRSI 92.2 1.6 M 0.26 M no none
+ACE 114.6 2.6 M 1.0 M no none
+VideoHarness-RSI 124.1 1.6 M 0.15 M no none
+SkillOpt 125.8 0.95 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +527,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

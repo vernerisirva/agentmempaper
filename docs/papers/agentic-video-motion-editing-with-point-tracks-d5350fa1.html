@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Agentic Video Motion Editing with Point Tracks</h1>
           <p class="hero-copy">Cheng-De Fan, Mian-Heng Shan, Ming-Lun Lee, Kun-Ru Wu, Yu-Chee Tseng, Yao-Chih Lee, Jia-Bin Huang, Yu-Lun Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,367 @@
             <p>Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation m...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers a scoped and clear contribution to video editing, combining coding agents with trajectory-conditioned generative models. The evaluation is rigorous and multi-faceted, utilizing diverse independent metrics, ablation studies, and uncertainty analyses via bootstrapping.</p>
+      <p>The authors document explicit limitations including the inability to introduce novel unseen entities absent from the source video, degradation/blurring on small, fast-moving objects, and reliance on approximate 2D tracking/physics when inverse graphics is omitted.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T00:23:21.895796+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:15:02.957721+00:00.</p>
+        <p>Coverage: 119561 of 119561 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Many video edits change what happens rather than how
+things look: a pass should reach another player, or a ball
+should knock down all ten pins. Such motion edits must
+change the actions and the events they cause while keep-
+ing the rest of the video intact. Yet existing instruction-
+based editors and video generation models struggle with
+these tasks. We present an agentic framework for text-
+driven video motion editing. First, a coding agent measures
+the motion of the source video as point tracks with vision
+tools and writes code that turns these source tracks into tar-
+get tracks for the prompt. We then use a track-conditioned
+video-to-video model to generate the edited video. The tar-
+get tracks specify where each tracked point moves, so the
+model follows the edit instead of inferring it from text. The
+unchanged tracks preserve the rest of the scene. Finally,
+a fresh session of the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the strengths of coding agents: they
+can measure with vision tools, build structured motion with
+code, and inspect their own output.
+We therefore present an agentic framework for text-
+driven video motion editing. First, a coding agent (thetra-
+jectory agent) measures the source motion as point tracks
+using SAM 3.1 [11] and AllTracker [38] and then writes
+code that turns them into target tracks for the prompt. Next,
+a track-conditioned V2V model generates the edited video
+from the source video and both sets of tracks. Finally, a
+fresh session of the agent reviews the generated video and,
+if needed and approved by the user, revises the tracks. As
+an extension for many colliding objects, we equip the agent
+with inverse graphics, inspired by 4DCodeBench [106].
+The agent reconstructs the scene in 3D, simulates the edit,
+and projects the result into tracks. The output therefore
+keeps the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our trajectory agent is a coding agent [145, 153] that pro-
+ducesSandTfor a givenVandp. Unlike a single VLM
+response, the agent runs a VLM in a loop of reasoning, tool
+calls, and observations, so it can measure with programs,
+build outputs as code, and check intermediate results.
+Task and tools.The agent works in a sandbox with a
+shell, file tools, and two vision tools. SAM 3.1 [11] seg-
+ments and tracks the objects named in a text query, and
+AllTracker [38] estimates dense point trajectories from a
+query frame, with visibility and confidence. The agent can
+also extract and view video frames. Its input consists of
+the source video, the prompt, the track format, and a task
+description that states the requirements on the tracks. The
+3
+Input
+Source video (V)
+Trajectory Agent (Sec. 3.2)
+Source tracks (S) Target tracks (T)
+writes
+code
+tools
+Video Generation (Sec. 3.3)
+Generated </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>p
+generate
+again
+cause: unclear
+cause: tracks
+cause: tracks
+tracks V2V model unclear
+revise
+revised tracks
+before
+ after
+Figure 3.Our pipeline.Given a source videoVand a promptp, the trajectory agent (a coding agent) measures the motion inVwith
+SAM 3.1 and AllTracker as source tracksS. It writes code that turnsSinto target tracksTfor the prompt and checksTby drawing the
+tracks on the frames (self-check). A track-conditioned video-to-video (V2V) model generates a video fromV,S,Tandp(Generated). A
+fresh session of the agent reviews this video, lists each problem with its frames and its likely cause (the tracks, the V2V model, or unclear),
+and returnsacceptorrevise. Forrevise, the user decides whether the same session fixes the target tracks. Here, the fix makes three changes
+(bottom right, before and after): it makes the background tracks visible again so that the camera pans as in the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ta-
+ble plane that is mapped into the image through a pinhole
+camera fitted to the scene. For the frames before the edit
+and for the entities that the prompt does not affect, the code
+copies the source tracks. Finally, the agent estimates which
+points are visible in the edited scene and checks the result
+by drawing the tracks over the frames.
+Review &amp; revision.However, even plausible tracks can
+produce a video with errors or miss a sub-event that the
+prompt requires. After generation (Sec. 3.3), the agent starts
+4
+a fresh session to review the result. This session receives
+the source video, the prompt, the tracks, and the generated
+video with the target tracks drawn on it, and can use the
+same tools,e.g., to track points in the generated video. It
+judges whether the video carries out the prompt, is physi-
+cally plausible, follows the target tracks, and keeps the cam-
+era motion and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Architecture and training.Given the source and target
+tracks from the trajectory agent, our V2V model (Fig. 4)
+generates the edited video fromV,S,Tandp. The
+whole source video serves as the reference. We encode and
+patchifyVand the noise into reference and generated to-
+kens and concatenate them along the sequence. The ref-
+erence tokens use a learned reference embedding instead
+of the timestep embedding. Each track gets one embed-
+ding from a single track encoder, taken from Go-with-
+the-Track [94], an image-to-video (I2V) track-conditioned
+video model. The encoder places this embedding at the
+source positions of the track for the reference tokens and
+at its target positions for the generated tokens. We concate-
+nate the track features with the tokens channel-wise. Since
+the same embedding marks a point in both videos, the gen-
+erated tokens can take appearance from the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation set.We collect 20 videos from the web and
+from video generation models [10, 89, 117], and write a
+prompt for each video that changes themotionor theevents
+of the scene rather than its appearance. The edits cover hu-
+man and animal motion, sports, interactions between enti-
+ties, and physical chain reactions, often with several entities
+and contacts. We resize each video to 832×480 and sample
+49 frames, matching the input format of our V2V model.
+Implementation details.Our trajectory agent is Claude
+Code with Claude Opus 5.5 at high reasoning effort, us-
+ing SAM 3.1 [11] and AllTracker [38] as tools. After the
+first generation, a fresh session of the same agent reviews
+the edited video and returnsacceptorrevise. Forrevise,
+we decide whether the agent revises the tracks. In our ex-
+periments, the agent revises 7 of the 20 edits, each once.
+For the V2V model, we fine-tune </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines.We compare with methods that edit a source
+video according to a text prompt alone. VideoCoF [149]
+is an open video editor, and Aurora [157] is an open ed-
+itor built on a tool-using agent. MiniMax-H3 [89] and
+Seedance 2.5 [10] are recent commercial video genera-
+tion models that accept a reference video and a prompt.
+We run both commercial models through the OpenRouter
+API [96]. For a fair comparison, every method receives the
+same source video and prompt, and we resize all results to
+832×480. Seedance 2.5 rejected or failed on 4 of the 20
+source videos,e.g., when its privacy check flagged possible
+real people, so we average its scores over the remaining 16
+edits. Trajectory-based video motion editing methods are
+closer to our setting, but we cannot evaluate them. Edit-
+by-Track [68] and MotionV2V [8] have not released their
+code. ReVideo [92] takes a bounding box of the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>region to
+edit instead of a text prompt.
+VLM judge.Since no ground-truth edited video exists,
+we use Gemini 4 Argon [31] as a judge. This judge takes
+videos directly as input and comes from a different model
+Table 1.VLM evaluation on 20 motion edits.Edit Acc.: edit ac-
+curacy in percent. Pres.: preservation (1–5). Seedance 2.5 rejected
+or failed on 4 source videos, so we average its scores over the other
+16 edits (see the supplement for all methods on these 16). Single
+pass: w/o review &amp; revision. Go-with-the-Track receives the first
+frame and our final tracks,i.e., the same tracks as the last row. We
+mark thebestand second best .
+Method Edit Acc.↑Pres.↑
+VideoCoF [149] 4.6 3.73
+Aurora [157] 7.2 2.92
+MiniMax-H3 [89] 81.3 3.25
+Seedance 2.5 [10] 69.4 3.12
+Ours (single pass) 82.7 3.93
+Go-with-the-Track [94] + our final tracks 84.7 3.58
+Ours 87.7 3.97
+Table 2.User study.Win rate of our </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>method against each baseline,
+i.e., the percentage of votes preferring it (800 votes per baseline).
+Ours vs. Win rate (%)
+Aurora [157] 97.6
+MiniMax-H3 [89] 56.6
+family than our agent. The judge reports two metrics.Edit
+accuracy(Edit Acc.) measures how much of the prompt
+the edited video carries out. Gemini 4 Argon splits each
+prompt into 2–6 events, and we verify these events by hand.
+All methods use the same events. The judge scores each
+event 1 if the video shows it as described, 0.5 if the video
+shows it only partly, and 0 if the video does not show it. Edit
+accuracy is the mean score in percent.Preservation(Pres.)
+measures, on a 1–5 scale, how well the edited video keeps
+what the prompt does not ask to change, such as the back-
+ground, the camera motion, and the unmentioned entities.
+To reduce the variance of a single response, the judge eval-
+uates each edited video three times at </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>temperature 1.0, and
+we average both metrics over the three responses. Details
+and judge prompts are in the supplementary material.
+User study.In a user study, we compare our method with
+Aurora and MiniMax-H3, the best open editor and the best
+commercial model by edit accuracy (Tab. 1). Each of 40
+participants views 40 pairs (20 edits, two baselines). Each
+pair shows the source video, the prompt, and the results of
+our method and one baseline. We randomize the order of the
+pairs and the left–right placement of the results. Participants
+choose the better result, considering prompt following and
+preservation of the unedited parts.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Producing target tracks.In Tab. 3, the variants differ
+only in how they produce the target tracks. In theVLM-
+directvariant (first row), the VLM sees all 49 frames and the
+source tracks and writes the target coordinates directly in a
+single response, without tools or code. Thew/o toolsvari-
+ant (second row) removes SAM 3.1 and AllTracker, so the
+Table 3.Ablation on producing the target tracks.All rows use
+our V2V model and the same VLM (Claude Opus 5.5). Without
+the coding agent, the VLM outputs the target coordinates directly.
+Rows 1–3 are the VLM-direct, w/o tools and w/o review &amp; revi-
+sion variants. All rows share the source tracks of the full method.
+VLM Coding Tools Review &amp; Edit Pres.↑agent revision Acc.↑
+✓ 72.3 3.73
+✓ ✓ 82.0 3.80
+✓ ✓ ✓ 82.7 3.93
+✓ ✓ ✓ ✓ 87.7 3.97
+Table 4.Ablation on the training data of the V2V model.Both
+rows receive the same target tracks.
+Synthetic data </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real-world data Edit Acc.↑Pres.↑
+✓ 83.7 3.95
+✓ ✓ 87.7 3.97
+agent must work out new positions, such as contacts, with-
+out them. Thew/o review &amp; revisionvariant (third row) uses
+the tracks from before the review. Fig. 6 shows typical fail-
+ures: VLM-direct tracks describe the motion too coarsely
+7
+Table 5.Different agents and models.All rows use the same
+task, tools, and V2V model, without review &amp; revision (single
+pass).
+Agent Model Edit Acc.↑Pres.↑
+Codex GPT-6 Astra 83.8 3.93
+Claude Code Claude Fable 5.2 82.6 3.92
+Claude Code Claude Opus 5.5 82.7 3.93
+Table 6.Reasoning effort of the agent.Claude Opus 5.5 at each
+reasoning effort, with the same tools and V2V model and without
+review &amp; revision, to evaluate single-pass track generation. The
+last row is our full method (high effort with review &amp; revision).
+Tokens: mean number of agent tokens per edit (input, cache reads
+and writes, and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>imprecisely
+(b). Review &amp; revision mostly adds missed sub-events (c).
+Training data.Adding real-world data improves edit ac-
+curacy from 83.7 to 87.7 (Tab. 4). The synthetic scenes con-
+tain only rigid objects, whereas the real-world pairs add real
+people, animals and scenes.
+Agent and model.In Tab. 5, we run the same task in
+Codex with GPT-6 Astra and in Claude Code with Claude
+Fable 5.2 and Claude Opus 5.5, each in a single pass with-
+out review &amp; revision. All three perform similarly (82.6–</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents and models.
+Source
+2D tracks
+Simulation
+Inv. graph.
+time
+Figure 7.A complex physical interaction.&quot;. . . the entire re-
+maining tower tips and collapses under gravity. &quot;First column
+of rows 2 and 4: target tracks of all blocks. Written directly in
+2D, the tracks tangle and confuse the V2V model, so the tower
+keeps standing. With inverse graphics, the simulation collapses
+correctly, but its Blender rendering does not look real. Its tracks
+instead drive our V2V model, and the result is a realistic collapse.
+This example and extension are not in our quantitative evaluation.
+Reasoning effort.Edit accuracy grows with the reason-
+ing effort of Claude Opus 5.5 (Tab. 6). Beyond high effort,
+accuracy still improves, but at 3.6–8.3×the tokens. We
+therefore use high effort to balance accuracy against token
+cost. Adding review &amp; revision to high effort (last row)
+costs far fewer tokens than </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present an agentic framework for text-driven video mo-
+tion editing: a coding agent turns the prompt into explicit
+point tracks, and a track-conditioned V2V model carries
+them out. On edits of actions, interactions, and physical
+events, a VLM judge rates our method highest in edit accu-
+racy and preservation among the compared methods. Abla-
+tions show that the coding agent, its tools, and review &amp; re-
+vision each contribute. As coding agents and video models
+improve, we expect this division of labor between motion
+reasoning and generation to become more effective.
+Limitations.Unlike instruction-based video editors, our
+method cannot add content that is absent from the source
+video, such as a new object. In addition, small, fast-
+moving objects can become blurry (see the supplement).
+8</blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the text and 1 for the source video.
+MiniMax-H3 and Seedance 2.5.We call both models
+through OpenRouter with the source video as a video refer-
+ence, the prompt and no audio. For MiniMax-H3, the Open-
+Router API serves the full model, which includes modules
+that are not open-sourced.
+Go-with-the-Track.The released 480P model receives
+the first source frame, our final target tracks and the prompt,
+and samples 49 frames at 832×480 with 50 steps and guid-
+ance of 3, the same settings as our V2V model.
+19
+I. VLM Judge
+We use Gemini 4 Argon [31] as the judge. It takes video di-
+rectly as input and comes from a different model family than
+our agent. This choice reduces the risk of self-preference.
+Edit accuracy.Edit accuracy measures how much of the
+prompt the edited video carries out. Since each prompt de-
+scribes several events, Gemini 4 Argon splits every prompt
+once into events. We verify </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three.
+Bootstrap over edits.Tab. 8 gives paired bootstrap esti-
+mates over the 20 edits (10,000 resamples): the mean dif-
+23
+ference, its 95% confidence interval, and the fraction of re-
+samples in which the difference is at most zero. Our method
+preserves the source significantly better than MiniMax-H3
+and Go-with-the-Track (p &lt;0.001), and so does our single-
+pass variant against MiniMax-H3. In edit accuracy, our
+method is higher on average (+1.4to+6.4), with confi-
+dence intervals that include zero. Within the ablations, the
+coding agent and the real-world training data significantly
+improve edit accuracy, and the tools significantly improve
+preservation. Review &amp; revision changes only the 7 revised
+edits, on which edit accuracy rises from 68.0 to 82.3 on av-
+erage. The other 13 edits keep their single-pass videos, so
+over all 20 edits the gain is+5.0(p= 0.07).
+User study.A two-way </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bootstrap over participants and
+edits gives 95% confidence intervals of 94.5–99.6% for the
+win rate against Aurora and 42.2–70.1% against MiniMax-
+H3. The preference over Aurora is significant; the interval
+against MiniMax-H3 includes 50%.
+Judge and human preferences.Over the 40 pairs of the
+user study (20 edits, two baselines), the judge&#x27;s difference
+in edit accuracy between our method and the baseline cor-
+relates with the human win rate (Spearmanρ= 0.74). The
+judge and the majority of the participants prefer the same
+method in 31 of 36 pairs, excluding the pairs that either of
+them ties. Against MiniMax-H3 alone, the correlation is
+ρ= 0.56, and they agree in 11 of 16 pairs.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>excludes physical plausibil-
+ity and content. As for the other scores, we average three
+samples at temperature 1.0.
+Trajectory error.We track the target points in every
+edited video with CoTracker3 [63], a different tracker than
+AllTracker [38], which our agent uses. Each point is
+queried at its target position in the first frame in which its
+target track is visible and is tracked in both directions over
+the 49 frames; videos with another frame count are resam-
+pled to 49 frames. EPE is the mean distance in pixels be-
+tween the tracked and the target positions over the other
+frames in which the target point is visible, and PCK@16
+is the fraction of these positions within 16 px. We evalu-
+ate the points that the edit moves,i.e., whose target track
+departs from the source track by more than 8 px in some
+frame. On the unedited source video, CoTracker3 differs
+from the source tracks by 7.5 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>px, which indicates the noise
+of this measurement. The baselines other than Go-with-the-
+Track do not receive the tracks, so they cannot be expected
+to reproduce them; for them, the error shows how far their
+motion is from the motion that our agent derived from the
+prompt.
+VBench.We compute the seven VBench [54] dimen-
+sions that do not depend on the prompt: imaging and aes-
+thetic quality, subject and background consistency, tempo-
+ral flickering, motion smoothness and dynamic degree, on
+all videos at 16 fps.
+Results.Our method has the lowest trajectory error, sig-
+nificantly lower than Go-with-the-Track with the same
+tracks (−4.3px, 95% CI[−8.1,−1.5]; paired bootstrap
+over the edits as in Sec. L).
+VideoCoF and its instruction-prompt variant have the
+highest Phys. and Quality, and VideoCoF and Aurora have
+the highest subject consistency, temporal flickering and mo-
+tion smoothness. </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[−8.9,9.5]0.42 +0.13 [0.03,0.27]0.004
+Review &amp; revision: full vs. w/o review+5.0 [−1.3,13.1]0.07 +0.03 [0.00,0.08]0.13
+Real-world data: full vs. synthetic only+4.0 [0.8,7.8]0.005 +0.02 [−0.07,0.12]0.44
+Table 9.Trajectory error and VBench metrics.EPE: mean distance to the target tracks on the points that the edit moves (px); PCK@16:
+fraction of these positions within 16 px (%). VBench [54] dimensions in percent (imaging quality: 0–100 score). Imag., Aesth.: imaging
+and aesthetic quality; Subj., Bg.: subject and background consistency; Flick.: temporal flickering; Smooth.: motion smoothness; Dyn.:
+dynamic degree. The first row is the unedited source video. VideoCoF and Aurora have nearly the trajectory error of the source,i.e.,
+they keep the source motion, which also gives them high consistency, flickering and smoothness scores. Indented rows: baseline variants.
+Go-with-the-Track receives </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Objects that are small in the source video can become blurry
+after the edit when they move fast. Fig. 13 shows an exam-
+ple.
+26</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +433,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

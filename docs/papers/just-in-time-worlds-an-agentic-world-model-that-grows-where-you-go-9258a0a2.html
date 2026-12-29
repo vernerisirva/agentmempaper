@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Just-in-Time Worlds: An Agentic World Model That Grows Where You Go</h1>
           <p class="hero-copy">Canyu Zhao, Xunzhi Xiang, Zhu Yu, Wenbo Hu, Kunhao Liu, Hao Chen, Mingyu Liu, Weijie Wang, Hua Geng, Duochao Shi, Liyang Li, Ying Shan, Chunhua Shen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,547 @@
             <p>We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The methodology is clearly articulated and the architectural choice of 2D box interfaces cleanly decomposes agent layout planning from video rendering. Empirical testing across multiple baselines and ablation metrics provides sound support for claims.</p>
+      <p>The authors acknowledge resource constraints limiting video diffusion training scale, leading to occasional imperfections in fine-grained appearance and motion.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-20T10:15:38.991066+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:09:39.062103+00:00.</p>
+        <p>Coverage: 59536 of 59536 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Just-in-Time Worlds (JiT-
+World), an agentic world model that connects coding agents
+Work done during Canyu Zhao&#x27;s internship at Tencent ARC Lab.
+and a streaming video model through 2D boxes. Agents
+build 3D box layouts and programs for non-player char-
+acters (NPCs) on demand, and a world engine executes
+them and projects the boxes into 2D under the user&#x27;s cam-
+era. The video model generates each clip from these 2D
+boxes together with past clips retrieved by camera pose. Be-
+cause 2D boxes can be tracked from in-the-wild videos, the
+video model learns this interface without expensive paired
+3D annotations or scene reconstruction. Experiments show
+that JiT-World brings on-demand world construction, per-
+sistent user and NPC interaction, and out-of-sight dynam-
+ics into one continuously explorable world, which neither
+video models nor coding agents achieve alone. By delegat-
+ing world </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limi-
+tations of agent-built geometry. Training the video model
+also requires paired proxies and videos at scale, but aligned
+meshes and videos are scarce, and depth or semantic maps
+still need scene geometry to be rendered.
+Our key insight is that agents only need to specify object-
+level spatial intent, leaving detailed geometry, appearance,
+and motion to video priors. A box expresses this intent with
+a few numbers per object, so agents can write boxes quickly
+enough to stay ahead of the user. Based on this insight, we
+proposeJust-in-Time Worlds(JiT-World), an agentic world
+model that connects coding agents and a streaming video
+model through 2D boxes (Fig. 1). Specifically, each entity
+in the world has a persistent identity, a semantic description,
+and a 3D bounding box. A construction agent plans new re-
+gions as users explore, and LLM-driven NPC agents com-
+pose programs from their </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>JiT-World separates world execution from visual generation
+through a shared box interface. Starting from a world de-
+scription, the construction agent plans unexplored regions
+and NPC agents generate executable behavior. A shared
+world engine turns their decisions into persistent entities,
+trajectories, and interaction outcomes. The video model
+generates observations from projected boxes, text, and vi-
+sual history. World state stores object states, while visual
+history stores their generated appearance. The engine can
+therefore update an object outside the current view. When
+the object becomes visible again, its current box provides
+the spatial condition and visual history can supply an ap-
+3
+User
+explores and
+interacts
+Agents
+Construction agent
+builds new regions
+NPC agents
+act and talk
+Persistent 3D box world
+maintained by the world engine
+Projected boxes
+Box-conditioned
+video </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>user actions and ongo-
+ing NPC programs over the next block, adds newly con-
+structed chunks, updates object states and camera poses,
+and projects box trajectoriesB k. The video model then gen-
+erates blockX k conditioned on these boxes, scene texts,
+entity descriptionsD k, and visual historyH k,
+Xk ∼p θ(Xk | Bk, s,Dk,H k).(1)
+Here,H k contains the first frame, the preceding generated
+block, and two earlier generated blocks retrieved by camera
+pose.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Projecting the box world into video conditions.Pro-
+jected boxes should match the training boxes, which tightly
+enclose tracked visible masks. For entityiat framet, the
+engine therefore projects its 3D box under camera pose
+(pt, Rt)and removes the parts hidden behind other boxes.
+Its 2D boxβ i,t is the smallest axis-aligned rectangle en-
+closing the remaining visible pixels, with coordinates nor-
+malized by image size. Fully hidden entities are omit-
+ted. The box trajectoriesB k collect the pairs(i, β i,t)of
+all visible entities over the frames of blockk. Persistent
+identities associate projected boxes with entity descriptions
+Dk ={(i, di)}. We encode the trajectories as a box-outline
+video, preserving the spatial layout while leaving appear-
+ance to generation. The outline video is V AE-encoded and
+concatenated as in-context tokens with the video tokens.
+Binding descriptions to moving </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entities.Box trajecto-
+ries specify where entities appear, but their geometry alone
+does not specify what those entities are or how they should
+look. To give box conditions semantic control, we bind each
+entity descriptiond i to the video region traced by its box
+through regional attention. The global promptsprovides
+scene-wide context, while entity descriptions guide the con-
+tent within their associated regions. Because video latents
+are temporally compressed, each video token covers a spa-
+tial patch over several frames. A token belongs to the re-
+gionΩ i of entityiif its patch overlaps the entity&#x27;s box in
+any of these frames. This keeps moving entities inside their
+regions after compression, and a token covered by several
+boxes belongs to all of their regions.
+Global and regional conditioning are combined in a sin-
+gle joint attention operation. Its video tokens come from
+the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>engine. We
+index completed video blocks by camera pose to retrieve
+earlier views [46, 48]. The first frame supplies initial ap-
+pearance, the preceding block supports local continuity, and
+two retrieved blocks provide context beyond the recent win-
+dow. The first frame comes from the real video in training
+and from GPT-Image at inference. Current box conditions
+and historical video enter the same attention operation, al-
+lowing the video model to use earlier appearance together
+with updated spatial conditions. Figure 5 shows how NPCs
+appear in new positions when the camera returns. For the
+next block, we rank earlier blocks, excluding the preceding
+one, by how close their camera positions and orientations
+are to those of the next block. The two closest blocks are
+supplied in chronological order, each keeping all of its la-
+tent tokens.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backbone and data.We build the video model on
+MiniMax-H3 [27]. We freeze the pretrained weights and
+5
+3D world2D boxesGenerated3D world2D boxesGenerated3D world2D boxesGenerated
+(a) Roaming.Turn around on a boardwalk, passing the sea view
+2.5 s
+ 3.5 s
+ 4.5 s
+ 5.5 s
+(b) Folding.Fold a towel in half, then in half again
+0.0 s
+ 5.7 s
+ 11.3 s
+ 17.0 s
+(c) Throw and catch.Two players toss a ball back and forth
+0.0 s
+ 3.3 s
+ 6.6 s
+ 9.9 s
+(d) Hand–object.Place a cup on a coaster
+0.0 s
+ 5.7 s
+ 11.3 s
+ 17.0 s
+(e) State change.Close a box lid over the object inside
+0.0 s
+ 5.7 s
+ 11.3 s
+ 17.0 s
+(f) Social.Hand a cup to another person
+0.0 s
+ 5.7 s
+ 11.3 s
+ 17.0 s
+Figure 3.Qualitative results across exploration and interaction cases.Each case shows the 3D box world (top), projected 2D boxes
+(middle), and generated video (bottom) at four times. The video model generates video in streaming blocks from </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the first frame, 2D box
+conditions, text, and generated visual history. It receives no 3D box geometry directly.
+Table 1.Video model comparison on 30 scenes.Methods share the initial frame. LingBot-World-Fast and SANA-WM use camera
+trajectories. Other methods use 2D boxes. Higher is better for all columns. Light blue shading and bold text mark column maxima.
+GPT Astra ratings (0–4) VBench-I2V
+Method IoU
+Action
+completion
+Visual
+quality
+Imaging
+quality
+Aesthetic
+quality
+Subject
+consistency</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consistency
+Motion
+smoothness
+Dynamic
+degree
+Quality
+score
+SolarRenderer [7] 0.422 2.93 2.47 76.02 58.80 88.56 91.12 99.22 53.33 78.95
+LynnReal-Omni [26] 0.501 3.60 3.33 77.8455.13 88.79 90.90 99.2646.67 78.03
+EdenLive [19] 0.512 2.60 2.47 75.60 59.6389.08 91.2299.20 33.33 77.33
+LingBot-World-Fast [31] 0.140 2.47 2.27 74.76 56.98 87.89 89.65 98.48 53.33 77.43
+SANA-WM [55] 0.131 1.53 2.00 74.33 55.33 88.02 90.59 98.63 66.6778.61
+JiT-World 0.691 3.80 3.5376.19 55.71 90.0590.39 99.21 40.00 77.34
+train LoRA adapters with rank 128 and scaling parameter
+α= 128in the attention query, key, value, and output pro-
+jections and the feed-forward layers. Videos are processed
+at832×480resolution. Our training set contains approx-
+imately 100,000 clips from Sekai [23], Sekai2 [15], and
+OmniWorld [54]. Qwen3.8 provides scene descriptions and
+object categories, and SetCon [50] tracks the correspond-
+ing </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>camera-controlled world models
+rather than equal-condition baselines. IoU measures over-
+lap between projected target boxes and Grounding DINO
+detections [24] on moving tracks, sampled at 2 fps, with
+missed detections scored zero. We use GPT Astra to rate
+action completion and visual quality on a 0–4 scale from
+anonymized frame sequences. We also report six VBench-
+I2V dimensions and the weighted quality score [18]. JiT-
+Table 2.Output tokens per 96-object scene.We average
+DeepSeek Flash&#x27;s first responses over 30 paired scenes. Both rep-
+resentations share the same scene brief and layout constraints.
+Proxy Mean output tokens↓Relative cost↓
+3D box981.01.00×
+Three.js coarse mesh 11,214.311.43×
+Table 3.Box-conditioning ablationusing bidirectional models.
+Setting
+Keyframe
+geometric IoU↑
+VBench
+quality score↑
+Box video only 0.874 82.82
+Regional attention only 0.695 82.30
+Both </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.96082.67
+World obtains the highest IoU, action-completion rating,
+and visual-quality rating, with a visual-quality rating of 3.53
+compared with 3.33 for the strongest baseline. Its VBench
+quality score is within 1.61 points of the best baseline.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lower construction cost.On 30 paired 96-object scenes,
+DeepSeek Flash uses11.43×as many output tokens for
+Three.js coarse meshes as for boxes (Table 2). During ex-
+ploration, a chunk takes 1.52 s to construct with boxes and
+14.09 s with coarse meshes on average, and box layouts also
+score higher in layout plausibility (supplementary Sec. B).
+Preparing new regions ahead of the user.The engine
+projects boxes as soon as the layout is ready. In the for-
+est example (Fig. 4), boxes are ready on arrival and coarse
+meshes take another 7.69 s. Fast box construction lets the
+system prepare new regions ahead of the user.
+Faster setup for open-ended interactions.For lift-and-
+carry and tray handover, box setup takes 1.21 and 1.03 s.
+Coarse meshes take 4.53 and 6.56 s (Fig. 4). The box inter-
+face combines planning by coding agents with fine-grained
+motion generation by the video model.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Fig. 5, the world engine keeps updating NPCs, a duck,
+and a pedestrian after they leave the view. When the cam-
+era returns, the video model renders their updated positions
+from the projected boxes. Supplementary Sec. A varies only
+the NPC action within the same scene.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Box conditioning.We use bidirectional models for the
+box-conditioning ablation. Removing regional attention
+lowers keyframe IoU from 0.960 to 0.874, and removing the
+box-outline video lowers it to 0.695, while VBench quality
+7
+(a) Forest streaming.Walk into a new 32 m×32 m forest region (b) Interaction generation.Generate a trajectory from an empty scene
+Starting area New forest (64 objects) Lift and carry a box Hand over a tray
+3D box
+Coarse mesh
+Wait at boundary 0.00 s Generation 1.21 s Generation 1.03 s
+Wait at boundary 7.69 s Generation 4.53 s Generation 6.56 s
+Figure 4.Boxes versus coarse meshes as the construction interface.Both representations are generated by the same LLM with shared
+object lists, sizes, and constraints. (a) Waiting time at the boundary of a new 64-object forest region, with construction starting 16 m ahead.
+(b) Time from the LLM request until the interaction </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory and required assets are saved and checked.
+(a) An NPC steps onto a stone bench (b) An NPC walks to the red stool and stops
+Initial view Look away Look back Initial view Look away Look back
+(c) Duck drifts behind the planting island and reappears (d) Pedestrian walks right and out of the original view
+Initial view Look away Look back Initial view Look away Look back
+Figure 5.Out-of-sight dynamics.When the camera returns, an NPC is standing on the stone bench in (a), and another has stopped next to
+the red stool in (b). The duck in (c) continues behind a planting island and reappears. The pedestrian in (d) walks into the side view and is
+outside the frame when the camera turns back. Please refer to supplementary material for more visualizations.
+Table 4.History retrieval ablation.Random and pose-based re-
+trieval add two earlier blocks to the previous block.
+History </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IoU↑DINO↑LPIPS↓PSNR↑SSIM↑
+Random history 0.543 0.746 0.237 17.82 0.450
+Previous block only 0.6000.711 0.275 16.85 0.397
+Pose-based retrieval 0.592 0.825 0.154 20.10 0.504
+changes by at most 0.37 points (Tab. 3). The box-outline
+video provides most of the spatial control. Regional at-
+tention enables finer-grained control by letting text descrip-
+tions specify which object appears in each box region and
+how it looks.
+History retrieval.We measure visual consistency be-
+tween the first and second visits to the same camera view
+under different history settings. Retrieving history by cam-
+era pose gives the best scores on all four consistency metrics
+(Tab. 4).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented JiT-World, an agentic world model that builds
+new regions as users explore and keeps the world evolv-
+ing outside the camera view. A box interface connects the
+world state that agents construct and modify to the video
+model that generates its visual detail. Agents specify ob-
+ject layouts and behavior in a shared 3D world, and the
+video model learns to follow 2D boxes from object tracks
+in real videos. In our experiments, boxes reduce the cost of
+constructing regions and interactions compared with coarse
+meshes. The world engine preserves the effects of user and
+NPC actions in its state, so the video model can show those
+effects when the camera returns, even if the actions occurred
+out of sight. JiT-World provides a promising baseline for
+open-ended world models driven by coding agents. Worlds
+no longer need to be authored in advance: JiT-World builds
+them on demand, just </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in time for wherever the user goes.
+8
+Limitations.Limited resources constrained the scale of
+our video model training, which contributes to imperfec-
+tions in appearance and fine-grained motion. Nevertheless,
+we believe the results still show that the proposed frame-
+work can support on-demand construction and persistent in-
+teractions within a single world.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supplementary Overview
+This supplement examines how JiT-World supports open-
+ended exploration and persistent interaction. We show how
+actions taken out of sight affect what the user sees on return,
+evaluate the cost and spatial quality of world construction,
+show how coarse mesh proxies mix the intended geometry
+and placeholder geometry, measure video generation time,
+and show diverse camera control and filming techniques
+achieved with 2D boxes alone. Additional visualizations
+illustrate the framework across a range of scenes and inter-
+actions.
+A. Different NPC Actions in the Same Scene
+In JiT-World, the world state determines what happens out-
+side the camera&#x27;s view, as demonstrated in Figure S1. In
+each scene, we keep the initial image and camera path fixed
+and vary only the NPC action, which takes place while the
+camera looks away. When the camera returns, each se-
+quence shows the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcome of its own action, although no
+generated frame showed the action and the retrieved history
+still shows the scene before it. This shows that JiT-World
+keeps what happens in an explicit, persistent world state
+rather than in the generated pixels, so events that take place
+out of view still determine what the user sees.
+B. Incremental World Construction
+We use DeepSeek Flash as our world construction agent and
+evaluate boxes and coarse meshes in 12 exploration scenes.
+For both representations, we measure single-chunk con-
+struction latency, token budget, and the quality of the gener-
+ated scene layout. We use GPT-6.1 Sol to score anonymized
+layouts using a simple rubric with two 0–5 scales. Prompt
+adherence ranges from missing the core request (0) to meet-
+ing all substantive requirements (5). Layout plausibility
+ranges from unusable (0) to having no evident issues (5),
+considering </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>support, unintended intersections, object scale,
+and spatial organization and accessibility.
+Boxes reduce construction latency and token use while
+preserving spatial layout quality. Compared with coarse
+meshes, boxes cut single-chunk latency from 14.09 s to
+1.52 s and use 39% fewer input tokens and 95% fewer out-
+put tokens on the recorded layouts (Tab. S1). Each box en-
+codes an object&#x27;s size and pose with a few parameters. This
+compact description reduces the amount of geometry the
+agent must generate and avoids mesh assembly errors such
+as misaligned joints and unintended intersections between
+parts. Because they avoid these errors, box layouts also
+Table S1.Representation cost and layout quality from scratch.
+Token counts are pooled over 1,771 chunks across 12 scenes. La-
+tency is averaged over chunks with at least six objects. 3D boxes
+cost substantially less to construct than </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coarse meshes and score
+higher in prompt adherence and layout plausibility.
+Metric 3D boxes Coarse mesh
+Input tokens / chunk↓ 563.0917.0
+Output tokens / chunk↓ 108.32,235.2
+Mean chunk latency (s)↓ 1.5214.09
+Prompt adherence (0–5)↑ 4.324.16
+Layout plausibility (0–5)↑ 4.424.05
+score higher on prompt adherence and spatial plausibility,
+while mesh layouts lose points to misassembled parts. Fig-
+ure S2 shows how two box worlds expand along the user&#x27;s
+route.
+C. Ambiguity of Coarse Mesh Proxies
+In this section, we present an example of the ambiguity that
+existing proxy representations such as coarse meshes. A
+coarse mesh encodes two kinds of content in the same ge-
+ometry. Some of it is the intended appearance, which the
+video should follow exactly. The rest is a placeholder that
+the agent could only approximate, which the video should
+correct. Nothing in the mesh indicates which is which. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A
+2D box does not have this ambiguity, since it specifies only
+position, extent, and motion and leaves everything inside it
+to the video model.
+Figure S3 shows both kinds in one first-person ride. The
+user wants the castle on the horizon to follow the given ge-
+ometry, whereas the rider&#x27;s mitten-shaped hands, the blocky
+horse being ridden, and the blocky herd only roughly ap-
+proximate real hands, a real horse, and a galloping herd. A
+generative model conditioned to follow the mesh treats both
+alike. It keeps the castle as the user wants, and it also copies
+the mitten-shaped hands, the wrong head and back of the
+ridden horse, and the stiff, blocky herd. We use GPT Im-
+age to generate both the middle and bottom rows of Fig. S3.
+GPT Image receives the coarse mesh for the middle row and
+only boxes and their corresponding regional descriptions for
+the bottom row. The results show that even </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a top-tier gen-
+erative model faces this ambiguity when conditioned on a
+coarse mesh. The boxes and descriptions specify where and
+what to generate, leaving detailed shapes to the model and
+avoiding the ambiguity of which proxy geometry to follow
+and which to correct.
+This ambiguity lies in the representation, not in a partic-
+12
+Initial view Look away Look back Initial view Look away Look back
+Move the bench right Carry the blue box left of the stool
+Walk to the right of the bench Walk to the back of the blue box
+Raise a hand Bend toward the blue box
+Figure S1.NPC actions across a camera turn.Each sequence shows the initial view, the side view while the camera looks away, and the
+view after the return. Sequences in the same scene share the initial image and camera path and differ only in the action.
+Table S2.Generation time per 17-frame block.Mean time at
+832×480with four denoising </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>steps, including denoising and de-
+coding.
+Method Denoise (s) Decode (s) Total (s)
+SolarRenderer 0.959 0.199 1.158
+JiT-World 1.143 0.112 1.255
+ular renderer. Mesh–video training pairs teach a model to
+follow the mesh, but they do not teach it to distinguish ge-
+ometry that should be kept from geometry that only roughly
+approximates the intended content. At inference, agents
+approximate geometry in ways that the training pairs do
+not cover, so the model has no basis for deciding what
+to correct. Making meshes precise enough to remove the
+ambiguity would require agents to model detailed geome-
+try, which is the cost that just-in-time construction avoids.
+Boxes carry the same meaning in training and at inference:
+boxes tracked from real videos and boxes written by agents
+both state only where an entity is and how large it is. The
+video model therefore never has to infer which part of </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its
+input to correct. Boxes also preserve much of the video
+model&#x27;s own generative capability, rather than reducing it
+to a quality enhancer for rendered geometry.
+D. Video Model Inference Time
+In a distributed deployment across four GPUs, JiT-World&#x27;s
+video model generates a 17-frame block in 1.26 s (Tab. S2).
+It renders successive updates from the world engine as the
+user explores and interacts. This blockwise design provides
+a foundation for real-time, closed-loop world generation.
+E. Camera Control with 2D Boxes
+The video model is not given camera poses. Its conditions
+are the first frame, the projected 2D boxes, the text prompt,
+and the entity descriptions, so changes in the boxes over
+time provide the only cue for camera motion. We show
+results of filming techniques controlled through 2D boxes
+in Figs. S4 and S5. The model generates a range of cam-
+era moves, including the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hitchcock zoom, and fast-moving
+scenes such as highway traffic.</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figures S6 and S7 show additional visualizations alongside
+the 3D box world and projected 2D boxes. Figures S8, S9,
+and S10 provide further examples of roaming, on-screen
+NPC interactions, and off-screen NPC interactions, respec-
+tively. We believe JiT-World offers a promising approach
+to just-in-time world modeling, with coding agents building
+and updating open-ended worlds on demand.
+13
+(a) Snow station
+4 m·12 chunks 36 m·40 chunks 77 m·71 chunks
+(b) Grassland to lake
+9 m·22 chunks 105 m·103 chunks 153 m·139 chunks
+Figure S2.Box worlds and construction maps during exploration.Each follow-camera frame is paired with a top-down map at the
+same walking distance. The pale line shows the route, green tiles show built chunks, and the yellow sector shows the current view. The
+counts report all chunks built by that point. See the supplementary webpage for a visualization of the construction </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>process.
+mesh: final design
+✓ as wanted
+mesh: rough approximation
+✗ mitten hands, blocky horse copied
+mesh: rough approximation
+✗ blocky horses copied
+User: &quot;Keep the castle as modeled.&quot; User: &quot;Real hands on a real horse.&quot; User: &quot;Horses galloping beside me.&quot;
+Coarse meshResults followingthe meshWhat theuser wants
+Figure S3.The same coarse mesh carries different user intents.Each column shows one region of the same first-person ride. The mesh
+is the final design for the castle but only a rough approximation of the hands and the horses. The results following the mesh (middle row)
+treat all three alike. The bottom row shows the results the user wants, which are generated from box inputs of the same scene.
+14
+(a) Vehicle rig
+(b) Snap zoom
+(c) Dolly zoom, pulling back
+(d) Dolly zoom, pushing in
+(e) Dolly zoom in a temple
+Figure S4.Camera control with 2D boxes: rigs and lenses.The camera path </blockquote></details></li><li><strong>Contribution clarity — pages 15–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and field of view are set in the 3D box world, and the video
+model sees only the projected 2D boxes, the first frame, and the text.
+15
+(a) Frozen moment
+(b) Arc shot
+(c) Tracking shot
+(d) Helicopter tracking shot
+(e) Locked-off shot
+Figure S5.Camera control with 2D boxes: moving cameras and moving subjects.
+16
+3D world2D boxesGenerated3D world2D boxesGenerated
+(a) Hand–object.Pick up a picture frame and set it upright
+ (b) Carrying.Move a crate to nearby ground (oblique view)
+(c) Throw and catch.Toss a ball to another person
+ (d) Throw and bounce.Throw a ball onto the ground
+Figure S6.Additional visualizations.Box trajectories guide object manipulation and movement through the scene.
+3D world2D boxesGenerated3D world2D boxesGenerated3D world2D boxesGenerated
+(a) Occlusion.A cart passes behind a stone partition
+0.0 s
+ 3.5 s
+ 5.5 s
+ 9.9 s
+(b) Occlusion.A ball rolls behind a hedge
+0.0 s
+ 3.5 </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>s
+ 5.5 s
+ 9.9 s
+(c) Look away.A ball rolls behind a hedge while the camera is away
+0.0 s
+ 4.5 s
+ 7.0 s
+ 9.9 s
+(d) Out of view.A pedestrian crosses a courtyard, out of the initial view
+0.0 s
+ 4.5 s
+ 6.0 s
+ 9.9 s
+(e) NPC task.An NPC moves a flowerpot while the camera is away
+0.0 s
+ 7.0 s
+ 14.0 s
+ 17.0 s
+(f) Roaming.Walk a greenhouse aisle, glancing right then left
+0.0 s
+ 5.3 s
+ 7.8 s
+ 9.9 s
+Figure S7.Exploration and out-of-sight dynamics.Rows follow Fig. S6. The camera stays fixed in (a) and (b) and turns away and back
+in (c)–(e). In (f), the four frames show the start, the glances right and left, and the final view. All cases select two generated history blocks
+by camera pose.
+17
+0.0 s 3.3 s 6.6 s 9.9 s
+Covered walkway, looking right
+Orchard, walking straight
+Coastal dunes, walking straight
+Harbor path, looking left
+Rock valley trail
+Dune station
+Lakeside park
+Figure S8.Additional </blockquote></details></li><li><strong>Contribution clarity — pages 18–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>visualizations of roaming generated by JiT-World.
+18
+0.0 s 3.3 s 6.6 s 9.9 s
+Man approaching a flowerpot
+Woman pushing a barrel
+Golden retriever playing with a ball
+Rabbit eating a carrot
+Lamb walking around a feed box
+Goat eating from a trough
+Figure S9.On-screen NPC interactions.JiT-World supports interactions with scene objects for different types of NPCs.
+19
+Before turn (1.0 s) Looking away (5.5 s) After return (9.9 s)
+(a) Lamb walks around a wooden box
+3D world
+2D boxes
+Generated
+(b) Cat nudges a ball
+3D world
+2D boxes
+Generated
+Figure S10.Off-screen NPC interactions.The camera turns to a side view and then returns. The lamb reappears on the other side of the
+wooden box, and the cat and ball appear at updated positions.
+20</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +613,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +629,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-14</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:02</li><li>Last seen by Paper Scout: 2026-12-28 06:39:58</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-14</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:02</li><li>Last seen by Paper Scout: 2026-12-29 05:47:06</li></ul>
             <ul><li>arXiv: 2612.22951</li><li>arXiv IDs: 2612.22951</li><li>Hugging Face Daily Papers IDs: 2612.22951</li></ul>
           </section>
           <section class="detail-panel">

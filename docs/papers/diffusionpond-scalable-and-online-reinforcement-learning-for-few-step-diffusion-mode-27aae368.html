@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</h1>
           <p class="hero-copy">Zhenglin Cheng, Peng Sun, Jun Xie, Jiacheng Liu, Jiaming Liu, Jiaqi Wang, Tao Lin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,345 @@
             <p>Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step RL methods still rely on pretrained teachers, composite training objectives, reward gradients or learned proxies, or e...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a sound conceptual contribution accompanied by rigorous mathematical analysis, extensive cross-modal experiments, clear baselines, and transparent reporting of methodology and limitations.</p>
+      <p>The manuscript transparently discusses limitations, including theoretical gaps between clean distributional guarantees and truncated noisy backpropagation, sensitivity to high tie rates on discrete metrics, and performance saturation when incorporating fixed teacher anchors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-11T20:51:14.372280+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:14:01.589185+00:00.</p>
+        <p>Coverage: 115530 of 115530 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to-
+ward a higher-reward distribution, we construct that target
+directly from reward-selected rollouts of the evolving policy.
+To this end, we introduce DiffusionPOND, an online RL frame-
+work for few-step generators (Fig. 1 and Fig. 2). Using black-
+box rewards, DiffusionPOND ranks rollouts from an expo-
+nential moving average (EMA) reference policy into evolving
+positive and negative distributions, trains auxiliary critics to
+estimate their noisy scores, and matches a mixture of the online and negative distributions to the
+positive target. This single generator update combines online-to-positive attraction with optional
+positive–negative contrast, decoupling off-policy rollout collection from online generator updates
+and applying across diverse distilled generators without velocity-field constraints or warm-up.
+Core contributions.Our contributions are threefold:
+• Teacher-free online </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL for few-step generators.DiffusionPOND reinforces few-step generators
+through a single distribution-matching generator objective over reward-ranked policy rollouts,
+removing external teachers, composite generator objectives, reward gradients or proxies, and
+policy likelihoods.
+• Mechanistic analysis of attraction–contrast dynamics.We derive the mixture reverse-KL gra-
+dient, decompose it into online-to-positive attraction and positive–negative contrast, and link
+2
+rank selection, negative weighting, and EMA reference lag to training behavior through gradient
+analysis and ablations.
+• Scalable validation across modalities, scales, and architectures.At four function evaluations
+(NFE = 4), DiffusionPOND leads few-step baselines on six of seven image metrics on SD3.5-M-
+Turbo (TensorArt, 2025), reaches a VBench (Huang et al., 2024) total score of 84.25 on Wan2.1-
+1.3B (Team Wan et al., </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outputs:
+L+aux(ϕ+) =Laux(ϕ+;π +), (8)
+Lmixaux (ϕmix) = (1−ρ)Laux(ϕmix;π θ) +ρLaux(ϕmix;π −). (9)
+We sample detached online and negative outputs with probabilities 1 −ρ and ρ, holding both gen-
+erators fixed. Via (3), vϕ+ and vϕmix estimate the scores s+,t =∇ xt logπ +t and smix,t =∇ xt logπ mix,t,
+respectively.
+Transporting the online–negative mixture.We apply the DMD objective in Sec. 2.3 to match πmix
+to π+, holding π+ and π− fixed. Using the same noising process and noise-level weighting, the
+scaled loss and its generator gradient forρ&lt;1 are
+Lρ(θ) =Et
+ λ(t)
+1−ρ DKL
+
+πmix,t∥π+t  , (10)
+∇θLρ =E
+&quot;
+λ(t)
+ ∂xt
+∂θ
+T
+smix,t −s +,t
+
+#
+, (11)
+where λ(t) = 2t2/(1 −t) 2 (App. D.8). For the generator update, we sample x0 =G θ(z, c) from
+πθ and re-noise it as xt = (1 −t)x 0 +tz ′. Querying both critics at this same (xt, t) gives the DMD
+surrogate
+LG(θ) =E
+h
+∥x0 −sg(x 0 +d) </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Methods.For image RL, we compare two groups of methods. The multi-step baselines include
+Flow-GRPO (Liu et al., 2025a), DiffusionNFT (Zheng et al., 2026a), and DiffusionART (Wan et al.,
+2026), and start from Stable Diffusion 3.5-Medium (SD3.5-M) (Stability AI, 2024). The few-step base-
+6
+Table 1. Image RL on SD3.5-M.DiffusionART eval GenEval peaks at 0.875 (step 300).Bold: best, underline:
+second best.
+Method NFE In-domain↑Out-of-domain↑
+GenEval OCR
+Pick
+Score
+CLIP
+Score HPSv2.1 Aesthetic
+Image
+Reward
+Multi-step methods
+SD3.5-M 40×2 0.683 0.534 22.773 29.272 0.288 5.265 0.989
++ Flow-GRPO 40 0.7910.95923.774 30.4630.336 5.918 1.422
++ DiffusionNFT 400.9130.953 22.618 30.829 0.271 4.932 1.078
++ DiffusionART 40 0.684 0.942 22.50831.0820.311 4.748 1.254
+Few-step methods
+SD3.5-M-Turbo 4 0.587 0.284 22.331 28.145 0.266 5.275 0.526
++ RTDMD 4 0.584 0.418 22.587 28.864 0.279 5.335 0.759
++ TDM-R1 4 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2026a). Tab. 1 reports
+final checkpoints on seven metrics: GenEval (Ghosh et al., 2023), OCR accuracy, PickScore (Kirstain
+et al., 2023), CLIPScore (Hessel et al., 2021), HPSv2.1 (Wu et al., 2023), Aesthetic Score (Schuhmann,
+2022), and ImageReward (Xu et al., 2023). For each RL method, we report GenEval, OCR, and
+PickScore from checkpoints optimized for their respective rewards and the other four metrics from
+the joint-reward checkpoint.
+Experiment analysis.When compared with multi-step RL methods in Tab. 1, DiffusionPOND at
+NFE = 4 ranks first or second on five of the seven metrics, exceeding DiffusionNFT and Diffusion-
+ART on both out-of-domain metrics. DiffusionPOND uses 66.4% fewer candidates per rollout batch
+than the multi-step RL baseline mean. Counting the samples used to train both critics, Diffusion-
+POND still uses 12.5% fewer training samples per generator update </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Methods.We compare multi-step and few-step RL on Wan2.1-T2V-1.3B (Team Wan et al., 2025).
+ReFL (Xu et al., 2023), Flow-GRPO Fast (Liu et al., 2025a), DiffusionNFT (Zheng et al., 2026a), and Dif-
+fusionART (Wan et al., 2026) share the Wan2.1-T2V-1.3B Base initialization. MeanFlowNFT (Huang
+et al., 2026c) and DiffusionPOND share its four-step rCM (Zheng et al., 2026c) initialization.
+Rewards.We employ VideoAlign&#x27;s VideoReward (Liu et al., 2025b) as the reward. During training,
+we combine text alignment (TA) and motion quality (MQ) with a weighting ratio ofTA : MQ= 3 : 1,
+reserving visual quality (VQ) as a held-out evaluation metric. MQ uses grayscale video inputs.
+Training.We train generator LoRA adapters (r = 64, α= 64) for 1,000 updates. In DiffusionPOND,
+both critics use the generator&#x27;s starting checkpoint and LoRA initialization scheme. All methods
+train without CFG on the same 50,000 </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DanceGRPO (Xue et al., 2025) prompts, and all except
+MeanFlowNFT train without KL regularization. Rollouts use 81 frames at 832 × 480 and 16 fps.
+8
+Table 3. Video RL on Wan2.1-T2V-1.3B. and mark the best checkpoints of DiffusionNFT and DiffusionART,
+respectively.Bold: best, underline : second best.
+Method NFE GPUHours VBench↑Test Reward↑
+Total Qual. Sem. MQ TA VQ
+Multi-step methods
+Wan2.1-T2V-1.3B 50×2 – 82.65 83.30 80.08 0.480 −0.821 0.096
++ ReFL 50×2 329 82.82 83.46 80.23 0.398 −0.547 0.006
++ Flow-GRPO Fast 50×2 704 82.83 83.42 80.50 0.472 −0.712 0.157
++ DiffusionNFT 50×2 2,682 77.81 78.17 76.35 0.243 −1.770 −0.557+ DiffusionNFT 82.98 83.37 81.42 0.982 −0.622 0.209
++ DiffusionART 50 1,113 75.30 78.18 63.753.561−1.187 1.251+ DiffusionART 81.72 83.11 76.12 2.935 −0.9721.411
+Few-step methods
+Wan2.1-T2V-1.3B-rCM 4 – 83.70 84.57 80.21 0.326 −0.638 0.021
++ MeanFlowNFT 4 1,643 80.20 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>79.6582.380.520 −0.557 0.151
++DiffusionPOND4 76484.25 85.1480.69 0.705−0.4690.434
+0 500 1000
+−6.0
+−2.0
+2.0
+(a) Combined reward
+0 500 1000
+−0.50.0
+0.5
+1.0
+3.0
+(b) MQ
+0 500 1000
+−2.5
+−1.5
+−0.5
+(c) TA
+0 500 1000
+−1.0
+0.0
+1.0
+(d) VQ (OOD)
+0 500 1000
+−2.5
+−1.5
+−0.5
+(e)
+0 500 1000
+0.2
+0.6
+1.0
+(f)
+0 500 1000
+−0.9
+−0.7
+−0.5
+(g)
+0 500 1000
+−0.2
+0.0
+0.2
+0.4
+(h)
+4.5
+2.3 2.00.7
+Multi-step RLFew-step RL
+Training step
+DiffusionPOND (ours)
+Multi-step: Flow-GRPO Fast DiffusionNFT ReFL DiffusionART
+Few-step: MeanFlowNFT
+Figure 4. Video RL reward versus steps.Insets (b, d) show DiffusionART from step 250. and mark the
+best DiffusionNFT and DiffusionART checkpoints at step 200.
+Each method samples eight videos per prompt except ReFL, which samples one. For MeanFlowNFT,
+we also add a target-time embedder to receive the second time input.
+Evaluation.We evaluate all methods on VBench (Huang et al., 2024) and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling to larger variant.We scale Diffusion-
+POND to Wan2.1-T2V-14B (Team Wan et al., 2025)
+with weights TA : MQ : VQ=7 : 2 : 1 , train-
+ing at 480 × 480 × 81 and running inference
+at 1280 × 720 × 81. Tab. 5 reports pairwise
+Gemini 3.8 Flash scores under the Appendix E
+template of SMD (Zhang et al., 2026), averaged
+over both presentation orders across 100 Vid-
+ProM prompts. Fig. 6 shows visual comparisons
+among Wan2.1-14B, rCM, and DiffusionPOND.
+Table 5. Pairwise evaluation on Wan2.1-T2V-14B.
+vs. Wan2.1-14B vs. rCM
+Dimension Base Ours rCM Ours</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NFE 50×2 4 4 4
+Prompt Alignment 2.803.05 3.003.03
+Structural Coherence 3.293.60 2.923.64
+Temporal Coherence 3.133.52 2.863.53
+Visual Naturalness 3.223.63 2.803.71
+Prompt: A stylish woman strolls down a bustling Tokyo street, the warm glow of neon lights and
+animated city signs casting vibrant reflections…
+Wan2.1-14B
+rCM
+DiffusionPOND
+ (ours)
+Figure 6. Qualitative video comparison on Wan2.1-T2V-14B.Rows show Wan2.1-14B, rCM, and Diffusion-
+POND (top to bottom). DiffusionPOND yields more natural visuals and coherent motion than the baselines.
+Boosting with a more efficient replay strategy.For a K-step schedule 1 =t K &gt;· · ·&gt;t1 &gt;t 0 = 0,
+online replay (Sec. 3.3) re-noises x0 ∼π θ to tj ∈ {t1, . . ., tK} via xtj = (1−t j)sg(x 0) +tjz′, z′ ∼
+N(0 , I), for one differentiable step in (12).Last-step replayfixes tj =t 1 (0.25 for (1, 0.75, 0.5, 0.25, 0)),
+whereasrandom-step replaysamples tj </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model and reward.We apply Diffusion-
+POND to MiniMax-H3-33B (MiniMax, 2026)
+from Pika (Pika Research, 2026) (LoRA
+r = 128). With two-step rollouts on
+VGGSound (Chen et al., 2020) and VA-
+Judger (Huang et al., 2026a) feedback, all re-
+wards rise over 400 updates (Fig. 9).
+Evaluation.We evaluate step 400 against
+LightX2V v1.2, HyperFlow H3 Flash,
+PDD (Shaul et al., 2026), SMD T2VA (Zhang
+et al., 2026), FastH3 v2, and Pika on 60
+community prompts we collected (seeds
+0/1, 1344 × 768, 5 s, 24 fps, Tab. 7, Fig. 10),
+scoring video with VA-Judger (Huang et al.,
+2026a) (swapped-order) and audio with
+PAM (Deshmukh et al., 2024) and Audiobox
+Aesthetics (Tjandra et al., 2025) Production
+Quality (PQ).
+0 200 400
+0.70
+0.72
+0.74
+Reward
+(a) Candidate
+0 200 400
+0.69
+0.71
+0.73
+(b) Video
+0 200 400
+0.70
+0.72
+0.74
+(c) Audio
+Training step
+Figure 9. Training rewards on MiniMax-H3.
+Table 7. System-level </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparison with open-source
+MiniMax-H3 post-trained models. Bold: best.
+Model NFE Video↑PAM↑Audiobox PQ↑
+LightX2V v1.2 4 0.7073 0.5050 6.4020
+HyperFlow H3 Flash 6 0.7510 0.6914 6.6800
+PDD 8 0.7443 0.7021 6.7523
+SMD T2VA 8 0.7661 0.7109 6.7793
+FastH3 v2 8 0.7536 0.71736.9433
+Pika 6 0.7557 0.7421 6.9253
++ DiffusionPOND 6 0.8005 0.7475 6.9419
+Prompt: A person paddles across a calm autumn lake beneath misty peaks, with rhythmic paddle
+strokes in water, small ripples, and a gentle breeze…
+FastH3 v2
+ (8 steps)</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model of Causal-
+rCM (Zheng et al., 2026b) with chunk sizes 3 and 1. Both runs improve across the combined
+reward, MQ, TA, and held-out VQ (Fig. 11), showing that DiffusionPOND directly optimizes Stage 2
+causal generators and avoids the strong exposure bias in Stage 1 models.
+0 200 400
+0
+0.2
+0.4
+(a) ∆ Combined
+0 200 400
+0
+0.1
+0.2
+(b) ∆ MQ
+0 200 400
+0
+0.06
+0.12
+(c) ∆ TA
+0 200 400
+0
+0.1
+0.2
+0.3
+(d) ∆ VQ (OOD)
+Training step
+Chunk size 3 Chunk size 1
+Figure 11. Training reward gains for autoregressive video RL.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for DiffusionNFT and
+DiffusionART) on 100 fixed test prompts from VidProM (Wang and Yang, 2024) using the original
+prompts without augmentation. Each checkpoint generates one 832 × 480, 81-frame video per
+prompt at 16 fps with deterministic seed 312 +i for zero-based prompt index i, following the same
+inference sampler, step count, shift, and CFG schedule as in VBench. We report the fixed-normalized
+MQ, TA, and VQ scores from VideoReward (Liu et al., 2025b) averaged over all 100 prompts.
+Gemini-as-a-judge pairwise evaluation.On Wan2.1-T2V-14B (Tab. 5), we evaluate the step-700
+online checkpoint of DiffusionPOND (NFE = 4) against pretrained Wan2.1-T2V-14B (NFE= 50×2)
+and Wan2.1-T2V-14B-rCM (NFE= 4) on 100 VidProM (Wang and Yang, 2024) prompts, generating
+81-frame videos at 1280 × 720 resolution and 16 fps. Gemini 3.8 Flash scores each pair across both
+presentation orders using the </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation template in Appendix E of SMD (Zhang et al., 2026).</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.Tab. 11 gives the settings for the run shown in Fig. 9.
+Evaluation.We evaluate LightX2V v1.2 (4 steps), HyperFlow H3 Flash (6 steps), PDD (Shaul
+et al., 2026) (8 steps), SMD T2VA (Zhang et al., 2026) (8 steps), FastH3 v2 (8 steps), Pika (6 steps),
+and our step-400 checkpoint (Pika&#x27;s 6-step official schedule) on 60 prompts we collected from
+community usage with seeds 0 and 1 (120 samples per model), generating 5 s clips at 1344× 768
+resolution and 24 fps. For video evaluation, VA-Judger (Huang et al., 2026a) runs in batch-invariant
+mode, averages scores across swapped pair orderings, and normalizes scores to [0, 1]. For audio
+evaluation, we report PAM (Deshmukh et al., 2024) and the Production Quality (PQ) metric from
+Audiobox Aesthetics (Tjandra et al., 2025).</blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.We compare the Wan2.1-T2V-1.3B-rCM initialization with the step-1,000 online check-
+point of DiffusionPOND (N= 8, ρ= 0.5, β= 0.99) on the 100 VidProM (Wang and Yang, 2024)
+prompts, generating eight videos per prompt under matched seeds and the same four-step sampler
+(28 within-prompt pairs per prompt). We average pairwise distances within each prompt, weight
+all 100 prompts equally, and compute paired 95% percentile CIs for relative changes via 10,000
+prompt-level bootstrap replicates.
+Metrics.For appearance and semantics, we average CLS tokens from DINOv2-L (Oquab et al.,
+2023) and visual embeddings from CLIP-L/14 (Radford et al., 2021) over 16 evenly spaced center-
+cropped frames and compute cosine distance. For motion, we extract RAFT (Teed and Deng, 2020)
+optical flow over 1/8 s intervals at 16 evenly spaced timestamps and average Hellinger distances
+between </blockquote></details></li><li><strong>Contribution clarity — pages 32–33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0874 −3.96 [−7.19, −0.84]
+Results.In Tab. 13, DiffusionPOND avoids mode collapse after 1,000 updates. CLIP-L/14 ( +1.29%)
+and RAFT/HOOF (−1.32%) show no significant change (95% CIs span zero), while DINOv2-L
+(−7.67%) and V-JEPA 2.1 (−4.91% pooled, −3.96% ordered) decrease modestly. Fig. 19 shows that
+matched seeds preserve diverse layouts, viewpoints, and lighting with cleaner visuals.
+32
+rCM initialization
+DiffusionPOND (step 1,000)
+Prompt:
+Walking down a long hallway in a mansion
+Prompt:
+A lush forest with towering trees and dappled sunlight
+Prompt:
+An aerial view of the Bhangarh Fort complex
+Figure 19. Matched-seed diversity on three VidProM prompts.rCM initialization (left) vs. DiffusionPOND
+at 1,000 updates (right) across eight matched seeds in corresponding 2 × 4 positions (midpoint frame, 2.5 s).
+33</blockquote></details></li><li><strong>Contribution clarity — pages 48–49</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>general,
+exact mixture matching may be infeasible, so one cannot set ε= 0 without checking that constraint,
+and the bound does not apply atρ=1.
+48
+Finally, (49) uses acleanKL. Because Gaussian smoothing contracts distinguishability, a small
+noisy KL does not by itself upper-bound this clean error, and establishing such a converse requires
+additional assumptions. The theorem therefore supplies a conditional improvement guarantee that
+identifies the relevant errors, without claiming monotonic reward improvement for the practical,
+finitely fitted and truncated update in Sec. 3.3.</blockquote></details></li><li><strong>Contribution clarity — page 49</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0/∂θ)Tdnorm, with the effective weight
+λeff = 2t2(1−t) 2 1mean x0 −x t +tv ϕ+ (xt,t)  +η . (54)
+With exact critics and the full generator Jacobian, its gradient has the form of (11), replacing λ(t)
+by the detached λeff. A fixed loss rescaling, such as coordinate averaging, changes only the overall
+constant. Because λeff depends on the generated and noised samples, this identity does not make the
+normalized surrogate the exact gradient of a KL objective with a fixed time-only weight. In addition,
+backward simulation further truncates the generator Jacobian, so the distributional guarantees
+above concern the stated ideal objectives.
+49</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +411,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

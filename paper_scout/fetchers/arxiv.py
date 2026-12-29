@@ -80,26 +80,39 @@ class ArxivFetcher:
         papers = {}
         raw = pages = 0
         for _ in range(max_pages):
-            payload = self.http.get_text("https://export.arxiv.org/api/query", params={
-                "search_query": query, "start": raw, "max_results": page_size,
-                "sortBy": "lastUpdatedDate", "sortOrder": "descending"})
-            root = ET.fromstring(payload)
-            if root.tag != f"{ATOM}feed":
-                raise ValueError("unexpected revision feed")
-            batch = parse_arxiv_feed(payload)
+            try:
+                payload = self.http.get_text("https://export.arxiv.org/api/query", params={
+                    "search_query": query, "start": raw, "max_results": page_size,
+                    "sortBy": "lastUpdatedDate", "sortOrder": "descending"})
+                root = ET.fromstring(payload)
+                if root.tag != f"{ATOM}feed":
+                    raise ValueError("unexpected revision feed")
+                total = root.findtext("{http://a9.com/-/spec/opensearch/1.1/}totalResults")
+                total = int(total) if total is not None else None
+                batch = parse_arxiv_feed(payload)
+                if total is not None and (total < 0 or (not batch and raw < total)):
+                    raise ValueError("inconsistent revision total")
+                page = {}
+                boundary = False
+                for paper in batch:
+                    if not paper.arxiv_id or not paper.updated_date or not paper.published_date:
+                        raise ValueError("missing revision identity or dates")
+                    updated = date.fromisoformat(paper.updated_date)
+                    submitted = date.fromisoformat(paper.published_date)
+                    if updated < since:
+                        boundary = True
+                    elif submitted <= through and updated > submitted:
+                        page[paper.arxiv_id] = paper
+            except (HttpRequestError, ValueError, ET.ParseError) as exc:
+                if not pages:
+                    raise
+                # Only complete pages are usable. The sweep itself remains unresolved.
+                return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True,
+                                         page_error=getattr(exc, "kind", type(exc).__name__))
             pages += 1
             raw += len(batch)
-            boundary = False
-            for paper in batch:
-                if not paper.arxiv_id or not paper.updated_date or not paper.published_date:
-                    raise ValueError("missing revision identity or dates")
-                updated = date.fromisoformat(paper.updated_date)
-                submitted = date.fromisoformat(paper.published_date)
-                if updated < since:
-                    boundary = True
-                elif submitted <= through and updated > submitted:
-                    papers[paper.arxiv_id] = paper
-            if boundary or len(batch) < page_size:
+            papers.update(page)
+            if boundary or (raw >= total if total is not None else len(batch) < page_size):
                 return SourceFetchResult(raw, list(papers.values()), pages)
         return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True, page_limit_reached=True)
 

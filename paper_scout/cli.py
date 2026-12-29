@@ -840,7 +840,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
         metrics.route_rejections += usage["route_rejections"]
         if usage["unknown_cost_calls"] or usage["unattributed_calls"]:
             budget.stop_for_unknown_cost()
-        _tally_adjudication(assessment, metrics)
+        _tally_adjudication(assessment, metrics, candidate.queue)
         if outcome == "success":
             lane_results["completed"] += 1
             metrics.papers_successfully_assessed += 1
@@ -872,7 +872,7 @@ def _tally_retry(candidate, metrics):
         metrics.retry_eligible_failures += 1
 
 
-def _tally_adjudication(assessment, metrics) -> None:
+def _tally_adjudication(assessment, metrics, lane=None) -> None:
     """Count what the conditional protocol did with one model-consuming attempt."""
     execution = assessment.execution or {}
     plan = execution.get("adjudication")
@@ -894,6 +894,8 @@ def _tally_adjudication(assessment, metrics) -> None:
     if execution.get("outcome") == "success" and mode == "not_required":
         metrics.primary_only_assessments += 1
     if completed and execution.get("outcome") == "success":
+        from paper_scout.route_monitor import record_judgment
+        record_judgment(metrics.route_judgments, execution, lane)
         metrics.dual_model_assessments += 1
         usage = _role_usage(assessment)
         if not usage["unknown_cost_calls"] and not usage["unattributed_calls"]:

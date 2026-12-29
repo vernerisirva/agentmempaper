@@ -8,7 +8,8 @@ import json
 from math import ceil
 from statistics import median
 
-from paper_scout.promotion_protocol import MODEL_PROVIDERS
+from paper_scout.promotion_protocol import ADJUDICATOR_MODEL, MODEL_PROVIDERS, PRIMARY_MODEL
+from paper_scout.route_monitor import monitor
 from paper_scout.workload import experimental, label as workload_label, scientific_origin
 
 
@@ -284,14 +285,18 @@ def operations(history, today, completed_entries, folder):
         seen, end = _time(entry.get("first_seen_at")), _time(entry.get("assessed_at"))
         if seen and end and seen <= end:
             delays[end.date().isoformat()].append((end - seen).total_seconds() / 3600)
-    outcomes = []
+    outcomes, automatic = [], []
     for day in days:
         if day in rows and (result := _outcomes(rows[day], runs.get(day))):
             sample = delays[day]
             result["latency_n"] = len(sample)
             result["median_hours"] = round(median(sample), 2) if sample else None
             outcomes.append(result)
-    return dict(windows=windows, days=outcomes)
+            automatic.append((day, [r for r in runs[day].values()
+                if r["origin"]["event"] in ("clock", "schedule") and r["origin"]["purpose"] == "science"
+                and _model(r, "openrouter") == ADJUDICATOR_MODEL and _model(r, "google") == PRIMARY_MODEL
+                and _field(r, "cost", "deepseek_calls") != 0]))
+    return dict(windows=windows, days=outcomes, route_monitor=monitor(automatic))
 
 
 def _fmt(value, spec=","):
@@ -355,6 +360,55 @@ def render_latency(data):
                 unknown_discovery=_fmt(data["unknown_discovery"]))
 
 
+def _route_rate(rate):
+    if not rate:
+        return "—"
+    return (f'{rate["events"]}/{rate["n"]} · {rate["rate"]:.1%} '
+            f'({rate["low"]:.0%}–{rate["high"]:.0%})')
+
+
+def _render_monitor(data):
+    if not data:
+        return "<p>No comparable automatic DeepSeek reports yet.</p>"
+    if data.get("unavailable"):
+        return f'<p>No reconciled serving-route breakdown for {escape(data["day"])} UTC.</p>'
+    alert, rates, traffic = [], [], []
+    for row in data["rows"]:
+        name, now, old = escape(row["route"]), row["current"], row["prior"]
+        if row["alerts"]:
+            alert.append(f'<li>{name} · {escape(", ".join(row["alerts"]))}</li>')
+        mix = row["matched"]
+        matched = f'{mix["observed"]} / {mix["expected"]:.1f} (n={mix["matched"]})' if mix else "—"
+        ref = _route_rate(row["reference"])
+        if row["reference"]:
+            ref += " · " + escape(row["comparison"])
+        rates.append(_row(name, [_route_rate(now["objection"]), ref, matched, _route_rate(now["disagreement"])]))
+        traffic.append(_row(name, [_fmt(now["calls"]), _fmt(now["share"], ".1%"), _fmt(old["share"], ".1%"),
+                                   _fmt(now["failed"]), _money(now["mean_usd"]), _money(old["mean_usd"]),
+                                   _fmt(now["mean_seconds"], ".2f"), _fmt(old["mean_seconds"], ".2f"),
+                                   _fmt(now["mean_prompt_tokens"]), _fmt(old["mean_prompt_tokens"])]))
+    flags = "<p><strong>Investigate these changes</strong></p><ul>" + "".join(alert) + "</ul>" if alert else ""
+    return f"""<h3>DeepSeek serving routes</h3>
+<p>{escape(data["day"])} UTC compared with {len(data["prior_dates"])} measured dates in the previous 14 days.
+Only reconciled automatic science for the current model pair is included.
+OpenRouter reported {data["rejected"]} pre-inference refusals with no endpoint.</p>
+{flags}
+<div class="scroll bounded" tabindex="0"><table aria-label="Scientific judgments by serving provider"><thead><tr>
+<th>Route</th><th>Objections</th><th>Prior objections</th><th>Matched observed / expected</th>
+<th>Disagreements</th></tr></thead><tbody>{"".join(rates)}</tbody></table></div>
+<p class="note">Objections count withheld primary passes. Disagreements include audits of uncertain papers.
+Parentheses show 95% Wilson intervals. Routes with fewer than 50 previous primary passes use a pooled reference.
+Matching compares the same queue and prompt length band with at least five previous passes per cell.
+A dash means insufficient telemetry, including older reports without route-level decisions.</p>
+<details><summary>Response mix, failures, cost and timing</summary>
+<div class="scroll bounded" tabindex="0"><table aria-label="OpenRouter responses by serving provider"><thead><tr>
+<th>Route</th><th>Calls</th><th>Share</th><th>Prior</th><th>Failed</th><th>USD / call</th><th>Prior</th>
+<th>Seconds</th><th>Prior</th><th>Input tokens</th><th>Prior</th></tr></thead><tbody>{"".join(traffic)}</tbody></table></div>
+<p class="note">Call means include retries. Unpriced calls suppress mean cost. Missing token counts can lower the input mean.
+“Other” groups unrecognized names. “Unattributed” means no named server. Absence of responses cannot prove an outage.
+Routing, input length and subject mix can change together. Flags prompt investigation and never change decisions.</p></details>"""
+
+
 def render_operations(data):
     windows = []
     for window in data["windows"]:
@@ -398,6 +452,7 @@ def render_operations(data):
                 budgets.append(_row(day, [label, _money(usage["limit_usd"]), _money(usage["used_usd"]),
                                         bar + _fmt(rate, ".1%"), _money(usage["remaining_usd"])]))
     return dict(windows="".join(windows),
+                route_monitor=_render_monitor(data.get("route_monitor")),
                 workloads="".join(workloads) or '<tr><td colspan="6">No reconciled assessment reports</td></tr>',
                 outcomes="".join(outcomes) or '<tr><td colspan="11">No reconciled assessment reports</td></tr>',
                 providers="".join(providers) or '<tr><td colspan="8">No reconciled provider reports</td></tr>',

@@ -117,12 +117,26 @@ class ChoiceTests(SectionCase):
 
     def test_the_best_fit_comes_first_and_a_weak_one_never(self):
         self.a_list()
-        self.older(101, relevance=90)
-        self.older(102, relevance=97)
+        self.older(101, relevance=90, topic="Agentic memory")
+        self.older(102, relevance=97, topic="World models")
         self.older(103, relevance=46, novelty=10)
         self.older(104, topic=interest.OUTSIDE)
         self.add()
         self.assertEqual(self.numbers(), [102, 101])
+
+    def test_the_topics_that_the_owner_raised_count_as_raised_here_too(self):
+        self.a_list()
+        self.older(101, relevance=84, topic="World models")
+        self.older(102, relevance=80, topic="Silent failure detection")
+        self.older(103, relevance=80, topic="JEPA")
+        self.add()
+        self.assertEqual(self.numbers()[0], 102)
+        with patch.object(interest, "RAISED", ()):
+            self.tomorrow()
+            for n, relevance, topic in ((111, 84, "World models"), (112, 80, "Silent failure detection")):
+                self.older(n, relevance=relevance, topic=topic)
+            self.add()
+        self.assertLess(self.numbers().index(111), self.numbers().index(112))
 
     def test_one_disputed_paper_at_most_and_only_an_interesting_one(self):
         self.a_list()
@@ -132,7 +146,7 @@ class ChoiceTests(SectionCase):
         self.assertEqual(self.add()["disputed"], 1)
         self.assertEqual(self.numbers(), [101, 103])
         dull = dict(novelty=60, transfer=60, connection=60, opportunity=60)
-        ranks = {k: interest.standing(FLAT[k], v) for k, v in interest.scales(dict(relevance=99, credibility=99, impact=9, idea="a b c d") | dull).items()}
+        ranks = {k: interest.standing(FLAT[k], v) for k, v in interest.scales(dict(topic="Agentic memory", relevance=99, credibility=99, impact=9, idea="a b c d") | dull).items()}
         self.assertLess(max(ranks["novelty"], ranks["inspiration"]), reviewed.INTEREST)
         with patch.object(reviewed, "FLOOR", 0):
             self.tomorrow()

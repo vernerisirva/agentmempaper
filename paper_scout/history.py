@@ -220,14 +220,17 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
         except (HttpRequestError, ValueError, ParseError) as exc:
             revision = dict(error=type(exc).__name__)
         else:
-            candidates = [p for p in result.candidates if usable(p, today)]
-            eligible, added, refreshed = catalog.ingest(candidates, now, "revision")
-            revision = dict(examined=len(candidates), eligible=eligible, added=added,
-                            refreshed=refreshed, capped=result.page_limit_reached)
-            if result.page_error or len(candidates) < len(result.candidates):
-                revision["error"] = result.page_error or "incomplete_metadata"
-            elif result.incomplete:
-                revision["capped"] = True
+            if result.page_error and not result.page_count:
+                revision = dict(error=result.page_error)
+            else:
+                candidates = [p for p in result.candidates if usable(p, today)]
+                eligible, added, refreshed = catalog.ingest(candidates, now, "revision")
+                revision = dict(examined=len(candidates), eligible=eligible, added=added,
+                                refreshed=refreshed, capped=result.page_limit_reached)
+                if result.page_error or len(candidates) < len(result.candidates):
+                    revision["error"] = result.page_error or "incomplete_metadata"
+                elif result.incomplete:
+                    revision["capped"] = True
     with main._connect() as db:
         db.execute("INSERT OR REPLACE INTO arxiv_revision_runs VALUES(?,?,?,?,?,?,?)",
                    (now, *(revision.get(k) for k in ("examined","eligible","added","refreshed","capped","error"))))

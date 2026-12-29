@@ -6,7 +6,7 @@ from http.client import IncompleteRead
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 from paper_scout.config import TRACK_SITES
 from paper_scout.fetchers.arxiv import ArxivFetcher
@@ -144,6 +144,50 @@ class HistoryTest(unittest.TestCase):
             self.assertEqual([d["issue"] for d in result["days"]], [issue])
             self.assertEqual(result["revisions"]["error"], "skipped_after_provider_error")
         send.assert_called_once()
+
+    def test_wrapped_reset_still_allows_throttled_revision_request(self):
+        send = self.http([URLError(ConnectionResetError()), feed("2412.01234", "2024-12-11", updated="2026-12-14")])
+        report = recover(self.paths, observed=NOW, run_id="102", screen=self.screen)
+        self.assertEqual(report["days"][0]["issue"], "connection_error")
+        self.assertEqual(report["revisions"]["added"], 1)
+        self.assertEqual(send.call_count, 2)
+        self.pause.assert_called_once()
+
+    def test_revision_pages_require_unique_identities_stable_totals_and_order(self):
+        def revision(key, total=2, updated="2026-12-13"):
+            return feed(key, "2024-12-10", total=total, updated=updated).getvalue().decode()
+        first = revision("2412.01234")
+        second = revision("2412.01235")
+        http = Mock()
+        for invalid in [first, revision("2412.01235", 1), revision("2412.01235", 3),
+                        revision("2412.01235", updated="2026-12-14"),
+                        second.replace("<entry>", "<o:startIndex>0</o:startIndex><entry>")]:
+            with self.subTest(page=invalid):
+                http.get_text.side_effect = [first, invalid]
+                result = ArxivFetcher(http).revisions(date(2026,12,8), date(2026,12,12), page_size=1)
+                self.assertTrue(result.incomplete and result.page_error)
+                self.assertEqual((result.page_count, result.raw_count), (1,1))
+                self.assertEqual([x.arxiv_id for x in result.candidates], ["2412.01234"])
+        http.get_text.side_effect = [first, second]
+        result = ArxivFetcher(http).revisions(date(2026,12,8), date(2026,12,12), page_size=1)
+        self.assertFalse(result.incomplete)
+        self.assertEqual(len(result.candidates), 2)
+
+    def test_empty_or_unverified_short_feed_does_not_close_the_workflow(self):
+        empty = b'<feed xmlns="http://www.w3.org/2005/Atom"/>'
+        short = feed("2412.01234", "2024-12-11", updated="2026-12-14").getvalue()
+        unknown = short.replace(b"<o:totalResults>1</o:totalResults>", b"")
+        send = self.http([feed("2611.15001", "2026-11-15"), BytesIO(empty), BytesIO(unknown), BytesIO(short)])
+        def run(n):
+            return recover(self.paths, 1, observed=NOW+timedelta(hours=n), run_id="406", screen=self.screen)
+        self.assertEqual(run(0)["revisions"], {"error":"unverified_revision_total"})
+        partial = run(1)["revisions"]
+        self.assertEqual((partial["error"], partial["added"]), ("unverified_revision_total", 1))
+        with self.main._connect() as db:
+            self.assertEqual(db.execute("SELECT revisions_complete FROM arxiv_recovery_plans").fetchone()[0], 0)
+        self.assertEqual(run(2)["revisions"]["added"], 0)
+        self.assertTrue(run(3)["revisions"]["previously_completed"])
+        self.assertEqual((send.call_count,self.main.paper_count()), (4,2))
 
     def test_interrupted_submission_is_all_or_nothing_but_finished_revision_pages_survive(self):
         def revised(total):

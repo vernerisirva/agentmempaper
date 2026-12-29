@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import json
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from paper_scout.config import ScoutConfig
@@ -73,6 +73,7 @@ def run_scout(
     write_quality_report: bool = True,
     sources: set[str] | None = None,
     no_llm: bool = False,
+    early_listing: bool = False,
 ) -> RunResult:
     active_date = digest_date or date.today().isoformat()
     active_days = days if days is not None else config.days
@@ -91,8 +92,13 @@ def run_scout(
     active_notifier = notifier or send_optional_notifications
     quality_stats = QualityRunStats()
     quality_queue: dict[str, tuple[PaperCandidate, ClassificationResult]] = {}
+    early = {}
+    early_listing = early_listing and config.track_id == "agent_memory"
 
     try:
+        if early_listing:
+            with store._connect() as db:
+                previous = db.execute("SELECT COALESCE(MAX(rowid),0) FROM papers").fetchone()[0]
         queries = _queries_for_run(config, store, set(fetchers_by_source), active_days)
         query_plan_counts = {source: sum(1 for query in queries if query.source == source) for source in fetchers_by_source}
         failed_query_retry_count = sum(1 for query in queries if query.route == "failed_query_retry")
@@ -143,6 +149,8 @@ def run_scout(
                     else rule_result
                 )
                 key = store.upsert_paper(candidate, classification)
+                if early_listing and query.source == "arxiv" and candidate.arxiv_id:
+                    early[key] = candidate
                 seen_keys.add(key)
                 decision_counts[classification.decision] = decision_counts.get(classification.decision, 0) + 1
                 store.record_sighting(run_id, key, candidate, f"{query.route}:{query.query}")
@@ -190,6 +198,9 @@ def run_scout(
                   "coverage_complete": False,
                   "coverage_note": "Bounded query coverage only; source indexes and omitted queries may miss papers.",
                   "quality_assessments": len(quality_stats.assessed), "notifications_sent": notified_count}
+        if early:
+            from paper_scout.early_arxiv import screen_new
+            report["early_arxiv"] = screen_new(store, previous, early, datetime.now(UTC).date())
         (config.report_dir / f"discovery-run-{run_id}.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         return RunResult(
             run_id=run_id,

@@ -23,6 +23,7 @@ class PaperCandidate:
     publication_date_confidence: str | None = None
     updated_date: str | None = None
     raw: dict[str, Any] = field(default_factory=dict)
+    arxiv_categories: tuple[str, ...] = ()  # Live Atom evidence, never inferred from a search term.
 
 
 @dataclass(frozen=True)

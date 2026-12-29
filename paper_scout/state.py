@@ -393,7 +393,8 @@ class PaperStore:
             ).fetchall()
         return [QualityAssessment.from_dict(json.loads(row["payload_json"])) for row in rows]
 
-    def quality_candidates(self, days: int | None = None, paper_id: str | None = None) -> list[tuple[str, PaperCandidate, str]]:
+    def quality_candidates(self, days: int | None = None, paper_id: str | None = None,
+                           *, early_listing: bool = False) -> list[tuple[str, PaperCandidate, str]]:
         clauses = ["relevance_decision IN ('relevant', 'maybe')"]
         params: list[object] = []
         if days is not None:
@@ -403,6 +404,13 @@ class PaperStore:
             clauses.append("canonical_key = ?")
             params.append(paper_id)
         with self._connect() as db:
+            # Only a screened, individually nominated arXiv paper may use the supplemental
+            # monitor decision. Recheck its signature before acquisition, including for "maybe".
+            if early_listing and paper_id and paper_id.startswith("arxiv:") and days is None:
+                from paper_scout.early_arxiv import matches
+                if paper_id in matches(db, paper_id):
+                    row = db.execute("SELECT * FROM papers WHERE canonical_key=?", (paper_id,)).fetchone()
+                    return [(paper_id, _row_to_candidate(row), "relevant")]
             rows = db.execute(
                 f"SELECT * FROM papers WHERE {' AND '.join(clauses)} ORDER BY first_seen_at DESC, canonical_key",
                 params,

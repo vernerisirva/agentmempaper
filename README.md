@@ -6,6 +6,10 @@ The research monitor reads Hugging Face Daily Papers, arXiv, OpenAlex and Semant
 
 The project retains its specialist digests, research cards, citations, provenance, assessment limitations, curation and archives. The [30-day evaluation](reports/paper_scout/research-monitor-evaluation.md) gives measured coverage, sampled precision, cost and known misses.
 
+On scheduled science runs, a specialist search can find a submission before the dated arXiv listing catches up. After the `agent_memory` digest, the monitor's locally cached classifier also checks newly stored direct `arxiv:` records with complete metadata in its current categories and seven-day window. Papers already marked relevant, DOI-keyed aliases and previously stored records stay on their ordinary paths. Missing category evidence or a missing local model leaves discovery to the regular monitor.
+
+Only confident matches enter the private `early_arxiv_screen` table. They count as individual discoveries and confer no submission-day coverage. The library and scientific walk check the stored manuscript metadata and classifier version again. Regular monitor labels take precedence. Specialist notifications, scientific admission checks and spending limits are unchanged.
+
 ## Active and historical libraries
 
 | Track | Site output | State | Curation |

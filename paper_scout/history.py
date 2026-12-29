@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 import json
+import os
 from pathlib import Path
 from xml.etree.ElementTree import ParseError
 
@@ -29,6 +30,8 @@ CREATE TABLE IF NOT EXISTS arxiv_scan_days (
 CREATE TABLE IF NOT EXISTS arxiv_revision_runs (
  checked_at TEXT PRIMARY KEY, examined INTEGER, eligible INTEGER, added INTEGER,
  refreshed INTEGER, capped INTEGER, error TEXT);
+CREATE TABLE IF NOT EXISTS arxiv_recovery_plans (
+ run_id TEXT PRIMARY KEY, days TEXT NOT NULL, revisions_complete INTEGER NOT NULL DEFAULT 0);
 """
 
 
@@ -141,7 +144,25 @@ def usable(paper, today):
                 and paper.published_date <= paper.updated_date <= today.isoformat())
 
 
-def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verified=()):
+def _plan(db, today, limit, verified, run_id):
+    """A rerun of an already persisted workflow may finish its dates, never claim new ones."""
+    if run_id:
+        row = db.execute("SELECT days,revisions_complete FROM arxiv_recovery_plans WHERE run_id=?",
+                         (run_id,)).fetchone()
+        if row:
+            dates = [date.fromisoformat(d) for d in json.loads(row[0])]
+            if not len(dates) <= limit <= MAX_DAYS or limit < 1:
+                raise ValueError("recovery plan exceeds the requested limit")
+            done = {d for d, in db.execute("SELECT day FROM arxiv_scan_days WHERE complete=1")}
+            return [d for d in dates if d.isoformat() not in done], bool(row[1])
+    dates = plan_days(db, today, limit, verified)
+    if run_id:
+        db.execute("INSERT INTO arxiv_recovery_plans(run_id,days) VALUES(?,?)",
+                   (run_id, json.dumps([d.isoformat() for d in dates])))
+    return dates, False
+
+
+def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verified=(), run_id=None):
     """Two dates by default. Failed days stay pending and never contribute partial counts."""
     observed = observed or datetime.now(UTC)
     today, now = observed.date(), observed.isoformat()
@@ -152,10 +173,14 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
     main = stores["agent_memory"]
     with main._connect() as db:
         db.executescript(SCHEMA)
-        planned = plan_days(db, today, limit, verified)
+        planned, swept = _plan(db, today, limit, verified, run_id)
+        last, = db.execute("""SELECT MAX(substr(checked_at,1,10)) FROM arxiv_revision_runs
+                              WHERE error IS NULL AND capped=0""").fetchone()
+    report = {"days": []}
+    if swept and not planned:
+        return dict(report, revisions={"previously_completed": True})
     catalog = Catalog(stores, screen or SemanticScreen())
     fetcher = fetcher or ArxivFetcher(HttpClient(timeout_seconds=15, retries=1, min_interval_seconds=3.1))
-    report = {"days": []}
     provider_error = False
     for day in planned:
         with main._connect() as db:
@@ -178,25 +203,39 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
         report["days"].append(dict(day=day.isoformat(), complete=complete, available=result.available,
                                   retrieved=retrieved, eligible=eligible, added=added, issue=issue))
         if result.page_error and result.page_error not in ("ValueError", "ParseError"):
-            provider_error = True
+            # Stop pagination. A single interrupted response still permits the independent
+            # update query on the same throttled client. HTTP and Retry-After stop both.
+            provider_error = result.page_error not in ("timeout", "incomplete_response", "connection_error")
             break
 
+    if swept:
+        return dict(report, revisions={"previously_completed": True})
     if provider_error:
         revision = dict(error="skipped_after_provider_error")
     else:
         try:
-            # Overlap the last three update dates, including old and cross-year work.
-            result = fetcher.revisions(today - 7*DAY, today - 3*DAY)
+            # Extend the overlap after an interruption, within the same four-page bound.
+            since = today - 3*DAY
+            result = fetcher.revisions(today - 7*DAY, min(since, date.fromisoformat(last)) if last else since)
         except (HttpRequestError, ValueError, ParseError) as exc:
             revision = dict(error=type(exc).__name__)
         else:
-            candidates = [p for p in result.candidates if usable(p, today)]
-            eligible, added, refreshed = catalog.ingest(candidates, now, "revision")
-            revision = dict(examined=len(candidates), eligible=eligible, added=added,
-                            refreshed=refreshed, capped=result.incomplete)
+            if result.page_error and not result.page_count:
+                revision = dict(error=result.page_error)
+            else:
+                candidates = [p for p in result.candidates if usable(p, today)]
+                eligible, added, refreshed = catalog.ingest(candidates, now, "revision")
+                revision = dict(examined=len(candidates), eligible=eligible, added=added,
+                                refreshed=refreshed, capped=result.page_limit_reached)
+                if result.page_error or len(candidates) < len(result.candidates):
+                    revision["error"] = result.page_error or "incomplete_metadata"
+                elif result.incomplete:
+                    revision["capped"] = True
     with main._connect() as db:
         db.execute("INSERT OR REPLACE INTO arxiv_revision_runs VALUES(?,?,?,?,?,?,?)",
                    (now, *(revision.get(k) for k in ("examined","eligible","added","refreshed","capped","error"))))
+        if run_id and not revision.get("error") and not revision.get("capped"):
+            db.execute("UPDATE arxiv_recovery_plans SET revisions_complete=1 WHERE run_id=?", (run_id,))
     report["revisions"] = revision
     return report
 
@@ -212,7 +251,7 @@ if __name__ == "__main__":
     # A same-day response can predate indexing. Skip only verified, mature scans.
     verified = {date.fromisoformat(d) for d,row in rolling.items()
                 if row["complete"] and date.fromisoformat(row["checked"]) >= date.fromisoformat(d)+7*DAY}
-    result = recover(paths, args.days, verified=verified)
+    result = recover(paths, args.days, verified=verified, run_id=os.environ.get("GITHUB_RUN_ID"))
     print(json.dumps(result, indent=2))
     if result["revisions"].get("error") or any(not d["complete"] for d in result["days"]):
         print("::warning::Incomplete arXiv recovery. Verified progress retained and unfinished dates will be retried.")

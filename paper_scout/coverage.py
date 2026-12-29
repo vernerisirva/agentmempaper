@@ -78,10 +78,12 @@ def read_private(path, observations):
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if "arxiv_scan_days" in tables:
-            for day,stamp,ok,n,eligible,added in db.execute(
-                    "SELECT day,checked_at,complete,retrieved,eligible,added FROM arxiv_scan_days"):
+            for day,stamp,ok,n,eligible,added,tries in db.execute(
+                    "SELECT day,checked_at,complete,retrieved,eligible,added,attempts FROM arxiv_scan_days"):
                 observations[day] = dict(complete=bool(ok), retrieved=n, eligible=eligible, added=added,
                     known=eligible-added if ok else None, origin="recovery", checked=stamp[:10])
+                if not ok and count(tries):
+                    observations[day]["attempts"] = tries
         if "attempts" in {r[1] for r in db.execute("PRAGMA table_info(operational_daily_budget)")}:
             attempts = dict(db.execute("SELECT day,attempts FROM operational_daily_budget"))
         if "arxiv_revision_runs" in tables:
@@ -198,6 +200,7 @@ def number(n):
 def render(data, navigation):
     months = data["months"]
     grids, rows = defaultdict(list), defaultdict(list)
+    pending = []
     for m in months:
         label, year = month_name[m["month"]], m["year"]
         cells = []
@@ -205,6 +208,10 @@ def render(data, navigation):
             caption = f'{d["day"]} · {d["state"]}'
             if "checked" in d:
                 caption += f' · {d["origin"]} · checked {d["checked"]} · {number(d["retrieved"])} retrieved'
+                if d.get("attempts") and not d["complete"]:
+                    tries = d["attempts"]
+                    caption += f' · {tries} {"attempt" if tries == 1 else "attempts"}'
+                    pending.append(d)
                 if d["complete"]:
                     caption += f' · {number(d["eligible"])} eligible'
                     if d["added"] is not None:
@@ -216,6 +223,16 @@ def render(data, navigation):
         rows[year].append(f'<tr><th scope="row">{label} {year}</th>{values}</tr>')
     years = sorted(rows, reverse=True)  # The current year comes first.
     grid = "".join(f'<details open><summary>{y}</summary>{"".join(grids[y])}</details>' for y in years)
+    retries = ""
+    if pending:
+        repeated = sum(d["attempts"] >= 2 for d in pending)
+        dates = "".join(f'<li>{escape(d["day"])} · {d["attempts"]} '
+                        f'{"attempt" if d["attempts"] == 1 else "attempts"} · last checked {escape(d["checked"])}</li>'
+                        for d in sorted(pending, key=lambda row: (-row["attempts"], row["day"])))
+        retries = (f'<details><summary>Submission dates awaiting retry ({len(pending)}) · '
+                   f'Repeated failures ({repeated})</summary><ul>{dates}</ul>'
+                   '<p class="note">Recovery retries incomplete days. Dates with two or more incomplete '
+                   'attempts appear first. Repeated failures can delay the next attempt.</p></details>')
     daily_rows = []
     recent = data["daily"][-30:]
     peak = max([1] + [r[k] or 0 for r in recent for k in ("arrivals", "completed")])
@@ -235,7 +252,12 @@ def render(data, navigation):
     if revision:
         update = f'Latest sweep on {revision["day"]} UTC. '
         if revision["error"]:
-            update += "No verified result. An overlapping lookup will run on the next recovery."
+            if revision["examined"] is not None:
+                update += (f'Partial sweep. {revision["examined"]:,} older updates checked, '
+                           f'{revision["added"]:,} papers added and {revision["refreshed"]:,} records refreshed. ')
+            else:
+                update += "No verified result. "
+            update += "The next recovery will try an overlapping lookup."
         else:
             update += (f'{revision["examined"]:,} older updates checked, {revision["eligible"]:,} eligible, '
                        f'{revision["added"]:,} new papers and {revision["refreshed"]:,} metadata records refreshed.')
@@ -246,7 +268,7 @@ def render(data, navigation):
     eta = "No estimate" if data["clearance_days"] is None else f'About {data["clearance_days"]:,} days'
     template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
     from paper_scout.radar_metrics import render_radar
-    return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids=grid,
+    return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids=grid, retries=retries,
         notices=expiry.render(data["notices"]),
         workflow_history=workflow_history.render(data.get("workflow_history")),
         radar=deadlines.render(data) + render_radar(data.get("radar")),

@@ -2,12 +2,16 @@ import tempfile
 import unittest
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
+from http.client import IncompleteRead
+from io import BytesIO
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError, URLError
 
 from paper_scout.config import TRACK_SITES
 from paper_scout.fetchers.arxiv import ArxivFetcher
 from paper_scout.history import Catalog, plan_days, recover, SCHEMA
+from paper_scout.http import HttpClient
 from paper_scout.models import ClassificationResult, PaperCandidate, SourceFetchResult
 from paper_scout.revisions import previous_manuscripts
 from paper_scout.state import PaperStore
@@ -22,6 +26,16 @@ def item(key="2611.12345", title="A lengthy title about language models retainin
                           arxiv_id=key, published_date="2026-11-15", publication_date_precision="day",
                           updated_date="2026-11-15" if v == 1 else "2026-12-14",
                           url=f"https://arxiv.org/abs/{key}v{v}")
+
+
+def feed(key, submitted, *, total=1, updated=None):
+    return BytesIO(f"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:o="http://a9.com/-/spec/opensearch/1.1/">
+        <o:totalResults>{total}</o:totalResults><entry>
+        <id>https://arxiv.org/abs/{key}v{2 if updated else 1}</id>
+        <title>Study of retaining feedback and learning from experience {key}</title>
+        <author><name>Test</name></author><summary>Abstract of {key}</summary>
+        <published>{submitted}T10:00:00Z</published><updated>{updated or submitted}T11:00:00Z</updated>
+        </entry></feed>""".encode())
 
 
 class HistoryTest(unittest.TestCase):
@@ -89,6 +103,129 @@ class HistoryTest(unittest.TestCase):
         self.fetch.submission_day.return_value = SourceFetchResult(0, [], incomplete=True,page_error="http")
         self.assertEqual(len(self.scan(2)["days"]),1)
         self.fetch.revisions.assert_called_once()
+
+    def http(self, responses):
+        for field in ("_provider_last", "_retry_until"):
+            self.enterContext(patch.object(HttpClient, field, {}))
+        self.enterContext(patch("paper_scout.http.time.monotonic", return_value=100.0))
+        self.pause = self.enterContext(patch("paper_scout.http.time.sleep"))
+        return self.enterContext(patch("paper_scout.http.urlopen", side_effect=responses))
+
+    def test_october_timeout_preserves_success_and_checks_revisions_then_reruns_only_failed_work(self):
+        today = datetime(2026, 12, 29, tzinfo=UTC)
+        verified = {date(2026, 10, 18) + timedelta(days=i) for i in range(43)}
+        send = self.http([feed("2610.17001", "2026-10-17"), TimeoutError(),
+                          feed("2502.00001", "2025-02-01", updated="2026-12-27"),
+                          feed("2610.16001", "2026-10-16")])
+        def attempt(n):
+            return recover(self.paths, observed=today + timedelta(hours=n), run_id="52412610242",
+                           verified=verified, screen=self.screen)
+        first = attempt(0)
+        self.assertEqual([(r["day"], r["issue"]) for r in first["days"]],
+                         [("2026-10-17", None), ("2026-10-16", "timeout")])
+        self.assertEqual(first["revisions"]["added"], 1)
+        self.assertIn("sortBy=lastUpdatedDate", send.call_args.args[0].full_url)
+        self.assertEqual(self.pause.call_count, 2)
+        self.assertTrue(all(call.args[0] >= 3 for call in self.pause.call_args_list))
+        second = attempt(1)
+        self.assertEqual([r["day"] for r in second["days"]], ["2026-10-16"])
+        self.assertTrue(second["revisions"]["previously_completed"])
+        self.assertEqual(attempt(2)["days"], [])
+        self.assertEqual((send.call_count, self.screen.classify.call_count, self.main.paper_count()), (4,3,3))
+        with self.main._connect() as db:
+            self.assertEqual([tuple(r) for r in db.execute(
+                "SELECT attempts,complete FROM arxiv_scan_days ORDER BY day")], [(2,1), (1,1)])
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM arxiv_revision_runs").fetchone()[0], 1)
+
+    def test_throttle_stops_both_and_next_attempt_observes_shared_retry_after(self):
+        send = self.http([HTTPError("https://export.arxiv.org", 429, "slow down", {"Retry-After":"60"}, None)])
+        for issue in ("http", "retry_after"):
+            result = recover(self.paths, observed=NOW, run_id="101", screen=self.screen)
+            self.assertEqual([d["issue"] for d in result["days"]], [issue])
+            self.assertEqual(result["revisions"]["error"], "skipped_after_provider_error")
+        send.assert_called_once()
+
+    def test_wrapped_reset_still_allows_throttled_revision_request(self):
+        send = self.http([URLError(ConnectionResetError()), feed("2412.01234", "2024-12-11", updated="2026-12-14")])
+        report = recover(self.paths, observed=NOW, run_id="102", screen=self.screen)
+        self.assertEqual(report["days"][0]["issue"], "connection_error")
+        self.assertEqual(report["revisions"]["added"], 1)
+        self.assertEqual(send.call_count, 2)
+        self.pause.assert_called_once()
+
+    def test_revision_pages_require_unique_identities_stable_totals_and_order(self):
+        def revision(key, total=2, updated="2026-12-13"):
+            return feed(key, "2024-12-10", total=total, updated=updated).getvalue().decode()
+        first = revision("2412.01234")
+        second = revision("2412.01235")
+        http = Mock()
+        for invalid in [first, revision("2412.01235", 1), revision("2412.01235", 3),
+                        revision("2412.01235", updated="2026-12-14"),
+                        second.replace("<entry>", "<o:startIndex>0</o:startIndex><entry>")]:
+            with self.subTest(page=invalid):
+                http.get_text.side_effect = [first, invalid]
+                result = ArxivFetcher(http).revisions(date(2026,12,8), date(2026,12,12), page_size=1)
+                self.assertTrue(result.incomplete and result.page_error)
+                self.assertEqual((result.page_count, result.raw_count), (1,1))
+                self.assertEqual([x.arxiv_id for x in result.candidates], ["2412.01234"])
+        http.get_text.side_effect = [first, second]
+        result = ArxivFetcher(http).revisions(date(2026,12,8), date(2026,12,12), page_size=1)
+        self.assertFalse(result.incomplete)
+        self.assertEqual(len(result.candidates), 2)
+
+    def test_empty_or_unverified_short_feed_does_not_close_the_workflow(self):
+        empty = b'<feed xmlns="http://www.w3.org/2005/Atom"/>'
+        short = feed("2412.01234", "2024-12-11", updated="2026-12-14").getvalue()
+        unknown = short.replace(b"<o:totalResults>1</o:totalResults>", b"")
+        send = self.http([feed("2611.15001", "2026-11-15"), BytesIO(empty), BytesIO(unknown), BytesIO(short)])
+        def run(n):
+            return recover(self.paths, 1, observed=NOW+timedelta(hours=n), run_id="406", screen=self.screen)
+        self.assertEqual(run(0)["revisions"], {"error":"unverified_revision_total"})
+        partial = run(1)["revisions"]
+        self.assertEqual((partial["error"], partial["added"]), ("unverified_revision_total", 1))
+        with self.main._connect() as db:
+            self.assertEqual(db.execute("SELECT revisions_complete FROM arxiv_recovery_plans").fetchone()[0], 0)
+        self.assertEqual(run(2)["revisions"]["added"], 0)
+        self.assertTrue(run(3)["revisions"]["previously_completed"])
+        self.assertEqual((send.call_count,self.main.paper_count()), (4,2))
+
+    def test_interrupted_submission_is_all_or_nothing_but_finished_revision_pages_survive(self):
+        def revised(total):
+            return feed("2412.01234", "2024-12-11", updated="2026-12-14", total=total)
+        send = self.http([feed("2611.15001", "2026-11-15", total=2), IncompleteRead(b"<feed"),
+                          revised(2), ConnectionResetError(), feed("2611.15001", "2026-11-15"), revised(1)])
+        first = recover(self.paths, 1, observed=NOW, run_id="302", screen=self.screen)
+        self.assertEqual((first["days"][0]["retrieved"], first["days"][0]["added"]), (1, None))
+        self.assertEqual(first["days"][0]["issue"], "incomplete_response")
+        self.assertEqual(first["revisions"]["error"], "connection_error")
+        self.assertEqual(first["revisions"]["added"], 1)
+        self.assertEqual(self.main.paper_count(), 1)
+        self.assertIsNone(self.main.candidate_by_key("arxiv:2611.15001"))
+        retry = recover(self.paths, 1, observed=NOW+timedelta(hours=1), run_id="302", screen=self.screen)
+        self.assertEqual((retry["days"][0]["added"], retry["revisions"]["added"]), (1,0))
+        self.assertEqual((send.call_count, self.main.paper_count()), (6,2))
+        with self.main._connect() as db:
+            self.assertEqual([tuple(r) for r in db.execute(
+                "SELECT examined,error FROM arxiv_revision_runs ORDER BY checked_at")],
+                [(1,"connection_error"), (1,None)])
+
+    def test_retry_after_a_gap_overlaps_last_complete_sweep_and_respects_page_limit(self):
+        with self.main._connect() as db:
+            db.executescript(SCHEMA)
+            db.execute("INSERT INTO arxiv_revision_runs VALUES('2026-12-09',1,1,1,0,0,NULL)")
+            db.execute("INSERT INTO arxiv_revision_runs VALUES('2026-12-13',1,1,1,0,1,NULL)")
+            db.execute("INSERT INTO arxiv_revision_runs VALUES('2026-12-14',NULL,NULL,NULL,NULL,NULL,'http')")
+        self.fetch.revisions.return_value = SourceFetchResult(0, [], incomplete=True, page_limit_reached=True)
+        result = recover(self.paths, 1, observed=NOW, fetcher=self.fetch, screen=self.screen, run_id="404")
+        self.fetch.revisions.assert_called_once_with(date(2026,12,8),date(2026,12,9))
+        self.assertTrue(result["revisions"]["capped"])
+        self.fetch.revisions.return_value = SourceFetchResult(0, [])
+        retry = recover(self.paths, 1, observed=NOW+timedelta(hours=1), fetcher=self.fetch,
+                        screen=self.screen, run_id="404")
+        self.assertEqual(retry["days"], [])
+        self.assertFalse(retry["revisions"]["capped"])
+        self.assertEqual(self.fetch.revisions.call_count, 2)
+        self.fetch.submission_day.assert_called_once()
 
     def test_no_total_duplicate_or_no_abstract_is_not_verified(self):
         for result in [SourceFetchResult(0, []),SourceFetchResult(2,[item(),item()],available=2),

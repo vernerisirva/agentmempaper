@@ -648,6 +648,7 @@ class ShownTests(SectionCase):
             self.assertIn(words, part)
         self.assertNotIn("-B0002", html)
         self.assertNotIn("Everything is better", html)   # a reader's own summary of the results is not shown
+        self.assertIn('<details class="inner evidence"><summary>Author quotes, reviews and research ideas', part)
         self.assertNotIn("<details open", html)          # an assessment opens only when asked
 
     def test_a_reader_is_quoted_in_full_and_without_its_references(self):
@@ -705,6 +706,7 @@ class ShownTests(SectionCase):
             for key in interest.STATEMENTS:
                 self.assertNotIn(GOOD[key], html)
             self.assertIn("withdrawn on 24 December 2026: It was wrong.", html)
+            self.assertNotIn('class="inner evidence"', page._card(row, compact=True))
             with patch.object(page, "_current", lambda db, p: p), self.assertRaisesRegex(ValueError, "withdrawn"):
                 page.publish(self.root)
             self.add()   # a later run does not bring it back either

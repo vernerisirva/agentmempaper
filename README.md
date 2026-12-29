@@ -668,6 +668,11 @@ this list, and doubts never remove one. A paper that nobody has assessed, whose 
 failed for a technical reason or whose version changed is *awaiting assessment*. That is
 missing evidence and is never worded like *disputed* or *did not pass*, which are findings.
 
+On today's main cards, expand **Author quotes** to read the evidence, personal
+relevance, research suggestions, reviewer comments and related papers. The current
+scientific decision, limitations and manuscript links stay visible. A withdrawn
+explanation gives way to the authors' opening words and a visible withdrawal notice.
+
 **Reviewed papers.** A second section
 ([`interest_reviewed.py`](paper_scout/interest_reviewed.py)) names up to three papers that
 two AI readers have already read in full. Only results on the public Radar are used, and

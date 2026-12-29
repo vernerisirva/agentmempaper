@@ -78,7 +78,8 @@ def describe(paper, find, created):
     related = [(r["title"], find(r)) for r in paper.get("related", ())]
     before = then(paper, row, created)
     return dict(
-        paper=paper["paper"], title=paper["title"], url=_link(paper["url"]), manuscript=_link(row.get("manuscript")),
+        paper=paper["paper"], title=paper["title"], url=_link(paper["url"]),
+        manuscript=_manuscript(paper["url"], row.get("manuscript")),
         published=paper["published"], place=paper["place"], topic=paper["topic"],
         second=None if paper["second"] in ("none", paper["topic"]) else paper["second"],
         about=text.get("about"), reported=[text[k] for k in ("finding", "limit") if text.get(k)],
@@ -95,6 +96,14 @@ def describe(paper, find, created):
 
 def _link(url):
     return url if str(url).startswith("https://") else None
+
+
+def _manuscript(url, manuscript):
+    """Keep the listed revision when Radar supplies a floating link for the same arXiv paper."""
+    listed = re.fullmatch(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(v[1-9]\d*)", str(url))
+    if listed and manuscript == "https://arxiv.org/pdf/" + listed[1]:
+        return manuscript + listed[2]
+    return _link(manuscript)
 
 
 def _current(db, paper):
@@ -332,7 +341,7 @@ def render(data, navigation):
     body += "".join(_card(p, lead=i == 0) for i, p in enumerate(groups["pick"])) + "</section>"
     if reviewed:
         body += f"""<section id="reviewed"><h2 class="part">Reviewed papers</h2>
-<p class="intro">Two AI readers have read each of these in full. They were chosen for their relevance to you and their scientific interest, and they can be older than a week. {_summary(reviewed)}</p>
+<p class="intro">These papers were selected after scientific review and can be older than a week. Each card shows the current assessment. A new revision may still await review. {_summary(reviewed)}</p>
 {"".join(map(_card, reviewed))}<p class="all"><a href="radar.html?review=independent">All reviewed papers in the Research Radar</a></p></section>"""
     if groups["wildcard"]:
         body += '<section class="wild"><h2 class="part">Outside your interests</h2>' + "".join(

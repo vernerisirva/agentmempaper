@@ -796,7 +796,7 @@ Only the successful adjudicator of a completed pair gets a scientific judgment.
 Objections divide withheld passes by completed required adjudications. Disagreements
 add uncertain-primary audits to the denominator and their disagreements to the
 numerator. Historical comparison uses the same server after 50 required judgments
-and falls back to the full earlier mix for a smaller route. To check for differences
+and falls back to the full earlier mix for smaller or unidentified routes. To check for differences
 in composition, the dashboard also applies earlier objection rates within each
 queue and prompt length band (below or at least 32,768 tokens) to current papers.
 It reports only common strata with at least five historical judgments. Topic, time,

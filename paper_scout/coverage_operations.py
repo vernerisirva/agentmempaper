@@ -397,7 +397,7 @@ OpenRouter reported {data["rejected"]} pre-inference refusals with no endpoint.<
 <th>Route</th><th>Objections</th><th>Prior objections</th><th>Matched observed / expected</th>
 <th>Disagreements</th></tr></thead><tbody>{"".join(rates)}</tbody></table></div>
 <p class="note">Objections count withheld primary passes. Disagreements include audits of uncertain papers.
-Parentheses show 95% Wilson intervals. Routes with fewer than 50 previous primary passes use a pooled reference.
+Parentheses show 95% Wilson intervals. Unidentified routes and those with fewer than 50 prior passes use a pooled reference.
 Matching compares the same queue and prompt length band with at least five previous passes per cell.
 A dash means insufficient telemetry, including older reports without route-level decisions.</p>
 <details><summary>Response mix, failures, cost and timing</summary>

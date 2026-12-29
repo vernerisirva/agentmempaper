@@ -71,6 +71,7 @@ def _run(run):
     """Accept an entire run's response breakdown or none of it. Historic judgments stay pooled."""
     cost, plan = run["cost"], run["adjudication"]
     calls = _counts(cost, ("deepseek_calls", "route_rejections_before_inference"))
+    papers = _counts(run["assessment"], ("papers_successfully_assessed", "papers_attempted"))
     judgments = _counts(plan, ("required_adjudications", "adjudicator_vetoes",
                                 "audit_adjudications", "audit_disagreements", "dual_model_assessments"))
     total = _judgments(dict(required=judgments["required_adjudications"], vetoes=judgments["adjudicator_vetoes"],
@@ -94,9 +95,12 @@ def _run(run):
             if row["required"] + row["audits"] > row["success"]:
                 raise ValueError("judgments exceed successful calls")
         routes.setdefault(name, Counter()).update(row)
+    dual = judgments["dual_model_assessments"]
     if (sum(r["calls"] for r in routes.values()) != calls["deepseek_calls"]
-            or not judgments["dual_model_assessments"] == total["required"] + total["audits"] <= calls["deepseek_calls"]
-            or calls["route_rejections_before_inference"] > calls["deepseek_calls"]
+            or dual != total["required"] + total["audits"]
+            or not dual <= papers["papers_successfully_assessed"] <= papers["papers_attempted"]
+            or dual > sum(r["success"] for r in routes.values())
+            or calls["route_rejections_before_inference"] > sum(r["other_failures"] for r in routes.values())
             or (details is not None and any(sum(r[k] for r in routes.values()) != total[k] for k in DECISIONS))):
         raise ValueError("inconsistent totals")
     return routes, total, calls["route_rejections_before_inference"]
@@ -150,7 +154,7 @@ def _compare(name, current, previous, now, past):
     if name not in ROUTES and name != "All" and today["calls"]:
         flags.append("Check provider attribution")
     # Use a same-host baseline where possible. New hosts have only a historical mix comparator.
-    baseline = previous if previous["required"] >= MIN_HISTORY else past
+    baseline = previous if name in ROUTES and previous["required"] >= MIN_HISTORY else past
     old = _rate(baseline["vetoes"], baseline["required"])
     new = today["objection"]
     if old and new and new["n"] >= MIN_CURRENT and old["n"] >= MIN_HISTORY:

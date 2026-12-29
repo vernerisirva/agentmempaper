@@ -15,6 +15,8 @@ from test_coverage_operations import DAY, TODAY, flow, run
 
 def synthetic(name="Wafer", n=60, objections=1, *, measured=True, seconds=2, price=.02, audits=0):
     record = run()
+    record["assessment"].update(papers_attempted=n+audits+1, papers_successfully_assessed=n+audits,
+                                promoted=n-objections)
     record["cost"].update(deepseek_calls=n+audits, route_rejections_before_inference=0)
     record["budget"]["router_responses"] = {
         name: dict(calls=n+audits, success=n+audits, contract_failures=0, other_failures=0,
@@ -94,6 +96,10 @@ class TestMonitor(unittest.TestCase):
         self.assertEqual(result["prior_dates"], ["2026-12-05"])
 
     def test_legacy_is_pooled_only_and_unpriced_not_free(self):
+        for bucket in ("other", "unattributed"):
+            result = compare([synthetic(bucket)], synthetic(bucket), synthetic("Wafer"))[bucket]
+            self.assertEqual(result["comparison"], "pooled")
+            self.assertEqual(result["reference"]["n"], 120)
         route = synthetic("other", measured=False)
         route["budget"]["router_responses"]["other"]["unpriced"] = 1
         rows = compare([route], synthetic(measured=False))
@@ -108,6 +114,7 @@ class TestMonitor(unittest.TestCase):
         error = synthetic("unattributed", n=1, objections=0)
         error["budget"]["router_responses"]["unattributed"].update(success=0, other_failures=1)
         error["cost"]["route_rejections_before_inference"] = 1
+        error["assessment"].update(papers_attempted=1, papers_successfully_assessed=0, promoted=0)
         error["adjudication"].update(required_adjudications=0, dual_model_assessments=0, route_judgments_v1={})
         rows = compare([current, error], synthetic())
         self.assertEqual(rows["All"]["current"]["failed"], 1)
@@ -124,6 +131,32 @@ class TestMonitor(unittest.TestCase):
             record = synthetic()
             record["adjudication"]["route_judgments_v1"]["Wafer"].update(delta)
             self.assertTrue(monitor([(DAY, [record])])["unavailable"])
+
+    def test_inconsistent_legacy_judgments_do_not_reach_current_or_baseline(self):
+        broken = synthetic(n=1, measured=False)
+        broken["budget"]["router_responses"]["Wafer"].update(success=0, other_failures=1)
+        self.assertTrue(monitor([(DAY, [broken])])["unavailable"])
+        self.assertEqual(monitor([(DAY, [synthetic()]), ("2026-12-18", [broken])])["prior_dates"], [])
+        for measured in (True, False):
+            report = synthetic(measured=measured)
+            report["cost"]["route_rejections_before_inference"] = 1
+            self.assertTrue(monitor([(DAY, [report])])["unavailable"])
+            for key in ("papers_successfully_assessed", "papers_attempted"):
+                report = synthetic(measured=measured)
+                report["assessment"][key] = 59
+                self.assertTrue(monitor([(DAY, [report])])["unavailable"])
+
+    def test_coverage_hides_more_judgments_than_completed_papers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / f"operational-metrics-{DAY}-555-1.json"
+            record = synthetic("Inworld", n=60, objections=20)
+            record["assessment"] = run()["assessment"]  # Three attempts, two completions.
+            record["origin"] = dict(event="clock", purpose="science", run_id="555", attempt="1")
+            path.write_text(json.dumps(record))
+            out = operations(daily([flow()], {DAY: 3}), TODAY, [], Path(tmp))
+            self.assertIsNone(out["days"][0]["dual"])
+            self.assertTrue(out["route_monitor"]["unavailable"])
+            self.assertNotIn("20/60", render_operations(out)["route_monitor"])
 
     def test_coverage_uses_only_reconciled_automatic_science(self):
         with tempfile.TemporaryDirectory() as tmp:

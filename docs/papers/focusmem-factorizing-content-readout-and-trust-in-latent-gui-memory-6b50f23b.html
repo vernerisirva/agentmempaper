@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>FocusMem: Factorizing Content, Readout, and Trust in Latent GUI Memory</h1>
           <p class="hero-copy">Zhuoran Zhang, Bowen Li, Jingcheng Ju, Yang Shi, Qixun Wang, Haotian Wang, Wei Chen, Tengjiao Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,456 @@
             <p>GUI agents must remember both useful experience from earlier tasks and unfinished progress in the current interaction. Latent memory offers a compact solution by compressing multimodal trajectories into a few continuous tokens. Existing methods, however, usually map each trajectory to one fixed memory block and trai...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-controlled study with strong experimental grounding, clear ablation designs, and thorough diagnostic experiments that validate every proposed design choice without circularity or evaluation overclaims.</p>
+      <p>The authors clearly state scope limitations, notably testing primarily with frozen Qwen3-VL-8B on web environments, evaluating trust primarily against injected irrelevant trajectories rather than subtle within-task staleness, and relying on Gemini-3.1-Pro as an automated judge.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:19:06.453783+00:00.</p>
+        <p>Coverage: 113908 of 113908 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GUI agents must remember both useful experience from
+earlier tasks and unfinished progress in the current in-
+teraction. Latent memory offers a compact solution by
+compressing multimodal trajectories into a few continu-
+ous tokens. Existing methods, however, usually map each
+trajectory to one fixed memory block and train it mainly
+through next-action supervision. This creates three prac-
+tical problems: important details may be lost during com-
+pression, the same memory block must serve different de-
+cision stages, and irrelevant retrieved trajectories may still
+mislead the agent. We introduceFocusMem, which sepa-
+rates these responsibilities within a compact latent-memory
+interface. A role-aware content basis encourages episodic
+memory to retain reusable experience and working memory
+to retain task progress. A state-conditioned readout gener-
+ates a decision-specific view of the same </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stored evidence,
+while a lightweight trust gate can suppress memory blocks
+that appear irrelevant to the current step. All components
+are trained while the GUI policy remains frozen. Across
+five GUI-agent benchmarks, FocusMem consistently out-
+performs a fully matched action-only fixed-memory base-
+line and prior latent memory adaptations. Further anal-
+ysis shows that semantic and functional supervision pre-
+serve complementary information, state-conditioned read-
+out is more robust as surrounding trajectory context grows,
+and the trust gate reduces the harm caused by injected ir-
+relevant episodic evidence. These results show that effective
+latent memory depends not only on compressing past inter-
+action, but also on what is retained, what is exposed, and
+what is allowed.
+*Corresponding Author</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to a fixed latent block with
+a factorized memory interface. Each episodic or working
+item first learns a stable content basis suited to its role.
+The current decision state then draws a compact, decision-
+specific view from the same evidence, and a separate trust
+gate determines whether that view should enter the policy.
+As a result, the same trajectory can provide different infor-
+mation at different interaction stages, rather than relying on
+one fixed summary for every decision, while mismatched
+evidence can be excluded under the same bounded context
+budget.
+We evaluateFocusMemacross five GUI-agent bench-
+marks under a common experimental setup. It consistently
+improves task success over agents without memory, raw-
+trajectory replay, and prior memory methods, while keeping
+the policy-facing memory compact. To understand where
+these gains come from, we conduct targeted analyses of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively. We optimize
+Lbasis =λ semLsem +λ funcLfunc,(5)
+Lsem =
+X
+i,j
+DKL
 
-        <ul></ul>
+sg[psemraw,ij]
+
+psemlat,ij ,(6)
+Lfunc =−
+X
+i
+log Πθ
+
+ˆvrii |Z fixedi , ρrifunc .(7)
+The semantic KL transfers broadly verbalizable trajectory
+content, whereas functional supervision emphasizes the
+control-relevant information required by each memory role.
+Gradients update only the memory pathway.
+State-Conditioned Readout: What Is Exposed for the
+Current Decision?The role-aware content basis encour-
+ages each memory item to retain broadly useful and role-
+specific information under the latent bottleneck. However,
+recoverability alone does not determine which part of that
+information should influence the current action. A com-
+plete episodic trajectory may span search, filtering, inspec-
+tion, and verification, while a working chunk may contain
+both completed progress and still-active constraints. A </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed
+representation must serve all such decision states without
+knowing which phase is currently relevant.
+LetF θ denote the frozen policy encoder, and letu t =
+P ool(Fθ(ct))denote the frozen policy representation of the
+current decision context. We introduce a lightweight state–
+item adapterA η that generates a residual over the role-
+specific base queries:
+∆Qt,i =A η(ut, P ool(Hi), eri ), Q t,i =Q ri0 +∆Q t,i.
+(8)
+The resulting decision-facing block is
+Z dynamict,i =C Φ(si;Q t,i) +e ri .(9)
+Because the residual depends jointly on the current state and
+the encoded item, the same encoded evidence can produce
+different decision-facing latent blocks across states. We
+zero-initialize the output ofAη, so optimization begins from
+the role-aware fixed readout learned by the content basis.
+Evidence Trust: Should This Memory Influence the De-
+cision?State-conditioned readout determines which </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>part
+of a memory item is exposed, but exposed evidence may
+still be misleading, stale, or incompatible with the current
+task. We therefore add a lightweight block-level trust mod-
+uleT ξ that scores each decision-facing memory block:
+gt,i =T ξ
+
+ut,Pool(Z dynamict,i ) ,(10)
+4
+whereu t is the pooled representation of the current decision
+state. At inference, the block is retained only when
+mt,i =I[σ(g t,i)&gt; γ],(11)
+with thresholdγselected on validation data; rejected blocks
+are removed from policy attention.
+During training, we use a straight-through HardConcrete
+mask and inject high-confidence irrelevant episodic items
+sampled from unrelated tasks, denoted byN t:
+Lgate =−
+X
+i∈Nt
+log(1−σ(g t,i)).(12)
+Ordinary retrieved items receive no explicit positive labels;
+their utility signal comes from the action objective. Gradi-
+ents fromL gate are stopped atZ dynamict,i , so gate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accepted dynamic blocks are concatenated by source and
+prepended to the ordinary decision-context embeddings
+Xt =F θ(ct):
+Ut = [Z epit ;Z workt ;X t], a t ∼Π θ(· |Ut),(13)
+where rejected blocks are omitted from the input. Source
+embeddings already identify episodic and working blocks,
+and the GUI policyΠ θ remains frozen throughout training.
+Optimization proceeds in two stages. Stage A establishes
+the role-aware content basis before state-dependent readout
+and trust are introduced. We disable the query residual and
+gate, represent every item withZfixedi , and construct the cor-
+responding inputU fixedt . The objective is
+LA =−
+X
+t
+log Πθ(a⋆t |U fixedt ) +λ basisLbasis.(14)
+Thus, fixed memory is trained both to support the demon-
+strated action and to preserve semantic and role-specific
+functional content.
+Stage B initializes from Stage A and enables the state–
+item query residual and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>block-level trust gate. The current
+state producesZ dynamict,i , and only retained blocks enterU t.
+We optimize
+LB =−
+X
+t
+log Πθ(a⋆t |U t) +λ mLgate.(15)
+Stage B updates the complete memory pathway, including
+the shared compressor, conditional readout, and trust mod-
+ule, while keeping the policy frozen. Because Stage B also
+updates the shared compressor, we evaluate whether con-
+tent remains recoverable from the resulting Stage-B fixed
+blocks.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and protocol.We evaluate inter-
+active task success rate (SR) on fixed accessible
+subsets of MMInA-Wikipedia, MMInA-Shopping,
+DeepShop [16], WebV oyager, and Online-Mind2Web [30]
+(N= 308,200,150,598,266). Tasks blocked by
+CAPTCHAs or human verification are removed once
+before evaluation, and the resulting subsets are shared
+across methods. Episodes are limited at 15 steps, with
+unfinished episodes scored as failures. To evaluate task
+completion, Gemini-3.1-Pro relies on benchmark-specific
+prompts, which are applied uniformly across all compared
+methods to ensure consistency.
+Memory construction.The episodic bank combines suc-
+cessful MolmoWeb trajectories and Qwen3.6-27B rollouts
+from separately authored, website-matched tasks disjoint
+from evaluation. Because the bank contains in-domain
+demonstrations, No Memory serves only as a system-level
+reference. All controlled </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Memory MMInA DeepShop WebVoyager Online-Mind2Web OverallWiki Shop
+General VLMs
+GLM-4.1V-9B-Thinking No Memory 39.9 46.5 12.0 17.2 14.3 26.0
+InternVL3.5-14B No Memory 46.1 48.0 33.3 10.9 9.4 29.5
+Qwen3-VL-32B No Memory 69.8 62.5 52.0 28.4 18.0 46.2
+Qwen3.6-27B No Memory 46.1 59.5 46.7 26.8 16.9 39.2
+GUI Agents
+Fara-7B No Memory 47.4 38.5 38.0 31.1 25.2 36.0
+Molmo-8B No Memory 45.1 41.5 37.3 33.6 27.8 37.1
+UI-TARS-1.5-7B No Memory 41.2 35.0 28.7 26.6 21.8 30.7
+UI-Venus-1.5-8B No Memory 50.6 44.5 36.0 28.1 18.4 35.5
+Qwen3-VL-8B Memory Study
+Qwen3-VL-8B No Memory 42.2 41.0 27.3 19.6 12.4 28.5
+ReasoningBank Text Memory 47.4 44.5 30.0 22.6 13.9 31.7
+Retrieved Full Trajectory Raw MM 45.1 45.5 36.7 24.2 14.3 33.2
+CoMEM-style [28] Episodic latent 49.0 47.5 34.7 27.4 18.0 35.3
+HyMEM-style [37] Hybrid 52.9 47.0 38.0 30.3 20.7 37.8
+Mem-W-style [34] Dual fixed latent 60.7 54.5 40.7 33.1 23.3 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42.5
+FocusMem-Base (Action-only Fixed) Dual fixed latent 54.5 45.5 30.7 22.6 15.0 33.7
+FocusMemFactorized latent65.3 59.0 48.7 39.6 28.9 48.3
+Table 1. Interactive task success rate (SR;↑) evaluated by Gemini-3.1-Pro. Overall is the unweighted mean of the five benchmark SRs
+computed before rounding. Bold denotes the best result within the Qwen3-VL-8B memory study.
+Baselines.No Memory uses only directly visible context,
+while ReasoningBank [19] provides text memory and Re-
+trieved Full Trajectory inserts the retrieved raw multimodal
+evidence. CoMEM-style [28], HyMEM-style [37], and
+Mem-W-style [34] are adapted reimplementations based on
+released repositories where available and the corresponding
+method descriptions otherwise. The suffix &quot;-style&quot; denotes
+implementation under our unified harness rather than exact
+reproduction.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports interactive task success under the common
+15-step protocol. FocusMem achieves the highest Overall
+score and consistently outperforms all memory baselines
+across the five benchmarks. Our primary comparison is
+Action-only Fixed, a fully matched state-independent dual-
+source latent-memory baseline. The two methods share
+the policy, training data, memory bank, retrieved candi-
+dates, latent-token and action budgets, grounding, decod-
+ing, and evaluator. FocusMem improves over this base-
+line by +10.8, +13.5, +18.0, +17.0, and +13.9 points
+on MMInA-Wiki, MMInA-Shop, DeepShop, WebV oyager,
+and Online-Mind2Web, respectively. The largest gains oc-
+cur on DeepShop and WebV oyager, with a further substan-
+tial improvement on Online-Mind2Web. The larger gains
+on DeepShop and WebV oyager are consistent with the value
+of adapting the exposed memory view across changing de-
+cision </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting.We conduct a cumulative ablation on MMInA
+Shopping with Qwen3-VL-8B. Starting from No Mem-
+ory, we successively add fixed dual-source latent memory
+(Action-only Fixed), the role-aware Content Basis with se-
+mantic and functional supervision, state-aware Dynamic
+Readout with the gate disabled, and the Evidence Gate to
+obtain full FocusMem. All variants differ only in the pro-
+gressively added memory components. We report SR, mean
+executed steps, Hit-Max, Time/Task, and Time/Step under
+identical inference settings.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting SR↑Steps↓Hit-Max↓T/Task(s) T/Step(s)
+No Memory 41.0 9.4 31.0 72.8 7.72
+,→+ Fixed 45.5 9.0 28.5 79.5 8.82
+,→+ Content 50.5 9.0 29.0 80.1 8.93
+,→+ Readout 54.5 8.5 25.5 105.9 12.41
+,→+ Gate 59.0 8.4 24.0109.9 13.10
+Table 2. Cumulative component ablation. Components are added
+in order. Hit-Max is the 15-step-limit rate.
+Results.Table 2 shows monotonic SR gains as the mem-
+ory pathway is progressively strengthened. Action-only
+Fixed first improves No Memory by +4.5 points. The Con-
+tent Basis, Dynamic Readout, and Evidence Gate then pro-
+vide successive gains of +5.0, +4.0, and +4.5 points, re-
+spectively. Thus, all three factorized components add non-
+trivial value beyond fixed action-only compression, rather
+than the overall improvement being dominated by a single
+mechanism. Full FocusMem outperforms No Memory by
+18.0 points and Action-only Fixed by 13.5 points. It also
+reduces </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting.We isolate the recoverability of the Content Basis
+after Stage B on two held-out 200-item WebV oyager sub-
+sets: episodic trajectories (Panel A) and expired working-
+memory prefixes (Panel B). We compare Action-only, Se-
+mantic Only (semantic KL), Functional Only (role-specific
+QA), and Both. All variants use fixed base queries, with
+Dynamic Readout and the Evidence Gate disabled, so the
+frozen policy answers only from the resulting fixed latent
+blocks. The same Gemini-3.1-Pro judge, blind to the vari-
+ant, assigns normalized 0–100 scores forSemanticrecov-
+ery of general trajectory content,Alignedrecovery of role-
+relevant decisions, outcomes, and state changes, andTrans-
+ferto held-out questions about subgoals and harmful repe-
+tition.
+Variant Semantic↑Aligned↑Transfer↑
+Panel A: Episodic trajectories (N=200)
+Action-only 54.2 50.8 47.1
+Semantic Only 68.9 58.6 55.4
+Functional </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting.We evaluate 100 WebV oyager decisions that
+Qwen3-VL-8B fails under No Memory, focusing on cases
+where memory can affect the next action. For each deci-
+sion, annotators identify the most relevant fragment from
+a supporting trajectory, denoted theOracle Core. We pro-
+gressively expand it with+2and+4neighboring steps, fol-
+lowed by the complete trajectory (Full traj.).
+We train separate Fixed and Dynamic checkpoints for
+B∈ {4,8,16}, whereBdenotes the number of out-
+put latent tokens per memory block; all other settings are
+matched. Gemini-3.1-Pro judges whether each predicted
+action is a valid next step given the task, current state and
+previous history.
+Result.Fixed and Dynamic perform nearly identically
+when given only the compact, decision-relevant Oracle
+Core. Their difference emerges as surrounding trajectory
+context is added. From the Oracle Core to the full trajec-
+tory, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Original
+Retrieval
+No Evidence
+(State Only)
+Shuffled
+Retrieval
+Original Keys +
+Shuffled Values
+0
+20
+40Accuracy (%)
+38.0
+3.0
+16.0
+7.0
+(a) Evidence-dependence intervention
+0 1 2 3
+0
+20
+40SR (%)
+WebVoyager
+0 1 2 3
+0
+20
+40
+Online-Mind2Web
+No Gate FocusMem Working Only
+0
+(0%)
+1
+(33%)
+2
+(66%)
+3
+(100%)
+Replaced episodic trajectories
+0
+20
+40
+60
+80
+100Passage (%)
+86
+77
+61
+35
+(c) Gate passage rate
+(b) Irrelevant-trajectory contamination
+Replaced episodic trajectories
+Figure 4. Evidence-dependence and episodic-contamination diag-
+nostics. (a) One-step Action Accuracy under controlled evidence
+interventions. (b) Interactive SR as0–3retrieved episodic trajec-
+tories are replaced. (c) Gate passage rate.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting.We conduct two diagnostics at different scales.
+On the same 100 WebV oyager decisions used above, we
+disable the gate and fix the checkpoint, state, and mem-
+ory slots while comparingOriginal Retrieval,No Evidence,
+Shuffled Retrieval, andOriginal Keys + Shuffled Values.
+The same judge scores one-step Action Accuracy, testing
+whether Dynamic Readout actually uses retrieved trajectory
+values. Separately, on independent 100-task WebV oyager
+and Online-Mind2Web subsets, at every step we replace0–
+3of the current top-three episodic trajectories with clearly
+irrelevant trajectories from unrelated tasks, selected as high-
+confidence irrelevant negatives. We compare the no-gate
+variant, full FocusMem, and Working-Only using interac-
+tive SR and episodic-block passage rate; working memory
+and unreplaced trajectories remain unchanged.
+Result.Panel (a) shows that Dynamic Readout </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>genuinely
+relies on retrieved trajectory content. Original Retrieval per-
+forms best; same-domain shuffling retains only limited pro-
+cedural benefit, while removing evidence or breaking key–
+value correspondence largely eliminates the gain. Panels (b)
+and (c) show that, as irrelevant episodic trajectories are in-
+jected at every step, the no-gate variant degrades sharply,
+whereas full FocusMem remains 9–11 points stronger un-
+der maximum contamination. Meanwhile, the passage rate
+falls from86%to35%, indicating that the gate increasingly
+suppresses contaminated memory blocks.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FocusMem is evaluated primarily with a frozen Qwen3-VL-
+8B policy on web benchmarks; transfer to other backbones
+and mobile or desktop environments remains open. The
+trust diagnostic uses injected irrelevant episodic trajecto-
+ries and does not cover subtler mismatches or stale work-
+ing memory. All scores rely on Gemini-3.1-Pro, so fixed,
+method-blind prompts reduce but do not eliminate judge
+bias.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section defines the reported metrics, task-completion and diagnostic judges, per-diagnostic construction and controls, run
+and parsing protocols, and the human annotations used in the oracle-centered and contamination experiments. All automated
+judgments use Gemini-3.1-Pro at temperature 0 with fixed prompts applied identically across compared variants. Judge
+inputs contain no method, checkpoint, or intervention identifier.</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 defines every metric we report and indicates where each is used in the main paper. Task success and one-step action
+validity are determined by the corresponding judges. Content-probe scores are assigned by the diagnostic content judge.
+Hit-Max, executed steps, wall-clock time, and gate passage are computed directly from rollout and gate logs.
+21
+Table 7. Metrics. All success judgments use Gemini-3.1-Pro (§D.2). Table and figure references in the last column point to the main paper.
+Metric Definition Used in
+SR (task success rate) Fraction of tasks the judge marks completed under the benchmark protocol within the
+15-step cap. A task with no explicitstopanswer is a failure scored without a judge call
+(§C.1).
+Tables 1, 2; Fig. 4(b)
+Hit-Max Fraction of tasks that reach the 15-step limit. Table 2
+#Steps Mean number of executed steps per task. Table 2
+Time/Task, Time/Step Mean </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>. Task-Completion Judges
+Task-completion judgments produce SR per benchmark, all with Gemini-3.1-Pro at temperature 0 and fixed prompts shown in
+Figs. 14–17. MMInA-Wikipedia and MMInA-Shopping compare the agent&#x27;s final answer to the task&#x27;s gold answer by LLM
+fuzzy matching from text alone (Fig. 14). DeepShop and WebV oyager share one judge that assesses the final answer together
+with the last five trajectory screenshots (Fig. 15). Online-Mind2Web uses the official multi-stage WebJudge, which extracts
+the task&#x27;s key points, scores every screenshot for relevance, and issues a final verdict from the key points, the high-scoring
+screenshots (relevance≥3, capped at fifty), and the action history; it does not read the agent&#x27;s final answer (Figs. 16, 17).
+Across all task-completion judges we apply the pre-filter of §C.1: a trajectory that does not emit an explicitstopanswer
+within the 15-step </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budget is scored a failure without any judge call, and tasks removed by the accessibility screen never enter
+a denominator. All judges are method-blind: prompts carry no variant, model, or file identifier.
+22
+MMInA fuzzy-match judge (Wikipedia + Shopping; temperature 0; text only)
+[SYSTEM]
+You are a helpful evaluator that provides binary yes/no responses.
+[USER]
+You are an evaluator that determines if a predicted answer is correct for a given
+question.,→
+Question: {question}
+Reference Answer: {reference}
+Predicted Answer: {pred}
+Please evaluate if the predicted answer is correct. Consider:</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the probe instruction, and the candidate answer. It does
+not receive the method name, training objective, checkpoint stage, or latent-token budget. Raw evidence is the sole factual
+reference; the judge does not compare against a generated teacher answer.
+Content-basis probe judge
+[SYSTEM]
+You are a STRICT, method-blind evaluator scoring how well a CANDIDATE ANSWER recovers
+information from a GUI-agent trajectory. You are given the RAW chronological evidence
+(screenshots and recorded actions) as the ONLY ground truth, the memory role, the
+probe,→
+category, the probe instruction, and the candidate answer. You are NOT told which
+system,,→
+training objective, checkpoint, or memory configuration produced the answer, and there
+is,→
+NO reference answer -- judge the candidate only against the raw evidence.
+Give one score from 0 to 100 (0 = wrong or entirely unsupported, 100 = fully </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence:
+{{RAW_SCREENSHOTS_AND_ACTIONS}}
+Candidate answer:
+{{CANDIDATE_ANSWER}}
+Return exactly:
+{&quot;score&quot;: &lt;integer 0-100&gt;, &quot;reasoning&quot;: &quot;&lt;one sentence grounded in the raw evidence&gt;&quot;}
+Figure 19. Method-blind judge used for Semantic, Aligned, and Transfer content-basis probes.
+Semantic probes are scored for factuality, coverage, temporal consistency, and absence of unsupported claims. Aligned
+probes additionally emphasize role-relevant procedure, anchor, state, or change recovery. Transfer probes evaluate whether
+the answer correctly identifies remaining subgoals or harmful repetition without introducing unsupported advice.
+. One-Step Action-Validity Judge
+The oracle-centered expansion and evidence-dependence intervention use the same one-step judge. The judge evaluates
+whether the predicted action is a valid next step rather than requiring exact agreement with a single reference </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>screen does not support, or repeats an action already observed to fail to
+change the,→
+page. When genuinely uncertain, judge it invalid.
+27
+[USER]
+Task instruction:
+{{TASK}}
+Recent action-observation history:
+{{RECENT_HISTORY}}
+Current screenshot:
+{{CURRENT_SCREENSHOT}}
+Available action schema:
+{{ACTION_SCHEMA}}
+Candidate next action:
+{{PREDICTED_ACTION}}
+Return exactly:
+{&quot;valid&quot;: true or false, &quot;reasoning&quot;: &quot;&lt;one short sentence&gt;&quot;}
+Figure 20. Method-blind one-step action-validity judge used in the oracle-centered expansion and evidence-dependence intervention.
+A prediction is valid if it is executable in the current interface, consistent with the visible state and task constraints, and con-
+stitutes a reasonable next step toward completion. A valid action need not exactly match the demonstrated action. Malformed
+actions, actions targeting absent elements, unsupported stop answers, and </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For the main results (Table 1 of the main paper), each per-benchmark SR is computed from a single interactive rollout of the
+full benchmark followed by judging. The diagnostics in Table 3 and Figs. 3–4 are also reported from a single run. We state
+one runexplicitly wherever a number is not replicated rather than implying replication.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +528,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

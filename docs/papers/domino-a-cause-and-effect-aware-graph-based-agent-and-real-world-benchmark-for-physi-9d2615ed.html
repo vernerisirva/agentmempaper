@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Automatic retries exhausted</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DOMINO: A Cause-and-Effect-Aware Graph-based Agent and Real-World Benchmark for Physically Plausible Multi-Turn Image Editing</h1>
           <p class="hero-copy">Jeahun Sung, Seungho Choi, Taekyung Kim, Jihyong Oh</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,478 @@
             <p>Instruction-guided image editors can perform requested edits while overlooking their physical consequences. In multi-turn editing, these consequences depend on states established by earlier edits, requiring both physical updates and state preservation. To this end, we propose DOMINO, a training-free, cause-and-effec...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a substantial, well-formulated technical contribution combining reasoning agents with cross-attention spatial biasing for physical consistency in multi-turn image generation. The new real-world dataset provides valuable evaluation grounding, and the empirical validations include comprehensive baselines, ablations, and corroborating human studies.</p>
+      <p>The authors explicitly address limitations including inherent physical outcome ambiguity where natural language instructions leave unconstrained physical details (e.g., exact spill puddle geometry), as well as occasional failures where background context or unchanged objects inadvertently disappear.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-13T00:22:08.426662+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:22:13.654284+00:00.</p>
+        <p>Coverage: 92803 of 92803 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Instruction-guided image editors can perform requested ed-
+its while overlooking their physical consequences. In multi-
+turn editing, these consequences depend on states estab-
+lished by earlier edits, requiring both physical updates and
+state preservation. To this end, we propose DOMINO,
+a training-free, cause-and-effect-aware graph-based agent
+for physically plausible multi-turn image editing. Our
+framework consists of two stages: cause-and-effect-aware
+planning (Stage 1) and physically plausible image editing
+(Stage 2). In Stage 1, Weaver builds a scene graph of
+physical states and interactions to support reasoning about
+physical consequences. Using this graph, F orecaster infers
+*Co-first authors (equal contribution).
+†Co-Corresponding author.
+these consequences and constructs an editing plan specify-
+ing which attributes to update or preserve. Sentinel reviews
+the plan for physical </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>planning by the agent
+and image editing with a frozen editor. In the Stage 1 plan-
+ning phase, the agent constructs and reviews an editing plan
+through three subagents: Weaver for scene graph construc-
+tion, Forecaster for physical consequence inference and
+planning, and Sentinel for plan review. Scene graphs pro-
+vide a structured interface for editing entities and their re-
+lations [ 15, 26]. At each turn, the Weaver extracts a scene
+graph representing the current entities, their physical states
+and interactions, and the associated image regions. The
+Forecaster infers physical consequences and records them
+in a causal specification. It then constructs an editing plan
+that represents the intended scene with a target graph and
+specifies physical state updates and preservation require-
+ments. The Sentinel reviews the plan for instruction follow-
+ing, physical plausibility, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consistency with the causal
+specification and preservation requirements. The Forecaster
+uses this feedback to refine the plan.
+In the Stage 2 image editing phase, the Consequence-
+Guided Editor applies the reviewed editing plan to the
+current image (Sec. 2.3). A global text description of
+the editing plan leaves the image editor to infer where
+each physical state update and preservation requirement
+should apply [ 11]. We therefore propose Consequence-
+to-Region Attention (CRA) as an attention-control mod-
+ule within the Consequence-Guided Editor. CRA uses
+graph-derived consequence-to-region associations to guide
+a frozen image editor [ 14] through attention control [ 4, 6].
+The plan associates text clauses describing physical state
+updates and attribute-specific preservation requirements in-
+ferred during planning with regions of relevant entities
+and interaction effects. CRA encourages </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At editing turn t, DOMINO plans an edit from the current
+image It and a natural instruction ut through three com-
+ponents (Fig. 3). All three use the same frozen vision-
+language model (VLM) [ 1]. We provide the detailed al-
+gorithm and prompts in Appendix D.1.
+Weaver: scene graph construction. The Weaver ex-
+tracts a scene graph Gt = (Vt, Et) from It and ut. Here, Vt
+and Et denote the node and edge sets, respectively.
+• Entity nodes. Each node v ∈ V t represents a scene
+entity and records its ID, with appearance, material, and
+physical states stored as attributes.
+• Interaction edges. Each edge e ∈ E t encodes a physi-
+cal interaction between two entities and records their IDs,
+the interaction type, and effect attributes.
+3
+2Forecaster 3Sentinel
+Candidate plan
+Review report
+4Consequence-to-Region Attention
+Graph-to-Region Compilation
+Gₜ
+G*ₜ
+Graph
+di/erences
+Clause–region bindings
+Frozen </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At editing turn t, the Consequence-Guided Editor applies
+the final editing plan to It using a frozen image editor [ 14],
+producing It+1. We propose Consequence-to-Region
+Attention (CRA) as an attention-control module that con-
+verts the plan&#x27;s regional conditions into spatial attention
+guidance.
+The Consequence-Guided Editor receives the current
+graph Gt and the reviewed editing plan from Stage 1, in-
+cluding the target graph G∗t and preservation requirements.
+Let ∆Gt = Gt ⊖ G∗t denote the changes from the cur-
+rent graph Gt to the target graph G∗t , where ⊖ identifies
+changes to entities, attributes, and interactions. Before
+plan review (Sec. 2.2), Graph-to-Region Compilation con-
+verts these changes and preservation requirements into text
+clauses rt,i paired with image regions Rt,i, where i indexes
+the clauses. Each pair associates a physical state update or
+preservation requirement </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>βinmi(q) − βout
+
+1 − mi(q)
+
+.
+(1)
+In Eq. 1, α controls the overall strength, while βin, βout &gt;
+0 control the inside and outside biases. Update and preser-</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use frozen Qwen3-VL-8B [ 1] for all three Stage 1 sub-
+agents and a frozen Qwen image editor [14] for Stage 2. We
+5
+Table 1. Quantitative comparison on DOMINO-Bench, MagicBrush, and PICABench. For each method and metric, we average
+valid scores over successfully generated outputs. MB: MultiBanana Physical; KRIS: KRIS Knowledge; ER: EditReward. KRIS Knowledge
+is evaluated with benchmark explanations on DOMINO-Bench, MagicBrush [ 25] and PICABench [ 10]. All metrics are higher-is-better.
+The best and second-best scores in each column are shown in light green and light gray, respectively.
+Category Method Trainingfree DOMINO-Bench (Ours) MagicBrush (NeurIPS&#x27;23) PICABench (ICLR&#x27;26)MB KRIS ER CLIP-I CLIP-T MB KRIS ER MB KRIS ER
+Image
+editing
+DreamOmni2 [22] (CVPR&#x27;26) 7 8.9073 2.6424 0.3671 0.9506 0.2327 8.9934 3.5033 0.6983 8.3046 3.6093 0.4736
+CoCoEdit [21] (ICML&#x27;26) 7 7.9934 3.5894 0.3887 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(ECCV&#x27;26) 7 9.1060 3.2119 0.4930 0.9504 0.2273 8.6821 3.8874 0.9159 9.2781 4.2053 1.0071
+Cause-and-effect
+editing DOMINO (Ours) 3 9.6093 4.5629 0.5501 0.9320 0.2371 9.3576 4.5033 1.3753 9.4305 4.6755 1.1323
+evaluate DOMINO on DOMINO-Bench, MagicBrush [25],
+and PICABench [ 10]. EditReward [ 19] (ER) assesses in-
+struction following and visual quality using a reward model
+trained on human preferences. We adopt MultiBanana&#x27;s
+Physical Realism score [ 9] (MB Physical) to assess the
+physical plausibility of edited scenes. KRIS-Bench&#x27;s
+Knowledge Plausibility score [ 20] (KRIS Knowledge) as-
+sesses whether edited images are consistent with real-world
+knowledge and domain-specific principles. CLIP-I and
+CLIP-T [ 12] additionally measure image similarity and
+image-text alignment, respectively. Implementation and
+evaluator settings are provided in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across DOMINO-Bench, MagicBrush, and PICABench,
+DOMINO ranks among the top two in MB Physical, KRIS
+Knowledge, and ER, leading all three metrics on DOMINO-
+Bench (Tab. 1). It exceeds SGEdit, VENUS, ReasonEdit-
+S, and RePlan on these three metrics across all three
+benchmarks. CoCoEdit leads KRIS Knowledge on Mag-
+icBrush and ER on PICABench. FreqEdit and MTC instead
+lead CLIP-I and CLIP-T on DOMINO-Bench, respectively,
+showing that similarity and alignment rankings differ from
+those of the editing and physical evaluation metrics.
+PhysicEdit ranks more competitively on single-turn PI-
+CABench than on DOMINO-Bench. PhysicEdit models
+physical state transitions using video-derived priors [ 27],
+while ChronoEdit models the source and edited images as
+the first and last frames of a video [ 18]. Our multi-turn
+evaluation additionally requires reasoning from the physical
+states established by </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turns.
+We collect separate five-point human ratings for instruc-
+tion following and physical plausibility in 41 evaluation ses-
+sions on 30 cases, with 10 cases per benchmark (Tab. 2).
+DOMINO receives the highest mean ratings on both crite-
+ria overall and on every benchmark. Its margin over the
+strongest baseline is largest on DOMINO-Bench for both
+criteria. ReasonEdit-S ranks second overall in instruction
+following, whereas RePlan ranks second in physical plausi-
+bility, showing that the two criteria yield different rankings.
+Together, the automatic metrics, qualitative examples, and
+human ratings support DOMINO&#x27;s ability to follow editing
+instructions while updating physical states and preserving
+relevant scene content on the evaluated cases. The study in-
+terface is provided in Appendix E.3. Additional qualitative
+analysis and a comparison of automatic evaluation results
+with human </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across benchmarks. Mean hu-
+man ratings (1–5) from 41 evaluation sessions on 30 cases, with
+10 cases per benchmark. IF: instruction following; PP: physical
+plausibility. Higher is better. The best and second-best scores in
+each row are shown in light green and light gray.
+Benchmark
+ReasonEdit-S
+(CVPR&#x27;26)
+FreqEdit
+(CVPR&#x27;26)
+RePlan
+(ECCV&#x27;26)
+DOMINO
+(Ours)
+Overall IF 2.7805 2.1951 2.3659 4.4146PP 3.2439 3.0244 3.2927 4.3415
+DOMINO-Bench IF 2.2195 1.8049 1.7317 4.6341PP 2.9024 3.0732 3.0732 4.5366
+MagicBrush IF 2.9512 2.7805 2.9512 4.4146PP 3.3659 3.3415 3.3902 4.2683
+PICABench IF 3.1463 2.0488 2.4146 4.1951PP 3.4878 2.6829 3.3902 4.2439</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct three ablation studies. (i) Agent planning and
+CRA. We compare the editor-only baseline, Stage 1 without
+CRA, and the full method, keeping the editing plan and fi-
+nal prompt identical between the latter two. (ii) Plan review
+versus image review. We compare no review, plan review
+before editing, and image review after editing, retaining the
+Weaver, Forecaster, and CRA. (iii) Agent models. We re-
+place the VLM shared by all three Stage 1 subagents while
+keeping the Consequence-Guided Editor, including CRA,
+and the remaining pipeline fixed.
+Effect of Agent Planning and CRA. Adding Stage 1
+improves MB Physical, KRIS Knowledge, and ER (Tab. 3),
+indicating that planning and review provide useful con-
+ditions for the frozen image editor. Enabling CRA fur-
+ther improves MB Physical and KRIS Knowledge but de-
+creases ER. With the plan and final prompt unchanged,
+these gains support </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the benefit of spatial attention guidance
+when applying physical state updates and preservation re-
+quirements, although the gains do not extend to every mea-
+sure of editing quality.
+Plan Review versus Image Review. Plan review im-
+proves MB Physical and KRIS Knowledge over no review
+at similar runtime, although ER decreases (Tab. 4). Image
+review achieves slightly higher MB Physical and ER than
+plan review but lower KRIS Knowledge, with substantially
+7
+Table 3. Ablation of Stage 1 planning (Agent) and CRA.
+Higher is better for all metrics. The best and second-best scores
+are shown in light green and light gray.
+Variant Agent CRA MB ↑ KRIS ↑ ER ↑
+Baseline 7 7 9.4783 3.9674 0.5634
+w/o CRA 3 7 9.5154 4.4030 0.5946
+Full 3 3 9.6093 4.5629 0.5501
+more runtime (Sec. 4.3). In image review, correcting errors
+identified by the Sentinel still depends on the frozen image
+editor, so the Sentinel&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feedback alone does not guarantee
+successful correction. The mixed gains and higher runtime
+support using the Sentinel to review the editing plan be-
+fore execution as a more efficient choice in this comparison,
+achieving the highest KRIS Knowledge and nearly the same
+MB Physical as image review.
+Table 4. Sentinel ablation. Weaver, Forecaster, and CRA are
+retained in all variants. Time reports average runtime in seconds,
+with percentages normalized to Full (100%) in parentheses. The
+best and second-best values are shown in light green and
+light gray.
+Variant
+Review
+target MB↑ KRIS↑ ER↑ Time (s)↓
+w/o Sentinel None 9.3832 4.4664 0.5750 126.7 (98.3%)
+Image Review Edited image 9.6176 4.3824 0.5581 232.7 (180.5%)
+Full Editing plan 9.6093 4.5629 0.5501 128.9 (100.0%)
+Choice of Agent Models. In Stage 1, the Weaver con-
+structs a scene graph, and the Forecaster uses the graph
+to infer physical </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consequences and construct an editing
+plan. The Sentinel reviews the plan&#x27;s physical state up-
+dates and attribute-specific preservation requirements be-
+fore image editing. The smaller local VLMs retain much of
+the default (8B) model&#x27;s performance (Tab. 5), with the 4B
+variant achieving particularly close ER and KRIS Knowl-
+edge scores. GPT-6-Astra further improves all three met-
+rics. These results support using compact local VLMs to
+construct and review cause-and-effect-aware editing plans,
+while showing that replacing the Stage 1 model can further
+improve editing quality and physical plausibility.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DOMINO-Bench evaluates physical plausibility and state
+consistency across successive image edits. It covers five
+physical domains: rigid-body mechanics, deformation and
+fracture, fluid interactions, optics, and magnetic interac-
+tions. It includes single- and mixed-physics sequences of
+up to three turns and five- and ten-turn sequences for long-
+horizon evaluation.
+Stage 1: Scenario generation. To turn these evalu-
+ation requirements into scenarios for real-world capture,
+GPT-6 drafts scenarios in Stage 1 of Fig. 7. The generation
+follows three design criteria: multi-turn sequences, mixed-
+physics scenarios, and cause-and-effect continuity. See
+Fig. 10 (Stage 1) for a condensed version of the scenario-
+generation prompt.
+Stage 2: Human review. Human reviewers assess
+physical validity, capture feasibility, and state continu-
+ity across turns. Qwen-Image generates preview images
+solely to </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>help reviewers inspect the proposed scenes and
+changes. Scenarios requiring revision are updated us-
+ing review feedback and reviewed again before capture.
+See Fig. 8 (Stage 2) for the human review interface.
+Across 14 batches, the review database records 549 dis-
+tinct batch–scenario pairs: 166 accepted (30.2%), 236 ex-
+cluded (43.0%), 78 marked for revision (14.2%), 68 on hold
+(12.4%), and 1 unreviewed (0.2%). These figures describe
+recorded review statuses, not first-pass acceptance or reten-
+tion into the final benchmark.
+Stage 3: Real-world capture. In Stage 3, we carry out
+the reviewed scenarios with real objects to obtain observed
+references for their physical consequences. Figure 9 shows
+the environment and props used to construct DOMINO-
+Bench. We keep lighting consistent and block other illumi-
+nation only in scenarios involving light sources. An N -turn
+sequence yields N + 1 </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>photographs of the initial state and
+the state after each action.
+Human reviewers revise the scenario descriptions to
+match the captured objects, conditions, and observed con-
+sequences. See Fig. 8 (Stage 3) for the capture documenta-
+tion interface. Preview images are not used after real-world
+capture; only the captured photographs serve as reference
+images in DOMINO-Bench.
+Figure 9. Photograph of the capture environment and props used
+to construct DOMINO-Bench.
+Stage 4: Instruction refinement. Using the captured
+photographs and revised descriptions, GPT-6 refines one
+3
+natural–physical instruction pair per transition. Natural in-
+structions express everyday editing requests without spec-
+ifying their physical consequences and serve as model in-
+puts. Physical instructions describe observed consequences
+and states to preserve and serve as evaluation references.
+Figure 10 (Stage 4) </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>presents a condensed version of the
+instruction-refinement prompt and an example of the paired
+natural and physical instructions.
+Stage 5: Final verification. Before a sequence is in-
+cluded in the benchmark, human reviewers compare both
+instruction types with the corresponding captured images
+in Stage 5. This final verification checks image–text align-
+ment and state consistency. See Fig. 8 (Stage 5) for the
+final verification interface. The final benchmark contains
+151 sequences: 50 one-turn, 45 two-turn, 36 three-turn, 10
+five-turn, and 10 ten-turn sequences.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respond.
+From prompt spans to attention. For clause ri, we
+align its character span in Pt to token offsets in the actual
+editor input. We map the matched tokens to their joint text-
+key positions Ti after the editor expands image-token po-
+sitions. On the target-image query grid, mi(q) = 1 when
+a cell center lies inside any box for ri. If the entire region
+misses all cell centers, cells with positive area overlap sup-
+ply the mask. The compiler leaves the original boxes un-
+changed. CRA sums the clause contributions to B as in
+Eq. 1. For one attention head it applies
+eO = Onative + (AB − A0)V ,
+AB = softmax k(L + B), A0 = softmax k(L).
+(2)
+Both softmax operations use the original padding mask and
+span all text, reference-image, and target-image keys. Only
+target-image queries receive the correction. The native out-
+puts for text and reference-image queries are retained.
+Worked example </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Editing and physical evaluation. EditReward [ 19]
+(ER) gives a learned preference score for instruction fol-
+lowing and visual quality. MB Physical uses MultiBanana&#x27;s
+Physical Realism rubric [ 9]. KRIS Knowledge uses the
+Knowledge Plausibility rubric [ 20]. For DOMINO-Bench,
+a local Qwen3-VL-8B evaluator applies these two rubrics.
+The KRIS evaluation uses benchmark explanations on all
+three benchmarks. On DOMINO-Bench, CLIP-I compares
+the edited image with the current input, and CLIP-T com-
+pares the edited image with the current instruction [ 12]. For
+a later turn, the current input includes edits made by the
+same method in earlier turns.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The study covers 30 cases, with ten each from DOMINO-
+Bench, MagicBrush, and PICABench. Each case presents
+the input image, the editing instruction, and four edited im-
+ages from DOMINO, ReasonEdit-S, FreqEdit, and RePlan.
+The interface identifies the outputs by letters A through D.
+Participants assign two independent integer scores from 1
+to 5 to each output. For instruction following , they assess
+whether the output carries out the requested edit. For phys-
+ical plausibility, they assess whether the resulting scene re-
+flects the physical consequences of the edit. In the case
+shown in Fig. 17, the first judgment asks whether the spec-
+ified cup disappears. The second asks how the board re-
+sponds when it loses that support.
+The study records each score with its case, session, cri-
+terion, and display letter. The letter-to-model mapping for
+each case and session recovers the method for </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>analysis.
+11
+Instruction
+Remove only the right green cup from view. Keep the left cup and bookends.
+Input
+A
+B
+C
+D
+Instruction following
+Physical plausibility
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+Figure 17. Human evaluation protocol. This reconstruction shows an actual study case with its input, instruction, and four anonymized
+outputs in an example order. Each output receives a separate five-point rating for each criterion.
+Table 6. Rank agreement between automatic scores and
+human ratings. Each entry gives Kendall&#x27;s τb across four meth-
+ods on one benchmark.
+Benchmark ER–IF MB–PP KRIS–PP
+DOMINO-Bench 0.00 0.55 0.18
+MagicBrush 0.91 0.18 0.67
+PICABench 0.67 0.67 0.67
+Tab. 2 reports the mean ratings from 41 evaluation sessions,
+separately for each criterion and benchmark.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uation
+We quantify agreement between automatic scores and hu-
+man ratings for the four methods common to Tabs. 1 and 2.
+Within each benchmark, we use Kendall&#x27;s τb [5] to measure
+how closely the automatic scores and human ratings rank
+the four methods. It compares the order of each of the six
+method pairs using the reported mean scores and accounts
+for ties. We compare EditReward (ER) [19] with human rat-
+ings of instruction following (IF). We compare MB Physi-
+cal [ 9] and KRIS Knowledge [ 20] with human ratings of
+physical plausibility (PP).
+On DOMINO-Bench, ER and human IF agree on all
+three method pairs involving DOMINO and reverse the or-
+der of all three baseline pairs, yielding τb = 0 .00 (Tab. 6).
+On MagicBrush, ER and IF give similar rankings ( τb =
+0.91), while MB Physical and PP show weaker agreement
+(τb = 0 .18). On PICABench, each metric agrees with its
+corresponding human </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>criterion on five of six pairs ( τb =
+0.67). All three metrics favor RePlan over ReasonEdit-S,
+while both human criteria favor ReasonEdit-S.
+Each coefficient compares benchmark-level rankings.
+Human ratings cover ten selected cases per benchmark,
+while automatic scores are averaged over valid outputs for
+each method and metric. Across all three benchmarks,
+human ratings place DOMINO first on both criteria, and
+the automatic metrics place it first or joint first among the
+same four methods. The two evaluations thus agree on
+DOMINO&#x27;s leading position. Which baseline ranks next
+depends on both the benchmark and the evaluation crite-
+rion.</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the upright disk toward the flashlight to the blue mark.
+Turn 2 Keeping the light fixed, turn the disk edge-on at the mark.
+Figure 21. Reflections and cast shadows across turns on DOMINO-Bench. Filling the repositioned glass changes its reflection.
+Turning the disk edge-on changes its shadow under the fixed light.
+G. Limitation
+Ambiguity in physical outcomes. We use colored
+masking tape and other visible landmarks to specify where
+an action should take place. Even with these spatial cues,
+an instruction can admit multiple physically plausible out-
+comes. For example, a tape marker on a water-filled paper
+cup indicates how far to extend a slit. Water escapes through
+the extended slit, but the instruction leaves the exact shape
+of the resulting puddle undetermined. The captured refer-
+ence therefore records one plausible outcome, and a differ-
+ence in the puddle&#x27;s shape alone does not </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>imply a physical
+error.
+H. Interactive Demonstrations and Addi-
+tional Qualitative Examples
+The project page, linked below the title on the first page
+of the main paper, provides interactive demonstrations of
+DOMINO, photographed examples from DOMINO-Bench,
+and side-by-side comparisons with other editing methods.
+Method walkthrough. The Method section follows a
+single editing turn through Fig. 3. Readers can step through
+the scene graph built by the Weaver, the editing plan pro-
+posed by the Forecaster, and the Sentinel&#x27;s review, then see
+how CRA associates the reviewed editing instructions with
+17
+DOMINO-Bench
+Input RePlan ReasonEdit-S PhysicEdit FreqEdit DOMINO
+Bending foil under a flashlight
+Turn 1 Turn on the flashlight.
+Turn 2 Bend the upper foil to the left with the light on.
+Turn 3 Switch off only the flashlight.
+Figure 22. Changing illumination while preserving a deformation on </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +556,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

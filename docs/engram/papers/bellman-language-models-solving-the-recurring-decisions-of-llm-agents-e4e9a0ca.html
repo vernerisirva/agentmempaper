@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellman Language Models: Solving the Recurring Decisions of LLM Agents</title>
+  <meta name="description" content="Daily Paper Scout library of Engram-style model memory, learned lookup tables, and transferable memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Bellman Language Models: Solving the Recurring Decisions of LLM Agents</h1>
+          <p class="hero-copy">Adarsh Vatsa, William Eiers</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2610.24871v1">Open paper</a>
+            <a class="paper-detail-link" href="bellman-language-models-solving-the-recurring-decisions-of-llm-agents-e4e9a0ca.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Adarsh Vatsa, William Eiers</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-10-17</dd></div>
+              <div><dt>Publication date</dt><dd>2026-10-17</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2610.24871">DOI</a><a href="https://arxiv.org/abs/2610.24871">arXiv</a><a href="https://openalex.org/W7223063594">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>A general observation in agentic workflows, especially bounded ones, is that the decision space of the LLM, when we separate a decision from generation, starts approaching saturation: the agent meets the same states again and again, and after enough conversations it stops meeting new ones. LLMs generally don&#x27;t treat...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The study offers exceptional methodological transparency with rigorous public pre-registrations, sound theoretical backing, and decisive empirical results across multiple diverse task domains, justifying inclusion.</p>
+      <p>The authors candidly acknowledge dependencies on synthetic customer simulations in tau2-bench, heuristic state design, weaker evidence in CI triage, and the current reliance on human-directed coding agents to build readers and solvers.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:08:49.117680+00:00.</p>
+        <p>Coverage: 148369 of 148369 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A general observation in agentic workflows, especially bounded ones, is that the decision space of the LLM,
+when we separate a decision from generation, starts approaching saturation: the agent meets the same
+states again and again, and after enough conversations it stops meeting new ones. LLMs generally don&#x27;t
+treat these decisions as an optimization problem and instead re-derive them from their context/prompt on
+every turn. We show that treating decision making within reasonable bounds as an optimization problem,
+solving it once, and reusing the solved decisions can often make an agent faster, cheaper and more reliable.
+Our approach, which we call Discretize, Then Decide, starts from data such as the workflow&#x27;s own logs
+or, when none exists, runs of the LLM agent itself. It reads each conversation into discrete states and
+estimates the probability of each outcome and the cost of each </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>move, until no new states appear and the
+probabilities stop changing. It then solves the resulting Markov decision process. The solution runs as a
+controller around the model, sending moves whose content is fixed in the state, such as a tool call or
+a templated reply, and any state it hasn&#x27;t seen is sent back to the LLM. We call an LLM run this way a
+Bellman language model(BLM), after Richard Bellman&#x27;s equation for the best move in each state.
+On 𝜏2-bench telecom, the controller with no model solves 79% of tasks. As a BLM, Qwen3.8-27B, an
+open model, goes from 29% to 96% with 93% fewer model calls. For Claude Opus 5.5, which solves
+96% of tasks on its own, running it as a BLM cuts model calls and cost per task by about 98% and lets it
+solve 2 more tasks. On InventoryBench, the solved policy with no model beats every published method.
+Where the hard part is writing content rather than </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ordering and a stated cost of running
+out, solved once and applied to every order (Arrow et al., 1951). Dynamic programming did
+the same for sequences of decisions (Bellman, 1957). Earlier dialogue systems brought this
+approach to conversations, planning each move with a partially observable Markov decision
+process (Williams and Young, 2007; Young et al., 2013). But they understood users only through
+narrow, error-prone components, and mostly replied from templates. LLMs do both well.
+So solving recurring decisions once isn&#x27;t new. What, then, is the contribution of this paper? We
+show that the idea holds up for LLM agents, and we make it work with them. For people who
+build agents, that&#x27;s a recipe that starts from the agent&#x27;s own logs (Section 8). For people who
+study them, it&#x27;s evidence that their decisions recur, and that they don&#x27;t optimize them.
+The key idea is to treat an agent&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Markov
+decision process
+once
+no
+yes: add runs
+Customer message
+or tool result
+Read it into
+the state
+A seen state
+that fixes the
+move&#x27;s content?
+The controller sends the move:
+a lookup, a templated instruction,
+a procedure.
+No model call.
+The LLM writes the turn,
+with the task&#x27;s own prompt and tools
+yes
+no
+read back
+solved
+policy
+BUILD, ONCE
+RUN, EVERY TURN
+0 1 10 100 1000
+agent tokens per conversation (thousands, log scale)
+20
+40
+60
+80
+100
+120
+tasks solved (of 114)
+Qwen alone
++ checklist
++ checklist, templates
+thinking + checklist
++ oracle plan
+controller, no model
+Qwen + BLM
+Qwen + BLM, thinking fallback
+Qwen thinking
+Opus aloneOpus + BLM all 114 solved
+agent alone
+told the solved policy
+as a BLM
+triangles: Claude Opus 5.5
+Figure 1Discretize, Then Decide. Top: built once, run every turn. The key point is that when the state
+fixes the move, the turn never reaches the model. Bottom: </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks solved against agent tokens in telecom,
+where up and to the left is better. Telling the model the solved policy moves it up. Executing it moves it
+up and left. Other variants: Table 4.
+runs until no new states appear and the estimates stop changing. It solves the resulting Markov
+decision process for the lowest expected cost. The solution, thesolved policy, says which move to
+make in each state. Whoever runs the agent chooses the unit of cost, such as customer turns in
+a support conversation. Every move and every outcome has a price in that unit.
+The solution runs as a controller around the model. The controller reads every message and
+tool result into the state. When the state fixes what to send, such as an account lookup or a
+templated instruction, the controller sends it.
+Any other turn, including every turn in a state it hasn&#x27;t seen, goes to the LLM with the task&#x27;s</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failed test jobs in
+Mozilla&#x27;s continuous integration (CI), and resolving SymPy issues. The LLMs are Qwen3.8-27B
+and Claude Opus 5.5.
+In telecom we built the controller three times, each time fixing what the last test showed. We
+built each from training tasks only, froze it, and then drew its own test tasks at random from the
+rest. We report them separately, and Appendix A lists every test, each recorded publicly before
+any result.
+In telecom, the controller with no model at all solves most tasks. On a turn where its state
+doesn&#x27;t fix the move, it just sends one fixed request and reads the reply. With Qwen3.8-27B
+writing those turns, it solves about as many tasks as Claude Opus 5.5 alone, with far fewer model
+calls. Fine-tuning Qwen3.8-27B on Opus&#x27;s own conversations instead makes it solve fewer tasks
+than the BLM does, and it still calls the model on every turn. With Opus writing those </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ties they state decides better (Observation 2).
+3.Execution.Executing the solved decisions removes the model calls they would cost. Where
+most of the work is deciding, that removes most of the agent&#x27;s cost and waiting time, and its
+accuracy and consistency hold or improve. The gain comes from executing, not from telling
+the model (Observations 3 to 7).
+4.Prediction.The agent&#x27;s own logs predict where this pays (Observation 8).
+If these claims hold, an agent doesn&#x27;t have to pay again for states it has met before. Our strongest
+evidence comes from telecom, where LLMs play the customers, who may vary less than real ones.
+The other three domains show how far the claims carry, but there we kept test data apart from
+development less strictly (Section 5.3). Choosing the states is itself an optimization problem,
+and it isn&#x27;t the one we solve. When we call a decision optimal, we mean optimal for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Acontrollerthen sends its moves, as tool calls ortemplated messages, and the
+LLM writes everything else.
+So a BLM saves in two ways. What the solved policy minimizes depends on the workflow:
+customer turns in telecom, dollars in CI, tokens in SymPy. And every move the controller sends
+costs no model call at all, whatever the solved policy minimizes. That second saving is the one
+our experiments show most clearly: in telecom, the BLMs removed 93 to 98% of the model calls
+(Section 6). We build each of these up step by step in Section 3, and write them down formally
+in Section 3.6.
+It&#x27;s tempting to read &quot;bounded&quot; as &quot;small&quot;. It isn&#x27;t. A workflow is bounded when we can list its
+moves and read the facts its decisions depend on, however many there are. Picture an airline
+rebooking thousands of passengers after a storm, or a hospital assigning beds and staff through</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Here is the decision problem a BLM solves, stated precisely. The state of Section 2 is theobserved
+state 𝑥: discrete fields read from messages and tool results. Some things that matter can&#x27;t be
+read directly, such as which faults are still present on the phone. We call these thehidden state
+ℎ. The controller keeps abelief𝑏, a probability for each value ofℎ.
+Amove 𝑎 costs 𝑐(𝑥,ℎ,𝑎) . Some moves gather information, such as a lookup, a check or a second
+run of a failed test job. Some act, such as a fix or an order. Some end the task, such as closing or
+a hand-off to a person. After each move, the reader turns what comes back into an observation
+𝑜, which occurs with probability𝑃(𝑜|𝑥,ℎ,𝑎).
+Choosing moves to minimize the expected total cost then becomes a partially observable Markov
+decision process (Kaelbling et al., 1998). When nothing that matters is hidden, it&#x27;s a Markov</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 builds the solved policy once, and Algorithm 2 runs it on every turn. Together
+they&#x27;re the four steps above, written for any workflow.
+Algorithm 1 stops collecting when new conversations stop adding states and the estimated
+probabilities stop moving. Section 4.3 turns this test into a number, and Section 3.8 shows
+how we chose the data for the telecom controller. Algorithm 2 reads every turn into the state,
+including the turns the LLM writes, so the controller always knows where the conversation
+Bellman Language Models 12
+Algorithm 1:Building the solved policy, once.
+Input:data𝐷: the workflow&#x27;s logs, or runs of the LLM agent; the moves𝐴; the cost of
+each move
+Output:a solved policy𝜋
+𝑆←Read(𝐷)// every conversation as a sequence of states
+ˆ𝑃←Estimate(𝑆)// probability of each outcome, by counting
+whilethe last runs added new states, orˆ𝑃is still changingdo
+𝐷←𝐷∪{more runs of the </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the guide puts two other
+checks in an earlier stage. The rest of this subsection follows Algorithm 1 for the controller
+behind the right-hand column, the last of the three we built for telecom, and says what changes
+from the example.
+Before building anything, we split the benchmark&#x27;s 2,285 tasks once (Section 5.3). The probabil-
+ities and the costs below come only from the 1,175 training tasks. Each task is a customer with
+a known set of faults, as in the worked example.
+We used two kinds of data. The first is the tasks themselves, which for picture messaging are
+1,013 cases, each with its faults. The second is conversations on training tasks. Claude Opus 5.5
+Bellman Language Models 13
+Algorithm 2:Running a Bellman model
+on a conversation.
+Input: solved policy𝜋; the agent&#x27;s LLM,
+with the task&#x27;s own prompt and
+tools
+whilethe conversation is not overdo
+read the latest message or tool </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>result
+into(𝑥,𝑏)
+𝑎←𝜋(𝑥,𝑏)
+if𝜋covers(𝑥,𝑏)and𝑥fixes the
+content of𝑎then
+send𝑎, a tool call or a template
+// no model call
+else
+𝑚←LLM(prompt,history)
+// with no LLM: a fixed
+request
+if𝑚is a consequential move the
+state rules outthen
+block𝑚and ask the LLM
+again, up to a limit
+send𝑚
+Algorithm 3:The alternative: the
+solved policy in the prompt.
+Input:solved policy𝜋written as
+instructions; the agent&#x27;s LLM,
+with the task&#x27;s own prompt
+and tools
+prompt←task prompt+
+Describe(𝜋)
+Flaw 1: the model must apply𝜋itself.
+whilethe conversation is not overdo
+𝑚←LLM(prompt,history)
+Flaw 2: every turn is a model call.
+send𝑚
+Flaw 3: nothing makes𝑚follow𝜋.
+ran on its own on 400 of them. These were 238 picture-messaging tasks, and every task of the
+benchmark&#x27;s two other kinds of problem, a phone with no service and one with no mobile data.
+Qwen3.8-27B had 1,321 conversations (Appendix H).
+In practice, the real </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Once we write down the probabilities and the costs, finding the best moves is a solved problem.
+Dynamic programming finds the solved policy, the one with the least expected total cost under
+those estimates.
+Two design rules keep the problem well posed. Costs must add over steps, so anything that
+doesn&#x27;t add, such as a shared budget, goes into the state. And every task must be able to end,
+and not ending must cost something. So each state offers a move that ends the task, such as
+closing or a hand-off, and every other move has a positive cost, or a step limit ends any loop.
+Proposition 1(The solved policy is optimal for the estimates).If the states carry everything
+the decision depends on, costs add over steps, some policy ends the task with probability one from
+every state, and any policy that never ends it has infinite expected cost, then value iteration over the
+estimated decision </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A decision state groups many conversations together. In telecom, conversations that made
+different checks, in different orders, can share a decision state. They only have to agree on
+the kind of problem, whether it&#x27;s fixed yet, anything stopping a fix, and the first check in the
+solved order not yet made. Grouping throws information away, and what we lose depends on
+how differently the grouped conversations would score each move. To state this, call everything
+about a conversation so far itsfull state𝑠. Write𝑄★(𝑠,𝑎) for the least expected cost of finishing
+the task after taking move𝑎in𝑠.
+Proposition 2(Discretizing costs at most2 𝜀 per decision).For full states that meet the
+conditions of Proposition 1, call a grouping of them into decision states𝜀-consistent if any two full
+states 𝑠,𝑠′ in the same decision state satisfy|𝑄★(𝑠,𝑎)−𝑄 ★(𝑠′,𝑎)|≤𝜀 for every move𝑎. Let𝜋 choose,
+in each decision </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 adds runs until no new states appear and the estimates stop changing. We can
+make both parts of this test precise, the first here and the second in the next subsection.
+For new states, suppose the last𝑛 conversations added no new decision state, and future
+conversations come from the same distribution as the collected ones. Then, with 95% confidence,
+fewer than a share3/𝑛 of future conversations will reach a decision state not seen so far: this is
+the rule of three (Hanley and Lippman-Hand, 1983). Those conversations fall back to the LLM.
+So if we accept that a share𝑝 of conversations reach an unseen state, we can stop after3/𝑝
+conversations without a new one, for example 150 conversations for𝑝= 2%. Observation 1
+applies the rule to telecom. The rule assumes that𝑛 is fixed in advance, so when it&#x27;s applied
+after every conversation, its 95% level is approximate. It also says </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An estimate matters only if it changes a decision. If the cheapest move is the same for every
+probability between the estimate and the truth, an error in the estimate costs nothing.
+Proposition 3(Estimates matter only near decision thresholds).Let 𝑌∈{ 0, 1} be the hidden
+outcome, such as whether a failure is a regression, and let each move𝑎 that ends the task have cost
+𝐶(𝑎,𝑏)=𝑏𝑐 𝑎1+( 1−𝑏)𝑐 𝑎0, linear in𝑏=𝑃(𝑌= 1) with slope𝑠𝑎 =𝑐 𝑎1−𝑐 𝑎0. Acting on a beliefˆ𝑏 when
+the true probability is𝑏 costs at most|ˆ𝑏−𝑏|·max 𝑎,𝑎′|𝑠𝑎−𝑠 𝑎′| more than acting on𝑏, and nothing
+unless a decision threshold lies between them.
+For example, in Mozilla&#x27;s continuous integration, a failed test job is either a regression or an
+intermittent failure. Marking it intermittent costs two developer-hours if it was a regression.
+Backing out the change costs an hour of rework if it wasn&#x27;t. Escalating to a person costs </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Amdahl&#x27;s law (Amdahl, 1967) says that making part of a job free can never save more than that
+part&#x27;s share of the work. The same holds here. The turns the controller decides become nearly
+free, and the turns that still go to the model set the limit. Here we count what it costs to make
+the decisions, in model calls, with a decision made by the model costing one call. This isn&#x27;t the
+cost the solved policy minimizes (Section 3.6): a solved policy that minimizes customer turns
+also saves model calls, because it&#x27;s executed rather than re-derived.
+Let reading each turn into the state cost a fraction𝜌 of a model call, and let a share𝑓 of decisions
+fall back to the model. If we also have the model double-check some of the controller&#x27;s decisions,
+to catch its mistakes, let that share be𝑎. Finally, let building the solved policy cost𝐵once.
+Proposition 4(Cost law).Over 𝑁 conversations of𝑇 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝜏2-bench telecom(Barres et al., 2026; Sierra Research, 2026). A simulated customer has a
+phone with one or more faults and a problem of one of three kinds: no service, no mobile data, or
+picture messages that won&#x27;t send. The agent works on the account through tools. The customer
+works on the phone, so the agent has to ask for every phone check. The benchmark&#x27;s own scorer
+judges success. The benchmark has 2,285 tasks.
+InventoryBench(Baek et al., 2026). An agent orders stock each period under uncertain demand
+and uncertain delivery times. The benchmark has 1,320 instances built from real H&amp;M demand
+and from synthetic series, in six batches (real or synthetic demand, with lead times of zero
+periods, four periods, or random). The score is the benchmark&#x27;s normalized reward, and
+published methods are on its leaderboard (InventoryBench, 2026). The controller makes no
+model calls here.
+Mozilla </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We split𝜏2-telecom&#x27;s 2,285 tasks before building any controller: 1,175 for training, 495 for
+testing, and 501 that each contain a type of fault missing from the training tasks. We used the
+benchmark&#x27;s own 114 base tasks during development.
+We froze each controller and recorded a hash of its code before drawing its test tasks at random
+with a public source of random numbers (National Institute of Standards and Technology, 2018;
+Bellman Language Models 21
+Kelsey et al., 2019). We committed the hash, the drawn tasks and the analysis plan to a public
+repository within a minute of the draw, before any result. We call this record a registration.
+When a test showed a flaw, the fix went into a new controller, tested on newly drawn tasks, and
+earlier results stand. This produced five telecom test sets, which we always report separately:
+•test set 1: 80 picture-messaging and 34 mobile-data tasks, </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SymPy, issues). Section 4.5 defines the decidable share, and
+Appendix G describes how we measure it.
+Bellman Language Models 22
+Table 2Registered 𝜏2-telecom results, one row per test set, each with its own frozen controller. Each
+cell gives the tasks solved, with the model calls per conversation in parentheses. In unseen-fault set 1,
+every task contains a type of fault missing from all training tasks. In the last row, Claude Opus 5.5 plays
+the customer. Notice that as BLMs, both models solve as many tasks or more, with a small fraction of the
+calls.
+Test set (controller) Qwen alone Qwen + BLM Opus alone Opus + BLM
+Test set 1 (first), of 114 52 (17.9)94(4.2) 111 (15.6)114(0.43)
+Test set 2 (second), of 114 31 (18.4)102(4.9) 111 (17.0)113(0.61)
+Test set 3 (third), of 114 33 (20.9)109(1.5) 110 (16.9)112(0.25)
+Unseen-fault set 1 (first), of 60 22 (19.6)42(6.4) — —
+Test set 2, Opus customer </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Do the claims of Section 1 hold? Table 2 gives the registered telecom results, and eight observa-
+tions follow, each tied to one of the claims. The other domains appear where they bear on a
+claim.
+Observation 1: Most of a bounded workflow is recurring decisions, and the state those
+decisions depend on saturates.With no model at all, the solved policy solves 90 of the 114
+tasks in test set 2, against 31 for Qwen3.8-27B on its own (Table 4).
+Figure 8 shows why we can decide so much in advance. We replayed the 1,721 conversations
+on training tasks that ran without a solved policy through the controller&#x27;s reader, in the order
+we collected them. We counted the distinct values of three things: the decision state the solved
+policy acts on, the full record of which checks a conversation had made, and the agent&#x27;s messages.
+The decision state took 69 values, and none of the last 179 conversations </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conversations that ran without a solved policy, replayed in the order they
+were collected through the third controller&#x27;s reader. The decision state the solved policy acts on levels off.
+The full record of checks made and the agent&#x27;s messages keep growing to the end.
+doesn&#x27;t follow the fault rates in its own conversations (Table 1).
+The most direct evidence comes from a simulated coding agent, where each move costs minutes
+of work and we know the true probabilities, so we can score every decision exactly (Appendix J).
+There, a solved policy computed from an LLM&#x27;s own estimates of the probabilities cost 29.9
+minutes per task, the same as one computed from the true probabilities. An LLM choosing each
+move itself cost 32.2 to 33.0 minutes.
+Observation 3: As a BLM, a small open model reaches the accuracy of a frontier model,
+including on faults it never saw.On test sets 1, 2 and 3, </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.8-27B as a BLM solved 94,
+102 and 109 of 114 tasks, against 52, 31 and 33 on its own (Table 2). Those are gains of 36.8
+[27.2, 46.5], 62.3 [52.6, 71.9] and 66.7 [57.0, 75.4] points.
+With the third controller, that is within one task of Claude Opus 5.5 on its own (−0.9 points
+[−6.1, 4.4]), at 1.5 model calls per conversation against Opus&#x27;s 16.9. With a thinking fallback,
+the BLM matched Opus at 110 tasks (0.0 [−4.4, 4.4]), using 4.7 thousand agent tokens per
+conversation against Opus&#x27;s 245 thousand. The first two controllers fell short of Opus, by 14.9
+and 7.9 points.
+The gains held on faults the controller had never seen. In unseen-fault set 1, every task contains
+a type of fault missing from the training tasks, so we never estimated its probability. As a BLM,
+Qwen went from 22 to 42 of 60 tasks,+33.3 points [16.7, 50.0]. The gains were largest on the
+tasks with the most faults, </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which need the most decisions (Appendix I). They also held with a
+stronger customer. With Opus playing the customer on 64 tasks of test set 2, Qwen went from
+45 to 63 as a BLM, against a registered forecast of+28 points (+28.1 [17.2, 40.6]).
+Observation 4: For a frontier model, a BLM removes almost all model calls, cost and waiting
+time, without losing accuracy.With Claude Opus 5.5 as a BLM, the three test sets saw 114,
+113 and 112 tasks solved, against 111, 111 and 110 for Opus on its own. Model calls per
+conversation fell from 15.6, 17.0 and 16.9 to 0.43, 0.61 and 0.25. The cost per conversation fell
+Bellman Language Models 24
+0 5 10 15 20 25
+agent turn
+0
+20
+40
+60
+80
+100
+conversation (sorted)
+111 of 114 solved, 15.6 model calls per conversation
+Claude Opus 5.5 alone
+0 5 10 15 20 25
+agent turn
+114 of 114 solved, 0.43 model calls per conversation
+Claude Opus 5.5 as a BLM
+82 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only 40.0% of tasks in all three (Table 3).
+As a BLM, it succeeded in 97.8% of attempts and solved 93.3% of tasks in all three, at 0.97 model
+calls per conversation. That&#x27;s+30.6 points [22.8, 38.9] on attempts, the registered primary
+measure, and+53.3 [41.7, 66.7] on all three. With a thinking fallback, and with Opus as a BLM,
+every one of the 180 attempts succeeded. To save cost, we ran Opus on its own for only 41 of its
+planned 180 attempts. It solved all 41, at 16.3 model calls per conversation.
+Observation 6: Telling the model the solved policy improves its accuracy but not its
+efficiency, while executing the solved policy improves both.On test set 2 we gave Qwen3.8-
+27B the solved policy as text (Table 4, Figure 1). The checklist took it from 31 to 69 tasks, the
+checklist with every template to 99, thinking with the checklist to 103, and the benchmark&#x27;s
+oracle plan to 106. Every </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one of these still made 18 to 23 model calls per conversation, against
+Bellman Language Models 25
+Table 3Unseen-fault set 2: 60 tasks, each with a type of fault missing from all training tasks. Claude
+Opus 5.5 plays the customer, and each task gets three attempts. pass1: share of attempts that succeeded;
+pass3: share of tasks solved in all three attempts. Notice that the BLMs solve nearly every task in all three
+attempts, at under one model call per conversation.
+Agent pass 1 pass3 Calls Agent tokens
+Qwen alone 67.2% 40.0% 19.1 181k
+Qwen + BLM 97.8% 93.3% 0.97 11k
+Qwen + BLM, thinking fallback 100% 100% 0.32 3.2k
+Opus alone (41 attempts) 100% — 16.3 233k
+Opus + BLM 100% 100% 0.27 4.1k
+18.4 for Qwen on its own.
+Executing the same solved policy, the BLM solved 102 tasks at 4.9 calls, and 112 at 0.76 calls
+with a thinking fallback. The same held on the other test sets (Appendix A). In other </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model calls, the BLM scores
+0.625, against 0.538 for the best published method, and it&#x27;s ahead on every batch (Table 5).
+On 60 instances drawn at random, it also beats Claude Opus 5.5 running the benchmark&#x27;s best
+published strategy, 0.598 against 0.560.
+Better beliefs and a better decision rule contribute about equally (Figure 10). Feeding the BLM&#x27;s
+beliefs about demand and lead times into the published operations-research rule lifts it from
+0.445 to 0.531. The solved decision rule then takes it to 0.611, and planning over beliefs to
+0.625.
+In CI triage the evidence is weaker. On the 169 failures with all retrigger outcomes observed, the
+controller cost $14.16 per failure. The cheapest simple rule on these failures, &quot;retrigger once,
+then escalate&quot;, cost $13.23, and so did Qwen3.8-27B given the same prices and probabilities. The
+difference from the rule isn&#x27;t significant (−$1.32 to+$3.22 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its state fixed the content of only 15
+to 22% of its turns, its decidable share. These were mostly re-runs of a test the agent had already
+written. In telecom, the share is 98% of Opus&#x27;s turns and 76 to 80% of Qwen&#x27;s (Appendix G).
+The outcome followed. On 21 issues, three runs each, the BLM with planning over beliefs solved
+19 of 63, the same as a simple rule that stops the agent at its first passing test. It read and wrote
+20% fewer tokens (127 thousand against 159 thousand per run). None of the solvers differed
+significantly in success from the agent on its own (14 of 63).
+Figure 11 puts the domains on one plot: the decidable share, measured from the LLM agent&#x27;s
+own conversations, against the model calls the BLMs actually removed. Notice that telecom sits
+near the top right, SymPy near the bottom left, and InventoryBench in the corner, where the
+solved policy makes every decision.</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.5190.525
+Overall 0.445 0.538 0.6110.625
+0.40 0.45 0.50 0.55 0.60 0.65
+InventoryBench normalized reward (1,320 instances)
++ planning over beliefs
+solved decision rule (QMDP)
++ both beliefs
++ lead-time belief
++ demand belief
+Published operations-research rule
+0.625
+0.611
+0.531
+0.502
+0.473
+0.445
+best published method 0.538
+Figure 10Where InventoryBench&#x27;s gain comes from. Notice that better beliefs alone bring the published
+rule to about the best published level, and the solved decision rule does the rest.
+Where the gains come from..Table 4 takes a BLM apart on the 114 tasks of test set 2.
+Executing the solved policy with no LLM at all already solves 90 tasks. Letting Qwen3.8-27B
+write the turns the solved policy doesn&#x27;t cover brings this to 102, and letting it think on those
+turns brings it to 112.
+It turns out that the order of the checks matters little: the order in the benchmark&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Where might these results not carry over? Our strongest evidence comes from one benchmark
+generator.𝜏2-bench&#x27;s telecom tasks combine 19 fault types, and LLMs simulate its customers.
+Test sets drawn at random after we froze each controller protect against choosing tasks that
+favor the controller, not against a different generator. And the telecom results are one attempt
+per task except on unseen-fault set 2.
+The other domains meet a lower standard (Section 5.3 and Observation 7). In InventoryBench,
+we developed the controller&#x27;s demand forecasts and its rollout while looking at results on the
+whole benchmark. On two retail benchmarks, where the agent alone already solved most tasks,
+our controllers gained nothing (Appendix A).
+A coding agent wrote the controllers under our direction (Section 3.10), and we haven&#x27;t tested a
+controller built from the recipe of Section 8 alone. We applied the </blockquote></details></li><li><strong>Contribution clarity — page 41</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>appendix lists every registration we made and its outcome, including targets that were
+missed and forecasts that were wrong. Seven registrations are in a public GitHub repository,
+https://github.com/adarsh-vatsa/dtd-preregistration. Each commit holds the
+analysis plan, any forecasts, and the frozen files or their SHA-256 hashes, and, where tasks
+were drawn, the public random number used for the draw and the drawn tasks. GitHub&#x27;s push
+records confirm the commit times given below. The other registrations were recorded locally
+before their runs.
+In the repository, the three telecom controllers are named v5c, v5e and v5f, test sets 1 to 3 are
+draws 1 to 3, and the unseen-fault sets are holdouts. Intervals are 95% intervals from resampling
+tasks, in points of success rate. Cost forecast errors are (forecast−actual)/actual.
+The 495 telecom test tasks were held in reserve and drawn in turn. A </blockquote></details></li><li><strong>Contribution clarity — page 42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60s later (20:00:00). The registration was committed at 20:00:40, and the runs started at
+20:00:51. We compared Qwen alone, Qwen as a BLM under each solver and with a thinking
+fallback, Qwen with thinking and the checklist, and Opus alone and as a BLM. Primary
+comparison met: Qwen as a BLM solved 109 of 114 against 33 alone,+66.7 [57.0, 75.4].
+Targets, all met. Qwen as a BLM came within 5 points of Opus alone, which solved 110 (−0.9
+[−6.1, 4.4]). The thinking fallback came within 2 points (110 solved, 0.0 [−4.4, 4.4]). Qwen
+and Opus as BLMs made fewer than 2 and 1 calls per conversation (1.47 and 0.25). QMDP
+solved 112, planning over beliefs 111, Opus as a BLM 112, and Qwen with thinking and the
+checklist 105, at 19.1 calls (no forecast). The forecasts, each followed by its outcome, were
+Qwen alone 25–35% (29%), Qwen as a BLM about 106 (109), the thinking fallback about
+110 (110), Opus </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-10-17</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-10-26 09:38:42</li><li>Last seen by Paper Scout: 2026-12-29 00:00:34</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2610.24871</li><li>arXiv: 2610.24871</li><li>OpenAlex: W7223063594</li><li>OpenAlex IDs: W7223063594</li><li>arXiv IDs: 2610.24871</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="bellman-language-models-solving-the-recurring-decisions-of-llm-agents-e4e9a0ca.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Bellman Language Models: Solving the Recurring Decisions of LLM Agents. Adarsh Vatsa, William Eiers. 2026-10-17. https://arxiv.org/abs/2610.24871v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

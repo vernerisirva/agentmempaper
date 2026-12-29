@@ -45,58 +45,53 @@ class PageTests(FeedCase):
         papers = self.data()["lists"][0]["papers"]
         self.assertEqual([p["title"] for p in papers], before)
         row = next(p for p in papers if " 44 " in p["title"])
-        self.assertIn("The two AI readers disagreed", row["reliability"]["full_text"])
-        self.assertEqual([x["source"] for x in row["limitations"]],
-                         ["AI note on the abstract", "Second full-text reader", "First full-text reader"])
+        self.assertEqual((row["assessment"]["state"], row["assessment"]["note"]), ("disputed", "the two AI readers disagreed"))
+        self.assertEqual([x["source"] for x in row["limitations"]], ["AI note on the abstract", "First AI reader of the full text", "Second AI reader, who was not convinced"])
+        self.assertEqual(page._limits(row).count("<p><b>"), 3)   # A new paper shows every note, a reviewed one folds the first.
+        self.assertEqual(page._limits(row | dict(place="reviewed")).count("<p><b>"), 2)
         self.assertIn("The baseline is much weaker", self.html())
 
     def test_an_unread_paper_says_so(self):
         self.intake(paper(44))
         self.score()
         row, = self.data()["lists"][0]["papers"]
-        self.assertEqual((row["reliability"]["full_text"], row["reliability"]["read"]), (page.UNREAD, False))
+        self.assertEqual((row["assessment"]["state"], row["assessment"]["note"], row["assessment"]["detail"]),
+                         ("awaiting", "not read in full yet", None))
         for label in ("What it is about <span>AI description", "What the authors report <span>quoted from the abstract",
                       "Why it might matter to you <span>AI", "Research idea to try <span>AI", "Methodological limitations",
-                      "Independent scientific assessment", "reading relevance"):
+                      "Scientific assessment", "Relevance to you", "That is missing evidence, not a finding against the paper."):
             self.assertIn(label, self.html())
 
     def test_radar_states_without_a_result_are_not_presented_as_one(self):
         self.intake(paper(44))
         self.score()
-        for status, words in (("queued", page.UNREAD), ("discovered", page.UNREAD), ("details", "No current full-text"),
-                              ("unavailable", "could not be completed"), ("revised", "An earlier version")):
+        for status, words in (("queued", "not read in full yet"), ("discovered", "not read in full yet"), ("details", "no current full-text"),
+                              ("unavailable", "could not be completed"), ("revised", "an earlier version")):
             self.radar(self.review(44, status))
-            shown = self.data()["lists"][0]["papers"][0]["reliability"]
-            self.assertFalse(shown["read"], status)
-            self.assertIn(words, shown["full_text"])
-
-    def test_each_kind_of_review_is_described_as_what_it_is(self):
-        for status, review, words, read in (
-                ("screened", dict(second="r", agreement="agree"), "Both AI readers agreed", True),
-                ("inconclusive", dict(second="r", agreement="agree"), "Neither AI reader could confirm", True),
-                ("inconclusive", dict(model="m"), "inconclusive.", True),
-                ("queued", dict(origin="production"), "The second review is still open", True),
-                ("queued", dict(origin="pilot"), "has not started", False),
-                ("queued", dict(origin="preliminary"), "has not started", False)):
-            text, known = page.reading(dict(status=status, review=review))
-            self.assertIn(words, text)
-            self.assertEqual(known, read)
+            shown = self.data()["lists"][0]["papers"][0]["assessment"]
+            self.assertEqual((shown["state"], shown["voices"], shown["detail"]), ("awaiting", [], None), status)
+            self.assertIn(words, shown["note"])
+            self.assertIn("missing evidence", self.html())
+        self.radar(self.review(44, "inconclusive", second="r", agreement="agree"))   # A finding is not called missing evidence.
+        self.data()
+        self.assertIn("Did not pass", self.html())
+        self.assertNotIn("No full assessment of this version", self.html())
 
     def test_a_shared_title_does_not_borrow_another_papers_review(self):
         self.intake(paper(44))
         self.score()
         other = self.review(44, "screened", second="reader", agreement="agree", limitations="Another paper's limits.")
         self.radar(other | dict(manuscript="https://arxiv.org/pdf/2505.11111v1"))
-        self.assertEqual(self.data()["lists"][0]["papers"][0]["reliability"]["full_text"], page.UNREAD)
+        self.assertEqual(self.data()["lists"][0]["papers"][0]["assessment"]["state"], "awaiting")
         self.radar(other | dict(manuscript="https://openreview.net/forum?id=x"))
-        self.assertTrue(self.data()["lists"][0]["papers"][0]["reliability"]["read"])
+        self.assertEqual(self.data()["lists"][0]["papers"][0]["assessment"]["state"], "passed")
 
     def test_a_review_without_public_notes_is_still_linked(self):
         self.intake(paper(44))
         self.score()
         self.radar(self.review(44, "screened"))
         self.data()
-        self.assertIn('<a href="papers/study-44.html">See the review</a>', self.html())
+        self.assertIn('<a href="papers/study-44.html">Full scientific assessment</a>', re.sub(' aria-label="[^"]*"', "", self.html()))
 
     def test_a_rejected_explanation_shows_the_authors_words_and_says_so(self):
         self.intake(paper(1))
@@ -105,7 +100,7 @@ class PageTests(FeedCase):
         self.assertEqual((row["reported"], row["about"]), ([], None))
         self.assertIn("How the authors begin", self.html())
         self.assertIn("We introduce a replay buffer", self.html())
-        self.assertIn("No generated text has passed", self.html())
+        self.assertIn("none has passed the check against the abstract", self.html())
         self.assertNotIn(GOOD["why"], self.html())
 
     def test_missing_listings_and_unscored_papers_are_admitted(self):
@@ -136,7 +131,7 @@ class PageTests(FeedCase):
         self.score(FakeGemini(check=check))
         row = self.data()["lists"][0]["papers"][0]
         self.assertEqual((row["reported"], row["limitations"]), ([FINDING], []))
-        self.assertIn("No limitation has been confirmed yet", self.html())
+        self.assertIn("No limitation is recorded yet", self.html())
 
     def test_control_characters_do_not_reach_the_page(self):
         self.intake(paper(1, title="Replay \x00study\x0c 1"))
@@ -296,7 +291,9 @@ class PublicSiteTests(unittest.TestCase):
              "6d664430cf86f99ac78cef5fad5a20845265820eee6ae578ed9c60a8b129d7b2",
              "10b5ef5a9a2ad0e1cf6c10a191668f834f11af2f61d75a7da51fa940569e5d39",
              "b4b945229e45645f3d70a9a0c054879695b155f751ba43d6b60da176811e7b4b",
-             "68e73cedf6fb0e86e027d6ca00ec4c40b5816dd79b87be423887a55d18d22374"}
+             "68e73cedf6fb0e86e027d6ca00ec4c40b5816dd79b87be423887a55d18d22374",
+             "55834d759f5a92f9b11cc9085a4dbe73bcbf11b48bbf2b4d07c243bb7fe09886",
+             "834649b914bc0a5d3bb4f6460ccfca86d6bd6794efcb42b5e47327b24af107ee"}
 
     @staticmethod
     def marks(html):
@@ -315,7 +312,7 @@ class PublicSiteTests(unittest.TestCase):
         row = dict(paper="arxiv:1", title="T", url=None, published="2026-12-20", place="pick", topic="JEPA", second="none",
                    terms_only=False, score=90, ranks=dict(relevance=90, novelty=90, inspiration=90, credibility=90),
                    text={k: f"{k} & a “quoted” claim < 5%." for k in interest.CARD})
-        found = self.marks(page._card(page.describe(row, lambda p: {})))
+        found = self.marks(page._card(page.describe(row, lambda p: {}, "2026-12-20T06:00:00+00:00")))
         for text in row["text"].values():
             self.assertIn(interest.fingerprint(text), found)
 

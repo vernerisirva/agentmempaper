@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Automatic retries exhausted</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Interruption-Aware Recurrent Reinforcement Learning for UAS Navigation Under Temporary Overrides</h1>
           <p class="hero-copy">Christopher Conrad, Deepak Panda, Weisi Guo, Antonios Tsourdos</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,347 @@
             <p>Safe autonomous navigation of UASs requires tactical deconfliction to address conflicts that strategic coordination cannot prevent. This task is challenging under partial observability, when sensor or traffic data are missing, delayed, or degraded. Geometry-based methods can offer separation assurances but face limi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a scoped and original contribution to safety and resilience in recurrent RL for robotic systems, supported by rigorous experimental controls, ablative evidence, and honest discussion of limitations.</p>
+      <p>The authors clearly acknowledge key limitations, including the simplified 2D planar kinematic simulation, simplified sensor and traffic models, preliminary single-operator human evaluations, linear probe constraints, and the need for validation across additional training seeds and 3D full-fidelity environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-28T06:49:30.698380+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:17:06.246522+00:00.</p>
+        <p>Coverage: 80694 of 80694 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>However, operational safeguards may require a remote
+pilot, onboard detect-and-avoid (DAA) system, or runtime as-
+surance (RTA) mechanism to temporarily override the learned
+policy. A research gap remains in understanding how these
+interruptions affect recurrent policies when the agent regains
+authority. Benchmark evidence shows that interruptions make
+task variables less decodable from the recurrent hidden state and
+increase post-interruption collision risk. The findings suggest that
+altered recurrent context prolongs post-handback degradation
+through an action-observation feedback loop, in which changed
+actions alter the flight path and subsequent recurrent updates.
+To address this vulnerability, we propose three interruption-
+aware architectures that condition recurrent processing on in-
+terruption context through separate feature streams, dedicated
+interruption memory, or gated </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environmental features. Across
+simulations, all three architectures preserve more decodable
+task information than a standard recurrent policy. Moreover,
+the strongest architecture reduces post-interruption collisions by
+74% and interruption-induced mission failures by 69% relative
+to the recurrent baseline, without degrading interruption-free
+performance. These results show that safe interruption does
+not guarantee safe handback, and support interruption-aware
+recurrent design for resilient UAS autonomy.
+Index Terms—Air transportation, artificial intelligence, recur-
+rent reinforcement learning, policy interruption, UTM.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>they
+influence post-handback performance, and how they should
+be accommodated by recurrent policies. We address this gap
+through the following contributions:
+•Interruption of recurrent UAS navigation is formulated as
+a handback reliability problem and modelled as a partially
+observable MAMDP (PO-MAMDP).
+•A paired evaluation framework is developed to charac-
+terise the impact of interruptions across different trigger
+conditions, supervisor behaviours and override durations.
+•Interruptions are shown to reduce task-variable decod-
+ability from the recurrent hidden state, degrade agent
+performance and increase post-handback collision risk.
+•Three interruption-aware recurrent architectures are pro-
+posed that demonstrate increased robustness to interrup-
+tions without degrading interruption-free performance.
+II. PROBLEMFORMULATION
+A. Operational UTM Context
+This study focuses on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AllKslots
+are refreshed together at this period and held between refreshes
+with an increasing age indicator. A separate dropout process
+may stochastically blank the track information, and the des-
+tination channel is also periodically unavailable. Section IV
+reports the exact degradation schedules used.
+c) Reward:The agent is rewarded for reaching its des-
+tination, separating from other traffic, and avoiding unneces-
+sarily abrupt or prolonged manoeuvres, according to (3).
+rt =k p(Dgt−1 −D gt )−k c[dsafe −d mint ]+
+−k ∆a|¯at −¯at−1| −ctime
++B gI{goalt} −PcI{collisiont} −PbI{bndt},(3)
+whereD gt is the distance to the goal;d mint is the distance
+to the nearest intruder;d safe is a prescribed separation dis-
+tance; andc time is a per-step time penalty. The operator
+[x]+ = max(0, x)activates the separation penalty only when
+dmint &lt; dsafe, andI{·}is an indicator function, equal to
+one when </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consequently, for an episode of horizonN, the
+policy objective is given by (6).
+JM(ϕ) =E τnom∼pϕ,M
+&quot;N−1X
+t=0
+γtrt
+#
+,
+rt =R(s t, at, st+1),(6)
+whereτ nom is the resulting nominal trajectory andp ϕ,M is
+the trajectory distribution induced jointly by the policy and
+POMDP dynamics.
+D. Interrupted UAS Navigation as a PO-MAMDP
+A standard MDP assumes that the actions proposed by
+the nominal policy are always executed. Langlois and Everitt
+[37] relax this assumption through the modified-action MDP
+(MAMDP), which augments an MDP with an action-selection
+functionP A (a|π, s), that maps a policy and state to a
+distribution over the actions actually executed. They term
+the unmodified policy thevirtual policyand the resulting
+distribution over executed actions theempirical policy.
+We extend this notion by defining a PO-MAMDP in (7),
+fM= (M, PA),(7)
+with the resulting empirical policy given by </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>although the masked
+actor objective introduced later in this section is formulated
+specifically for PPO.
+B. Interruption-Aware Observations
+The environmental observation in (2) contains past executed
+actions but does not identify whether those actions were
+selected by the nominal policy. We therefore augment this
+observation by the inputu t in (19).
+ut =
+
+at−1, λt
+
+, λ t =I{m t−1 &gt;0},(19)
+wherea t−1 is the action proposed by the nominal policy and
+I(·)is the indicator function.λ t is a binary flag that indicates
+whether the preceding action was replaced by a supervisor.
+This reflects the operational reality that navigation policy may
+not know which supervisor intervened or why, but the vehicle
+system can indicate that its nominal proposal was replaced
+by an externally selected action. All proposed architectures
+receive botho t andu t, but differ in how these input streams are
+encoded, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encoders according to (20).
+eo,t =f e(ot)∈R do , e u,t =f u(ut)∈R du ,(20)
+wheref e andf u are the environmental and interruption
+branches of a feature extractor shared by the actor and
+critic. The resulting featurese o,t ande u,t provide separate
+representations of the physical environment and interruption
+context. The architectures differ in where and how these
+representations are combined within the actor. To keep value
+estimation consistent, the critic always retains a single LSTM.
+Algorithm 1 summarises one actor-critic forward pass for
+each architecture. Each recurrent state is written ass t =
+(ct, zt), wherez t is its hidden-state component. The variable
+yt denotes the representation supplied to the policy head, while
+xVt denotes the input supplied to the critic. The critic hidden
+statez Vt is processed by the post-recurrent layerg V and the
+scalar value headV ψ. Its outputbv t, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PREPRINT - UNDER REVIEW FOR IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS 7
+3) Gated architecture:The gated architecture combines
+the two input streams through feature-wise linear modulation
+(FiLM) [53]. Rather than supplying the interruption features
+directly to the recurrent layer, FiLM uses them to scale and
+shift each environmental feature according to (23).
+αt =f α(eu,t),
+δt =f δ(eu,t),
+eeo,t =α t ⊙e o,t +δ t,(23)
+wheref α andf δ are learned mappings from the interruption
+features to feature-wise scale and shift vectors, respectively;⊙
+denotes element-wise multiplication; andeeo,t is the modulated
+environmental representation. Lets Gt = (c Gt , zGt )denote the
+state of the actor LSTM. The actor is then defined by (24).
+sGt = LSTMG(eeo,t, sGt−1),
+πGϕ,t(·) =π Gϕ · |gG(zGt ).(24)
+This architecture allows the interruption context to determine
+which environmental features </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interruption linearly increases through-
+out training, enabling the agent to first learn nominal de-
+confliction behaviour before progressively introducing inter-
+ruptions. Each selected training episode contains a single
+bounded interruption whose onset, duration, and supervisor
+behaviour are sampled from predefined distributions. The spe-
+cific training schedule and sampling distributions are specified
+in Section IV.
+2) Masked PPO actor updates:During an interruption, the
+nominal actor continues to proposea t and update its recurrent
+state, but the supervisor-selected action¯a t is executed. The
+resulting transition and reward cannot be attributed directly to
+at and assigning its PPO advantage to that proposal would
+train the actor using an action it did not execute. The actor
+advantage is hence masked after GAE in (25).
+eAt =I(m t = 0) bAt.(25)
+The masked advantage eAt is then used </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+Ensure:Trained actor and critic
+IV. EVALUATIONMETHODOLOGY
+A. Simulation and Training Configurations
+Table IV reports the numerical settings used throughout
+training and experimentation, for the task described in Sec-
+tion II and the RL architectures introduced in Section III.
+B. Supervisor Behaviours
+Distinct supervisor behaviours are implemented to reflect
+safety-oriented, neutral, and adverse overrides. Only the first
+four behaviours are sampled uniformly during training, allow-
+ing for evaluation with an unknown supervisor.
+•Handcrafted:a heuristic supervisor that uses the same
+observation as the nominal policy. Intruder proximity is
+mapped to a set of turn commands that avoid collisions
+and track the observed goal bearing. This represents a
+simple on-board RTA system that uses the same obser-
+vation as the nominal learning-based policy.
+•Simple oracular:a privileged supervisor </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss of
+the C2 link, during which the UAS continues moving in
+a straight line until the link is restored.
+C. Paired Experimental Design
+Matched simulation pairs are used to isolate interruptions
+from the effects of initial-condition and stochastic-traffic vari-
+ability. For each environment seed, areference armis executed
+entirely by the nominal policy, while aninterrupted armuses
+the same initial conditions and environmental seed but includes
+an interruption, as illustrated in Fig. 3. Any differences can
+therefore be attributed to the interruption and its consequences.
+1) Scheduled interruptions:The core study considers four
+supervisors with interruption onsett on ∈ {100,140}and
+durationd∈ {10,20}, each with 500 matched pairs.
+2) Hidden-state transplant:A hidden-state transplant study
+is used to separate the effect of a degraded recurrent rep-
+resentation from the physical displacement </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>caused by an
+interruption, considering interruptions witht on ∈ {60,100}
+andd= 20. A third arm is introduced that replays the
+reference arm&#x27;s physical trajectory while injecting the hidden
+state of the interrupted arm at handback, as illustrated in Fig. 3.
+3) Multiple interruptions:The effect of repeated interrup-
+tions is evaluated using the patterns4×5,2×10,1×20,
+and3×10, where the first value denotes the number of
+interruptions and the second their duration in steps.
+4) Naive interruption-handling:Three naive solutions are
+applied by keeping the environmental observation untouched,
+freezing it at interruption onset, and masking it during the
+interruption. In each case, the effect of resetting the recurrent
+state after an interruption is also investigated.
+5) State-triggered interruptions:State-triggered interrup-
+tions are evaluated using a max-separation supervisor that trig-
+gers </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PREPRINT - UNDER REVIEW FOR IEEE TRANSACTIONS ON INTELLIGENT TRANSPORTATION SYSTEMS 9
+D. Hidden-State Probing
+To measure how much task-relevant information remains in
+recurrent memory, a linear ridge probe is fitted for each target
+variable using the actor&#x27;s LSTM hidden statez t, whereby
+successful decoding indicates that a variable is linearly re-
+coverable fromz t [24], [39]. Targets include ego kinematics,
+destination geometry, intruder ranges, the next nominal action,
+and past and future environmental states. Reference probes
+are trained on reference-arm states from 250 seeds and eval-
+uated on 250 disjoint seeds, so scores reflect information that
+generalises across episodes. Since targets have different units
+and scales, each is standardised, and decodability is calculated
+separately per target using (26).
+D= 1−RMSE 2,(26)
+whereD= 1denotes perfect decoding. Scores are </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiments are evaluated using the following metrics, and
+uncertainty is reported as 95% confidence intervals. In all
+cases, pairs in which an arm collides during the interruption
+or within 15 steps of handback are excluded to avoid reflect-
+ing collisions caused by poor supervisor performance, or a
+supervisor directly handing back authority before a collision.
+•Post-handback collision rate:the proportion of pairs in
+which the interrupted arm collides after handback, but the
+reference arm does not.
+•Lost-success rate:the proportion of pairs in which the
+interrupted arm fails, but the reference arm succeeds.
+•Collision and success rates:the unconditional propor-
+tion of episodes that collide or reach the destination.
+•Belief degradation:the reduction in variable decodabil-
+ity between the reference and interrupted recurrent states,
+using the corrected or within-arm gap defined </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NUMERICALSETTINGS FORSIMULATION ANDTRAINING
+Component Parameter Setting
+Environment Operating region20×20m planar region; start and destination randomised by episode.
+Ego motion Constant ground speed of1.5m/s; normalised yaw-rate actiona t ∈[−1,1]; maximum turn rate of60 ◦/s.
+Temporal resolution∆t= 0.1s; maximum training-episode horizon of 500 steps.
+Goal and collision geometry Goal radius of0.5m; ego and intruder radii of0.15m.
+Traffic Intruder count Training curriculum of{3,5,7,8,9,10}intruders; ten intruders during evaluation.
+Intruder motion Constant ground speed of0.5m/s with reflection at the operating-region boundary.
+Heading perturbations Applied independently with probability0.04per step; magnitude bounded by0.7rad.
+Observation Traffic tracksK= 3nearest available tracks within an8m sensing range.
+Track refresh Common refresh period sampled uniformly from{2, . . . ,6}timesteps; </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dual memory.
+Proposed critics One separate 64-unit critic LSTM for every architecture.
+Reward Progress and completionk p = 5and terminal goal bonusB g = 50.
+Separation and collisionk c = 2.5,d safe = 1m, and collision penaltyP c = 30.
+Regularisation penalties Action smoothnessk ∆a = 0.1, timec time = 0.05, and boundary contactP b = 0.3.
+Curricula Traffic progression Advance after at least75%success over 50 episodes and7.5×10 5 steps at the current traffic level.
+Interruption probability Linear increase from zero to0.5over the first2×10 6 training steps.
+Training interruption One segment per selected episode; onset is uniform over steps 20–200; duration is uniform over 5–20
+steps; supervisor is sampled uniformly from the four-controller training mixture.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decoding gaps are associ-
+ated with poorer post-handback performance. Fig. 7 groups
+episodes into quartiles according to their corrected decoding
+gap and the lost-success rate increases monotonically from
+39% in the lowest quartile to 54% in the highest. Notably, this
+association remains after controlling for displacement, heading
+error, and nearest-intruder distance at handback, confirming
+that reduced decodability is associated with interruption-
+induced mission failures beyond what can be explained by
+physical deviations at handback.
+The transplant study further isolates the contribution of
+the recurrent state. At handback, the interrupted arm&#x27;s actor
+recurrent state, comprising both hidden and cell states, is
+inserted into the matched reference arm while its physical
+state and current observation remain unchanged. This increases
+the post-handback collision rate by 4.6% and suggests </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interruption-aware
+architectures achieving comparable or higher success rates
+compared to the standard recurrent baseline. A capacity- and
+encoder-matched baseline is also included for reference.
+Recurrent-memory degradation and interruption-induced
+mission harm for each architecture are summarised in Fig. 14.
+All three interruption-aware architectures mitigate the impact
+of interruptions, resulting in lower recurrent state degradation
+and improved post-handback performance. This is further
+confirmed in Fig. 15, where the post-handback collision rate
+decreases from 0.15 for the recurrent baseline to 0.04-0.06 for
+the proposed architectures, and the lost-success rate decreases
+from 0.23 to 0.07-0.14. In the strongest case, these changes
+correspond to relative reductions of approximately 74% in
+post-handback collisions and 69% in interruption-induced lost
+successes. Moreover, </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.24-0.38 for
+the interruption-aware architectures. The gated architecture
+performs best in this regime. Under deterministic triggering,
+the dual feature achieves the lowest rate at approximately
+0.24, followed by the gated architecture at 0.29. The dual
+memory architecture reaches approximately 0.47 and provides
+little improvement over the baseline. Consistent state-triggered
+interruptions therefore do not necessarily reduce failures. Al-
+though the supervisor is designed to address collision risk,
+the resulting manoeuvres and handback may still prevent an
+otherwise successful mission from reaching its destination.
+The human-in-the-loop experiment provides a complemen-
+tary test using less structured supervisory behaviour. Through
+the interface shown in Fig. 18, a human operator was instructed
+to intervene once per episode to avoid a collision or redirect
+the aircraft towards its </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>destination. Forty human-interrupted
+episodes were collected for each architecture, with onset,
+duration, and steering commands selected by the operator. As
+shown in Fig. 19, the three interruption-aware architectures
+reduce the lost-success rate from approximately 0.65 under
+the recurrent baseline to 0.21-0.25. This demonstrates that
+the interruption-aware architectures also improve robustness
+to operator-generated manoeuvres.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The principal experiments use simplified two-dimensional
+dynamics, sensing, traffic and supervisor behaviours. More-
+over, state-triggered evaluations and the single-operator human
+study only provide preliminary evidence of broader appli-
+cability. Higher-fidelity evaluation should incorporate three-
+dimensional dynamics, realistic surveillance and communi-
+cation delays, standards-aligned safety functions, and more
+extensive human-in-the-loop trials. Additionally, the probes
+used in this study measure how readily task variables can
+be recovered from the recurrent hidden state. Lower decod-
+ability, however, does not necessarily imply that information
+has been irreversibly lost. Future work should combine non-
+linear probes with carefully controlled interruptions to clarify
+what information remains available and better study how it
+influences post-handback decisions. Further training </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seeds can
+also be leveraged for more robust results.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>architectures are proposed to ex-
+plicitly represent interruption context through separate feature
+streams, dedicated interruption memory, or gated environ-
+mental features. These reduce the persistence of interruption-
+associated memory effects on commands, limiting action-
+observation feedback that could prolong post-handback dis-
+ruption. Under scheduled interruptions, the strongest evaluated
+design reduces post-handback collision harm by 74% and
+interruption-induced lost successes by 69% relative to the
+recurrent baseline, without degrading interruption-free perfor-
+mance. State-triggered and pilot-generated tests provide pre-
+liminary evidence that these benefits extend beyond scheduled
+supervisor behaviour.
+These findings establish handback reliability as a distinct
+reliability concern for recurrent autonomy. Future work should
+assess robustness across training seeds and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +413,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

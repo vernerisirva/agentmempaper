@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Automatic retries exhausted</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</h1>
           <p class="hero-copy">Junyuan Xiao, Yawen Shao, Siyu Ren, Xin Zhou, Jingqi Tian, Cheng Chen, Kepan Nan, Chen Zhao, Zhennan Chen, Zhehan Kan, Yanlin Liu, FengJiao Chen, Xuezhi Cao, Wenming Yang, Dingkang Liang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,438 @@
             <p>Interactive video world models often struggle to preserve scene identity and geometry across viewpoint changes and extended exploration. We present CohereWorld, a reinforcement learning post-training framework that introduces two complementary rewards for spatial and long-horizon consistency. The Cross-Action Branch...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>CohereWorld provides a rigorous and well-engineered RL post-training approach to address catastrophic spatial drift in interactive world models. The experimental validation combines synthetic/geometric multi-view benchmarks with external evaluation suites (VBench) and comprehensive ablation studies.</p>
+      <p>The authors acknowledge limitations including the focus on static background consistency rather than dynamic scene evolution and complex object interactions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-13T00:22:02.565390+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:17:23.698160+00:00.</p>
+        <p>Coverage: 88536 of 88536 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Interactive video world models often struggle to preserve
+scene identity and geometry across viewpoint changes and
+extended exploration. We present CohereWorld, a reinforce-
+ment learning post-training framework that introduces two
+complementary rewards for spatial and long-horizon con-
+sistency. The Cross-Action Branch Consistency Reward
+aligns jointly visible scene content across noise-matched
+action branches from a shared history, while the Long-
+Horizon Loop Consistency Reward evaluates scene recov-
+ery at pose-matched revisits along closed camera trajecto-
+ries. Both rewards combine semantic and geometric feed-
+back, with cross-action supervision additionally anchoring
+information preservation to the last history observation. To-
+gether with action-following and visual-quality feedback,
+they form a three-level reward framework. Stagewise re-
+ward training progresses from </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action-and-quality warm-up
+to cross-action training and then loop training, with no re-
+ward evaluation or optimization at inference. We further
+introduce CohereBench and the accompanying CohereData
+to support consistency training and evaluate cross-action
+scene preservation and single- and repeated-loop consis-
+tency over short, medium, and long horizons. Experiments
+demonstrate leading cross-action and loop consistency on
+CohereBench and improved subject and background consis-
+tency on VBench. Systematic ablations validate the benefits
+of our consistency rewards and stagewise training.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Active throughout training
+Cross-action consistency
+Long-horizon loop consistency
+Fanchor
+Anchor Fanchor
+Raction,i RHPSv3,i
+zi zi,σ
+Ai
+ρm,t = Im,tPm,t
+0.55
+Gm,t
+0.45
+Rcross-action,m = 0.50 ρm
+late
+ + 0.30 mint V∈ ₘ ρm,t + 0.20 ρm,end
+Ssem,i: DINOv2 similarity Edepth,i: Relative depth error
+Rloop,i = clip(0.75 Nsem(Ssem,i) − 0.25 Ndepth(Edepth,i), −1, 1)
+Ai =
+2Aaction,i + AHPSv3,i + 0.25Acons,i
+Acons,i = 0 in warm-up
+vi
++
+ = vθ vi− = 2sg(vEMA) − vθ
+LNFT = Ei,σ,ε[ωi ℓ(ẑi
++
+, zi)
+ + (1 − ωi)ℓ(ẑi
+−
+, zi)]
+Acons,i = Npair(Rcross-action,m)
+Acons,i = Rloop,i
+Figure 1.Overview of CohereWorld.Cross-action branches share a history whose last observation serves as the local anchor, while
+loop rollouts follow closed camera trajectories. Three-level rewards combine per-rollout action and quality scores with cross-action branch
+and long-horizon loop consistency. Reward-derived advantages guide </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post-training framework with three reward
+levels: action following and visual quality preservation,
+cross-action branch consistency, and long-horizon loop con-
+sistency. Cross-action training compares noise-matched
+branches from a shared history under different actions, eval-
+uating semantic and geometric consistency over jointly vis-
+ible background regions [29, 34] and anchoring informa-
+tion preservation to the last history observation. Loop train-
+ing samples independent rollouts along reversible camera
+trajectories and evaluates intermediate revisits and final re-
+turns at matching target poses. Stagewise reward training
+progresses from action-and-quality warm-up to cross-action
+and then loop training, with stage-specific rewards defining
+candidate advantages for DiffusionNFT updates [68]. Ac-
+tion and quality rewards [33, 50] remain active throughout,
+and the trained model retains </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To compare jointly visible content across different actions,
+we samplex k,m =G θ(h, ak, c;ϵm), whereG θ is the pol-
+icy sampler,k∈ {0,1}indexes actions, andm= 1, . . . ,8
+indexes pairs. The two branches share Gaussian noiseϵ m
+within each pair, yielding 16 candidates. This pairing fixes
+stochastic initialization while varying actions. The last
+history observation serves as the local anchorF anchor, or
+the conditioning image when generated history is unavail-
+able. Frozen Depth Anything 3 (DA3) [29] jointly estimates
+depth and camera parameters from the context and both
+branches. Reprojection, visibility checks, and CohereData
+subject masks establish valid background correspondences.
+For pairmat sampled positiont, we combine semantic
+correspondenceP, geometric consistencyG, and informa-
+tion preservationI:
+ρm,t =I m,tP 0.55m,t G0.45m,t .(1)
+All three components lie in[0,1].Pcompares </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>normalized
+DINOv2 patch features [34] after bidirectional reprojection,
+weighting cosine similarities by overlap support.Gcom-
+bines exponentially mapped relative depth errors from bidi-
+rectional branch comparisons and both branch-to-anchor
+comparisons. Because two branches can agree while losing
+the same details,Imeasures information retained after re-
+projecting each branch to the anchor. Using masked visual
+information fidelity (VIF) [39] and edge preservation scores
+V k andE k, we setI= min k √V kEk. Thus, agreement
+contributes less when either branch loses anchor detail. The
+Cross-Action Branch Consistency Reward is
+Rcross-action,m = 0.50 ρ latem + 0.30 mint∈Vm ρm,t
++ 0.20ρ m,end,
+(2)
+whereV m indexes valid positions,ρ latem is a mean over valid
+positions with linearly increasing weights, andρm,end is the
+terminal score. The weighted mean captures overall preser-
+vation, while the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>constrain
+background consistency and allow dynamic subjects to
+evolve independently of camera reversal.
+For rollouti,S sem,i andE depth,i average the cosine sim-
+ilarity of normalized global DINOv2 features and the bidi-
+rectional relative depth error from DA3, respectively, over
+valid subject-masked revisit pairs. The Long-Horizon Loop
+Consistency Reward is
+Rloop,i = clip
+
+0.75N sem(Ssem,i)
+−0.25N depth(Edepth,i),−1,1
+
+. (3)
+EachNuses the median and median absolute deviation of
+its own valid score pool within the scene. Cross normalizes
+composite pair rewards, whereas Loop normalizes seman-
+tic similarity and depth error separately before combining
+them. The resultingR loop,i directly supplies the consis-
+tency advantage. Invalid or degenerate evidence yields neu-
+tral consistency feedback while preserving action and qual-
+ity feedback. Repeated cycles contribute only </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first warm up with action and quality rewards, then add
+cross-action feedback and replace it with loop feedback in
+the final stage. Each stage inherits the preceding training
+state, with action and quality rewards active throughout.
+Following WorldCompass [50],R action,i averages cam-
+era translation and rotation classification accuracies, and
+RHPSv3,i penalizes the mean absolute deviation of HPSv3
+scores [33] from the reference observation&#x27;s score. Their
+normalized advantages areA action,i andA HPSv3,i. The
+consistency advantage for candidateiis
+Acons,i =
+
+
+
+0,Warm-up,
+Npair(Rcross-action,m),Cross,
+Rloop,i,Loop,
+(4)
+wheremindexes the noise-matched pair containingiin
+Cross. We aggregate the advantages as
+Ai = 2Aaction,i +A HPSv3,i + 0.25Acons,i3 .(5)
+We rank eligible candidates within each scene byA i and
+select high- and low-scoring rollouts for DiffusionNFT up-
+dates [68]. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>26.31 1.2010 0.7988 0.8255 0.8546 0.8452
+WorldCompassICML&#x27;2634.02 4.5219 0.9019 0.9180 0.9292 0.9194 35.69 3.7591 0.8533 0.8879 0.9127 0.8954
+LingBot-v214B, arXiv&#x27;2680.624.6664 0.8607 0.8954 0.9122 0.9007 71.473.7799 0.7914 0.8401 0.8842 0.8642
+CohereWorld (Ours)49.725.0682 0.9103 0.9316 0.9426 0.9308 50.843.8912 0.8649 0.8979 0.9312 0.9126
+Long-term (381 frames) Fixed-horizon evaluations
+Regular Single Loop Repeated Loop Cross-Action · 125 frames Loop · 253 frames
+MethodAct. (%)↑HPSv3↑Endpoint↑Path↑Phase↑Return↑ Cons.↑Geom.↑Info.↑Loop Trk.↑Phase Trk.↑Rev. Fid.↑
+WorldPlay8B, ICML&#x27;2619.42−1.02640.7221 0.7831 0.8094 0.7969 0.2594 0.6740 0.3162 0.4162 0.4416 0.1733
+WorldCompassICML&#x27;2633.84 2.6812 0.8007 0.8586 0.9027 0.8774 0.2840 0.7111 0.3320 0.4930 0.6058 0.2150
+LingBot-v214B, arXiv&#x27;2657.153.0430 0.7202 0.7773 0.8464 0.8299 0.2387 0.6362 0.2956 0.4317 0.5271 0.1478
+CohereWorld </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Ours)47.803.3587 0.8440 0.8700 0.9199 0.9003 0.2855 0.7299 0.3355 0.5675 0.6984 0.2516
+subject masks. Paired action sequences extend a shared
+camera trajectory to compare jointly visible scene content,
+while out-and-back trajectories define revisits at matching
+target camera poses. Appendix D illustrates the construc-
+tion pipeline (Fig. 7).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pairs matched by suffix noise. Initial images, captions,
+action programs, and sampling seeds are matched across
+models, with results reported by task and horizon.
+Metrics.Consistency scores use DINOv2 features [34],
+Depth Anything 3 geometry [29], and reprojection [2].
+Branch Consistency combines aligned local semantic cor-
+respondence and depth agreement over valid background
+regions with information retention relative to the history an-
+chor. We also report Geometric Consistency and Informa-
+tion Retention separately. Loop scores combine global se-
+mantic similarity with a geometry score derived from bidi-
+rectional relative depth error. For Single Loop, Endpoint
+Consistency compares the final and initial observations, and
+Path Consistency aggregates pose-matched outbound and
+return frame pairs. For Repeated Loop, Cross-Cycle Phase
+Consistency compares later cycles with the first at </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matching
+phases, and Return Consistency compares each return with
+the initial image. At 253 frames, CoTracker [22] measures
+Within-Loop Tracking Consistency and Cross-Cycle Track-
+ing Consistency. Revisit Fidelity separately scores fixed
+Single Loop revisit pairs. Regular reports Action Accuracy
+and HPSv3 Quality [33], following WorldCompass [50].
+See Appendix C.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>381 frames,
+respectively. The overall mean gives equal weight to each video. Bold marks the best displayed scores for each quality metric. CohereWorld
+scores highest on both subject and background consistency at all three rollout lengths.
+Short-term (125 frames) Mid-term (253 frames)
+MethodAesth.↑S.Cons↑B.Cons↑Img.↑Mot.↑Dyn. Aesth.↑S.Cons↑B.Cons↑Img.↑Mot.↑Dyn.
+LingBot-v2(14B, arXiv&#x27;26)0.563 0.890 0.915 0.672 0.978 1.000 0.546 0.853 0.901 0.669 0.977 1.000
+GEN3C(CVPR&#x27;25)0.518 0.859 0.901 0.5640.9901.000 0.499 0.818 0.885 0.5420.9911.000
+WorldPlay(8B, ICML&#x27;26)0.545 0.893 0.924 0.642 0.985 0.969 0.511 0.853 0.906 0.629 0.986 1.000
+WorldCompass(ICML&#x27;26)0.568 0.913 0.922 0.678 0.986 1.000 0.539 0.881 0.908 0.698 0.985 1.000
+CohereWorld (Ours) 0.571 0.920 0.927 0.6790.986 1.000 0.548 0.887 0.911 0.7000.986 1.000
+Long-term (381 frames) Overall Mean
+MethodAesth.↑S.Cons↑B.Cons↑Img.↑Mot.↑Dyn. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aesth.↑S.Cons↑B.Cons↑Img.↑Mot.↑Dyn.
+LingBot-v2(14B, arXiv&#x27;26)0.532 0.826 0.894 0.668 0.976 1.000 0.551 0.865 0.906 0.670 0.977 1.000
+GEN3C(CVPR&#x27;25)0.479 0.792 0.878 0.5390.9911.000 0.504 0.832 0.892 0.5520.9911.000
+WorldPlay(8B, ICML&#x27;26)0.477 0.804 0.890 0.585 0.983 1.000 0.520 0.861 0.911 0.624 0.985 0.984
+WorldCompass(ICML&#x27;26)0.530 0.849 0.8980.7020.984 1.000 0.551 0.889 0.9130.6890.985 1.000
+CohereWorld (Ours) 0.537 0.866 0.9030.699 0.985 1.000 0.557 0.898 0.917 0.6890.986 1.000
+26 34 42 50 54
+Training step
+26
+32
+38
+44
+50
+Accuracy (%) ↑
+(a) Action Accuracy
++ CohereWorld
+26 34 42 50 54
+Training step
+2.8
+3.2
+3.6
+4.0
+4.4
+HPSv3 score ↑
+(b) HPSv3 Quality
++ CohereWorld
+26 34 42 50 54
+Training step
+0.30
+0.31
+0.32
+0.33
+Consistency score ↑
+(c) Cross-Action Consistency
++ CohereWorld
+26 34 42 50 54
+Training step
+0.82
+0.86
+0.90
+0.94
+Consistency score ↑
+(d) Loop Consistency
++ CohereWorld
+Endpoint </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative Results.On CohereBench (Table 1), Co-
+hereWorld achieves the highest reported means on all three
+Cross-Action metrics at 125 frames and on all four pri-
+mary loop metrics at 125, 253, and 381 frames. Rela-
+tive to WorldCompass, Geometric Consistency rises from
+0.7111 to 0.7299. At 381 frames, Cross-Cycle Phase Con-
+sistency rises from 0.9027 to 0.9199, and Action Accuracy
+from 33.84% to 47.80%. CohereWorld also leads in HPSv3
+Quality at all three lengths. LingBot-v2 achieves higher Ac-
+tion Accuracy, highlighting the distinction between follow-
+ing controls and preserving the scene.
+On VBench (Table 2), CohereWorld leads in subject and
+background consistency at every length. Its subject consis-
+tency gain over WorldCompass widens from 0.007 at 125
+frames to 0.017 at 381 frames. CohereWorld also scores
+higher than WorldCompass on aesthetic quality at all three
+lengths, while </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All ablations use the HY-Video-1.5 version of WorldPlay
+and a shared evaluation protocol (Table 3).
+7
+Table 3.CohereBench ablation results.The best score in each column is bolded and the second best is underlined.
+Short-term (125 frames) Mid-term (253 frames)
+Regular Single Loop Repeated Loop Regular Single Loop Repeated Loop
+Group MethodAct. %↑HPSv3↑Endpoint↑Path↑Phase↑Return↑ Act. %↑HPSv3↑Endpoint↑Path↑Phase↑Return↑
+Reward
+Components
+WorldCompass 34.02 4.5219 0.8929 0.9180 0.9292 0.9194 35.69 3.7591 0.8425 0.8879 0.9127 0.8954
+Cross-Action Only 36.92 5.1737 0.8846 0.9151 0.9256 0.9149 37.09 3.7063 0.8372 0.8789 0.9025 0.8813
+Loop Only 41.28 4.4659 0.8977 0.9226 0.9384 0.9271 45.10 3.2111 0.8511 0.8900 0.9170 0.8999
+Training
+Strategy
+Alternating 47.13 4.9541 0.8943 0.9224 0.9408 0.9287 43.64 3.3078 0.8445 0.8820 0.9213 0.9086
+Joint 40.12 4.8063 0.8790 0.9163 0.9303 0.9185 42.16 3.0600 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.8120 0.8809 0.8960 0.8741
+Stagewise (Ours)49.72 5.06820.9103 0.9316 0.9426 0.9308 50.843.8912 0.86490.8979 0.9312 0.9126
+Consistency
+Scoring
+DINO 36.04 4.6842 0.8793 0.9261 0.9354 0.9198 35.62 3.3145 0.82590.90390.9299 0.9007
+CoTracker 41.20 4.1267 0.8759 0.9072 0.9361 0.9236 40.03 2.8770 0.8155 0.8531 0.9002 0.8800
+SSIM49.82 5.38420.8805 0.9111 0.9329 0.9172 44.594.33600.8067 0.8719 0.9086 0.8893
+Long-term (381 frames) Fixed-horizon evaluations
+Regular Single Loop Repeated Loop Cross-Action · 125 frames Loop · 253 frames
+Group MethodAct. %↑HPSv3↑Endpoint↑Path↑Phase↑Return↑ Cons.↑Geom.↑Info.↑Loop Trk.↑Phase Trk.↑Rev. Fid.↑
+Reward
+Components
+WorldCompass 33.84 2.6812 0.7992 0.8586 0.9027 0.8774 0.2840 0.7111 0.3320 0.4813 0.6058 0.2135
+Cross-Action Only 35.41 3.3347 0.7934 0.8408 0.8856 0.8613 0.29750.72870.34650.4718 0.6222 0.2283
+Loop Only 43.87 2.3501 0.7981 0.8449 0.9041 0.8821 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented CohereWorld, a reinforcement learning post-
+training framework that turns cross-action branches and
+long-horizon revisits into complementary consistency su-
+pervision. Its three-level reward design and stagewise train-
+ing strengthen persistent scene preservation while retaining
+the original autoregressive inference procedure. We further
+introduced CohereBench and the accompanying Cohere-
+Data for consistency training and evaluation. Experiments
+demonstrate leading cross-action and loop consistency on
+CohereBench and improved subject and background con-
+sistency on VBench, while ablations validate the reward de-
+sign and stagewise training. Extending consistency super-
+vision to dynamic scene evolution and object interactions is
+a promising direction for future work.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix G Extended Related Work 2
+A. Diagnosing Consistency Metrics
+CohereWorld uses consistency feedback to reinforce scene
+preservation. Available measures span pixel similarity, per-
+ceptual semantics, 3D geometry, and point trajectories or
+optical flow. Their diversity raises a question for reward
+design.Which consistency signals are suitable for rein-
+forcing spatial and long-horizon consistency in interac-
+tive world models?
+We report controlled diagnostics for 12 representative
+metric configurations spanning these four families. In ob-
+served training failures, rising rewards accompany darken-
+ing or blur; Fig. 6 illustrates rapid darkening in rollouts
+from SSIM-based post-training. Controlled degradations
+likewise expose blind spots in the tested metrics. These
+findings highlight the risk ofreward hackingwhen an in-
+dividual metric serves as a proxy for scene consistency: </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>op-
+timizing a partial proxy may favor higher scores at the ex-
+pense of visual information. For example, adjacent-frame
+SSIM [49] does not penalize severe global darkening in our
+diagnostics, exposing a potential reward shortcut.
+Key Finding. No configuration penalizes every de-
+graded variant. These blind spots motivate Cohere-
+World to combine multiple types of consistency feed-
+back for post-training.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 covers the four metric families with distinct
+temporal pairings. Pixel-level comparisons use peak
+signal-to-noise ratio (PSNR), SSIM, and normalized cross-
+correlation (NCC) between adjacent frames without geo-
+metric alignment [62]. DINOv2 [34] features support class-
+token (CLS) similarity and feature-variance measurements,
+while LPIPS [63] compares endpoints. We compute rela-
+tive depth errors from Depth Anything 3 (DA3) [29] esti-
+mates on endpoint or sampled adjacent pairs, and warping
+and forward/backward cycle errors from RAFT [44] op-
+tical flow. CoTracker3 [22] tracks support our mirrored-
+trajectory proxy on ordinary clips. These diagnostic pair-
+ings differ from CohereWorld&#x27;s action-conditioned compar-
+isons.
+Adjacent SSIM and PSNR yield no penalty responses
+to severe darkening, blur, or freezing. DINO feature vari-
+ance responds to every frozen variant but no </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shuffled vari-
+ants; RAFT cycle error shows the opposite pattern. End-
+point DINO similarity and depth error penalize only 4/32
+and 6/32 frozen variants, respectively. Sensitivity thus de-
+pends on both the metric and the degradation.
+9
+Frame 1
+Frame 17
+Frame 33
+Frame 49
+Frame 64
+(a) Outdoor
+(b) Indoor
+Figure 6.Rapid brightness degradation.Training retains the standard action-following and visual-quality rewards, using only SSIM [49]
+for the consistency component. Generated videos exhibit rapid, global darkening over time. Frames are shown without brightness adjust-
+ment.
+Table 5. Representative metric responses to severe perturbations. Entries count penalty responses over valid original–variant pairs. Arrows
+indicate the preferred direction of raw scores.
+Group Configuration Direction Dark Blur Freeze Shuffle
+Pixel / Local Structure
+PSNR (adjacent)↑0/32 0/32 0/32 32/32
+SSIM </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>duplicates, and hold pairs. Third-
+person evaluations reuse precomputed, dilated SAM2 sub-
+ject masks [37].
+Metric Definitions.Branch Consistency combines geo-
+metrically aligned DINOv2 semantic correspondence [34],
+DA3 depth consistency [29], and information retention rela-
+tive to the history anchor, measured using masked VIF [39]
+and edge preservation. Geometric Consistency and Infor-
+mation Retention are also reported separately as component
+metrics. Their computations are detailed in Sec. E.1.
+For a loop frame pair(u, v), lets uv denote the co-
+sine similarity between global DINO features after sub-
+ject masking, and lete uv denote the relative depth error in
+Eq. (7), averaged over both reprojection directions. We fix
+the evaluation temperature atτ L = 0.04for all models and
+compute the geometry score asg uv = exp(−euv/τL). The
+pairwise consistency score is
+quv = 0.75 clip
+ suv + </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1
+2 ,0,1
+
++ 0.25g uv.(6)
+Averaging these scores over the corresponding pair sets
+yields Endpoint Consistency, Path Consistency, Cross-
+Cycle Phase Consistency, and Return Consistency. Eval-
+uation uses raw scores without the candidate-group normal-
+ization applied during training.
+At 253 frames, CoTracker [22] measures Within-Loop
+Tracking Consistency on mirrored pairs and Cross-Cycle
+Tracking Consistency on phase-matched pairs. Revisit Fi-
+delity combines aligned semantic correspondence, geom-
+etry, and information retention over a fixed set of mir-
+rored frame pairs from Single Loop. Following WorldCom-
+pass [50], Action Accuracy measures agreement between
+estimated and prescribed joint motion labels over groups
+of four consecutive frame transitions. HPSv3 Quality [33]
+evaluates the final frame of each group using a fixed qual-
+ity prompt. Both metrics are averaged within each </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the base model&#x27;s flow-matching parameteriza-
+tion [31], a clean latentz n, Gaussian noiseϵ∼ N(0, I),
+and flow timeσ∈[0,1]define
+zn,σ = (1−σ)z n +σϵ,
+bzn =z n,σ −σv θ(zn,σ, σ;hn, an, c). (13)
+Here,nindexes chunks, and the conditioning variables
+hn, an, cfollow the main paper.
+We adopt DiffusionNFT-style updates [50, 68]. For se-
+lected candidatei, letz i be the fixed latent of the updated
+chunk andu i = (zi,σ, σ;hi, ai, ci). The positive and nega-
+tive velocity predictions are
+v+i =v θ(ui),
+v−i = 2 sg[vEMA(ui)]−v θ(ui), (14)
+wherev EMA =v ¯θ uses the policy-reference EMA andsg
+stops gradients. Withbz ±i =z i,σ −σv ±i andω i = 12 +1
+4 clip(Ai,−2,2), the objective is
+LNFT(θ) =E i,σ,ϵ
+
+ωi ℓ(bz+i , zi)
++ (1−ω i)ℓ(bz−i , zi), (15)
+using the implemented reconstruction normalization
+ℓ(y, zi) = mean[(y−z i)2]max{sg(mean|y−z i|),10 −5} .(16)
+Means are taken over one candidate&#x27;s latent </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +504,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

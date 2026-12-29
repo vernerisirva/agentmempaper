@@ -140,6 +140,55 @@ class MoneyTests(TrialCase):
         with closing(sqlite3.connect(self.path)) as db:
             self.assertEqual(trial.committed(db), sum(spent.values()))
 
+    def test_status_counts_panel_answers_only_but_charges_all_checks(self):
+        plan = self.plan
+        self.plan = dict(cases=[dict(plan["cases"][1], case="check")])
+        self.contexts["check"] = self.contexts["G02"]
+        self.cycle(Provider(self.context))
+        report = trial.status(self.path, plan)
+        self.assertEqual(report["answered"], {"primary": 0, "adjudicator": 0})
+        self.assertGreater(report["committed_usd"], 0)
+        self.plan = plan
+        self.cycle(Provider(self.context))
+        report = trial.status(self.path, plan)
+        self.assertEqual(report["answered"], {"primary": 3, "adjudicator": 3})
+        self.assertAlmostEqual(report["spent_usd"]["openrouter"], 0.08)
+
+    def test_shared_slots_count_a_plan_once_then_only_issued_requests(self):
+        day = trial.daily_budget
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_daily_budget SET attempts=294")
+        owner = self.open()
+        self.assertTrue(owner)
+        self.assertEqual(day.attempts_used(self.path, DAY), 300)
+        runner = trial.Runner(self.path, owner, self.plan, Provider(self.context))
+        runner.planned = runner.planned[:1]   # One actual request, the remaining work stops.
+        runner.run(self.contexts)
+        self.assertEqual(day.attempts_used(self.path, DAY), 300)
+        trial.close(self.path, owner)
+        self.assertEqual(day.attempts_used(self.path, DAY), 295)
+        self.cycle(Provider(self.context))
+        self.assertEqual(day.attempts_used(self.path, DAY), 300)
+
+    def test_insufficient_shared_slots_leave_money_unheld(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_daily_budget SET attempts=294")
+            db.execute("""INSERT INTO operational_provider_calls VALUES(
+                       'other','owner',?,'google','m',1,1,1,?,1,'estimated')""", (str(DAY), str(DAY)))
+        before = self.google(), self.router()
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["daily_paper_limit_reached"])
+        self.assertEqual((self.google(), self.router()), before)
+        self.assertEqual(self.rows("SELECT count(*) FROM gate_trial_runs_v1"), [(0,)])
+
+    def test_interrupted_trial_counts_the_plan_without_double_counting_the_hold(self):
+        self.open()
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        self.assertIsNotNone(self.open())
+        self.assertEqual(trial.daily_budget.attempts_used(self.path, DAY), 96)
+
     def test_the_reserves_of_production_are_left_alone(self):
         for google, interest, room in ((4.6, 4.0, 0.9), (2.0, 4.0, 1.0), (4.6, 1.0, 0.9), (7.0, 4.0, 0)):
             with self.subTest(google=google, interest=interest), closing(sqlite3.connect(self.path)) as db:

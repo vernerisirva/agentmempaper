@@ -219,6 +219,11 @@ def open_run(path, plan, cost, *, router_usage=None, reasons=None):
         owner = uuid4().hex
         planned = [(role, *item) for role, held in (("primary", google), ("adjudicator", router)) if held
                    for item in wanted[role]]
+        # Persist only a plan that fits the remaining shared request slots,
+        # even if a later restore must treat every planned request as sent.
+        used = row[2] + daily_budget.benchmark_attempts(db, day)
+        if used + len(planned) > daily_budget.MAX_PAPERS_PER_DAY:
+            return refuse("daily_paper_limit_reached")
         db.execute("INSERT INTO gate_trial_runs_v1 VALUES(?,?,?,NULL,NULL,?,?,?,?,?)",
                    (owner, str(day), (moment + LIFETIME).isoformat(), google, google, router, router, json.dumps(planned)))
         if google:
@@ -423,8 +428,13 @@ def status(path, plan):
     with closing(sqlite3.connect(path)) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='gate_trial_calls_v1'").fetchone():
             return dict(started=False)
-        wanted = {role: len(queue(plan)) for role in form.MODELS}
-        answered = dict(db.execute("SELECT role,COUNT(*) FROM gate_trial_calls_v1 WHERE status='answered' GROUP BY role"))
+        # The technical checks cost money but are outside the frozen panel.
+        slots = set(queue(plan))
+        wanted = {role: len(slots) for role in form.MODELS}
+        received = db.execute("""SELECT DISTINCT role,case_id,repeat FROM gate_trial_calls_v1
+                               WHERE status='answered'""").fetchall()
+        answered = {role: sum(r == role and (case, repeat) in slots for r, case, repeat in received)
+                    for role in form.MODELS}
         problems = [list(r) for r in db.execute("""SELECT role,status,detail,COUNT(*) FROM gate_trial_calls_v1
             WHERE status!='answered' GROUP BY 1,2,3""")]
         money = dict(db.execute("SELECT provider,SUM(debit) FROM gate_trial_calls_v1 GROUP BY provider"))

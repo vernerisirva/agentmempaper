@@ -195,7 +195,7 @@ class RunBudget:
         """Public aggregates only. Do not retain request identifiers or response bodies."""
         name = call.get("openrouter_provider")
         # Never copy arbitrary provider response strings into public metrics.
-        if name not in ("Baidu", "Wafer", "DigitalOcean", "DeepInfra", "DeepSeek",
+        if name not in ("Baidu", "Wafer", "DigitalOcean", "DeepInfra", "DeepSeek", "Inworld",
                         "Alibaba", "CoreWeave", "Nebius", "Parasail", "Pearl Research"):
             name = "other" if name else "unattributed"
         row = self.router_responses.setdefault(name, dict(

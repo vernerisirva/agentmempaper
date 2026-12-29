@@ -26,6 +26,21 @@ def benchmark_attempts(db, day):
             WHERE day=? OR debit IS NULL""", (str(day),)).fetchone()
     if not db.execute("PRAGMA table_info(operational_provider_calls)").fetchone():
         return routed
+    if db.execute("PRAGMA table_info(gate_trial_runs_v1)").fetchone():
+        # A persisted plan reserves every slot until close. An interrupted
+        # run may have sent everything. Once complete use actual calls,
+        # including OpenRouter. Google already has ledger rows for the
+        # same calls and its temporary monetary hold is not a request.
+        trial, = db.execute("""SELECT COALESCE(SUM(CASE WHEN outcome='complete'
+                              THEN (SELECT COUNT(*) FROM gate_trial_calls_v1 c WHERE c.owner=r.owner)
+                              ELSE json_array_length(planned) END),0)
+                              FROM gate_trial_runs_v1 r WHERE day=?""", (str(day),)).fetchone()
+        other, = db.execute("""SELECT COUNT(*) FROM operational_provider_calls c
+                              WHERE benchmark=1 AND (? BETWEEN day AND ended OR debit IS NULL)
+                              AND NOT EXISTS (SELECT 1 FROM gate_trial_runs_v1 r
+                                              WHERE r.owner=c.owner AND r.day=?)""",
+                            (str(day), str(day))).fetchone()
+        return routed + trial + other
     return routed + db.execute("""SELECT count(*) FROM operational_provider_calls
                          WHERE benchmark=1 AND (? BETWEEN day AND ended OR debit IS NULL)""", (str(day),)).fetchone()[0]
 

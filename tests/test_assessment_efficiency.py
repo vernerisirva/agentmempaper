@@ -65,6 +65,17 @@ class TransportTest(unittest.TestCase):
         self.assertEqual(budget.router_responses["other"]["unpriced"], 1)
         self.assertEqual(budget.router_responses["other"]["cached_prompt_tokens"], 10)
 
+    def test_inworld_has_a_separate_bucket_without_exposing_arbitrary_names(self):
+        budget = RunBudget()
+        for provider in ("Inworld", "Inworld/private"):
+            budget.record_router_response({"openrouter_provider": provider,
+                "status": "success", "usage": {"cost_usd": .05}}, 1)
+        rows = budget.to_dict()["router_responses"]
+        self.assertEqual(set(rows), {"Inworld", "other"})
+        self.assertEqual(rows["Inworld"]["known_cost_usd"], .05)
+        self.assertEqual(rows["other"]["calls"], 1)
+        self.assertEqual(budget.remaining_usd, 3.00)
+
     def test_anomalous_charge_stays_visible_without_changing_guard(self):
         budget = RunBudget()
         for value in (3.01, float("nan"), -1, True):

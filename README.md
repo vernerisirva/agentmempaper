@@ -618,7 +618,14 @@ unscored, the page says so. An abstract that addresses its reviewer is scored al
 scales. Each score becomes a rank against a fixed set of 400 papers
 ([`interest_reference_v1.json`](config/interest_reference_v1.json)), so days stay
 comparable. The weights are relevance 35, novelty 25, inspiration 20, credibility 15
-and community 5. Inspiration is the best two of transferable method, unexpected
+and community 5. Agent evaluation, silent failure detection and epistemic calibration
+count as very high interests. The scoring prompt still calls them high. At read time,
+the adjustment maps the 65–85 relevance band to 80–100 and keeps the original scores
+intact. New lists record the three topics under `raised`. Older lists keep the scores
+originally shown. Reranking can also change the scores of other papers compared
+alongside these three topics. The "top" share shown for topic fit compares
+the moved value with reference papers that were not moved, so it is generous for these three
+topics. Inspiration is the best two of transferable method, unexpected
 connection and open question, whatever the topic. Votes can only help. The best 36 are
 then compared side by side. The list holds five picks, five reserves and at most one
 wildcard, with two papers per topic and one per story. A wildcard must name people from

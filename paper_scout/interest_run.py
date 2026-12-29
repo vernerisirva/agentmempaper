@@ -629,7 +629,9 @@ def ordered(pool):
         if "compare" in paper["steps"]:
             days.setdefault(paper["steps"]["compare"]["day"], []).append(paper)
     for group in days.values():
-        ranks = interest.blend({p["paper"]: p["ranks"] for p in group}, {p["paper"]: p["steps"]["compare"] for p in group})
+        # The second pass returns no topic, and ``interest.raised`` needs the one from the first.
+        second = {p["paper"]: p["steps"]["compare"] | dict(topic=p["item"]["topic"]) for p in group}
+        ranks = interest.blend({p["paper"]: p["ranks"] for p in group}, second)
         for paper in group:
             paper["ranks"] = ranks[paper["paper"]]
     return pool
@@ -675,7 +677,8 @@ def write_feed(path, today, feed, *, stopped=None):
             before = old.get("papers")
             if not before or (not stopped and len(papers) >= len(before)):
                 db.execute("INSERT OR REPLACE INTO interest_feeds_v1 VALUES(?,?,?,?)",
-                           (str(today), interest.VERSION, now().isoformat(), json.dumps(old | dict(papers=papers))))
+                           (str(today), interest.VERSION, now().isoformat(),
+                            json.dumps(old | dict(papers=papers, raised=interest.RAISED))))
     return dict(day=str(today), listed=len(papers), explained=sum(bool(p["text"]) for p in papers),
                 partly=sum(bool(p["text"]) and not p["text"].keys() >= set(interest.STATEMENTS) for p in papers),
                 wildcard=any(p["place"] == "wildcard" for p in papers))

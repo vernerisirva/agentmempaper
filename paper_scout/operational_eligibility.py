@@ -78,6 +78,17 @@ MAX_OPERATIONAL_ATTEMPTS = 3
 #: A failed attempt is not retried until the cooldown elapses, so one provider outage
 #: cannot consume the whole budget inside a single hour.
 RETRY_COOLDOWN_HOURS = 20
+# Only new, classified, unpaid failures change their next eligible time.
+# An outage keeps the normal retry opportunity. Repeating an unchanged URL,
+# version or file immediately rarely helps. Never grant another paid attempt.
+ACCESS_COOLDOWN_HOURS = {
+    "rate_limited": 48, "extraction_failure": 48, "extraction_limit": 48,
+    "missing_url": 72, "obsolete_link": 72, "not_pdf": 72, "pdf_size": 72,
+    "insufficient_coverage": 72, "unverified_redirect": 72, "unverified_file": 72,
+    "metadata_limit": 72, "identity_or_provenance": 168,
+    "access_restricted": 168, "identity_mismatch": 168, "version_mismatch": 168,
+    "open_access_unconfirmed": 168, "ambiguous_files": 168, "non_manuscript": 168,
+}
 #: Until this moment, PDFs above 20 MB were refused, and on arXiv that was the reason for nearly
 #: every "manuscript unavailable" (74 of 76 papers checked on 28 December 2026). The stored rows
 #: stay as they are, but such attempts use up at most all but one of a paper's attempts.
@@ -88,6 +99,7 @@ RETRY_POLICY = {
     "max_operational_attempts": MAX_OPERATIONAL_ATTEMPTS,
     "retry_cooldown_hours": RETRY_COOLDOWN_HOURS,
     "technical_outcomes": sorted(TECHNICAL_OUTCOMES),
+    "access_cooldown_hours": ACCESS_COOLDOWN_HOURS,
     "one_new_attempt_after_larger_pdf_limit": LARGER_PDF_SINCE.isoformat(),
     "in_run_retries_unchanged": "primary 1, adjudicator 2, 3 requests total",
 }
@@ -206,12 +218,19 @@ def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None 
     attempts_rows = [row for row in rows if is_technical_attempt(row)]
     attempts = len(attempts_rows)
 
+    wait_hours = RETRY_COOLDOWN_HOURS
     last_at: datetime | None = None
     last_outcome: str | None = None
     for row in attempts_rows:
         stamp = _parse_time(_payload(row).get("assessed_at"))
         if stamp is not None and (last_at is None or stamp >= last_at):
             last_at, last_outcome = stamp, outcome_of(row)
+            execution = _payload(row).get("execution") or {}
+            reason = execution.get("access_failure")
+            wait_hours = RETRY_COOLDOWN_HOURS
+            if (not execution.get("calls") and isinstance(reason, str)
+                    and last_outcome in {"manuscript_unavailable", "text_coverage_failure", "integrity_failure"}):
+                wait_hours = ACCESS_COOLDOWN_HOURS.get(reason, RETRY_COOLDOWN_HOURS)
     if last_outcome is None and attempts_rows:
         # Every attempt carried an unparseable or absent timestamp. Report the last row
         # in the supplied order rather than nothing; the cooldown simply cannot apply.
@@ -232,7 +251,7 @@ def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None 
         return state(False, "completed_scientific_assessment")
     if used >= MAX_OPERATIONAL_ATTEMPTS:
         return state(False, "retry_budget_exhausted")
-    if last_at is not None and now - last_at < timedelta(hours=RETRY_COOLDOWN_HOURS):
+    if last_at is not None and now - last_at < timedelta(hours=wait_hours):
         return state(False, "retry_cooldown")
     if latest_outcome(rows) == DEFERRED_ADJUDICATION:
         return state(True, "adjudication_deferred")

@@ -350,6 +350,8 @@ jobs:
       - name: Plan the bounded manuscript batch
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.normal-claim.outputs.ok != 'false' }}
         env:
+          PAPER_SCOUT_OWNER_SIGNER: ${{ vars.PAPER_SCOUT_OWNER_SIGNER }}
+          PAPER_SCOUT_OWNER_COMMAND: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && secrets.PAPER_SCOUT_OWNER_COMMAND || '' }}
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && 'automatic' || inputs.assessment_paper_ids }}
           MAX_ATTEMPTS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && '300' || inputs.max_attempts }}
         run: python -m paper_scout.daily_budget --plan "$RUNNER_TEMP/assessment-plan.json"
@@ -358,10 +360,13 @@ jobs:
         id: reserve-budget
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.normal-claim.outputs.ok != 'false' }}
         env:
+          PAPER_SCOUT_OWNER_SIGNER: ${{ vars.PAPER_SCOUT_OWNER_SIGNER }}
+          PAPER_SCOUT_OWNER_COMMAND: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && secrets.PAPER_SCOUT_OWNER_COMMAND || '' }}
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: |
           owner=$(python -m paper_scout.daily_budget --claim "$RUNNER_TEMP/assessment-plan.json")
+          unset PAPER_SCOUT_OWNER_COMMAND PAPER_SCOUT_OWNER_SIGNER
           if [ -n "$owner" ]; then
             python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
             python .github/scripts/paper_scout_state.py persist

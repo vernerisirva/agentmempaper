@@ -503,6 +503,9 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     rotation_path = configs["agent_memory"].sqlite_path
     rotation = interest_queue.load(rotation_path, os.getenv("PAPER_SCOUT_DAILY_RESERVATION"))
     pool = [] if rotation else None
+    if rotation:
+        budget.rotation_progress = rotation["start"]
+        budget.owner_status = "not_reached"
     try:
         selected, summaries = select_operational_candidates(
             {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
@@ -514,7 +517,11 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             pool = safe_pool(pool, Path(rotation_path).resolve().parent.parent)
             pool = interest_queue.bind_sources(pool,Path(rotation_path).resolve().parent.parent)
             selected, budget.rotation_steps = interest_queue.restore(rotation,pool,datetime.now(UTC).date())
-            budget.rotation_progress = rotation["start"]
+
+            if rotation.get("priority"):
+                from paper_scout.queue_comparison import binding
+                budget.owner_target = next(((c.track,c.canonical_id) for _,c,rev in pool
+                    if binding(c,rev)==rotation["priority"]["binding"]),None)
             for track, summary in summaries.items():
                 summary.candidates = sorted((c for c in selected if c.track == track),
                                             key=lambda c:c.canonical_id)
@@ -522,6 +529,8 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         # A workflow reservation may already exist. Settle it below with zero calls.
         selected, summaries = [], {}
         budget._stop("research_screen_unavailable")
+        if rotation:
+            budget.owner_status = "screen_unavailable"
         print("::warning::Paid assessment skipped because the topical screen did not complete.")
     metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
     metrics.high_relevance_candidates = sum(s.high_relevance for s in summaries.values())
@@ -604,7 +613,9 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
                 reason = "provider_daily_usage_unavailable"
                 budget._stop(reason)
                 metrics.nominees_not_walked = len(selected)
-                daily_budget.settle_day(path, day, owner, prior, 0, daily_budget.utc_day())
+                daily_budget.settle_day(path, day, owner, prior, 0, daily_budget.utc_day(),
+                                        rotation_progress=getattr(budget,"rotation_progress",None),
+                                        request_status="usage_unavailable")
                 print(f"::warning::Paid assessment skipped: {reason}.")
                 return finish(0)
             budget.prior_daily_spend_usd = max(prior, observed)
@@ -627,6 +638,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             active_run_budget.reset(token)
         daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
                                 budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
+                                request_status=getattr(budget,"owner_status","not_reached"),
                                 rotation_progress=getattr(budget,"rotation_progress",None),
                                 hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls
                                           or budget.stopped_reason == "unknown_model_cost"))
@@ -805,6 +817,9 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
             budget.stop_for_unknown_cost()
             consume_slot(candidate)
             continue
+        if (candidate.track,candidate.canonical_id) == getattr(budget,"owner_target",None):
+            from paper_scout.owner_requests import result
+            budget.owner_status = result(assessment)
         if assessment is None:
             # Returned only before any model call: the quality path was disabled for this
             # paper, or the credential preflight refused it. Nothing was billed, and

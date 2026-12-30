@@ -71,10 +71,17 @@ def freeze(path, at, pool, limit):
                           limit=limit,turns=min(1800,3*limit)))
     if not picks:
         return None
+    from paper_scout import owner_requests
+    cmd = owner_requests.prepare(path,day)
+    priority = None
+    if cmd:
+        with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
+            remaining = owner_requests.remaining(db,day,limit//2)
+        picks,priority = owner_requests.promote(picks,cmd,remaining,offset,items)
     turns = [[q.binding(c,rev),n] for _,c,rev,n,_ in picks]
     aliases = sorted({a for _,c,_,_,_ in picks for a in c.identities})
     return dict(ids=list(ids),threshold=threshold,start=offset,turns=turns,
-                aliases=aliases,version=1)
+                aliases=aliases,version=1,priority=priority)
 
 
 def claim(db,owner,day,plan,candidates):
@@ -96,6 +103,9 @@ def claim(db,owner,day,plan,candidates):
             raise ValueError("invalid private turn")
         n=after
         seen.add(key)
+    if plan.get("priority"):
+        from paper_scout import owner_requests
+        owner_requests.claim(db,plan["priority"],owner,day,plan["turns"])
     plan = {k:v for k,v in plan.items() if k != "aliases"}
     db.execute(SCHEMA)
     db.execute("INSERT INTO rotation_claims_v1 VALUES(?,?,?,NULL)",
@@ -126,6 +136,10 @@ def restore(plan,pool,day):
             or os.getenv("PAPER_SCOUT_ASSESSMENT_IDS")!="automatic"
             or setting(day) is None or setting(day)!=plan["threshold"]):
         return [],{}
+    if plan.get("priority"):
+        from paper_scout import owner_requests
+        if not owner_requests.enabled():
+            return [],{}
     available = {q.binding(c,rev):c for _,c,rev in pool if q.strong(c)}
     ordered, steps, used = [],{},set()
     previous=plan["start"]
@@ -140,7 +154,7 @@ def restore(plan,pool,day):
     return ordered,steps
 
 
-def settle(db,owner,progress):
+def settle(db,owner,progress,request_status="not_reached"):
     if progress is None:
         return
     row=db.execute("SELECT plan FROM rotation_claims_v1 WHERE owner=? AND settled_cursor IS NULL",
@@ -150,4 +164,7 @@ def settle(db,owner,progress):
     plan=json.loads(row[0])
     if not plan["start"] <= progress <= plan["turns"][-1][1]:
         raise ValueError("invalid private cursor")
+    if plan.get("priority"):
+        from paper_scout import owner_requests
+        owner_requests.finish(db,owner,request_status)
     db.execute("UPDATE rotation_claims_v1 SET settled_cursor=? WHERE owner=?",(progress,owner))

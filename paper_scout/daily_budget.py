@@ -56,7 +56,7 @@ def _ensure_day(db, day):
                (day.isoformat(), carry / 1_000_000_000))
 
 
-def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):
+def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True, rotation=None):
     """Claim the day's remaining allowance before any provider request is made."""
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -80,7 +80,7 @@ def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):
             if reasons is not None:
                 reasons.append("previous_day_reservation_held" if held[0] == prior else "daily_reservation_held")
             return None
-        owner = uuid4().hex
+        owner = ("rotation-" if rotation is not None else "") + uuid4().hex
         limit = MAX_PAPERS_PER_DAY - benchmark_attempts(db, day)
         claimed = db.execute("""UPDATE operational_daily_budget SET owner=?, started=0, candidates=?
                                 WHERE day=? AND attempts < ? AND (spent <= ? OR ?)""",
@@ -91,6 +91,9 @@ def reserve_day(path, day, candidates=None, *, reasons=None, needs_router=True):
             attempts, = db.execute("SELECT attempts FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()
             reasons.append("unknown_daily_attempts" if attempts is None else
                            "daily_paper_limit_reached" if attempts >= limit else "openrouter_ceiling_reached")
+        if claimed.rowcount and rotation is not None:
+            from paper_scout.interest_queue import claim
+            claim(db,owner,day,rotation,candidates)
         return owner if claimed.rowcount else None
 
 
@@ -162,7 +165,7 @@ def attempts_used(path, day):
                 + benchmark_attempts(db, day))
 
 
-def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False):
+def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False, rotation_progress=None):
     """Release unused capacity only after all issued calls are priced."""
     with closing(sqlite3.connect(path)) as db, db:
         result = db.execute("""UPDATE operational_daily_budget SET spent=?, attempts=attempts+?, owner=?, started=?,
@@ -170,6 +173,9 @@ def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False)
                                WHERE day=? AND owner=? AND started=1""", (prior + spend, attempts, owner if hold else None, int(hold), int(hold), day.isoformat(), owner))
         if not result.rowcount:
             raise ValueError("daily reservation changed before settlement")
+        if rotation_progress is not None and not hold:
+            from paper_scout.interest_queue import settle
+            settle(db,owner,rotation_progress)
         providers = db.execute("PRAGMA table_info(operational_provider_days)").fetchone()
         if providers:
             db.execute("""UPDATE operational_provider_days SET scout_router=scout_router+?
@@ -247,15 +253,31 @@ def plan_workflow_batch():
     day = utc_day()
     scope = os.getenv("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
     selection_at = datetime.now(UTC)
+    pool = [] if os.getenv("NORMAL_DAILY") == "true" and scope == "automatic" else None
+    maximum = min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY)))))
     try:
         selected, _ = select_operational_candidates(
             {t:configs[t] for t in ACTIVE_TRACKS}, day.isoformat(),
             now=selection_at,
             assessment_sources={t:c.sqlite_path for t,c in configs.items()},
             reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
-            walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY))))) * 2)
+            walk_limit=maximum * 2, comparison_pool=pool)
     except ResearchScreenUnavailable:
         return {"day": day.isoformat(), "aliases": [], "reason": "research_screen_unavailable"}
+    if pool is not None and selection_at.date() == day:
+        try:
+            from paper_scout.private_shadow import observe
+            observe(configs["agent_memory"].sqlite_path, selection_at, pool, selected, maximum)
+        except Exception:
+            print("::warning::Private queue comparison unavailable.", file=sys.stderr)
+        try:
+            from paper_scout.interest_queue import freeze
+            rotation = freeze(configs["agent_memory"].sqlite_path,selection_at,pool,maximum*2)
+            if rotation:
+                return dict(day=str(day),selection_at=selection_at.isoformat(),
+                            aliases=rotation["aliases"],rotation=rotation)
+        except Exception:
+            print("::warning::Using the current daily order.", file=sys.stderr)
     return {"day": day.isoformat(), "selection_at": selection_at.isoformat(),
             "aliases": sorted({alias for c in selected for alias in c.identities})}
 
@@ -279,7 +301,8 @@ if __name__ == "__main__":
         elif not plan["aliases"]:
             reasons.append(plan.get("reason", "no_eligible_batch"))
         else:
-            owner = reserve_day(load_config(track_id="agent_memory").sqlite_path, day, plan["aliases"], reasons=reasons)
+            owner = reserve_day(load_config(track_id="agent_memory").sqlite_path, day, plan["aliases"], reasons=reasons,
+                                rotation=plan.get("rotation"))
         if reasons:
             # stdout is reserved for the owner. Never include it or candidate IDs in reports.
             args.claim.with_name("assessment-skip.json").write_text(json.dumps({"reason": reasons[0]}))

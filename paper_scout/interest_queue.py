@@ -1,115 +1,153 @@
-"""An order for the scientific reviews that uses the reading score. Switched off in config/queue_policy.json.
-
-Only the ORDER changes. Eligibility, limits, budgets, reviewers and the promotion decision do not know
-about it, and a score never reaches a reviewer. The order of one run:
-
-1. First reviews that wait only for their second reader, then fresh Tier 1 papers, by the rules used today.
-   Here they come before everything else instead of sharing the turns.
-2. The other turns repeat a pattern of twenty: nine for new papers with a score of ``BAR`` or more, nine for
-   the best of the other papers, one drawn at random and one for the longest wait. An empty lane passes its
-   turn on. The random lane draws from what the other lanes have left over and shows what the score misses,
-   so it must never look at the score. A turn is a nomination: a manuscript that cannot be opened uses it up.
-
-Every eligible paper keeps a place. A paper without a score counts as ``NEUTRAL``, not as zero.
-
-A run selects twice: once to claim the day's papers and once more among the claimed ones. Every rule here
-therefore depends on the paper and the day only, never on how many other papers are in the queue.
-"""
-
-from __future__ import annotations
-
+"""Opt-in ordinary workflow order. Never used by discovery, publication or manual runs."""
 from contextlib import closing
-from dataclasses import replace
-from hashlib import sha256
+from datetime import date
 import json
+import os
 from pathlib import Path
 import sqlite3
-import sys
 
-from paper_scout import trial_hold
+from paper_scout import private_shadow, queue_comparison as q, trial_hold
 
 POLICY = Path(__file__).parent.parent / "config/queue_policy.json"
-BAR, NEUTRAL = 80.0, 50.0
-#: With fewer scored papers than this the score cannot order the queue, and today's order is used.
-MIN_SCORED = 0.5
-#: F new and high interest, I best of the other papers, R random, O longest wait.
-PATTERN = "FIFIFIFIIFIFIFIRFIFO"
-LANES = dict(F="new, high interest", I="best of the others", R="random check", O="longest wait")
+APPROVALS = ("owner_approved","blind_test_passed","trial_closed","shadow_review_passed")
+SCHEMA = """CREATE TABLE IF NOT EXISTS rotation_claims_v1(
+    owner TEXT PRIMARY KEY, day TEXT NOT NULL, plan TEXT NOT NULL, settled_cursor INTEGER)"""
 
 
-def enabled(day):
-    """Whether the owner has switched this order on. Never before the frozen gate trial is over."""
+def setting(day):
     try:
-        policy = json.loads(POLICY.read_text())["policy"]
-    except (OSError, ValueError, KeyError, TypeError):
-        policy = None
-    if policy not in ("current", "interest"):
-        print("::warning::config/queue_policy.json is not readable. The current order is used.", file=sys.stderr)
-    return policy == "interest" and day > trial_hold.DAYS[1]
+        cfg = json.loads(POLICY.read_bytes())
+        threshold = cfg["threshold"]
+        if (day > trial_hold.DAYS[1] and cfg["policy"] == "rotation"
+                and all(cfg[k] is True for k in APPROVALS) and type(threshold) is int
+                and 0 <= threshold <= 100):
+            return threshold
+    except (OSError, KeyError, TypeError, ValueError):
+        pass
+    return None
 
 
-def totals(path):
-    """The reading score of every scored paper, from stored parts. It asks no model."""
-    from paper_scout import interest
-    from paper_scout.interest_run import _votes
-    reference = interest.load_reference()
-    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
-        votes = _votes(db)
-        rows = db.execute("SELECT paper,result FROM interest_scores_v1 WHERE version=? AND step='score'",
-                          (interest.VERSION,)).fetchall()
-    result = {}
-    for paper, raw in rows:
-        item = json.loads(raw)
-        ranks = {k: interest.standing(reference[k], v) for k, v in interest.scales(item).items()}
-        result[paper] = interest.total(ranks, votes.get(paper, 0), item["terms_only"])
-    return result
+def cursor(db):
+    if db.execute("PRAGMA table_info(rotation_claims_v1)").fetchone():
+        return db.execute("SELECT COALESCE(MAX(settled_cursor),0) FROM rotation_claims_v1").fetchone()[0]
+    return 0
 
 
-def score_of(candidate, known):
-    """An arXiv paper is scored under its arXiv number, any other under the library key of one of its copies."""
-    names = sorted((a.removeprefix("canonical:") for a in candidate.identities), key=lambda a: not a.startswith("arxiv:"))
-    return next((known[n] for n in [*names, candidate.canonical_id] if n in known), None)
+def bind_sources(pool,root):
+    """Distinguish revision observations even when the displayed URL did not change."""
+    from paper_scout.config import load_config
+    versions = {}
+    for track in {c.track for _,c,_ in pool}:
+        path = root/load_config(track_id=track).sqlite_path
+        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True)) as db:
+            if db.execute("PRAGMA table_info(arxiv_versions)").fetchone():
+                for key,rev,updated in db.execute("""SELECT canonical_key, MAX(revision), MAX(updated)
+                                                    FROM arxiv_versions GROUP BY canonical_key"""):
+                    versions[track,key] = (rev,updated)
+    return [(seen,c,(rev,versions.get((c.track,c.canonical_id)),q.token(c.title),c.retry.reason,
+                     c.retry.last_attempt_at)) for seen,c,rev in pool]
 
 
-def turns_done(path, day):
-    """Paid reviews of earlier runs today, so that a second run goes on in the pattern."""
-    from paper_scout.daily_budget import attempts_used
-    if not Path(path).is_file():
-        return 0
-    try:
-        return attempts_used(path, day)
-    except (TypeError, sqlite3.OperationalError):  # No run yet today.
-        return 0
+def freeze(path, at, pool, limit):
+    """No claim yet. The workflow runner stores this only in its private temporary plan."""
+    day = at.date()
+    threshold = setting(day)
+    if threshold is None or not private_shadow.normal() or not limit:
+        return None
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        db.execute("BEGIN")
+        ids = private_shadow.owner(db,day)
+        if not ids:
+            return None
+        pool = private_shadow.safe_pool(pool,Path(path).resolve().parent.parent)
+        pool = bind_sources(pool,Path(path).resolve().parent.parent)
+        known = q.scores(db,day,{k for _,c,_ in pool for k in q.names(c)})
+        offset = cursor(db)
+    items = q.frame(pool,known)
+    ordinary = [w for w in items if not w.second and not w.c.fresh_core]
+    if sum(w.score is not None for w in ordinary)*2 < len(ordinary):
+        return None
+    picks = list(q.rotate(items,"J",q.token(ids),threshold=threshold,offset=offset,
+                          limit=limit,turns=min(1800,3*limit)))
+    if not picks:
+        return None
+    turns = [[q.binding(c,rev),n] for _,c,rev,n,_ in picks]
+    aliases = sorted({a for _,c,_,_,_ in picks for a in c.identities})
+    return dict(ids=list(ids),threshold=threshold,start=offset,turns=turns,
+                aliases=aliases,version=1)
 
 
-def arrange(first, rest, known, waited, day, start=0):
-    """``first`` as it stands, then all of ``rest`` in the pattern above, starting at turn ``start``.
+def claim(db,owner,day,plan,candidates):
+    """Called under the existing financial writer lock. Any change rolls both claims back."""
+    ids = db.execute("SELECT day,run_id,attempt FROM normal_daily_runs WHERE day=? AND completed_at IS NULL",
+                     (str(day),)).fetchone()
+    expected = [str(day),os.getenv("GITHUB_RUN_ID"),os.getenv("GITHUB_RUN_ATTEMPT")]
+    if (os.getenv("NORMAL_DAILY")!="true" or os.getenv("PAPER_SCOUT_WORKLOAD")!="science"
+            or os.getenv("PAPER_SCOUT_ASSESSMENT_IDS","automatic")!="automatic"
+            or not ids or list(ids)!=expected or plan["ids"]!=expected
+            or plan["version"]!=1 or setting(day) is None or setting(day)!=plan["threshold"]
+            or plan["start"]!=cursor(db) or not plan["turns"] or len(plan["turns"])>1800
+            or sorted(candidates)!=plan["aliases"]):
+        raise ValueError("invalid private nomination")
+    seen=set()
+    n=plan["start"]
+    for key,after in plan["turns"]:
+        if key in seen or len(key)!=64 or type(after) is not int or after not in (n,n+1):
+            raise ValueError("invalid private turn")
+        n=after
+        seen.add(key)
+    plan = {k:v for k,v in plan.items() if k != "aliases"}
+    db.execute(SCHEMA)
+    db.execute("INSERT INTO rotation_claims_v1 VALUES(?,?,?,NULL)",
+               (owner,str(day),json.dumps(plan,separators=(",",":"))))
 
-    ``waited`` maps a canonical id to its discovery day.
-    """
-    points = {c.canonical_id: score_of(c, known) for c in rest}
-    if sum(v is not None for v in points.values()) < MIN_SCORED * len(rest):
-        raise ValueError("too few papers have a reading score")
 
-    def value(c):
-        given = points[c.canonical_id]
-        return NEUTRAL if given is None else given
+def load(path,owner):
+    if not owner or not owner.startswith("rotation-"):
+        return None
+    if not Path(path).exists():
+        raise ValueError("missing private reservation")
+    with closing(sqlite3.connect(Path(path).resolve().as_uri()+"?mode=ro",uri=True)) as db:
+        if not db.execute("PRAGMA table_info(rotation_claims_v1)").fetchone():
+            raise ValueError("missing private plan")
+        row=db.execute("""SELECT r.plan FROM rotation_claims_v1 r JOIN operational_daily_budget b
+                          ON b.owner=r.owner AND b.day=r.day WHERE r.owner=? AND r.settled_cursor IS NULL""",
+                       (owner,)).fetchone()
+        plan = json.loads(row[0]) if row else None
+        if not plan or not plan["turns"]:
+            raise ValueError("missing private turns")
+        return plan
 
-    def tie(c, purpose="tie"):
-        return sha256(f"{purpose}|{day}|{c.canonical_id}".encode()).hexdigest()
 
-    def new(c):
-        return c.queue == "recent" and value(c) >= BAR
+def restore(plan,pool,day):
+    """Revalidate the exact owners after the automatic gates, before any walk truncation."""
+    if (plan["version"]!=1 or plan["ids"]!=[str(day),os.getenv("GITHUB_RUN_ID"),os.getenv("GITHUB_RUN_ATTEMPT")]
+            or os.getenv("NORMAL_DAILY")!="true" or os.getenv("PAPER_SCOUT_WORKLOAD")!="science"
+            or os.getenv("PAPER_SCOUT_ASSESSMENT_IDS")!="automatic"
+            or setting(day) is None or setting(day)!=plan["threshold"]):
+        return [],{}
+    available = {q.binding(c,rev):c for _,c,rev in pool if q.strong(c)}
+    ordered, steps, used = [],{},set()
+    previous=plan["start"]
+    for key,n in plan["turns"]:
+        delta, previous = n-previous,n
+        c=available.get(key)
+        if c is None or not set(q.strong(c)).isdisjoint(used):
+            continue
+        ordered.append(c)
+        used.update(q.strong(c))
+        steps[(c.track,c.canonical_id)]=delta
+    return ordered,steps
 
-    best = sorted(rest, key=lambda c: (-value(c), tie(c)))
-    lanes = dict(F=iter([c for c in best if new(c)]), I=iter([c for c in best if not new(c)]), R=iter(sorted(rest, key=lambda c: tie(c, "explore"))),
-                 O=iter(sorted(rest, key=lambda c: (waited[c.canonical_id], tie(c)))))
-    result, used = list(first), set()
-    for turn in range(start, start + len(rest)):
-        for lane in (PATTERN[turn % len(PATTERN)], "F", "I"):
-            c = next((c for c in lanes[lane] if c.canonical_id not in used), None)
-            if c is not None:
-                break
-        used.add(c.canonical_id)
-        result.append(replace(c, lane=LANES[lane]))
-    return result
+
+def settle(db,owner,progress):
+    if progress is None:
+        return
+    row=db.execute("SELECT plan FROM rotation_claims_v1 WHERE owner=? AND settled_cursor IS NULL",
+                   (owner,)).fetchone()
+    if not row:
+        raise ValueError("missing private nomination")
+    plan=json.loads(row[0])
+    if not plan["start"] <= progress <= plan["turns"][-1][1]:
+        raise ValueError("invalid private cursor")
+    db.execute("UPDATE rotation_claims_v1 SET settled_cursor=? WHERE owner=?",(progress,owner))

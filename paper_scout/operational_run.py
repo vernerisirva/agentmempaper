@@ -298,7 +298,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                   walk_limit: int = MAX_ACQUISITION_WALK,
                                   reviewed_ids: frozenset[str] | None = None,
                                   publication: dict | None = None,
-                                  screen_automatic: bool = False
+                                  screen_automatic: bool = False,
+                                  comparison_pool: list | None = None
                                   ) -> tuple[list[OperationalCandidate], dict[str, TrackSelection]]:
     """Nominate, in rank order, the candidates each track may try this run.
 
@@ -406,6 +407,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     queues: dict[tuple[str, str], list[OperationalCandidate]] = {}
     admitted = set()
     eligible_by_track = {}
+    revisions = {}
     urgent = {}
     limit = max(0, walk_limit) if budget.max_per_track > 0 and budget.max_per_run > 0 else 0
     screen = None
@@ -547,6 +549,9 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                              fresh_priority=fresh,
                                              fresh_core=core, core_wait_seconds=wait, core_debt=debt,
                                              queue="backlog" if historical else "recent")
+            if comparison_pool is not None:
+                revisions[key] = (getattr(paper,"url",None), getattr(paper,"updated_date",None),
+                                  getattr(paper,"doi",None), getattr(paper,"arxiv_id",None))
             eligible.append((seen, candidate))
             if candidate.fresh_core:
                 urgent[group] = wait
@@ -561,6 +566,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         eligible = [(seen, replace(c, fresh_core=True, core_wait_seconds=urgent[component(c)])
                      if c.queue == "recent" and component(c) in urgent else c)
                     for seen, c in eligible_by_track[track]]
+        if comparison_pool is not None:
+            comparison_pool.extend((seen, c, revisions[track, c.canonical_id]) for seen,c in eligible)
         # Give pending second reviews a turn in the priority lane. A long deferred
         # manuscript at the tail could otherwise always encounter a depleted budget.
         backlog = sorted((item for item in eligible if item[1].queue == "backlog"),

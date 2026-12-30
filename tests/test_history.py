@@ -54,6 +54,61 @@ class HistoryTest(unittest.TestCase):
     def scan(self, n=1, now=NOW, verified=()):
         return recover(self.paths, n, observed=now, fetcher=self.fetch, screen=self.screen, verified=verified)
 
+    def test_december_repair_is_add_only_and_restarts_independently_of_history(self):
+        from paper_scout.history import repair_december, GAPS
+        from paper_scout.coverage import read_private
+        self.scan()
+        with self.main._connect() as db:
+            cursor = list(db.execute("SELECT * FROM arxiv_scan_days"))
+        known = self.stores["deep_research"]
+        key = known.upsert_paper(item(), YES)
+        before = known.candidate_by_key(key)
+        def batch(d, *_):
+            old = replace(item(v=2), published_date=str(d), updated_date=str(d))
+            new = replace(old, title=f"Separate December submission on multiple models and signals {d}",
+                          arxiv_id=f"2612.111{d.day}", url=None)
+            return SourceFetchResult(2, [old, new], available=2)
+        self.fetch.submission_day.side_effect = batch
+        def run(day, **kw):
+            return repair_december(self.paths, observed=datetime(2026, 12, day, tzinfo=UTC),
+                                   fetcher=self.fetch, screen=self.screen, **kw)
+        self.assertEqual(run(30, retry=True), [])
+        self.assertEqual([x["added"] for x in run(30)], [1]*5)
+        self.assertEqual(known.candidate_by_key(key), before)
+        self.assertEqual(run(30), [])
+        self.assertEqual(run(31, retry=True)[0]["added"], 0)
+        self.assertEqual(run(31, retry=True), [])
+        with self.main._connect() as db:
+            self.assertEqual(list(db.execute("SELECT * FROM arxiv_scan_days")), cursor)
+            self.assertEqual(db.execute("SELECT count(*) FROM arxiv_gap_checks").fetchone()[0], 6)
+        seen = {}
+        read_private(self.paths["agent_memory"], seen)
+        self.assertEqual(seen[str(GAPS[0])]["checked"], "2026-12-31")
+
+    def test_december_unavailable_is_never_an_empty_verified_day(self):
+        from paper_scout.history import repair_december, GAPS
+        later = NOW.replace(day=30)
+        def run(when):
+            return repair_december(self.paths, observed=when, fetcher=self.fetch, screen=self.screen,
+                                   verified=set(GAPS[:-1]))
+        self.assertEqual(run(later)[0]["issue"], "pending_indexing")
+        self.fetch.submission_day.return_value = SourceFetchResult(0, [], available=0, page_error="timeout")
+        self.assertIsNone(run(later + timedelta(days=7))[0]["eligible"])
+        self.fetch.submission_day.return_value = SourceFetchResult(0, [], available=0)
+        self.assertTrue(run(later + timedelta(days=8))[0]["complete"])
+        self.assertEqual(run(later + timedelta(days=9)), [])
+
+    def test_drifting_or_missing_page_totals_do_not_certify_an_apparent_match(self):
+        for last in ("<o:totalResults>1</o:totalResults>", ""):
+            http = Mock()
+            http.get_text.side_effect = [
+                feed("2611.00001", "2026-11-15", total=2).read().decode(),
+                feed("2611.00002", "2026-11-15", total=2).read().decode().replace(
+                    "<o:totalResults>2</o:totalResults>", last)]
+            result = ArxivFetcher(http).submission_day(date(2026, 11, 15), 1, 2)
+            self.assertTrue(result.incomplete)
+            self.assertEqual(result.page_error, "ValueError")
+
     def test_bounds_and_entire_sweep_terminate_across_restarts(self):
         with self.main._connect() as db:
             db.executescript(SCHEMA)

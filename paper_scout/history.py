@@ -21,8 +21,13 @@ from paper_scout.state import PaperStore
 START = date(2026, 1, 1)
 MAX_DAYS = 3
 DAY = timedelta(days=1)
+GAPS = tuple(date(2026, 12, d) for d in (24, 25, 26, 28, 30))
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS arxiv_gap_checks (
+ day TEXT NOT NULL, checked TEXT NOT NULL, complete INTEGER NOT NULL,
+ available INTEGER, retrieved INTEGER NOT NULL, eligible INTEGER, added INTEGER,
+ issue TEXT, PRIMARY KEY(day,checked));
 CREATE TABLE IF NOT EXISTS arxiv_scan_days (
  day TEXT PRIMARY KEY, checked_at TEXT NOT NULL, attempts INTEGER NOT NULL,
  complete INTEGER NOT NULL, available INTEGER, retrieved INTEGER NOT NULL,
@@ -46,6 +51,9 @@ def plan_days(db, today, limit, verified=()):
         raise ValueError(f"history requires 1 to {MAX_DAYS} days")
     last = today - timedelta(days=settings()["discovery"]["recovery_days"])
     rows = db.execute("SELECT day,complete,attempts,checked_at FROM arxiv_scan_days ORDER BY checked_at,day").fetchall()
+    verified = set(verified)
+    verified.update(date.fromisoformat(day) for day, in db.execute(
+        "SELECT day FROM arxiv_gap_checks WHERE complete AND checked>=date(day,'+7 days')"))
     attempted = {date.fromisoformat(d) for d, *_ in rows}
     due, retry = [], []
     for day, done, attempts, checked in rows:
@@ -103,7 +111,7 @@ class Catalog:
                     for alias in _row_identities(row):
                         self.index[alias].add((track, row["canonical_key"]))
 
-    def ingest(self, papers, now, source="history"):
+    def ingest(self, papers, now, source="history", *, add_only=False):
         eligible = added = refreshed = 0
         for paper in papers:
             match = self.screen.classify(paper)
@@ -119,6 +127,9 @@ class Catalog:
                 if not alias.startswith("title:"):
                     strong.update(owners)
             matched = set()
+            if add_only and (known or not relevant or
+                             any(store.existing_key(paper) for store in self.stores.values())):
+                continue
             if not known and relevant:
                 key = self.stores["agent_memory"].upsert_paper(paper, match)
                 with self.stores["agent_memory"]._connect() as db:
@@ -142,6 +153,66 @@ def usable(paper, today):
     return bool(paper.arxiv_id and paper.title.strip() and paper.authors and paper.abstract.strip()
                 and paper.published_date and paper.updated_date
                 and paper.published_date <= paper.updated_date <= today.isoformat())
+
+
+def _verified(result, day, today):
+    n = len(result.candidates)
+    return (not result.incomplete and not result.page_error and not result.page_limit_reached
+            and type(result.available) is int and result.available == result.raw_count == n
+            and len({p.arxiv_id for p in result.candidates}) == n
+            and all(usable(p, today) and p.published_date == day.isoformat() for p in result.candidates))
+
+
+def repair_december(paths, *, observed=None, fetcher=None, screen=None, verified=(), retry=False):
+    """Add missing works only. Never move the historical cursor or edit a known paper.
+
+    A scheduled retry takes one extra day at most. Wait for indexing before
+    accepting an empty day. Recheck all early positives after seven days.
+    """
+    today = (observed or datetime.now(UTC)).date()
+    if set(paths) != set(TRACK_SITES) or not all(Path(p).is_file() for p in paths.values()):
+        raise ValueError("all four restored databases required")
+    stores = {t: PaperStore(p) for t, p in paths.items()}
+    main = stores["agent_memory"]
+    with main._connect() as db:
+        db.executescript(SCHEMA)
+        done = set(verified)
+        done.update(date.fromisoformat(d) for d, in db.execute("SELECT day FROM arxiv_scan_days WHERE complete"))
+        checks = list(db.execute("SELECT day,checked,complete FROM arxiv_gap_checks ORDER BY checked"))
+    if retry and not checks:
+        return []
+    last = {}
+    for key, stamp, complete in checks:
+        day, checked = date.fromisoformat(key), date.fromisoformat(stamp)
+        last[day] = checked
+        if complete and (checked >= day + 7*DAY or today < day + 7*DAY):
+            done.add(day)
+    due = sorted((d for d in GAPS if d <= today and d not in done and last.get(d) != today),
+                 key=lambda d: (last.get(d, date.min), d))
+    if not due:
+        return []
+    fetcher = fetcher or ArxivFetcher(HttpClient(timeout_seconds=30, retries=1, min_interval_seconds=3.2))
+    catalog = Catalog(stores, screen or SemanticScreen())
+    report = []
+    for day in due[:1] if retry else due:
+        result = fetcher.submission_day(day, 250, 4)
+        issue = result.page_error
+        eligible = added = None
+        if not _verified(result, day, today):
+            issue = issue or ("page_limit" if result.page_limit_reached else "unverified_count_or_metadata")
+        elif not result.candidates and today < day + 7*DAY:
+            issue = "pending_indexing"
+        else:
+            eligible, added, _ = catalog.ingest(result.candidates, today.isoformat(), add_only=True)
+        record = dict(day=str(day), checked=str(today), complete=issue is None, available=result.available,
+                      retrieved=len(result.candidates), eligible=eligible, added=added, issue=issue)
+        with main._connect() as db:
+            db.execute("INSERT INTO arxiv_gap_checks VALUES(:day,:checked,:complete,:available,"
+                       ":retrieved,:eligible,:added,:issue)", record)
+        report.append(record)
+        if result.page_error:
+            break
+    return report
 
 
 def _plan(db, today, limit, verified, run_id):
@@ -188,9 +259,7 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
         attempt = 1 + (row[0] if row else 0)
         result = fetcher.submission_day(day, 250, min(16, 4 * attempt))
         retrieved = len(result.candidates)
-        complete = (not result.incomplete and not result.page_error and result.available == retrieved
-                    and result.raw_count == retrieved and len({p.arxiv_id for p in result.candidates}) == retrieved
-                    and all(usable(p, today) and p.published_date == day.isoformat() for p in result.candidates))
+        complete = _verified(result, day, today)
         eligible = added = None
         issue = None
         if complete:
@@ -243,6 +312,9 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=2, choices=range(1, MAX_DAYS+1))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--repair-december", action="store_true")
+    mode.add_argument("--retry-december", action="store_true")
     args = parser.parse_args()
     paths = {t: load_config(track_id=t).sqlite_path for t in TRACK_SITES}
     from paper_scout.coverage import flow_reports, observed_days
@@ -251,7 +323,13 @@ if __name__ == "__main__":
     # A same-day response can predate indexing. Skip only verified, mature scans.
     verified = {date.fromisoformat(d) for d,row in rolling.items()
                 if row["complete"] and date.fromisoformat(row["checked"]) >= date.fromisoformat(d)+7*DAY}
-    result = recover(paths, args.days, verified=verified, run_id=os.environ.get("GITHUB_RUN_ID"))
+    if args.repair_december:
+        result = dict(days=repair_december(paths, verified=verified), revisions={"skipped": True})
+    else:
+        result = recover(paths, args.days, verified=verified, run_id=os.environ.get("GITHUB_RUN_ID"))
+        if (args.retry_december and args.days < MAX_DAYS and not result["revisions"].get("error")
+                and all(d["complete"] for d in result["days"])):
+            result["days"].extend(repair_december(paths, verified=verified, retry=True))
     print(json.dumps(result, indent=2))
     if result["revisions"].get("error") or any(not d["complete"] for d in result["days"]):
         print("::warning::Incomplete arXiv recovery. Verified progress retained and unfinished dates will be retried.")

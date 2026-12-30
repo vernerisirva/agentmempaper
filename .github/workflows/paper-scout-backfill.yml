@@ -15,6 +15,10 @@ on:
         description: "Only recover missing submission dates since January 2026 and recent revisions"
         type: boolean
         default: false
+      december_repair:
+        description: "Only repair the five incomplete December 2026 listings, without refreshing known works"
+        type: boolean
+        default: false
       historical_days:
         description: "Historical submission dates per recovery (1–3)"
         type: number
@@ -37,10 +41,10 @@ concurrency:
 
 jobs:
   backfill:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !(inputs.december_repair && inputs.allow_state_initialize)
     runs-on: ubuntu-latest
     env:
-      HISTORY_ONLY: ${{ github.event.schedule == '37 14 * * 1-6' || inputs.history_only }}
+      HISTORY_ONLY: ${{ github.event.schedule == '37 14 * * 1-6' || inputs.history_only || inputs.december_repair }}
       PAPER_SCOUT_WORKLOAD: backfill
     environment:
       name: github-pages
@@ -135,10 +139,17 @@ jobs:
         if: env.HISTORY_ONLY == 'true'
         timeout-minutes: 20
         env:
+          REPAIR: ${{ inputs.december_repair }}
           DAYS: ${{ github.event_name == 'schedule' && '2' || inputs.historical_days }}
         run: |
           set -o pipefail
-          python -m paper_scout.history --days "$DAYS" | tee arxiv-history.log
+          if [[ "$REPAIR" == true ]]; then
+            python -m paper_scout.history --repair-december | tee arxiv-history.log
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            python -m paper_scout.history --days "$DAYS" --retry-december | tee arxiv-history.log
+          else
+            python -m paper_scout.history --days "$DAYS" | tee arxiv-history.log
+          fi
           python .github/scripts/check_stored_assessments.py
           for track in agent_memory deep_research engram; do
             python -m paper_scout build-site --track "$track" --offline

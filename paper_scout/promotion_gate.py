@@ -14,6 +14,7 @@ import uuid
 
 from paper_scout.evidence_context import build_evidence_context, digest
 from paper_scout.http import HttpClient, HttpRequestError, UnreservedInference, paid_endpoint
+from paper_scout import gemini_observation as observer
 from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded
 from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, GATE_VERSION, INDEPENDENCE_CONTRACT, PRIMARY_MODEL,
@@ -282,7 +283,7 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
     budget = active_run_budget.get()
     _check_dispatch(budget, role, settings, calls, payload)
     ledger = budget.ledger if budget is not None else None
-    commitment = None
+    commitment = sample = raw = None
     if ledger and settings.provider == "google":
         commitment = uuid.uuid4().hex
         try:
@@ -292,6 +293,10 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             if str(exc) != "google_projection_exceeds_ceiling" or budget.primary_refusals >= 4:
                 budget.primary_block = str(exc)
             raise
+        if (observer.ENABLED and role == "primary"
+                and os.getenv("PAPER_SCOUT_WORKLOAD") in ("science", "recovery")
+                and settings.base_url == "https://generativelanguage.googleapis.com/v1beta/openai"):
+            sample = observer.begin(ledger, commitment, "science", "standard")
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
             'attempt': 1 + sum(c['kind'] == role for c in calls),
@@ -374,6 +379,9 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             except Exception:
                 budget.stop_for_unknown_cost()
                 raise
+            finally:
+                if sample is not None:
+                    observer.finish(sample, ledger, commitment, raw, call.get("status") == "success")
         if timed:
             budget.record_router_response(call, monotonic() - started)
         stop = health.observe(call, context, payload, category, retry, final_attempt=final_attempt)

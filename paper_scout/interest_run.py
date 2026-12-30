@@ -21,7 +21,7 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 
-from paper_scout import authors, daily_run, interest, interest_budget
+from paper_scout import authors, daily_run, interest, interest_budget, gemini_observation as observer
 from paper_scout.batch_population import identities
 from paper_scout.deduplication import normalize_text
 from paper_scout.http import _NoRedirect
@@ -246,6 +246,8 @@ def send(wire, timeout=120):
 class Client:
     """Dispatches ledgered requests. Each has one reservation, one receipt and one settlement."""
 
+    score_lane = "score"
+
     def __init__(self, path, owner, transport=send, pause=20, *, tier=None, until=None):
         self.path, self.owner, self.transport, self.pause = path, owner, transport, pause
         self.tier, self.until = tier, until   # a cheaper tier to try first, and when to stop asking
@@ -274,9 +276,17 @@ class Client:
             with connect(self.path) as db, db:
                 db.execute("INSERT INTO interest_calls_v1 VALUES(?,?,?,?,?,'dispatching',NULL,NULL,NULL)",
                            (reference, self.owner, str(self.ledger.day), step, json.dumps(papers)))
+            sample = None
+            if observer.ENABLED:
+                sample = observer.begin(self.ledger, reference, self.score_lane if step == "score" else step,
+                                        tier or "standard", len(papers), keep)
+        raw = None
         started, usage, text, wrong, status = time.monotonic(), {}, None, False, "invalid"
         try:
-            data = json.loads(self.transport(wire))
+            raw = self.transport(wire)
+            data = json.loads(raw)
+            if sample is None:
+                raw = None
             data = data[0] if isinstance(data, list) and data else data
             usage = _reported_usage(data) | (dict(service_tier=str(data.get("service_tier"))[:20]) if tier else {})
             if data.get("error"):
@@ -301,6 +311,9 @@ class Client:
                 self.ledger.settle(reference, usage, wrong_model=wrong, tier=usage.get("service_tier"))
             except CostCeilingExceeded as exc:
                 self.stopped = str(exc)
+            finally:
+                if sample is not None:
+                    observer.finish(sample, self.ledger, reference, raw, status == "complete" and not wrong)
             answered = status == "complete" or status.startswith("finish_")
             again = attempt == 1 and (status in RETRY or bool(tier) and not answered)
             if tier and not answered:

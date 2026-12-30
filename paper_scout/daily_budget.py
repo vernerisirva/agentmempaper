@@ -165,7 +165,7 @@ def attempts_used(path, day):
                 + benchmark_attempts(db, day))
 
 
-def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False, rotation_progress=None):
+def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False, rotation_progress=None, request_status="not_reached"):
     """Release unused capacity only after all issued calls are priced."""
     with closing(sqlite3.connect(path)) as db, db:
         result = db.execute("""UPDATE operational_daily_budget SET spent=?, attempts=attempts+?, owner=?, started=?,
@@ -175,7 +175,7 @@ def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False,
             raise ValueError("daily reservation changed before settlement")
         if rotation_progress is not None and not hold:
             from paper_scout.interest_queue import settle
-            settle(db,owner,rotation_progress)
+            settle(db,owner,rotation_progress,request_status)
         providers = db.execute("PRAGMA table_info(operational_provider_days)").fetchone()
         if providers:
             db.execute("""UPDATE operational_provider_days SET scout_router=scout_router+?

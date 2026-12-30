@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models</h1>
+          <p class="hero-copy">Yecheng Wu, Song Han, Han Cai</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.44397">Open paper</a>
+            <a class="paper-detail-link" href="redapt-recurrent-depth-adaptation-for-large-reasoning-models-8e63cca8.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yecheng Wu, Song Han, Han Cai</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-28</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-28</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped m...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript demonstrates rigorous experimental control, provides clear mechanical insights into why recurrent passes benefit reasoning, and substantiates all key claims across diverse model families and objective downstream tasks without reliance on circular evaluators.</p>
+      <p>The work documents performance saturation beyond three recurrent passes and computational scaling trade-offs (e.g., doubling per-token core layer evaluations).</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-30T06:07:50.973367+00:00.</p>
+        <p>Coverage: 109270 of 109270 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers give each token more com-
+putation by applying the same layers repeatedly.
+Existing approaches typically train looped mod-
+els from scratch or adapt pretrained base mod-
+els to use loops. We introduce ReDAPT, a two-
+stage pipeline that converts fully post-trained non-
+recurrent Transformers into looped models with
+three passes through their middle layers. Super-
+vised fine-tuning (SFT) first adapts the model to
+recurrence. On-policy distillation (OPD) then
+uses feedback on the model&#x27;s own responses to
+help it reason more effectively with the added
+depth. We apply ReDAPT to six models across
+the Qwen3, OLMo 3, and Ministral 3 fami-
+lies, ranging from a 1.7B dense model to a 30B
+mixture-of-experts model. The average gains over
+the starting models are 13.4 percentage points on
+competition math and 19.3 points on code genera-
+tion for all six models, and 17.1 points on </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multi-
+turn tool use for the four Qwen3 models. With
+the same training recipe, the looped models also
+outperform their non-recurrent counterparts in all
+three domains. We find that (1) SFT teaches the
+model to use recurrent depth, (2) recurrence shifts
+OPD gains toward harder math problems, and (3)
+the same OPD update improves accuracy more
+in the later passes than in the first. Together, our
+experiments establish ReDAPT as an effective
+route for converting existing reasoning models
+into stronger looped models. Code is released at
+https://github.com/jet-ai-projects/ReDAPT.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contrast suggests
+that even a strong reasoning model cannot learn to use the
+extra passes through OPD alone. After SFT, however, OPD
+raises the looped model&#x27;s accuracy to 62.81%, well above
+the 54.69% achieved by the non-recurrent model trained
+with the same recipe.
+These results motivate ReDAPT, a two-stage pipeline that
+combines SFT and OPD for recurrent depth adaptation. Dur-
+ing SFT, the model learns to use recurrent depth by imitat-
+ing expert demonstrations. During OPD, it learns from
+teacher feedback on the solutions it generates with the loop.
+On AIME 2026, our looped Qwen3-8B achieves 86.35%
+accuracy, greatly improving upon both the 68.44% accu-
+racy of our non-recurrent starting model and the 75.42%
+it reaches with OPD alone. This result also surpasses the
+looped model&#x27;s 79.38% with SFT alone and the original
+model&#x27;s 80.52% with the full recipe, suggesting that recur-
+rence </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a transformer with L layers, we use the first ⌊L/4⌋
+layers as the prelude P and the last ⌊L/4⌋ as the coda C.
+We split the remaining layers into two blocks that together
+form the recurrent core. We initialize them from the starting
+weight and adopt LoopRes (Zhao et al., 2026b) to let each
+pass read both the prelude output and the previous pass.
+For an embedding sequence x, let h=P(x) and let Bs
+be the two block outputs from pass s. With B0 =∅ , the
+recurrent computation and final readout are
+Bs =F(h, Bs−1;W, ϕs), s= 1,2,3,(1)
+z=C
+(︁
+Read(h, B2, B3)
+)︁
+.(2)
+All three passes share the original core weights W . The
+residual vectors ϕs let each pass learn how to weight its
+input sources. The coda receives a learned combination
+of the prelude and the last two passes, and the language
+modeling head predicts the next token from z. With Lcore
+layers in the core, the model requires L+ 2L </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervised fine-tuning (SFT) adapts the shared layers to
+process representations from their own earlier passes. Fol-
+lowing LoopRes (Zhao et al., 2026b), we condition predic-
+tions on demonstration prefixes and minimize next-token
+cross-entropy at the final output. The loss backpropagates
+through all three passes and updates the model weights and
+the new residual vectors together.
+In Section 5.1, we show that SFT is necessary for the model
+to learn to use recurrent depth. After SFT, the model shifts
+from its original single-pass mode to reasoning across all
+three passes while OPD alone cannot induce this shift.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy distillation (OPD) improves the adapted model us-
+ing feedback on responses it generates with all three passes
+active. At a fixed student-generated prefix, letbbe the gen-
+erating student&#x27;s next-token distribution and T − and T + be
+the reference and post-trained teacher distributions. Direct
+On-Policy Distillation (DOPD) (Feng et al., 2026) uses the
+log-probability difference r(v) = logT +(v)−logT −(v)
+as the signal for tokenv.
+Following Lightning Weave (Wu et al., 2026c), we form
+a tilted target on A=K∪ {⊥} , where K contains the
+16 highest-probability tokens under b and ⊥ collects the
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReDAPT: Recurrent Depth Adaptation
+remaining probability mass. With r(⊥) = 0 and α= 2 , the
+target is
+q(v) = b(v) exp(r(v)/α)∑︁
+u∈A b(u) exp(r(u)/α), v∈A.(3)
+Let pθ be the current student&#x27;s distribution over the same 17
+outcomes. We fitqwith the per-token loss
+ℓ(θ) = α2mb ∑︂v∈A b(v)(︁logp θ(v)−logq(v) )︁2,(4)
+where mb = ∑︁v∈K b(v). We apply the loss at the final
+output and keep the prefixes and targets fixed within each
+200-update OPD block. The updated student generates fresh
+trajectories for the next block (Appendix B.3).
+Section 5.2 shows that after SFT, looped models gain more
+from OPD on hard problems than their non-recurrent coun-
+terparts. In Section 5.3, we find that the same OPD update
+yields little benefit in the first pass but substantial gains
+in both later passes, especially the second. Our analysis
+suggests that the extra computation from recurrence helps
+the student </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and baselines.We evaluate Qwen3-1.7B, 4B, 8B,
+and 30B-A3B (Yang et al., 2025), OLMo-3-7B-Think (Team
+Olmo et al., 2026), and Ministral-3-8B-Reasoning (Liu et al.,
+2026). These six post-trained reasoning models include
+dense and mixture-of-experts architectures. For each model,
+we train recurrent and non-recurrent students with the same
+SFT demonstrations, OPD prompts, and anchor pairs. Each
+student generates its own OPD trajectories. We also evaluate
+the starting model and its OPD-only variant. We denote the
+non-recurrent and recurrent checkpoints by N0 and R0 after
+SFT and byN 1 andR 1 after OPD.
+Training data.For SFT, we draw 70% of the training
+data from Logics-STEM (Xu et al., 2026a) for mathematical
+reasoning, 25% from TESSY-Code (Huang et al., 2026b) for
+code generation, and 5% from EnvFactory (Xu et al., 2026b)
+demonstrations for multi-turn tool use. This yields a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mixture
+of 96,000 training samples. For OPD, we collect student
+trajectories on Skywork-OR1-RL-Data (He et al., 2025) for
+math, KlearReasoner-CodeSub-15K (Su et al., 2026) for
+code, and EnvFactory tasks for multi-turn function calling.
+Training settings.We run 12,000 SFT updates with a
+global batch size of 16 and a peak learning rate of 3×10 −5.
+For OPD, we use a global batch size of 64 and a constant
+learning rate of 10−6. We run 400 OPD updates on math
+and then 200 on code. The four Qwen3 models receive
+another 200 OPD updates on multi-turn function calling.
+Because OLMo-3-7B-Think and Ministral-3-8B-Reasoning
+lack support for these tasks, we skip this OPD stage for both
+models. We sample OPD rollouts at temperature 1.0 with a
+limit of 2,048 generated tokens per response or multi-turn
+episode. Every 200 OPD updates, we refresh the cache for
+the next block by generating trajectories </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from the updated
+student and rescoring them with the anchors. Appendix B
+gives the optimization and sampling settings.
+Anchor pairs.For Qwen3 models, we use Qwen3-8B-
+Base and Klear-Reasoner-8B for math and code, and
+Qwen3-30B-A3B-Base and Qwen3-30B-A3B-Thinking-
+2507 for function calling. For OLMo-3-7B-Think, we use
+Qwen3-30B-A3B-Base and Qwen3-30B-A3B-Thinking-
+2507 for math and code. For Ministral-3-8B-Reasoning,
+we use Ministral-3-14B-Base-2512 and Ministral-3-14B-
+Reasoning-2512 for math and code.
+Benchmarks and metrics.For competition math, we use
+AIME 2025 and 2026 (Mathematical Association of Amer-
+ica, 2026) and the February 2025 HMMT (Harvard–MIT
+Mathematics Tournament, 2025), averaging accuracy over
+32 responses per problem. For code generation, we use
+LiveCodeBench v5 and v6 (Jain et al., 2025), averaging
+accuracy over four programs per problem. For tool use,
+we report the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success rate over 800 BFCL v3 multi-turn
+conversations (Patil et al., 2025). We set the maximum
+generation length to 81,920 tokens for all benchmark evalu-
+ations. Appendix C gives further details on the benchmarks
+and evaluation settings.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that all six converted models outperform
+their starting models on every evaluated benchmark. On
+average, ReDAPT raises accuracy by 13.4 percentage points
+on competition math and 19.3 points on code generation
+across all six models, and by 17.1 points on BFCL across
+the four Qwen3 models. The gain in the five-benchmark
+average ranges from 9.51 points for OLMo-3-7B-Think to
+19.22 points for Qwen3-8B.
+Comparison with matched non-recurrent models.With
+the same SFT and OPD recipe, recurrence improves down-
+stream performance for all 34 model–benchmark pairs. The
+gains average 9.1 points on math and 6.3 points on code
+across the six models, and 3.2 points on BFCL across the
+four Qwen3 models. Notably, all six looped models achieve
+higher mean math accuracy with SFT alone than their non-
+recurrent counterparts do with both SFT and OPD. As our
+Qwen3 analysis in Sections 5.1 and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReDAPT: Recurrent Depth Adaptation
+Table 1.Main results across six reasoning models.On all 34 model–benchmark pairs, ReDAPT outperforms both the starting model
+and the non-recurrent baseline trained with the same SFT and OPD recipe. We report math accuracy (Avg@32), code accuracy (Avg@4),
+and BFCL success rates in percent. Avg. covers the five math and code benchmarks. Bold and underline mark the best and second-best
+scores per model. Blue highlights ReDAPT. *We evaluate these models on math and code only. ReDAPT outperforms all baselines on
+average in each evaluated task domain, setting the performance frontier across different model architectures and scales.
+Model Method Math LiveCodeBench BFCL Avg.
+AIME25 AIME26 HMMT25 v5 v6 Multi-turn
+Qwen3-1.7B
+Original 35.52 37.40 21.98 33.69 30.34 12.88 31.79
++ OPD 46.77 49.79 30.94 43.55 34.73 18.50 41.16
++ SFT 22.50 20.42 11.77 11.38 13.36 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.50 15.89
++ SFT + OPD 37.40 36.88 16.98 35.84 32.44 30.88 31.91
++ SFT 38.65 43.44 23.96 23.48 19.66 32.50 29.83+LoopRes + SFT + OPD 50.63 60.10 32.29 50.36 41.79 38.63 47.03
+Qwen3-4B
+Original 64.69 65.21 45.52 54.30 47.33 32.88 55.41
++ OPD 75.73 75.31 51.35 61.20 52.86 39.25 63.29
++ SFT 57.60 61.98 40.21 43.28 39.69 38.00 48.55
++ SFT + OPD 67.50 75.00 54.69 65.86 56.87 44.25 63.98
++ SFT 71.77 75.73 54.17 51.08 42.56 43.00 59.06+LoopRes + SFT + OPD 76.35 82.71 62.81 68.19 60.11 46.38 70.04
+Qwen3-8B
+Original 68.65 68.44 43.85 56.81 48.85 41.50 57.32
++ OPD 77.60 75.42 56.15 64.78 55.73 47.13 65.94
++ SFT 66.77 69.58 47.50 55.56 44.85 46.25 56.85
++ SFT + OPD 77.60 80.52 59.90 71.86 61.83 50.63 70.34
++ SFT 77.71 79.38 61.88 63.35 52.86 47.00 67.03+LoopRes + SFT + OPD 83.96 86.35 69.69 75.54 67.18 51.88 76.54
+Qwen3-30B-A3B
+Original 73.02 71.98 53.33 61.56 55.73 32.63 63.12
++ OPD 80.83 82.81 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>61.67 66.85 58.40 40.13 70.11
++ SFT 76.35 80.73 61.88 64.52 56.49 45.63 67.99
++ SFT + OPD 83.02 84.79 68.23 75.09 67.75 49.63 75.78
++ SFT 82.40 85.31 69.90 67.47 62.21 47.88 73.46+LoopRes + SFT + OPD 87.29 90.21 77.50 78.05 72.33 51.38 81.07
+OLMo-3-7B-
+Think
+Original 68.02 72.50 45.00 55.02 49.24 — 57.96 *
++ OPD 75.83 73.44 52.92 51.16 43.70 — 59.41 *
++ SFT 57.19 62.50 44.48 44.89 41.22 — 50.06 *
++ SFT + OPD 68.33 69.90 50.83 58.06 53.63 — 60.15 *
++ SFT 70.63 70.00 52.60 52.96 43.51 — 57.94 *
++LoopRes + SFT + OPD 77.81 75.63 56.15 66.49 61.26 — 67.47*
+Ministral-3-8B-
+Reasoning
+Original 78.85 82.40 59.38 27.87 29.58 — 55.61 *
++ OPD 75.94 80.31 61.56 38.71 35.31 — 58.37 *
++ SFT 67.19 70.63 49.69 51.70 47.52 — 57.34 *
++ SFT + OPD 73.02 75.52 52.81 64.25 59.16 — 64.95 *
++ SFT 78.44 81.5663.3361.56 55.15 — 68.01 *
++LoopRes + SFT + OPD 80.63 83.75 63.02 70.52 66.41 — 72.87*
+hard problems. OPD </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPD alone fails after conversion.Table 3 reports average
+accuracy across the three competition math benchmarks
+AIME25, AIME26, and HMMT25. On the original Qwen3-
+4B and Qwen3-8B, OPD alone yields 67.47% and 69.72%
+accuracy, respectively. As Table 3(a) shows, applying the
+same recipe immediately after converting these models to a
+looped architecture yields just 0.07% and 1.46% accuracy.
+With SFT before OPD, the looped models surpass their non-
+recurrent counterparts at both scales, reaching 73.96% at
+4B and 80.00% at 8B. These results suggest that OPD alone
+cannot adapt these models to recurrence and that SFT is
+necessary before OPD.
+SFT shifts the model from single-pass to recurrent rea-
+soning.As Table 3(b) shows, both models perform best
+with a single pass after OPD alone, even though they were
+trained with three. Each additional pass lowers accuracy.
+After SFT, both models rely on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReDAPT: Recurrent Depth Adaptation
+Table 2.Performance of Qwen3-8B across recurrent depths.We train separate models with SFT and OPD at each depth. Average
+accuracy peaks at 76.54% with three passes. A fourth pass improves code scores but lowers scores on other tasks.
+Variant Math LiveCodeBench BFCL Avg.
+AIME25 AIME26 HMMT25 v5 v6 Multi-turn
+Original 68.65 68.44 43.85 56.81 48.85 41.50 57.32
+Non-recurrent 77.60 80.52 59.90 71.86 61.83 50.63 70.34
+2 passes 81.98 85.31 66.67 75.09 69.27 50.75 75.66
+3 passes 83.96 86.35 69.69 75.54 67.18 51.88 76.54
+4 passes 81.04 84.58 66.6776.52 69.6651.50 75.69
+Table 3.Effect of SFT on recurrent adaptation.We report mean
+accuracy (%) across AIME25, AIME26, and HMMT25.(a)Both
+looped models collapse with OPD alone but perform best with
+SFT followed by OPD.(b)With OPD alone, neither model adapts
+to recurrence, and each extra pass lowers accuracy. SFT </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shifts
+both models from favoring one pass to relying on all three.(c)
+Performance of Qwen3-8B across SFT steps. Accuracy rises from
+3,000 to 12,000 steps as both variants learn the reasoning patterns
+in the data and the looped model adapts to recurrence. OPD further
+boosts the performance of every SFT model.
+(a) Post-training with and without recurrence
+Method Qwen3-4B Qwen3-8B
+Non-rec. Looped Non-rec. Looped
+Original 58.47 – 60.31 –
+OPD only 67.47 0.07 69.72 1.46
+SFT only 53.26 67.22 61.28 72.99
+SFT + OPD 65.73 73.9672.67 80.00
+(b) Effect of extra passes at inference
+Method Qwen3-4B Qwen3-8B
+1 pass 2 passes 3 passes 1 pass 2 passes 3 passes
+OPD only36.497.92 0.0749.3435.14 1.46
+SFT only 0.17 3.7567.220.07 4.1072.99
+(c) Effect of SFT duration on Qwen3-8B
+SFT steps Before OPD After OPD
+Non-rec. Looped Non-rec. Looped
+0 60.31 0.00 69.72 1.46
+3,000 43.30 58.65 57.01 62.01
+6,000 49.03 63.37 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problems
+To understand where looped models gain the most from
+OPD, we group the 90 competition math problems by diffi-
+culty. We use the same measure of difficulty for all models.
+For each math problem, we sample 16 responses from each
+of the four starting Qwen3 models. The fraction correct
+across all 64 responses defines the problem&#x27;sreference ac-
+curacy. We classify the 26 problems with reference accuracy
+at or below 25% as hard.
+Table 4.Activation magnitude by pass in Qwen3-8B.We mea-
+sure As relative to the prelude. SFT shifts peak activation magni-
+tude from the first pass to the third. Subsequent OPD just preserves
+this pattern.
+Method SFT stepsA 1 A2 A3 A3/A1
+Initialization 06.284.39 4.65 0.74
+OPD only 06.274.73 4.90 0.78
+SFT only 6,000 5.32 5.336.051.14
+SFT + OPD 6,000 5.38 5.305.931.10
+SFT only 12,000 5.12 5.065.791.13
+SFT + OPD 12,000 5.15 5.05 5.70 1.11
+Table 5.OPD gains and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pass@32 on competition math.At
+every scale, hard problems account for a larger share of OPD gains
+in looped models than in non-recurrent models. Looped models
+also solve a wider range of problems, as measured by pass@32.
+Qwen3 Loop Accuracy gain pass@32
+Hard Other All SFT + OPD
+1.7B –+0.84 +16.80 +12.1950.00 58.89✓ +3.13+16.06 +12.3372.22 83.33
+4B –+9.13 +13.82 +12.4781.11 84.44✓ +12.02+4.59 +6.7486.67 90.00
+8B –+12.02 +11.13 +11.3986.67 87.78✓ +12.74+4.69 +7.0191.11 91.11
+30B-A3B –+7.81 +4.83 +5.6990.00 90.00✓ +14.54+2.25 +5.8094.44 95.56
+Recurrence amplifies OPD gains on hard problems.As
+Table 5 shows, looped models gain more from OPD on hard
+problems and less on the rest at all four scales. At 30B-A3B,
+OPD adds about six points to overall math accuracy with
+either architecture. Recurrence nearly doubles the gain on
+hard problems from 7.81 to 14.54 points. Figure 4 gives
+an example </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The three passes share the same core weights, but only
+the second and third can build on an earlier pass. To test
+where the OPD update helps most, we run all three passes
+of Qwen3-4B and vary which passes use the updated core
+weights W1 in place of the SFT weights W0 at inference.
+All other parameters retain their post-OPD values.
+The OPD update matters most in the recurrent passes.
+As Table 6 shows, applying the OPD update only in the first
+pass barely improves downstream performance. In contrast,
+the same update yields substantial gains on both tasks in
+either later pass, with the largest gains in the second pass.
+We hypothesize this is because the first pass lays out a basic
+reasoning strategy, while success on hard problems depends
+more on how the recurrent passes refine it. This would
+explain why the OPD training has little effect in the first
+pass alone but improves substantially </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use native chat templates with thinking enabled for Qwen3. We fix the pass count throughout generation and use
+temperature 0.6 and top-p= 0.95. Table 1 weights the five math and code benchmarks equally. Pooled analyses give each
+problem equal weight.
+Competition math.AIME25, AIME26 and HMMT25 each contribute 30 problems. We sample 32 solutions per problem
+with top-k= 20 and an 81,920-token context. We extend the OLMo-3-7B-Think context from 65,536 tokens. We append
+Please reason step by step, and put your final answer within \boxed{}. to the problem.
+Following Zhao et al. (2026b), we use Math-Verify to compare the boxed answer or final mathematical expression with the
+reference. Avg@32 averages correctness over 32 samples.
+Code generation.LiveCodeBench v5 and v6 contain 279 and 131 problems released from August 1, 2024 and February
+1, 2025 onward, respectively. We ask the model to </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>complete the starter code when provided and otherwise to read from
+standard input and write to standard output. We sample four Python programs with top- k disabled and an 81,920-token
+output budget. We extract the last fenced code block and run the benchmark tests with a six-second timeout per test. Avg@4
+is the fraction of programs that pass every test, averaged across problems.
+Generation budgets.For Figure 3, we truncate each LiveCodeBench v6 response at 8,192, 16,384, 32,768, 65,536 and
+81,920 tokens before extracting the program. We rerun the tests whenever truncation changes the extracted code. For the
+starting Qwen3-8B and the OPD-only Qwen3-8B and Qwen3-30B-A3B baselines, we use fresh samples from the same
+checkpoints.
+Multi-turn tool use.BFCL v3 contains 200 conversations in each of four settings covering standard tasks, long contexts,
+missing functions and missing parameters. </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use top-k= 20 and an 81,920-token context. We report the fraction of the
+800 conversations that pass the benchmark&#x27;s multi-turn checks.
+20</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following Li et al. (2026a), we let an oracle select the better baseline for each problem using all 32 attempts. On S its
+accuracy is100 ∑︁i∈S max{cRi,0, cNi,1}/(32|S|).
+Table 16.ReDAPT outperforms a per-problem oracle at all four scales.For each math problem, the oracle chooses between the looped
+SFT modelR 0 and the non-recurrent SFT + OPD modelN 1 based on which achieves higher accuracy over 32 attempts.
+Qwen3 Accuracy on all 90 problems (%) Margin over oracle (pp)
+R0 N1 Oracle ReDAPT All Hard (26) Other (64)
+1.7B 35.35 30.42 37.4347.67+10.24 +2.04 +13.57
+4B 67.22 65.73 70.5273.96+3.44 +9.74 +0.88
+8B 72.99 72.67 75.6980.00+4.31 +11.54 +1.37
+30B-A3B 79.20 78.68 81.4985.00+3.51 +11.06 +0.44
+ReDAPT beats this oracle at every scale in Table 16. At 8B, its lead is 11.54 points on hard problems and 1.37 on the rest.</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 97/100</li>
+              <li>Screening category: LLM training and reasoning, Self-improving AI</li>
+              <li>Tags: LLM training and reasoning, Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 05:42:30</li><li>Last seen by Paper Scout: 2026-12-30 05:42:30</li></ul>
+            <ul><li>arXiv: 2612.44397</li><li>Hugging Face Daily Papers IDs: 2612.44397</li><li>arXiv IDs: 2612.44397</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="redapt-recurrent-depth-adaptation-for-large-reasoning-models-8e63cca8.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models. Yecheng Wu, Song Han, Han Cai. 2026-12-28. https://arxiv.org/abs/2612.44397</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MeshAxiom: An Agent-Native 3D Foundation Stack for Programmable Worlds</h1>
           <p class="hero-copy">Yonghao Yu, Ruihan Yu, Sho Kuno, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, Fengbo Lan, Guixu Lin, Runyi Li, Chuanhao Li, Ming-Hsuan Yang, Kaipeng Zhang, Zhixiang Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,288 @@
             <p>Agents that build 3D worlds need assets they can inspect, edit and reuse through code, yet dense generators such as TRELLIS.2 and Pixal3D produce hundreds of thousands to millions of triangles from one image. We present MeshAxiom, an agent-native 3D foundation stack for building programmable worlds from explicit low...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a clearly scoped technical pipeline, solid architectural description, rigorous benchmarking against modern baseline systems on a held-out dataset, and compelling downstream agent demonstrations without circular evaluation dependencies.</p>
+      <p>Normal consistency scores are slightly higher (worse) compared to simplified dense meshes, face budget conditioning acts as a soft constraint rather than an exact target, and training code release is deferred.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:11:06.674335+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-30T06:16:27.096551+00:00.</p>
+        <p>Coverage: 46242 of 46242 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MeshAxiom: An Agent-Native 3D Foundation Stack
+for Programmable Worlds
+Yonghao Yu1,Ruihan Yu 1,Sho Kuno 1,Muyao Niu 1,Yu-Ju Tsai 1,Zheng-Hui Huang 1,Fengbo Lan 1,Guixu
+Lin1,Runyi Li 1,Chuanhao Li 1,Ming-Hsuan Yang,Kaipeng Zhang 1,†,Zhixiang Wang 1,†
+1Alaya Lab
+Agents that build 3D worlds need assets they can inspect, edit and reuse through code, yet
+dense generators such as TRELLIS.2 and Pixal3D produce hundreds of thousands to millions of
+triangles from one image. We presentMeshAxiom, an agent-native 3D foundation stack for building
+programmable worlds from explicit low-polygon meshes. Its geometry backend, MeshAxiom-Base,
+generates vertices and triangles from a single image and a target face count. We train it on 600,000
+real-world Unreal Engine (UE) assets, each with fewer than 20,000 faces. On a development set of
+500 objects, MeshAxiom-Base at 2K, 4K and 8K requested faces obtains </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lower Chamfer, Hausdorff
+and edge distances and higher ULIP similarity than TRELLIS, TRELLIS.2 and Pixal3D after their
+official simplification to 8K faces. Requests of 2K, 4K and 8K faces yield 1,978, 4,188 and 8,837
+faces on average. At a budget of 4K faces, generation takes a median of 6.7 s on one NVIDIA H200
+GPU. In our export, rigging and assembly tests, the agent used 2% to 32% fewer language model
+tokens and took 7% to 76% less time with low-polygon inputs than with dense inputs. The agent
+checks geometry, makes bounded repairs to mesh files and calls external tools to refine materials. It
+records accepted assets for reuse in assembly and scene programs. In a pilot of skill-level recursive
+self-improvement (RSI) with fixed model weights, a workflow learned from episode traces used
+fewer tokens and took less time per successful asset than the original workflow under the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same
+quality checks. We use the stack to build 123 assets, 19 assemblies and 12 animated scenes. The
+asset library, inference code and model weights are publicly available.
+Project page:https://alaya-lab.github.io/MeshAxiom/
+Code:https://github.com/AlayaLab/MeshAxiom
+Correspondence:Zhixiang Wang (Project Lead) and Kaipeng Zhang
+Date:November 26, 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vertex positions and connectivity in separate stages. Figure 3 shows how a vertex
+diffusion transformer generates vertices as occupied octree cells, from coarse to fine on a 512 3 grid. A
+second transformer generates a set of latents, one per vertex. A topology autoencoder decodes these latents
+into connectivity. Budget conditioning lets the caller request geometry at different complexities before
+assembly or export. The agent can inspect triangle arrays, component counts and rendered views, request
+small repairs and call external tools for texturing. A generation run records the reference image, face budget
+and seed. The asset library links meshes to material variants, and scene layouts place each instance by asset
+key and transform.
+We compare 14 methods on 500 development objects that are disjoint from the training data. Table 1 shows
+that at 2K, 4K and 8K requested faces, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MeshAxiom-Base has lower mean Chamfer, Hausdorff and edge
+Chamfer distances than every baseline. The baselines include TRELLIS [ 37], TRELLIS.2 [36] and Pixal3D [11]
+after their official simplification to 8K faces. MeshAxiom-Base also has the highest ULIP [ 39] similarity. Its
+output face counts follow the requested budget. At a budget of 4K faces, median generation time is 6.7 s.
+We also use the stack to build a library of 123 assets that span mechanical, organic and environmental
+forms, and we reuse them in 19 assemblies and 12 animated scenes. In a pilot study of skill-level recursive
+self-improvement (RSI), a learner reads traces of earlier episodes and proposes a reusable workflow skill.
+The candidate uses fewer language model tokens and less execution time per successful asset than the
+original workflow. The asset library, inference code and model weights are publicly available. </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We plan to
+release the training code and the remaining workflow tools.
+2
+We make three contributions.
+• We release the weights of MeshAxiom-Base, a model built on the Nexus framework that generates
+explicit low-polygon meshes from one image and a face budget.
+• We build an agent harness with tools for checking meshes, repairing geometry and adding materials,
+and an interface for learning workflow skills. Assembly and scene programs reuse the resulting asset
+records. We use the stack to build 123 assets, 19 assemblies and 12 animated scenes.
+• We evaluate MeshAxiom-Base against 13 other methods on 500 development objects. It has the lowest
+Chamfer, Hausdorff and edge distances at all three face budgets. We also measure budget control,
+inference time and downstream agent effort.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 shows how MeshAxiom&#x27;s generator, agent and scene programs work with the same asset files.
+The agent is a large language model (LLM) whose harness Ht comprises its prompts, skills, memory and
+tool routes. A task gives it an input image, a goal and a face budget. It calls MeshAxiom-Base to generate
+vertices and connectivity, then runs geometry and material tools on the resulting mesh. The agent checks
+the asset&#x27;s geometry, appearance and exportability. If the asset passes these checks, the agent adds it to the
+library for reuse in assembly and scene programs. If a check fails, the agent revises and retries the task
+through the same harness. The episode trace records token usage and elapsed time for each run. We sum
+the language model&#x27;s uncached input tokens and its output tokens. These include the tool results it reads
+and the calls it writes. MeshAxiom-Base can also run directly </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from a script. In the agent workflow, its GPU
+runtime contributes to total elapsed time. A learner can use these traces to propose changes to the harness.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MeshAxiom-Base generates a low-polygon triangle mesh from one image and a requested face budget.
+Figure 3 illustrates the decoupled vertex and topology diffusion framework adapted from Nexus [ 33]. One
+model generates vertex positions and a second generates their connectivity.
+Representation.We center each training mesh on its bounding box, scale it so that its longest side is 1.9
+inside [−1, 1]3, and quantize its vertices to a 512 3 grid whose cells are the leaves of a nine-level octree. Each
+occupied cell at level 9 is one mesh vertex, so the octree stores a sparse point set rather than a filled voxel
+volume.
+Vertex diffusion.The vertex model generates the octree from coarse to fine. At each level it predicts, for every
+occupied cell, the occupancies of its eight child cells, and the children predicted as occupied become the cells
+of the next level. The model is conditioned on image </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens from a frozen DINOv3 encoder [ 26] and a token
+for the face budget. To form this token, we encode the requested face countF req as log(1+F req)/ logFmax,
+where Fmax = 20,000 is the face limit of our training data. A two-layer MLP maps this scalar to a token that
+is appended to the image context. The face budget is a soft, learned condition, so the generated face count
+can differ from the request.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VERTEX DIFFUSION TOPOLOGY DIFFUSION
+Level 3
+158 cells
+Level 5
+1,925 cells
+Level 7
+4,251 cells
+Level 9
+4,417 vertices
+Input image
++ face budget
+Explicit mesh
+8,841 triangles
+Vertex diffusion 2.052B
+Image + budget
+Frozen DINOv3
+8 child-cell occupancies
+Refine level by level
+Grid vertices
+Level 9 · 512³
+Topology diffusion + decoder 2.053B + 67.3M
+Topology DiT
+Vertices + condition
+64-D latents
+AE decoder
+Edge + face scores
+Face selection
+≤2 faces per edge
+Figure 3 MeshAxiom-Base generates explicit triangles from an image and a face budget.The cell views group the 4,417
+vertices of this Star Kraken example into occupied octree cells at successive resolutions, reaching a 512 3 grid at level 9.
+Topology diffusion samples one latent per vertex. The autoencoder (AE) decoder scores candidate edges and faces. The
+resulting mesh has 8,841 triangles. Parameter counts exclude the frozen DINOv3 image </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encoder. The topology stage
+lists the diffusion model and the AE decoder separately.
+Topology diffusion.Connectivity is encoded by a topology autoencoder as one 64-dimensional latent per
+vertex. Its decoder first scores candidate edges and then scores cycles of three edges that form candidate
+triangles. Given the generated vertices and the image, the topology model samples these latents.
+Training.We train both transformers to predict velocity with flow matching [ 17]. Let x1 be the clean target
+and x0 ∼ N(0, I) be Gaussian noise. The targets are child cell occupancies for the vertex model and one
+latent per vertex for the topology model. With xt = (1 −t)x 0 +t x 1, the network vθ regresses the velocity of
+this path under a squared error,
+L=E t,x 0,x 1
+
+
+vθ(xt,t,c)−(x 1 −x 0)
+
+22, (1)
+where c denotes the conditioning input. At inference, vertex diffusion uses the image tokens and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token
+for the face budget. Topology diffusion uses the generated vertices and the image. We train the topology
+autoencoder beforehand using binary cross-entropy losses on edge and face indicators and a KL regularizer.
+We then freeze its encoder and use its standardized vertex latents as the targets for topology diffusion.
+Architecture and data.The vertex and topology transformers each have 22 blocks of width 2,048. They have
+2.052B and 2.053B trainable parameters, respectively, excluding the frozen DINOv3 encoder. The topology
+autoencoder has 111.512M parameters. For training, we curate 600,000 real-world Unreal Engine (UE)
+assets, each with fewer than 20,000 faces. Mesh targets use the normalization and quantization above, and
+rendered images supply the visual condition. Our development set consists of 500 additional UE assets. We
+verified that none occurs in the training </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data.
+Inference.Unless stated otherwise, each octree level is sampled with 20 solver steps. The released recipe
+uses DPM-Solver++ [19] and classifier-free guidance [ 5], with a guidance scale of 3 for the first four levels
+and 5 for levels 5 through 9. Since later levels only refine the cells that the coarse levels keep, we draw
+K=8 candidates for the first three levels and keep the one that agrees best with the others,
+k⋆ =arg max
+k
+1
+K−1 ∑j̸=k IoU
+
+Sk,S j
+
+, (2)
+where Sk is the set of cells occupied by candidate k at level 3. Only candidate k⋆ is refined to level 9. We
+denote minimum Bayes risk (MBR) selection with K= 8 by MBR8. Topology sampling uses 20 steps, a
+guidance scale of 3 and an initial noise scale of 0.5. We decode two sets of latents: the sampled ones, and an
+estimate of their conditional mean that the network gives at t= 0, the noise end of the path in Equation (1).
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accepted assets becomemodulesthat programs can reference. An assembly program instantiates modules
+and moves them through explicit transforms while leaving their geometry and materials unchanged. The
+Dyson sphere layout uses 134 instances of the library mesh dyson_panel to form the shell around the star.
+Each panel has its own 4 × 4 transform. The dots in panel A of Figure 2 show where those transforms
+place the panel origins. A scene program adds terrain placement, rigs, motion, cameras, effects and event
+timing. Because the scene state is explicit, any frame can be rendered either as untextured geometry or with
+materials from the same state and camera. An optional video model can regenerate the appearance of an
+engine render from prompts and references, with the engine render kept alongside it.
+In panel B of Figure 2, the learner reads episode traces containing assets, scores, tool </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calls, token counts and
+elapsed times. It revises prompts, memory or tool choices to produce a candidate harness H∗t+1 with model
+weights fixed. We compare the current and candidate harnesses on the same new objects and adopt the
+candidate only if it preserves quality at lower execution cost.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We evaluate 19 configurations of 14 methods on 500 UE objects held out from generator training.
+Each comparison starts from the same 512 × 512 image of the object. The reference mesh uses the same
+5123 grid resolution as the training meshes. The methods in Panel A of Table 1 take the image directly. The
+methods in Panel B, including the evaluated LATO.2 pipeline, are conditioned on geometry: they receive
+frozen TRELLIS.2 [36] outputs for the same image, converted to their input format, so their scores include
+upstream errors. No method is given ground-truth geometry.
+Face budgets.Our three configurations request 2K, 4K and 8K faces with the same weights, 20 sampling
+steps and MBR8, and none uses ground-truth face counts. External methods use their native 8K setting if
+available, otherwise 4K, then 2K, then their highest released tier. For the three dense generators we report
+both </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the native output and the output of the method&#x27;s official simplifier run toward 8,000 triangles, which
+we call official simplification. A model&#x27;s maximum output capacity is not treated as a request, so models
+6
+Table 1 Geometry quality and complexity on 500 development objects.Each of the 19 configurations produced a mesh
+for every object. The Request column gives the requested face count, a soft target of 2,600 vertices (2.6K-V), no count
+condition (Auto), or official simplification toward 8,000 triangles (8K ∗). V and F are the mean vertex and face counts.
+We use the same winding propagation for all methods before computing NC. Bold marks the best unrounded mean for
+each metric.
+Method Request CD↓HD↓ULIP-Sim↑Uni3D-Sim↑ECD↓NC↓V F
+A: Direct image-conditioned generation
+TRELLIS [37] Auto 0.3009 0.5948 0.1392 0.3462 0.31140.0143223,984 447,964
+TRELLIS [37] 8K ∗ 0.3010 0.5946 0.1383 0.3461 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.3137 0.1564 3,986 8,000
+TRELLIS.2 [36] Auto 0.3193 0.6273 0.1413 0.3460 0.3303 0.0157 3,192,749 6,525,556
+TRELLIS.2 [36] 8K ∗ 0.3237 0.6249 0.1495 0.3409 0.3346 0.2102 2,747 7,801
+Pixal3D [11] Auto 0.3291 0.6630 0.14220.35010.3411 0.0196 2,700,134 5,798,238
+Pixal3D [11] 8K ∗ 0.3346 0.6621 0.1520 0.3424 0.3491 0.2203 2,227 7,789
+EdgeRunner [30] 4K 0.4739 0.9114 0.1135 0.1956 0.4924 0.4157 1,904 3,734
+MeshAxiom-Base (Ours)2K 0.1278 0.31190.16020.3422 0.1326 0.2732 1,038 1,978
+MeshAxiom-Base (Ours)4K 0.12500.30530.1583 0.3463 0.1286 0.2532 2,162 4,188
+MeshAxiom-Base (Ours)8K0.12490.3078 0.1557 0.34900.12860.2436 4,545 8,837
+B: Same-image TRELLIS.2 geometry-conditioned pipelines
+MeshFlow [12] Auto 0.3242 0.6294 0.1462 0.3220 0.3381 0.3062 965 2,971
+MeshAnything V2 [3] Auto 0.3865 0.7196 0.1318 0.2573 0.3988 0.2615 960 1,636
+BPT [35] Auto 0.5708 0.9933 0.1017 0.1884 0.5881 0.3917 816 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,412
+TreeMeshGPT [16] Auto 0.5809 1.0784 0.0953 0.1682 0.6009 0.1260 5,309 9,799
+MeshRipple [15] Auto 0.3910 0.7598 0.0985 0.2303 0.4071 0.4582 3,929 7,451
+DeepMesh [43] Auto 0.5005 0.9634 0.0807 0.1679 0.5121 0.1932 10,049 16,487
+Mesh-Silksong [27] Auto 0.3548 0.6921 0.1419 0.2819 0.3658 0.2094 2,173 3,925
+FastMesh [10] Auto 0.3402 0.6651 0.1323 0.2826 0.3548 0.4719 3,810 44,733
+LATO.2 [18] 2.6K-V 0.3209 0.6270 0.1342 0.3333 0.3323 0.4723 2,642 8,265
+with only a capacity limit are listed as Auto. LATO.2 uses a soft target of 2,600 vertices and produces 8,265
+faces on average.
+Metrics.For each object, we evaluate all methods in the same ground-truth frame, in which the longest
+side of the ground-truth bounding box spans two units. Each output is mapped into this frame with its
+method&#x27;s fixed coordinate convention. We sample 50K surface points per mesh in proportion to face area
+and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compute Euclidean nearest neighbor distances in both directions. Chamfer distance (CD) sums the
+directional means, and Hausdorff distance (HD) takes the overall maximum. Edge Chamfer distance (ECD)
+applies CD to 50K points per mesh sampled from unique triangle edges in proportion to length, capturing
+both shape and tessellation. Semantic scores are cosine similarities between embeddings of the mesh point
+cloud and the input image composited on black. We use 8,192 points for ULIP [ 39] with Point-BERT [40]
+and 10,000 for Uni3D-g [ 45] with EVA-CLIP [29]. Only these point clouds use unit-ball normalization and
+a fixed Z-up to Y-up rotation. Uni3D receives constant point colors. Normal consistency (NC) averages
+1 −n ⊤i nj over nondegenerate face pairs sharing an edge with exactly two incident faces. Lower values
+indicate closer agreement between adjacent face normals within the same mesh. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before computing NC, we
+propagate face winding deterministically across these edges for every mesh, reordering triangle vertices.
+Results.Across the three face budgets in Table 1, MeshAxiom-Base has lower mean CD, HD and ECD
+than every baseline. With a 2K budget, its CD is 0.1278, less than half the best baseline value of 0.3009
+for native TRELLIS. Raising the budget to 8K more than quadruples the mean face count, while CD falls
+to 0.1249. LATO.2 and MeshFlow have the lowest CD values in Panel B, both slightly above the mean
+CD of their TRELLIS.2 inputs. The three dense generators each average over 400K faces per mesh. Their
+official simplifiers reduce the mean face counts to about 8K, changing CD by less than 0.006 in every case.
+Simplification raises each generator&#x27;s NC to more than ten times its native value. All three still have lower
+NC than MeshAxiom-Base at the 8K budget. Edge </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare low-polygon and dense inputs for export under size and triangle limits, skeleton binding and
+flight, and rigid assembly. In every task, the agent receives files and compact tool summaries. The agent
+is gpt-6.1-sol at medium reasoning. The measurements exclude setup, orchestration and offline replay.
+We compare a low-polygon mesh generated by MeshAxiom-Base with the native TRELLIS.2 [ 36] output.
+For budget export, the agent exports our 4,459-face mesh directly as a geometry-only GLB. The native
+TRELLIS.2 mesh requires simplification or reconstruction to meet the file size and triangle limits.
+Table 3 reports the agent&#x27;s token usage and elapsed time for the three tasks. The low-polygon export runs
+use 65% fewer output tokens, 9% fewer uncached input and output tokens combined, and 76% less time
+than the dense-input runs. For rigging, the low-polygon input uses 11% fewer output </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens and 2% fewer
+uncached input and output tokens combined. For assembly, the corresponding reductions are 4% and 32%.
+The same skinning, topology and motion checks take 0.138 s on our mesh and 17.287 s on native TRELLIS.2.
+Assembly replay takes 1.119 s on our mesh and 1.570 s on the high-poly one.
+9
+Assault carrier One kit, four spacecraft Orbital shipyard Titan hive colony
+Assembly
+start
+Assembly
+complete
+Figure 7 Module reuse through assembly programs.The columns show a carrier, four spacecraft built from one kit, an
+orbital shipyard and a Titan hive colony built from 39 instances of 17 asset types. The top and bottom rows show the
+initial and final configurations of each assembly. Only instance transforms change. Each pair shares the same view
+direction and lighting, with each foreground centered and scaled independently for display.
+Fleet engagement The hive awakens Ice-belt </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ambush Siege of the Dyson sphere
+Geometry
+Materials
+Figure 8 Scenes composed by scene programs.From left to right, the scenes areFleet engagement,The hive awakens,Ice-belt
+ambushandSiege of the Dyson sphere. The top and bottom rows show engine renders of geometry and materials from the
+same scene state, frame and camera.
+Table 3 Agent effort with low-polygon and dense input geometry.Both token columns give mean usage by the agent&#x27;s
+language model. Each geometry was tested twice. Time covers the full agent run. The High poly rows use native
+TRELLIS.2 [36].
+Task Geometry Output tokens Uncached input+ output tokens Time (s)
+Budget export Low poly (Ours) 1,982 114,724 86.5
+High poly 5,625 126,415 357.8
+Rig and flight Low poly (Ours) 12,255 149,287 499.8
+High poly 13,741 152,168 535.9
+Rigid assembly Low poly (Ours) 2,177 116,476 91.9
+High poly 2,262 172,417 106.8</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We selected 48 additional UE assets for this pilot, using 24 for skill learning and 24 for evaluation. Each
+workflow ran twice on each evaluation asset. On each attempt, the original agent chose how to process,
+check, refine and submit the mesh. Both reruns in Table 4 started from the same workflow and traces, with
+model weights fixed.Re-run, no updateretained the original workflow, andRe-run, RSI (Ours)used the
+learned workflow. Under the same geometry, appearance and export requirements, the learned workflow
+used 73% fewer tokens and took 34% less time per successful asset than the original agent.
+10
+Table 4 Execution cost per successful asset in the RSI pilot.For each workflow, we divide total tokens and elapsed time
+across all attempts by the number of successful attempts. Tokens include uncached input tokens and all output tokens.
+Time combines workflow replay with the recorded </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>duration of generation calls. These costs exclude learning the
+workflow.
+Workflow Mean tokensper successful asset↓ Mean time (s)per successful asset↓
+Original agent 77,690 158.8
+Re-run, no update 69,006 151.6
+Re-run, RSI (Ours) 20,736 104.2</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +354,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

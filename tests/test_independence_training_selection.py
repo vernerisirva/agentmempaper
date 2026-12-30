@@ -36,6 +36,18 @@ CASES = (
     ("unknown_split", "Training and test success use the same named benchmark. The paper does not disclose whether layouts or checkpoint selection were held out.", UNCERTAIN),
     ("synthetic_family", "A language model proposes training examples. A related model grades the final outputs, but its relationship to the training generator and labels is not documented.", UNCERTAIN),
     ("objective_answers", "A language model generates candidate training problems. The frozen policy is tested against externally supplied, disjoint ground-truth answers.", CLEAR),
+    ("difficulty_calibration", "Pilot agents filter trivial games. A frozen agent plays new levels scored by engine state. Difficulty selection limits population scope.", CLEAR),
+    ("test_feedback", "Each agent sees its final game scores and chooses which levels to retain. The reported advantage uses only those levels.", REUSED),
+    ("shared_reader", "A fixed reader produces answers from retrieved files. External reference file IDs determine recall. No reader score selects the files.", CLEAR),
+    ("reader_selected", "Reader probabilities rank file sets. Only the same reader probabilities establish the selected set is more useful.", REUSED),
+    ("synthetic_labels", "A teacher scores generated training traces. A separate held-out task uses fixed labels never supplied to that teacher.", CLEAR),
+    ("teacher_acceptance", "Only traces preferred by the final learned judge are retained. The downstream win rate is that same judge's preference.", REUSED),
+    ("controller", "The model chooses when to intervene. A physical instrument logs whether the device reaches the preset target.", CLEAR),
+    ("self_report", "The controller can repeatedly edit its report to pass an internal check. Passing that check is the sole reported success.", REUSED),
+    ("partial_validation", "Blinded raters support perceived quality but disagree on motion. The headline combines both traits from a reused reward model.", MIXED),
+    ("proxy_conflict", "A reused learned reward improves. Independent blinded observers rate the same claimed outcome worse on the same trials.", OPPOSED),
+    ("cross_validation", "Predictor selection may have used all subjects. Only fold scores are given and the nesting of selection is undocumented.", UNCERTAIN),
+    ("nested_validation", "Variables are selected inside each training fold only. Outcomes are independently recorded on untouched outer folds.", CLEAR),
 )
 
 
@@ -54,7 +66,7 @@ class TrainingSelectionCases(unittest.TestCase):
                             {key: "pass", "evaluation_independence": declared}, role), "independence")
 
     def test_control_pairs_distinguish_scoring_from_selection(self):
-        pairs = ((0,1), (2,3), (4,5), (6,7), (8,9), (14,15))
+        pairs = ((0,1), (2,3), (4,5), (6,7), (8,9), (14,15), (16,17), (18,19), (20,21), (22,23), (26,27))
         for a,b in pairs:
             self.assertNotEqual(CASES[a][2][0], CASES[b][2][0])
         self.assertEqual(len({case[0] for case in CASES}), len(CASES))

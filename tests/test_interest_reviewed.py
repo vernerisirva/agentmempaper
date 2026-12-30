@@ -542,6 +542,17 @@ class CostTests(SectionCase):
             result = self.add(stopped=reason)
             self.assertEqual((result["chosen"], result["explained"], self.section_model.sent), (1, 0, []))
 
+    def test_january_reviewed_section_keeps_abstracts_when_new_work_remains(self):
+        self.a_list()
+        self.older(101)
+        with patch.object(reviewed, "RAISED_DAYS", (TODAY, TODAY - timedelta(days=1))), \
+                patch.object(reviewed, "finished", return_value=False):
+            _, _, _, add = self.command(return_value={})
+        self.assertEqual(add.call_args.kwargs["stopped"], "todays_list_comes_first")
+        interest_budget.InterestLedger(self.path, self.owner).close()
+        result = self.add(stopped=add.call_args.kwargs["stopped"])
+        self.assertEqual((result["chosen"], result["explained"], self.section_model.sent), (1, 0, []))
+
     def test_no_request_starts_after_its_time(self):
         self.a_list()
         self.older(101)

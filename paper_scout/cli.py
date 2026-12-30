@@ -596,6 +596,11 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
                 budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
             budget.usage_probe = daily_budget.provider_daily_budget
             budget.tight_route_probe = daily_budget.tight_route_available
+            if (os.getenv("PAPER_SCOUT_WORKLOAD") == "science"
+                    and os.getenv("PAPER_SCOUT_ASSESSMENT_IDS") == "automatic"):
+                from paper_scout import promotion_gate, wafer_route
+                if promotion_gate.PREFER_WAFER:
+                    budget.preferred_route_probe = wafer_route.catalogue
         token = active_run_budget.set(budget)
         try:
             from paper_scout import trial_hold

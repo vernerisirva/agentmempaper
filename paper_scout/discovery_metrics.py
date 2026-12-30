@@ -62,7 +62,8 @@ def changes(before, discovered, final):
     initial, peak, end = [population(s, True) for s in (before, discovered, final)]
     arrivals = added(initial,peak)
     newly_found_eligible = added(population(before),peak)
-    return dict(newly_discovered_and_eligible=newly_found_eligible,
+    return dict(discovered_total=len(population(final)),
+                newly_discovered_and_eligible=newly_found_eligible,
                 previously_known_entering_queue=arrivals-newly_found_eligible,
                 queue_departures=added(peak, initial) + added(end, peak),
                 queue_arrivals=arrivals + added(peak, end),

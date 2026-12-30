@@ -6,11 +6,11 @@
 - **First-seen sort fallbacks:** 10
 - **Low-confidence date fields:** 6
 - **Highly relevant without exact date:** 4
-- **Biological/cognitive high-relevance risks:** 19
+- **Biological/cognitive high-relevance risks:** 23
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 8
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 213
+- **High-scoring agentic-AI papers without explicit memory evidence:** 219
 - **Maybe papers with core memory phrases:** 54
 
 ## Year-Only Publication Dates
@@ -64,6 +64,9 @@
 - **LLMs' Intermediate Thinking Tokens Are Weak Predictors of Human Cognitive Effort in Scientific Misconception Judgments** — relevant, 2026-12-29, precision=day, source=arxiv
 - **PsyLib: A Formalized Library of Verifiable Psychological Findings for Large Language Models** — relevant, 2026-12-28, precision=day, source=arxiv
 - **Putting the River in the Riverbed: Zero-Backpropagation Continual Learning, Cross-Sex Replication, and Embodied Steering on Whole-Brain Drosophila Connectomes** — relevant, 2026-12-27, precision=day, source=openalex
+- **Moral Combat: Exploiting Moral Foundations Theory to Jailbreak LLMs** — relevant, 2026-10-14, precision=day, source=arxiv
+- **What Information Buys in Active Inference** — relevant, 2026-10-13, precision=day, source=arxiv
+- **HelpMeOut: A Neuropsychology-Grounded Benchmark for Error-Aware Monitoring of Household Task Execution** — relevant, 2026-10-13, precision=day, source=arxiv
 - **Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work** — relevant, 2026-12-23, precision=day, source=arxiv
 - **The Duty to Remember Memory: the DORY Unified SKOS Thesaurus of Memory Definitions** — relevant, 2026-12-16, precision=day, source=arxiv
 - **More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows** — relevant, 2026-12-15, precision=day, source=huggingface
@@ -77,6 +80,7 @@
 - **Representational drift in a code model: behaviour settles, which neurons carry it does not** — relevant, 2026-11-06, precision=day, source=arxiv
 - **Hippocampal consolidation without replay in fully fine-tuned networks** — relevant, 2026-11-01, precision=day, source=arxiv
 - **Synthetic Intelligence Requires Exact Memory: A Dual-Layer Architecture for Trustworthy Agency** — relevant, 2026-10-20, precision=day, source=openalex
+- **Evolve Together, Fall into Place: How Social Scaffolding Shapes Self-Evolving Multi-Agent Systems** — relevant, 2026-10-14, precision=day, source=arxiv
 - **PsyBer-Agent: A Psychology-Driven User Agent for Recommender Systems** — relevant, 2026-09-26, precision=day, source=arxiv
 - **Consolidation Without Weights: What the Complementary Learning Systems Analogy Licenses in LLM Agent Memory, and Why the Systems That Borrow Its Name Do Not Inherit Its Guarantee** — relevant, 2026-09-11, precision=day, source=openalex
 - **ZenBrain: Neuroscience-Inspired Agent Memory Library for LLM Agents** — relevant, 2026-09-02, precision=day, source=openalex
@@ -111,6 +115,10 @@
 - **A Responsibility-Centered Coordination Mechanism for Decentralized Multi-Agent Systems** — relevant, 2026-10-15, precision=day, source=arxiv
 - **R$^2$Orch: Recursive Self-Improvement for Agent Orchestration via Self-Play within a Skill-Internalization Loop** — relevant, 2026-10-15, precision=day, source=arxiv
 - **Harness-Delta Attribution: Dissecting Gains From Harness Evolution** — relevant, 2026-10-15, precision=day, source=arxiv
+- **PFedMA: Who Should Join Next as Federated Multi-Agent Orchestration Evolves?** — relevant, 2026-10-14, precision=day, source=arxiv
+- **When Is Smaller Greener? Right-Sizing Language Models for Agentic AI** — relevant, 2026-10-14, precision=day, source=arxiv
+- **Limits of Statistical Assurance for Embodied and Agentic AI under Adaptive Adversaries** — relevant, 2026-10-13, precision=day, source=arxiv
+- **EvoSteer: Online Self-Evolving Graph Orchestration via Reference-Anchored Credit Assignment** — relevant, 2026-09-29, precision=day, source=arxiv
 - **Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making** — relevant, 2026-12-27, precision=day, source=arxiv
 - **Evidence-Grounded Agentic Scientific Discovery for Agricultural and Natural Sciences** — relevant, 2026-12-26, precision=day, source=openalex
 - **Agentic AI for Wireless Communications Research: Current State, Domain Challenges, and Future Horizons** — relevant, 2026-12-25, precision=day, source=arxiv
@@ -148,10 +156,6 @@
 - **Reward is All You Need for Adversarial Evaluation and Hardening of Agentic AI Systems** — relevant, 2026-12-16, precision=day, source=arxiv
 - **TrialCopilot: An agentic AI system for target trial emulation using real-world data** — relevant, 2026-12-16, precision=day, source=arxiv
 - **Agent Identity Fabric (AIF): A Distributed Trust Architecture for Agentic AI** — relevant, 2026-12-15, precision=day, source=arxiv
-- **TradingTeam: Programmatic Multi-Agent Orchestration for Financial Decision Making** — relevant, 2026-12-15, precision=day, source=arxiv
-- **Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL** — relevant, 2026-12-15, precision=day, source=arxiv
-- **AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents** — relevant, 2026-12-15, precision=day, source=arxiv
-- **A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase** — relevant, 2026-12-14, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

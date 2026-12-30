@@ -99,12 +99,13 @@ class EarlyListingTests(unittest.TestCase):
             chosen, summaries = select_operational_candidates(configs, self.day.isoformat(), screen_automatic=True)
         self.assertEqual([x.canonical_id for x in chosen], [key])
         budget, metrics = RunBudget(), OperationalMetrics()
-        with patch("paper_scout.quality_service.fetch_and_extract_pdf", side_effect=OSError) as acquire, \
+        with patch("paper_scout.manuscript_access._read", side_effect=OSError) as acquire, \
                 patch("paper_scout.quality_service.credential_preflight", return_value=Mock(
                     ok=False, reason="offline", missing_roles=[])), \
                 patch("paper_scout.quality_service.assess_with_optional_quality_llm") as infer:
             cli._assess_selected(chosen, configs, budget, metrics, summaries)
-            self.assertTrue(acquire.called)
+            acquire.assert_called_once()
+            self.assertEqual(acquire.call_args.args[0], "https://arxiv.org/pdf/2612.11111v1")
             infer.assert_not_called()
         self.assertEqual(metrics.nominees_missing_from_store, 0)
         self.assertEqual(metrics.credential_skipped, 1)

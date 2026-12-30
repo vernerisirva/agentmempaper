@@ -279,7 +279,7 @@ class Client:
             sample = None
             if observer.ENABLED:
                 sample = observer.begin(self.ledger, reference, self.score_lane if step == "score" else step,
-                                        tier or "standard", len(papers), keep)
+                                        tier or "standard", len(papers), keep, until=self.until)
         raw = None
         started, usage, text, wrong, status = time.monotonic(), {}, None, False, "invalid"
         try:

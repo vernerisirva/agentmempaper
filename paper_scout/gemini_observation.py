@@ -16,10 +16,13 @@ from pathlib import Path
 import re
 import sqlite3
 import time
+from time import perf_counter
 from types import MappingProxyType
 
 ENABLED = False
 RETENTION_DAYS = 42
+CUTOFF_MARGIN = 2.0
+SCAN_SECONDS = 0.100
 MODEL = "gemini-3.8-flash"
 LANES = {"science", "score", "historical", "recovered", "compare", "wildcard",
          "write", "check", "reviewed_write", "reviewed_check"}
@@ -76,9 +79,10 @@ class _Sample:
 
 
 @passive
-def begin(ledger, reference, lane, requested, items=1, keep=0):
+def begin(ledger, reference, lane, requested, items=1, keep=0, *, until=None):
     """Observe a just-committed hold before transport. No writing or lock wait."""
     from paper_scout import provider_budget as pb, interest_budget as ib
+    deadline = perf_counter() + SCAN_SECONDS
     stamp = time.time_ns() // 1000
     if type(lane) is not str or lane not in LANES or not 1 <= _number(items, 24):
         return None
@@ -91,8 +95,17 @@ def begin(ledger, reference, lane, requested, items=1, keep=0):
     day = ledger.day
     if type(day) is not date or day != datetime.fromtimestamp(stamp / 1e6, UTC).date():
         return None
+    # Skip observation only. The original authority still decides whether to
+    # dispatch, and a dropped observation never triggers another request.
+    latest = datetime.combine(day + timedelta(days=1), datetime.min.time(), UTC)
+    if not scientific:
+        latest = min(latest, ledger.expires)
+    if (latest.timestamp() - stamp / 1e6 <= CUTOFF_MARGIN
+            or until is not None and until - time.monotonic() <= CUTOFF_MARGIN):
+        return None
     fields = dict(requested=_tier(requested), requested_model=MODEL, items=items, keep=_number(keep))
     with closing(_connect(ledger, "ro")) as db:
+        db.set_progress_handler(lambda: perf_counter() >= deadline, 4096)
         db.execute("PRAGMA trusted_schema=OFF")
         db.execute("BEGIN")
         # A later reservation between commit and this read makes ordering ambiguous.
@@ -148,6 +161,8 @@ def begin(ledger, reference, lane, requested, items=1, keep=0):
                                                   pb.allowance("google") - required - hold))
             fields.update(prior=_number(google - hold), protected=required, science_floor=ib.SCIENCE,
                           recovery=ib.RECOVERY, minimum=ib.MINIMUM)
+    if perf_counter() >= deadline:
+        return None
     return _Sample(stamp, str(day), lane, maximum, ticket(reference), MappingProxyType(fields))
 
 

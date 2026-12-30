@@ -3,6 +3,11 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, UTC, timedelta
 import json
+from math import ceil
+import os
+import runpy
+from statistics import median
+from time import perf_counter
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -27,6 +32,11 @@ def reply():
                 choices=[dict(message=dict(role="assistant", content="private-response"), finish_reason="stop")])
 
 
+class ShippingPolicy(unittest.TestCase):
+    def test_passive_observer_ships_disabled(self):
+        self.assertIs(obs.ENABLED, False)
+
+
 class Observation(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -40,7 +50,6 @@ class Observation(unittest.TestCase):
         daily.start_day(self.path, DAY, self.owner)
         self.ledger = pb.ProviderLedger(self.path, DAY, self.owner)
         run.prepare(self.path)
-        self.assertIs(obs.ENABLED, False)
         self.enterContext(patch.object(obs, "ENABLED", True))
 
     def sql(self, stmt, *args):
@@ -233,6 +242,7 @@ class Observation(unittest.TestCase):
         self.assertEqual(self.coverage()["gaps"], 1)
 
     def test_restore_synthetic_databases(self):
+        self.assertEqual(self.sql("PRAGMA journal_mode=WAL"), [("wal",)])
         self.send()
         for name in snapshot.STATE_PATHS:
             path = self.root / name
@@ -240,6 +250,10 @@ class Observation(unittest.TestCase):
             with closing(sqlite3.connect(path)) as db, db:
                 for table in ("papers", "runs", "notifications"):
                     db.execute(f"CREATE TABLE IF NOT EXISTS {table} (id INTEGER)")
+        script = Path(__file__).resolve().parents[1] / ".github/scripts/prepare_paper_scout_state.py"
+        with patch("builtins.print"):
+            runpy.run_path(str(script))["prepare_database"](self.path)
+        self.assertEqual(self.sql("PRAGMA journal_mode"), [("delete",)])
         archive = self.root / "synthetic.zip"
         snapshot.pack_snapshot(archive, self.root, source={"run_id": "synthetic"})
         target = self.root / "restored"
@@ -248,3 +262,174 @@ class Observation(unittest.TestCase):
             db.execute("BEGIN")
             self.assertEqual(obs.coverage(db, DAY), self.coverage())
             self.assertEqual(db.execute("SELECT COUNT(*) FROM gemini_observations_v1").fetchone()[0], 1)
+
+            for table in ("operational_provider_calls", "interest_runs_v1", obs.TABLE):
+                self.assertEqual(db.execute(f"SELECT * FROM {table}").fetchall(), self.sql(f"SELECT * FROM {table}"))
+
+    def test_retention_is_transactional_and_does_not_change_the_ledger(self):
+        self.sql(obs.SCHEMA)
+        for age in (41, 42, 43):
+            self.sql("INSERT INTO gemini_observations_v1 VALUES(?,?,'score',0,0,1,1,'reserved','{}')",
+                     str(age), str(DAY - timedelta(days=age)))
+        sample, ref = self.start()
+        self.ledger.settle(ref, {})
+        original = self.sql("SELECT * FROM operational_provider_calls")
+        with patch.object(obs, "ENABLED", False):
+            obs.finish(sample, self.ledger, ref, None, False)
+        self.assertEqual(len(self.sql("SELECT day FROM gemini_observations_v1")), 3)
+        with closing(sqlite3.connect(self.path)) as writer:
+            writer.execute("BEGIN IMMEDIATE")
+            obs.finish(sample, self.ledger, ref, None, False)
+        self.assertEqual(len(self.sql("SELECT day FROM gemini_observations_v1")), 3)
+        obs.finish(sample, self.ledger, ref, None, False)
+        self.assertEqual(self.sql("SELECT day FROM gemini_observations_v1 ORDER BY day"),
+                         [(str(DAY - timedelta(days=41)),), (str(DAY),)])
+        self.assertEqual(self.sql("SELECT * FROM operational_provider_calls"), original)
+
+    def test_parallel_stage_coverage_missing_fields_and_no_redispatch(self):
+        calls = []
+        def transport(wire):
+            calls.append(wire)
+            return json.dumps({"model": ib.MODEL, "choices": reply()["choices"]})
+        client = run.Client(self.path, ib.open_run(self.path), transport, 0)
+        def one(i):
+            body = interest.payload("score", f"private-{i}")
+            return client.call("score", body, [f"private-{i}"])
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            self.assertTrue(all(list(pool.map(one, range(16)))))
+        self.assertIsNone(one(0))
+        self.assertEqual((len(calls), len(set(calls))), (16, 16))
+        metadata = self.sql("SELECT metadata FROM gemini_observations_v1")
+        self.assertEqual(len(metadata), 16)
+        for (value,) in metadata:
+            m = json.loads(value)
+            self.assertEqual((m["money"], m["served"], m["version"], m["counters"]),
+                             ("missing", "unknown", None, "missing"))
+            self.assertNotIn("private", value)
+        coverage = self.coverage()
+        self.assertEqual((coverage["calls"], coverage["gaps"], coverage["conflicts"]), (16, 0, 0))
+        maximum, = self.sql("SELECT SUM(maximum) FROM operational_provider_calls WHERE basis='reserved' "
+                            "AND reference NOT LIKE 'interest-hold-%'")[0]
+        self.assertEqual(coverage["uncertain_maximum_nano"], maximum)
+        self.assertEqual(client.ledger.close(), maximum)
+
+    def test_failed_monitoring_never_changes_calls_or_tier_retry(self):
+        def run_pair(enabled, fail):
+            wires = []
+            def transport(wire):
+                wires.append(wire)
+                if len(wires) == 1:
+                    raise TimeoutError("synthetic transport failure")
+                return json.dumps(reply())
+            with patch.object(obs, "ENABLED", enabled), patch.object(
+                    obs, "extract", side_effect=ValueError("private") if fail else obs.extract):
+                result, client = self.send(transport)
+            spent = client.ledger.close()
+            bills = self.sql("SELECT maximum,debit,basis FROM operational_provider_calls "
+                             "WHERE owner=? AND reference NOT LIKE 'interest-hold-%' ORDER BY rowid", client.owner)
+            return wires, result[1], spent, bills, client.stopped, client.failures, client.tier
+        before = run_pair(False, False)
+        self.assertEqual(len(before[0]), 2)
+        self.assertEqual(run_pair(True, False), before)
+        self.assertEqual(run_pair(True, True), before)
+        self.assertEqual(self.coverage()["gaps"], 4)
+
+    def test_observer_skips_near_cutoffs_without_vetoing_a_request(self):
+        for cutoff in ("midnight", "expiry", "worker"):
+            self.moment = NOW.replace(hour=23, minute=59, second=59) if cutoff == "midnight" else NOW
+            owner = ib.open_run(self.path)
+            sent = []
+            def transport(wire):
+                sent.append(wire)
+                return json.dumps(reply())
+            with patch.object(obs.time, "monotonic", return_value=100):
+                client = run.Client(self.path, owner, transport, 0, tier=ib.FLEX,
+                                    until=101 if cutoff == "worker" else None)
+                if cutoff == "expiry":
+                    self.moment = client.ledger.expires - timedelta(seconds=1)
+                with patch.object(obs, "_connect") as observer_io:
+                    self.assertTrue(client.call("score", BODY, ["synthetic"]))
+                    observer_io.assert_not_called()
+            self.assertEqual(len(sent), 1)
+            self.assertEqual(client.ledger.close(), 4500000)
+        self.assertEqual(self.coverage()["gaps"], 3)
+
+    def test_scan_timeout_cannot_cancel_a_paid_request(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.executemany("""INSERT INTO operational_provider_calls VALUES(
+                    ?,'past','2026-09-01','google',?,1000,1,2,'2026-09-01',1000,'estimated')""",
+                           ((f"older-{i}", ib.MODEL) for i in range(5000)))
+        with patch.object(obs, "perf_counter", side_effect=[1.0, 1.2]) as clock:
+            result, client = self.send()
+        self.assertTrue(result)
+        self.assertEqual(clock.call_count, 2)
+        self.assertEqual(client.ledger.close(), 4500000)
+        self.assertEqual(self.coverage()["gaps"], 1)
+
+    def test_measured_synthetic_worker(self):
+        """One synthetic timing notice, no provider, artifact or workflow changes."""
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.executemany("""INSERT INTO operational_provider_calls VALUES(
+                    ?,'past','2026-09-01','google',?,1000,1,2,'2026-09-01',1000,'estimated')""",
+                           ((f"older-{i}", ib.MODEL) for i in range(50000)))
+        received = []
+        def transport(wire):
+            received.append(wire)
+            return json.dumps(reply()).encode()
+        owner = ib.open_run(self.path)
+        client = run.Client(self.path, owner, transport, 0, tier=ib.FLEX)
+        client.score_lane = "historical"
+        times = {False: [], True: []}
+        # Reverse the order on alternate pairs. The first pair warms caches.
+        elapsed = []
+        for i in range(31):
+            for enabled in ((False, True) if i % 2 == 0 else (True, False)):
+                body = interest.payload("score", f"synthetic-{i}-{int(enabled)}")
+                with patch.object(obs, "ENABLED", enabled):
+                    start = perf_counter()
+                    result = client.call("score", body, ["synthetic"])
+                    wall = (perf_counter() - start) * 1000
+                self.assertIsNotNone(result)
+                if i:
+                    times[enabled].append(wall)
+            if i:
+                elapsed.append(times[True][-1] - times[False][-1])
+        self.assertEqual((len(received), len(set(received))), (62, 62))
+        calls = self.coverage()
+        sampled, = self.sql("SELECT COUNT(*) FROM gemini_observations_v1")[0] if self.sql(
+            "SELECT name FROM sqlite_master WHERE name=?", obs.TABLE) else (0,)
+        self.assertLessEqual(sampled, 31)
+        self.assertEqual((calls["calls"], calls["gaps"], calls["conflicts"]), (62, 62 - sampled, 0))
+        self.assertEqual(client.ledger.close(), 62 * 4500000)
+        size = self.sql("SELECT SUM(length(metadata)) FROM gemini_observations_v1")[0][0] if sampled else 0
+        metrics = {"pairs": 30, "history": 50000, "metadata_bytes": size,
+                   "observations": sampled, "omitted": 31 - sampled, "synthetic_calls": len(received),
+                   "paired_delta_ms": round(median(elapsed), 3)}
+        for enabled, values in times.items():
+            label = "on" if enabled else "off"
+            metrics[label+"_median_ms"] = round(median(values), 3)
+            metrics[label+"_p95_ms"] = round(sorted(values)[ceil(.95 * len(values))-1], 3)
+        prefix = "::notice title=Gemini synthetic benchmark::" if os.getenv("GITHUB_ACTIONS") else ""
+        print(prefix + "GEMINI_SYNTHETIC_V1 " + json.dumps(metrics, sort_keys=True))
+
+    def test_expired_table_sweep_on_synthetic_restore(self):
+        sample, ref = self.start()
+        self.ledger.settle(ref, {})
+        original = self.sql("SELECT * FROM operational_provider_calls")
+        before = self.path.stat().st_size
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute(obs.SCHEMA)
+            db.execute("CREATE INDEX gemini_observed_day_v1 ON gemini_observations_v1(day)")
+            db.executemany("""INSERT INTO gemini_observations_v1 VALUES(
+                ?,?,'score',0,1,1,1,'reserved',?)""",
+                ((obs.ticket(str(i)), str(DAY-timedelta(days=42+i%42)), " " * 640) for i in range(12600)))
+        grown = self.path.stat().st_size - before
+        start = perf_counter()
+        obs.finish(sample, self.ledger, ref, None, False)
+        elapsed = (perf_counter() - start) * 1000
+        self.assertEqual(self.sql("SELECT COUNT(*) FROM gemini_observations_v1"), [(1,)])
+        self.assertEqual(self.sql("SELECT * FROM operational_provider_calls"), original)
+        prefix = "::notice title=Gemini synthetic retention::" if os.getenv("GITHUB_ACTIONS") else ""
+        print(prefix + "GEMINI_RETENTION_V1 " + json.dumps(dict(
+            rows=12600, padded_bytes=640, sweep_ms=round(elapsed, 3),
+            growth_bytes=grown, remaining_growth_bytes=self.path.stat().st_size-before)))

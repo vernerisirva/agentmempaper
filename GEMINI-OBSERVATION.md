@@ -18,7 +18,7 @@ After the original settlement attempt, a separate SQLite transaction on the same
 * Requested tier (omission means Standard) and separately returned tier. Unknown tier never proves a discount. A returned Flex marker is attribution evidence only. A compatible response's numeric cost is rounded up to nanodollars for comparison only. Neither its unit nor its status as a final invoice is guaranteed.
 * Requested model, narrowly recognized returned model and separately reported `modelVersion`. An echoed alias cannot establish a serving revision. Unrecognized strings become `other`. No response ID, provider text, prompt, title, manuscript, score, paper identifier, raw error, credential, endpoint or arbitrary provider label is retained in the observation.
 
-Only the private state database and its existing snapshots can contain this table. Never expose it in a site build, public log, artifact or study export. Timestamp and cost combinations may still identify a request. Deletes retain at most 42 UTC dates at successful writes. Disabled or idle databases, backups and free SQLite pages can retain older data. The observer does not rewrite old archives, vacuum, transmit or delete external copies.
+Only the private state database and its existing snapshots can contain this table. Never expose it in a site build, public log, artifact or study export. Timestamp and cost combinations may still identify a request. On successful writes, rows older than the most recent 42 UTC dates are removed logically. Reconcile any future-dated rows separately before using a restored copy. Disabled or idle databases, backups and free SQLite pages can retain older data. The observer does not rewrite old archives, vacuum, transmit or delete external copies.
 
 ## Recovery and review
 
@@ -27,3 +27,9 @@ Use `coverage(db, day)` inside a consistent read-only snapshot. It compares elig
 The table travels only via the existing SQLite file. The snapshot manifest verifies the database bytes but does not track a separate observer row count. Verify coverage after every restore. A return to an earlier coherent archive still requires external generation verification. Rollback leaves data intact and turns off future observation. No deletion, automatic repair, credit or change to a previous decision is part of this proposal.
 
 Run `python3 -B -m unittest discover -s tests -p test_gemini_observation.py` from the repository root with project dependencies installed. Tests use synthetic responses and disposable databases, including a four-database snapshot round trip. They require no service access.
+
+## Timing and verification
+
+Near the UTC boundary, run expiry or client cutoff the observer skips collection with a two-second margin. A monotonic SQLite progress callback abandons long read scans after 100 ms of elapsed time. These controls affect only observation. They cannot bound an operating-system stall or provide a real-time guarantee. Disabled hooks perform no database work. The retention sweep is a separate post-settlement write. An additional synthetic notice measures an aged table of 12,600 rows with padded metadata. An actual restore can differ.
+
+The offline suite uses synthetic SQLite state, including the production WAL preparation helper, four-database packaging and restore. The worker benchmark alternates two modes after warm-up over 50,000 expired commitments and emits a single notice containing only aggregate synthetic timings, event counts and metadata length. It uses a fake transport only. Use identical-input comparisons, contention, malformed-schema, deadline and failure-injection tests to check behavior. Shared runners are noisy, so evaluate timing separately from correctness. A successful synthetic check is no authority to activate.

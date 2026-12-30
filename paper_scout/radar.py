@@ -124,17 +124,79 @@ def from_pilot(db, public):
     return result, stamp
 
 
+def historical_source(public, status, dbs):
+    """Match the receipt owner across a supported OpenAlex/arXiv metadata merge.
+
+    A public alias is a lookup hint only. The publisher binds the original
+    manuscript hash, timestamp, full-text URL and evidence context independently.
+    """
+    quality = public["scholarly_quality"]
+    aliases = set(public.get("feed_identities") or ())
+    key = public["canonical_id"]
+    owners = {key}
+    alternate = False
+    source = quality.get("full_text_url") or ""
+    if (status in COMPLETED and "canonical:"+key in aliases
+            and any(k.startswith("canonical:openalex:") for k in aliases)
+            and any(k.startswith("canonical:arxiv:") for k in aliases)):
+        alternate = True
+        arxiv = {k.removeprefix("canonical:") for k in aliases
+                 if k.startswith(("canonical:arxiv:", "arxiv:"))}
+        oa = {k.removeprefix("canonical:") for k in aliases
+              if k.startswith(("canonical:openalex:", "openalex:"))}
+        if len(arxiv)!=1 or len(oa)!=1 or key not in arxiv | oa:
+            return None
+        name = next(iter(arxiv))
+        match = re.fullmatch(r"https://arxiv\.org/pdf/([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?",source)
+        if (not match or name != "arxiv:"+match[1] or name not in aliases
+                or public.get("arxiv_id") != match[1] or next(iter(oa)) not in aliases
+                or (public.get("openalex_id") and "openalex:"+public["openalex_id"] not in oa)
+                or quality.get("assessment_version") != ASSESSMENT_VERSION
+                or quality.get("assessment_scope") != "full_text" or not quality.get("full_text_assessed")
+                or quality.get("suppressed") or public.get("assessment_earlier_revision")):
+            return None
+        current = re.fullmatch(r"https?://arxiv\.org/(?:abs|pdf)/([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?",
+                               re.split(r"[?#]",public.get("url") or "",maxsplit=1)[0])
+        if current and (current[1]!=match[1] or (current[2] and current[2]!=match[2])):
+            return None
+        owners = arxiv | oa
+    matches = {}
+    for db in dbs:
+        for owner in sorted(owners):
+            for (raw,) in db.execute("""SELECT payload_json FROM paper_quality_assessments
+                      WHERE canonical_id=? AND source_content_hash=? AND assessed_at=?""",
+                      (owner,quality["source_content_hash"],quality["assessed_at"])):
+                obj = json.loads(raw)
+                if obj["canonical_id"] != owner or (alternate and obj.get("full_text_url") != source):
+                    return None
+                matches[json.dumps(obj,sort_keys=True)] = obj
+        if alternate and db.execute("PRAGMA table_info(arxiv_versions)").fetchone():
+            for revision, receipt_id in db.execute(
+                    "SELECT revision,receipt_id FROM arxiv_versions WHERE arxiv_id=?", (match[1],)):
+                if revision and (not match[2] or revision>int(match[2][1:])):
+                    return None
+                if receipt_id is not None and db.execute("""SELECT 1 FROM paper_quality_assessments
+                      WHERE id<=? AND canonical_id IN (?,?) AND source_content_hash=? AND assessed_at=?""",
+                      (receipt_id,*sorted(owners),quality["source_content_hash"],quality["assessed_at"])).fetchone():
+                    return None
+    if len(matches) != 1:
+        return None
+    record = next(iter(matches.values()))
+    # Keep the exported metadata key and the immutable receipt untouched.
+    result, stamp = from_science(record,public | dict(canonical_id=record["canonical_id"]),status)
+    if alternate:
+        if match[2]:
+            result["revision"] = match[1]+match[2]
+        result["_bound_source"] = name
+    return result,stamp
+
+
 def lookup(public, status, dbs, pilot):
     if status not in COMPLETED | {"queued"} or public.get("assessment_earlier_revision"):
         return None
     q = public["scholarly_quality"]
     if q.get("gate_version") == GATE_VERSION and q.get("assessed_at") and q.get("source_content_hash"):
-        for db in dbs:
-            row = db.execute("""SELECT payload_json FROM paper_quality_assessments
-                 WHERE canonical_id=? AND source_content_hash=? AND assessed_at=?""",
-                 (public["canonical_id"], q["source_content_hash"], q["assessed_at"])).fetchone()
-            if row:
-                return from_science(json.loads(row[0]), public, status)
+        return historical_source(public,status,dbs)
     if pilot and status == "queued" and not q.get("assessed_at"):
         return from_pilot(dbs[0], public)
     return None
@@ -171,12 +233,15 @@ def build(root, entries, snapshot, state_root, *, publish_notes):
                        tier=subject["tier"], tier_reasons=subject["tier_reasons"],
                        **{k: suggestions[k] for k in ("priority", "topics", "reasons")})
             stamp = None
+            link_key = key
             if allowed and (status in COMPLETED or
                             (status == "queued" and (key in pilot_keys or entry.get("assessed_at")))):
                 try:
                     public = json.loads((root / detail).with_suffix(".json").read_bytes())
                     if public["canonical_id"] != key or public["detail_page"] != "papers/" + Path(detail).name:
                         raise ValueError("unbound publication")
+                    if not set(public.get("feed_identities",())).issubset(entry["radar_aliases"]):
+                        raise ValueError("unchecked publication identity")
                     pair = lookup(public, status, dbs, key in pilot_keys)
                     if pair:
                         review, raw_stamp = pair
@@ -189,12 +254,13 @@ def build(root, entries, snapshot, state_root, *, publish_notes):
                                       relevance=suggestions["relevance"])
                         if not all(isinstance(review[k], str) and review[k].strip() for k in preliminary.FIELDS):
                             raise ValueError("missing fields")
+                        link_key = review.pop("_bound_source",key)
                         row["review"] = review
                 except (KeyError, ValueError, TypeError, IndexError, AttributeError, OSError, jsonschema.ValidationError):
                     # An unverifiable observation is absent, never a negative judgment.
                     stamp = None
             if allowed:
-                url = manuscript_url(key, row.get("review", {}).get("revision"))
+                url = manuscript_url(link_key, row.get("review", {}).get("revision"))
                 if url:
                     row["manuscript"] = url
             papers.append(row)

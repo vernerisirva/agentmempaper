@@ -16,7 +16,7 @@ from string import Template
 from paper_scout.history import START, MATURE_DAYS
 from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
 from paper_scout.workload import experimental
-from paper_scout import deadlines, expiry, workflow_history
+from paper_scout import deadlines, expiry, workflow_history, coverage_stock
 
 DAY = timedelta(days=1)
 WINDOW = 14
@@ -200,7 +200,10 @@ def measure(entries, path, today, reports, queue_available, metrics_folder=None,
     queue = statuses["queued"] if available else None
     eta, reason = estimate(history, today, queue)
     completed = (entry for entry in entries if entry["status_key"] in COMPLETED)
-    return dict(as_of_utc=today.isoformat(), months=calendar(observations,today), notices=expiry.notices(today),
+    discovery = next((count(f["discovered_total"]) for f in reversed(reports)
+                      if not experimental(f) and "discovered_total" in f), None)
+    return dict(inventory=coverage_stock.inventory(entries, history, today, available, discovery),
+                as_of_utc=today.isoformat(), months=calendar(observations,today), notices=expiry.notices(today),
                 operations=operations(history, today, completed, metrics_folder),
                 latency=latency(entries, today, available, snapshot),
                 daily=history, revisions=revision, papers=len(entries), promoted=statuses["screened"],
@@ -288,7 +291,7 @@ def render(data, navigation):
     return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids=grid, retries=retries,
         notices=expiry.render(data["notices"]),
         workflow_history=workflow_history.render(data.get("workflow_history")),
-        radar=deadlines.render(data) + render_radar(data.get("radar")),
+        radar=coverage_stock.render(data) + deadlines.render(data) + render_radar(data.get("radar")),
         rows="".join(row for y in years for row in rows[y]),
         daily="".join(daily_rows) or '<tr><td colspan="8">No daily reports available</td></tr>',
         **render_operations(data["operations"]), **render_latency(data["latency"]),

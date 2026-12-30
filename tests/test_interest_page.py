@@ -116,7 +116,7 @@ class PageTests(FeedCase):
         self.radar(other | dict(manuscript="https://arxiv.org/pdf/2505.11111v1"))
         self.assertEqual(self.data()["lists"][0]["papers"][0]["assessment"]["state"], "awaiting")
         self.radar(other | dict(manuscript="https://openreview.net/forum?id=x"))
-        self.assertEqual(self.data()["lists"][0]["papers"][0]["assessment"]["state"], "passed")
+        self.assertEqual(self.data()["lists"][0]["papers"][0]["assessment"]["state"], "awaiting")
 
     def test_a_review_without_public_notes_is_still_linked(self):
         self.intake(paper(44))

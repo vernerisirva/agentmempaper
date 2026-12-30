@@ -266,12 +266,9 @@ class ChoiceTests(SectionCase):
                            "relevance_decision,first_seen_at FROM papers WHERE canonical_key=?", (f"key-2612.{n:05d}",))
                 db.execute("INSERT INTO interest_scores_v1 SELECT ?,version,step,day,reference,json_set(result,'$.topic',?) FROM interest_scores_v1 "
                            "WHERE paper=?", (f"other-key-2612.{n:05d}", topic, f"arxiv:2612.{n:05d}"))
-        with patch.object(reviewed, "MIN_TITLE_IDENTITY_LENGTH", 5):
-            self.radar(101, PASSED | dict(manuscript="https://openreview.net/forum?id=1"), "Older study 101")
-            self.radar(102, FAILED | dict(manuscript="https://openreview.net/forum?id=2"), "Older study 102")
-            result = self.add(encode=lambda texts: np.array([[1.0, 0] if "101" in t else [.7, .714] if "102" in t else [0, 0] for t in texts]))
-            self.assertEqual((result["eligible"], [p["paper"] for p in self.section()]), (1, ["arxiv:2612.00101"]))
-            self.assertEqual([p["title"] for p in self.section()[0]["related"]], ["Older study 102"])
+        result = self.add(encode=lambda texts: np.array([[1.0, 0] if "101" in t else [.7, .714] if "102" in t else [0, 0] for t in texts]))
+        self.assertEqual((result["eligible"], [p["paper"] for p in self.section()]), (1, ["arxiv:2612.00101"]))
+        self.assertEqual([p["title"] for p in self.section()[0]["related"]], ["Older study 102"])
 
     def test_a_paper_of_todays_list_is_not_repeated_below_it(self):
         self.a_list()
@@ -357,9 +354,11 @@ class ChoiceTests(SectionCase):
         self.a_list()
         self.older(101)
         self.by_title(101, "A long title that names one study only")
+        self.radar(101, PASSED | dict(manuscript="https://doi.org/10.1/x"))
         self.add()
         self.assertEqual([p["paper"] for p in self.section()], ["doi:10.1/x"])
         self.by_title(101, "Another long title that names the same study")
+        self.radar(101, PASSED | dict(manuscript="https://doi.org/10.1/x"), "Another long title that names the same study")
         self.tomorrow()
         self.assertEqual((self.add()["eligible"], self.section()), (0, []))
 
@@ -378,6 +377,7 @@ class ChoiceTests(SectionCase):
         self.older(102, title="A second title that names another study")
         near = lambda texts: np.array([[1.0, 0] if "second" in t else [.7, .714] if "one study" in t else [0, 0] for t in texts])
         self.by_title(101, "A long title that names one study only", only=False)
+        self.radar(101, PASSED | dict(manuscript="https://doi.org/10.1/x"), "A long title that names one study only")
         # One page of the site for both records.
         self.rows_of_radar[901] = self.rows_of_radar[101] | dict(manuscript="https://arxiv.org/abs/2612.00101", title="Its arXiv title")
         self.radar(102, PASSED, "A second title that names another study")
@@ -776,6 +776,8 @@ class ShownTests(SectionCase):
         self.older(101)
         self.older(102, FAILED)
         self.radar(101, PASSED | dict(manuscript="javascript:alert(1)//arxiv.org/pdf/2612.00101"))
+        self.assertEqual(reviewed.radar(self.root)({"paper":"arxiv:2612.00101"}),{})
+        self.radar(101,PASSED)
         self.add(encode=lambda texts: np.array([[1.0, 0] if "101" in t else [.7, .714] if "102" in t else [0, 0] for t in texts]))
         html = self.html()
         self.assertIn('Related papers (1)', html)

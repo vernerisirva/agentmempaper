@@ -55,8 +55,9 @@ class ArxivFetcher:
                 reported = int(total) if total is not None else None
                 if reported is not None and reported < 0:
                     raise ValueError("invalid arXiv total")
-                if reported is not None:
-                    available = reported if available is None else max(reported, available)
+                if pages and reported != available:
+                    raise ValueError("inconsistent submission total")
+                available = reported
                 batch = parse_arxiv_feed(payload)
                 if any(p.title.lower() == "error" and not (p.arxiv_id or "")[:1].isdigit() for p in batch):
                     raise ValueError("arXiv returned an error entry")
@@ -72,7 +73,7 @@ class ArxivFetcher:
                 if paper.arxiv_id and paper.title and paper.published_date == day.isoformat():
                     papers[paper.arxiv_id] = paper
             if not batch or (raw >= available if available is not None else len(batch) < page_size):
-                complete = len(papers) == available if available is not None else len(papers) == raw
+                complete = len(papers) == raw == available if available is not None else len(papers) == raw
                 break
         return SourceFetchResult(raw, list(papers.values()), pages, not complete,
                                  available=available, page_error=error,

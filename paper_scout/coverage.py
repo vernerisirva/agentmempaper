@@ -92,6 +92,15 @@ def read_private(path, observations):
                     known=eligible-added if ok else None, origin="recovery", checked=stamp[:10])
                 if not ok and count(tries):
                     observations[day]["attempts"] = tries
+        if "arxiv_gap_checks" in tables:
+            for day, stamp, ok, n, eligible, added in db.execute(
+                    "SELECT day,checked,complete,retrieved,eligible,added FROM arxiv_gap_checks ORDER BY checked"):
+                previous = observations.get(day, {})
+                if previous.get("checked", "") > stamp or (not ok and previous.get("complete")
+                                                           and previous.get("retrieved")):
+                    continue
+                observations[day] = dict(complete=bool(ok), retrieved=n, eligible=eligible, added=added,
+                    known=eligible-added if ok else None, origin="recovery", checked=stamp)
         if "attempts" in {r[1] for r in db.execute("PRAGMA table_info(operational_daily_budget)")}:
             attempts = dict(db.execute("SELECT day,attempts FROM operational_daily_budget"))
         if "arxiv_revision_runs" in tables:

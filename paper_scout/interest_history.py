@@ -239,6 +239,7 @@ def score(root, owner, *, transport=partial(send, timeout=ANSWER), pause=20, min
     client = Client(path, owner, transport, pause, tier=interest_budget.FLEX, until=started + 60 * minutes)
     done = {}
     for own in (True, False):   # every paper of the library before the first recovered one
+        client.score_lane = "historical" if own else "recovered"
         part = [p for p in papers if (p["group"] in DECIDED) == own]
         todo, stuck = [p for p in part if p["tries"] < ALONE], [p for p in part if p["tries"] >= ALONE]
         # One request first. If the cheaper tier is refused, only that one is charged for nothing.

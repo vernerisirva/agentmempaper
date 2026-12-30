@@ -90,6 +90,44 @@ class HistoryTest(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM notifications").fetchone()[0],0)
             self.assertEqual(plan_days(db, date(2026,12,25), 1)[0].isoformat(),"2026-11-13")
 
+    def test_december_incomplete_dates_are_recovered_as_they_mature(self):
+        dates = {date(2026, 12, d) for d in (24, 25, 26, 28, 30)}
+        seen = []
+        def result(day, *_):
+            candidate = replace(item(key=f"2612.{day.day:05d}", title=f"Unique dated study {day.day}"), published_date=str(day),
+                                updated_date=str(day))
+            if day in dates:
+                seen.append(day)
+                return SourceFetchResult(1, [candidate], available=1)
+            return SourceFetchResult(0, [], available=0)
+        self.fetch.submission_day.side_effect = result
+        for offset in range(8):
+            now = datetime(2026, 12, 30, 13, tzinfo=UTC) + timedelta(days=offset)
+            recover(self.paths, 2, observed=now, fetcher=self.fetch, screen=self.screen,
+                    incomplete=dates, run_id=str(offset))
+        self.assertEqual(seen, sorted(dates))
+        self.assertEqual(self.main.paper_count(), 5)
+        with self.main._connect() as db:
+            rows = db.execute("SELECT day,complete,added FROM arxiv_scan_days WHERE day>= '2026-12-24'").fetchall()
+            self.assertEqual({(r[0],r[1],r[2]) for r in rows}, {(str(d),1,1) for d in dates})
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM paper_quality_assessments").fetchone()[0], 0)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM notifications").fetchone()[0], 0)
+        # Reusing a completed plan does not send new requests or insert copies.
+        count = self.fetch.submission_day.call_count
+        recover(self.paths, 2, observed=now, fetcher=self.fetch, screen=self.screen,
+                incomplete=dates, run_id=str(offset))
+        self.assertEqual(self.fetch.submission_day.call_count, count)
+
+    def test_recent_failed_date_respects_backoff_and_mature_verification(self):
+        day = date(2026,12,24)
+        with self.main._connect() as db:
+            db.executescript(SCHEMA)
+            db.execute("INSERT INTO arxiv_scan_days VALUES(?,?,2,0,NULL,0,NULL,NULL,'timeout')",
+                       (str(day), "2026-12-31T12:00:00Z"))
+            self.assertNotIn(day, plan_days(db,date(2027,1,1),2,incomplete={day}))
+            self.assertIn(day, plan_days(db,date(2027,1,7),2,incomplete={day}))
+            self.assertNotIn(day, plan_days(db,date(2027,1,7),2,verified={day},incomplete={day}))
+
     def test_verified_rolling_window_is_not_repeated(self):
         verified = {date(2026,11,d) for d in range(10,16)}
         with self.main._connect() as db:

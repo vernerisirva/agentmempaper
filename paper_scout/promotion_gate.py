@@ -44,6 +44,9 @@ TIGHT_PRICES = {'prompt': .26, 'completion': .80, 'request': 0}
 # December 18: repeated paid responses omitted required scientific fields.
 # Re-admit only after a controlled check against the unchanged schema.
 EXCLUDED_ROUTES = {ADJUDICATOR_MODEL: ("alibaba",)}
+# Disabled until the frozen provider pilot, independent review and owner approval.
+# The alternative does not replace the pinned model, schema, exclusions or caps.
+PREFER_WAFER = False
 
 
 @dataclass(frozen=True)
@@ -190,6 +193,12 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
                     # Restrict the actual provider offer before the independent
                     # dispatch check. Rates are USD per million tokens.
                     payload['provider']['max_price'].update(TIGHT_PRICES)
+                if PREFER_WAFER and role == 'adjudicator':
+                    # Explicit provider ordering and price sorting are alternative
+                    # routing policies. Keep normal eligible fallback endpoints;
+                    # OpenRouter still enforces the original caps and parameters.
+                    payload['provider'].pop('sort')
+                    payload['provider'].update(order=['wafer'], allow_fallbacks=True)
     elif settings.provider == 'google':
         payload['reasoning_effort'] = GOOGLE_REASONING_EFFORT
     else:

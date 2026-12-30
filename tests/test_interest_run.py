@@ -601,6 +601,20 @@ class RunTests(FeedCase):
                 self.score()
             self.assertAlmostEqual(first.call_args.kwargs["keep"] / interest_budget.share(self.moment.date()), share, places=3)
 
+    def test_dear_draft_is_not_sent_without_room_for_a_check(self):
+        self.moment = MORNING.replace(day=31)
+        owner = interest_budget.open_run(self.path)
+        model = FakeGemini()
+        client = run.Client(self.path, owner, model, pause=0)
+        candidate = dict(paper="test", title="A replay buffer", abstract=ABSTRACT, steps={}, place="pick")
+        body = interest.write_request(candidate, consequence="", rejected=())
+        write_max, _ = run.bound(interest_budget.PROVIDER, body, client.ledger.day)
+        keep = client.ledger.remaining() - write_max
+        self.assertIsNone(run.explain(client, candidate, self.moment.date(), keep=keep))
+        self.assertFalse(model.sent)
+        self.assertIsNone(client.stopped)
+        client.ledger.close()
+
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))
         with patch.object(interest_budget, "FEED", 90 * USD // 100), patch.object(run, "TAIL", 70):

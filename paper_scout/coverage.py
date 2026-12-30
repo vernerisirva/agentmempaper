@@ -13,7 +13,7 @@ import sqlite3
 from statistics import mean, stdev
 from string import Template
 
-from paper_scout.history import START
+from paper_scout.history import START, MATURE_DAYS
 from paper_scout.coverage_operations import COMPLETED, latency, operations, render_latency, render_operations
 from paper_scout.workload import experimental
 from paper_scout import deadlines, expiry, workflow_history
@@ -64,6 +64,10 @@ def observed_days(reports):
                         and count(query.get("raw")) == n
                         and eligible is not None and eligible <= n and not query.get("error")
                         and not query.get("incomplete", True) and not query.get("capped"))
+            prior = days.get(key)
+            if (not complete and prior and prior["complete"]
+                    and date.fromisoformat(prior["checked"]) >= submitted + MATURE_DAYS * DAY):
+                continue  # A failed refresh cannot erase a verified mature scan.
             days[key] = dict(complete=complete, retrieved=n, eligible=eligible if complete else None,
                              added=None, known=None, origin="rolling", checked=flow["as_of_utc"][:10])
     return days
@@ -80,6 +84,10 @@ def read_private(path, observations):
         if "arxiv_scan_days" in tables:
             for day,stamp,ok,n,eligible,added,tries in db.execute(
                     "SELECT day,checked_at,complete,retrieved,eligible,added,attempts FROM arxiv_scan_days"):
+                prior = observations.get(day)
+                if (not ok and prior and prior["complete"]
+                        and date.fromisoformat(prior["checked"]) >= date.fromisoformat(day) + MATURE_DAYS * DAY):
+                    continue
                 observations[day] = dict(complete=bool(ok), retrieved=n, eligible=eligible, added=added,
                     known=eligible-added if ok else None, origin="recovery", checked=stamp[:10])
                 if not ok and count(tries):

@@ -27,7 +27,7 @@ from datetime import timedelta
 from paper_scout import interest, interest_budget
 from paper_scout.batch_population import _row_identities, identities
 from paper_scout.interest_run import (BATCH, SCORE_DAYS, SMALL_BATCH, Client, announce, chunks, connect, first_scores,
-                                      now, prepare, reserved, send)
+                                      finished, now, prepare, reserved, send)
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.runtime_snapshot import STATE_PATHS
 from paper_scout.trending import attended_keys, attention_gated
@@ -201,6 +201,12 @@ def left_by_the_list(root, today):
     with connect(root / STATE_PATHS[0]) as db:
         last = db.execute("SELECT report FROM interest_reports_v1 WHERE day=? ORDER BY rowid DESC LIMIT 1",
                           (str(today),)).fetchone()
+    # Starting with the regular $2.50 share, check the actual queue and the
+    # published list's text receipts, not only the previous run's aggregate.
+    # A fresh intake can arrive after that report. A checked rejection counts
+    # as finished (abstract fallback), an unsent or unchecked draft does not.
+    if today > interest_budget.RAISED_DAYS[1] and not finished(root, today):
+        return None
     last = json.loads(last["report"]) if last else {}
     if last.get("stopped") or not last.get("listed") or last.get("unscored", 0) >= SMALL_BATCH:
         return None

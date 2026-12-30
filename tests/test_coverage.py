@@ -45,6 +45,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(months[-1]["future"],16)
         self.assertIsNone(months[0]["retrieved"])
 
+    def test_failed_refresh_does_not_erase_a_mature_verified_day(self):
+        day = "2026-12-15"
+        result = dict(route=day, retrieved_unique=100, available=100, screened=100, raw=100,
+                      relevant_unique=20, incomplete=False)
+        good = dict(flow("2026-12-22",71), arxiv_days=[result])
+        bad = dict(flow("2026-12-23",71), arxiv_days=[dict(result, error="timeout", incomplete=True)])
+        self.assertEqual(observed_days([good,bad])[day]["retrieved"],100)
+        fresh = dict(flow(day,71), arxiv_days=[result])
+        self.assertFalse(observed_days([fresh,bad])[day]["complete"])
+
     def test_known_zero_is_distinct_from_unknown_and_private_values_are_excluded(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/"state.db"

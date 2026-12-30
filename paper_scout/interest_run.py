@@ -334,8 +334,30 @@ class Client:
                 return {}
         result = {}
         with ThreadPoolExecutor(WORKERS) as pool:
-            for part in pool.map(one, groups):
-                result.update(part)
+            if keep and step == "score" and self.ledger.day > interest_budget.RAISED_DAYS[1]:
+                # Admit the newest prefix whose *maxima* fit together. Settle each
+                # wave before using the released funds. Otherwise a cheaper, later
+                # batch can displace an earlier one just because a worker was busy.
+                # This is scheduling only. Every call still reserves atomically.
+                start = 0
+                while start < len(groups) and not self.stopped:
+                    left = self.ledger.remaining() - keep
+                    wave = []
+                    for group in groups[start:start + WORKERS]:
+                        body = interest.payload(step, interest.listing(group))
+                        maximum, _ = bound(interest_budget.PROVIDER, body, self.ledger.day)
+                        if maximum > left:
+                            break
+                        wave.append(group)
+                        left -= maximum
+                    if not wave:
+                        break  # first_scores can still try a smaller group
+                    for part in pool.map(one, wave):
+                        result.update(part)
+                    start += len(wave)
+            else:
+                for part in pool.map(one, groups):
+                    result.update(part)
         return result
 
 

@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from paper_scout import authors, interest
 from paper_scout.batch_population import MIN_TITLE_IDENTITY_LENGTH
 from paper_scout.deduplication import normalize_text
-from paper_scout.interest_budget import USD
+from paper_scout.interest_budget import RAISED_DAYS, USD
 from paper_scout.interest_run import SAME_STORY, WORKERS, Client, _votes, connect, explain, finished, metrics, reserved, send, value
 from paper_scout.runtime_snapshot import STATE_PATHS
 
@@ -331,7 +331,12 @@ def run(root, owner, today):
     path = root / STATE_PATHS[0]
     with connect(path) as db:
         report = json.loads(db.execute("SELECT report FROM interest_reports_v1 WHERE owner=?", (owner,)).fetchone()["report"])
-    result = add(root, owner, today, stopped=report["stopped"] or ("time_is_up" if report["seconds"] > LATE else None))
+    reason = report["stopped"] or ("time_is_up" if report["seconds"] > LATE else None)
+    if not reason and today > RAISED_DAYS[1] and not finished(root, today):
+        # Keep the section, cached checks and authors' abstracts. Spend nothing
+        # on older explanations while fresh scores or checks are still missing.
+        reason = "todays_list_comes_first"
+    result = add(root, owner, today, stopped=reason)
     paid = metrics(path, owner, {}, None)
     result["usd"] = round(sum(x["usd"] for step, x in paid["steps"].items() if step.startswith(STEP)), 6)
     report |= dict(steps=paid["steps"], usd=paid["usd"], reviewed=result)

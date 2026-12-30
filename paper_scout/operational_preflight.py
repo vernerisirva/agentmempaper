@@ -191,6 +191,8 @@ class RunBudget:
     ledger: Any = field(default=None, repr=False, compare=False)
     primary_block: str | None = None
     primary_refusals: int = 0
+    preferred_route_probe: Any = field(default=None, repr=False, compare=False)
+    preferred_ids: set = field(default_factory=set, repr=False, compare=False)
 
     def record_router_response(self, call, seconds):
         """Public aggregates only. Do not retain request identifiers or response bodies."""

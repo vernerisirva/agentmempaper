@@ -601,6 +601,24 @@ class RunTests(FeedCase):
                 self.score()
             self.assertAlmostEqual(first.call_args.kwargs["keep"] / interest_budget.share(self.moment.date()), share, places=3)
 
+    def test_january_admits_next_batch_after_settlement_and_keeps_list_funds(self):
+        self.moment = MORNING.replace(day=31)
+        self.intake(*(paper(n, day=self.moment.date()) for n in range(72)))
+        owner = interest_budget.open_run(self.path)
+        client = run.Client(self.path, owner, FakeGemini(), pause=0)
+        with run.connect(self.path) as db:
+            groups = run.chunks(run.pending(db, self.moment.date()), run.BATCH)
+        maxima = [run.bound(interest_budget.PROVIDER, interest.payload("score", interest.listing(g)),
+                            client.ledger.day)[0] for g in groups]
+        # With one hold still outstanding the second group would be refused.
+        keep = client.ledger.remaining() - max(maxima) - 36_000_000
+        found = client.grouped("score", groups, today=self.moment.date(), keep=keep)
+        self.assertEqual(set(found), {p["paper"] for g in groups[:2] for p in g})
+        self.assertGreaterEqual(client.ledger.remaining(), keep)
+        self.assertIsNone(client.stopped)
+        self.assertEqual(self.rows("SELECT count(*) FROM interest_calls_v1"), [(2,)])
+        client.ledger.close()
+
     def test_dear_draft_is_not_sent_without_room_for_a_check(self):
         self.moment = MORNING.replace(day=31)
         owner = interest_budget.open_run(self.path)

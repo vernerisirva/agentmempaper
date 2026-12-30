@@ -639,7 +639,7 @@ class AcquisitionWalk(unittest.TestCase):
 
         def fake_store(_path):
             return type("S", (), {"quality_candidates": staticmethod(
-                lambda days=None, paper_id=None: [(paper_id, object(), "relevant")])})()
+                lambda days=None, paper_id=None, early_listing=False: [(paper_id, object(), "relevant")])})()
 
         def fake_assess(_q, _s, _paper, canonical_id, _cls, **kw):
             seen.append(canonical_id)
@@ -787,7 +787,7 @@ class AcquisitionWalk(unittest.TestCase):
 
         def fake_store(_path):
             return type("S", (), {"quality_candidates": staticmethod(
-                lambda days=None, paper_id=None: [] if paper_id == "gone"
+                lambda days=None, paper_id=None, early_listing=False: [] if paper_id == "gone"
                 else [(paper_id, object(), "relevant")])})()
 
         with patch.object(cli, "PaperStore", fake_store), \

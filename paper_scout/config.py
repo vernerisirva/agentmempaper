@@ -130,7 +130,7 @@ class QualityFullTextConfig:
     enabled: bool = True
     cache_dir: Path = Path("data/cache/full_text")
     timeout_seconds: int = 20
-    max_pdf_megabytes: int = 20
+    max_pdf_megabytes: int = 50
     max_pages: int = 80
     max_extracted_characters: int = 120_000
     max_prompt_characters: int = 60_000
@@ -318,7 +318,7 @@ def _quality_config(values: dict[str, str]) -> QualityConfig:
             enabled=_as_bool(values.get("full_text.enabled"), True),
             cache_dir=Path(values.get("full_text.cache_dir", "data/cache/full_text")),
             timeout_seconds=max(1, int(values.get("full_text.timeout_seconds", 20))),
-            max_pdf_megabytes=max(1, int(values.get("full_text.max_pdf_megabytes", 20))),
+            max_pdf_megabytes=max(1, int(values.get("full_text.max_pdf_megabytes", 50))),
             max_pages=max(1, int(values.get("full_text.max_pages", 80))),
             max_extracted_characters=max(1_000, int(values.get("full_text.max_extracted_characters", 120_000))),
             max_prompt_characters=max(1_000, int(values.get("full_text.max_prompt_characters", 60_000))),

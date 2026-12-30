@@ -54,7 +54,7 @@ def walk(models):
     track = 'agent_memory'
     budget = RunBudget()
     metrics = OperationalMetrics()
-    store = SimpleNamespace(quality_candidates=lambda days, paper_id: [(paper_id, object(), 'relevant')])
+    store = SimpleNamespace(quality_candidates=lambda days, paper_id, early_listing=False: [(paper_id, object(), 'relevant')])
     configs = {track: SimpleNamespace(sqlite_path=':memory:', curation_path=None, quality=None)}
     summary = TrackSelection(track)
     results = []

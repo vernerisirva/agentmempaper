@@ -209,8 +209,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "run":
+        from paper_scout.workload import current
+        origin = current()
         result = run_scout(config, digest_date=args.date, notifications_enabled=not args.no_notify,
-                           no_llm=args.no_llm)
+                           no_llm=args.no_llm,
+                           early_listing=origin["event"] in ("schedule", "clock") and origin["purpose"] == "science")
         print(f"run_id={result.run_id} fetched={result.fetched_count} unique={result.unique_count} digest_items={result.new_digest_count} digest={result.digest_path}")
         return 0
 
@@ -593,6 +596,11 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
                 budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
             budget.usage_probe = daily_budget.provider_daily_budget
             budget.tight_route_probe = daily_budget.tight_route_available
+            if (os.getenv("PAPER_SCOUT_WORKLOAD") == "science"
+                    and os.getenv("PAPER_SCOUT_ASSESSMENT_IDS") == "automatic"):
+                from paper_scout import promotion_gate, wafer_route
+                if promotion_gate.PREFER_WAFER:
+                    budget.preferred_route_probe = wafer_route.catalogue
         token = active_run_budget.set(budget)
         try:
             from paper_scout import trial_hold
@@ -660,15 +668,12 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
     # and skipped_before_model is grouped across runs.
     consumed: dict[str, str] = {}
     from collections import deque
-    # The order by reading score already contains every turn, so its papers are walked as they come.
-    backlog = deque(c for c in selected if c.queue == "backlog" and not c.lane)
-    recent = deque(c for c in selected if c.queue != "backlog" or c.lane)
+    backlog = deque(c for c in selected if c.queue == "backlog")
+    recent = deque(c for c in selected if c.queue != "backlog")
     attempted_identities: set[str] = set()
 
     def consume_slot(candidate) -> None:
         metrics.queue_attempts[candidate.queue] += 1
-        if candidate.lane:
-            metrics.lane_attempts[candidate.lane] += 1
         if budget.assessed_per_track.get(candidate.track, 0) >= budget.max_per_track:
             consumed[candidate.track] = "track_slot_consumed"
 
@@ -734,7 +739,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
             note_not_walked(candidate, "already_attempted_this_run")
             continue
         store = PaperStore(config.sqlite_path)
-        rows = store.quality_candidates(days=None, paper_id=candidate.canonical_id)
+        rows = store.quality_candidates(days=None, paper_id=candidate.canonical_id,
+                                        early_listing=candidate.track == "agent_memory" and bool(candidate.topics))
         if not rows:
             # Nominated from the ranking but absent from the store. Count it, or the walk
             # audit silently loses a nomination: not walked, not skipped, not failed.
@@ -843,7 +849,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
         metrics.route_rejections += usage["route_rejections"]
         if usage["unknown_cost_calls"] or usage["unattributed_calls"]:
             budget.stop_for_unknown_cost()
-        _tally_adjudication(assessment, metrics)
+        _tally_adjudication(assessment, metrics, candidate.queue)
         if outcome == "success":
             lane_results["completed"] += 1
             metrics.papers_successfully_assessed += 1
@@ -875,7 +881,7 @@ def _tally_retry(candidate, metrics):
         metrics.retry_eligible_failures += 1
 
 
-def _tally_adjudication(assessment, metrics) -> None:
+def _tally_adjudication(assessment, metrics, lane=None) -> None:
     """Count what the conditional protocol did with one model-consuming attempt."""
     execution = assessment.execution or {}
     plan = execution.get("adjudication")
@@ -897,6 +903,8 @@ def _tally_adjudication(assessment, metrics) -> None:
     if execution.get("outcome") == "success" and mode == "not_required":
         metrics.primary_only_assessments += 1
     if completed and execution.get("outcome") == "success":
+        from paper_scout.route_monitor import record_judgment
+        record_judgment(metrics.route_judgments, execution, lane)
         metrics.dual_model_assessments += 1
         usage = _role_usage(assessment)
         if not usage["unknown_cost_calls"] and not usage["unattributed_calls"]:

@@ -270,6 +270,8 @@ class RunTests(FeedCase):
         self.intake(paper(44, title="Hype study 44"))
         self.score()
         self.assertTrue(self.feed()[0]["terms_only"])
+        stored = json.loads(self.rows("SELECT feed FROM interest_feeds_v1")[0][0])
+        self.assertEqual(stored["raised"], list(run.interest.RAISED))     # Tells lists from before and after apart.
 
     def test_unanswered_papers_are_asked_again_in_smaller_groups(self):
         def cut(content):
@@ -494,6 +496,16 @@ class RunTests(FeedCase):
         self.assertEqual(result["scored"], self.rows("SELECT COUNT(*) FROM interest_scores_v1 WHERE step='score'")[0][0])
         self.assertTrue(result["listed"])
 
+    def test_the_second_pass_counts_the_raised_topics_too(self):
+        def paper(name, topic):
+            given = dict(relevance=70, novelty=50, transfer=50, connection=50, opportunity=50, credibility=50)
+            return dict(paper=name, item=dict(topic=topic), ranks=dict.fromkeys(interest.SCALES, 50),
+                        steps=dict(compare=given | dict(n=1, day="2026-12-29")))
+        pool = {n: paper(n, t) for n, t in (("a", "World models"), ("b", "Agent evaluation"))}
+        pool["a"]["ranks"], pool["b"]["ranks"] = ({**pool[n]["ranks"], "relevance": v} for n, v in (("a", 40), ("b", 60)))
+        run.ordered(pool)
+        self.assertEqual([pool[n]["ranks"]["relevance"] for n in "ab"], [40, 60])
+
     def test_without_the_comparison_the_first_ranks_make_the_list(self):
         self.intake(*(paper(n) for n in range(60)))
         with redirect_stderr(io.StringIO()):
@@ -588,6 +600,38 @@ class RunTests(FeedCase):
             with patch.object(run, "first_scores", wraps=run.first_scores) as first:
                 self.score()
             self.assertAlmostEqual(first.call_args.kwargs["keep"] / interest_budget.share(self.moment.date()), share, places=3)
+
+    def test_january_admits_next_batch_after_settlement_and_keeps_list_funds(self):
+        self.moment = MORNING.replace(day=31)
+        self.intake(*(paper(n, day=self.moment.date()) for n in range(72)))
+        owner = interest_budget.open_run(self.path)
+        client = run.Client(self.path, owner, FakeGemini(), pause=0)
+        with run.connect(self.path) as db:
+            groups = run.chunks(run.pending(db, self.moment.date()), run.BATCH)
+        maxima = [run.bound(interest_budget.PROVIDER, interest.payload("score", interest.listing(g)),
+                            client.ledger.day)[0] for g in groups]
+        # With one hold still outstanding the second group would be refused.
+        keep = client.ledger.remaining() - max(maxima) - 36_000_000
+        found = client.grouped("score", groups, today=self.moment.date(), keep=keep)
+        self.assertEqual(set(found), {p["paper"] for g in groups[:2] for p in g})
+        self.assertGreaterEqual(client.ledger.remaining(), keep)
+        self.assertIsNone(client.stopped)
+        self.assertEqual(self.rows("SELECT count(*) FROM interest_calls_v1"), [(2,)])
+        client.ledger.close()
+
+    def test_dear_draft_is_not_sent_without_room_for_a_check(self):
+        self.moment = MORNING.replace(day=31)
+        owner = interest_budget.open_run(self.path)
+        model = FakeGemini()
+        client = run.Client(self.path, owner, model, pause=0)
+        candidate = dict(paper="test", title="A replay buffer", abstract=ABSTRACT, steps={}, place="pick")
+        body = interest.write_request(candidate, consequence="", rejected=())
+        write_max, _ = run.bound(interest_budget.PROVIDER, body, client.ledger.day)
+        keep = client.ledger.remaining() - write_max
+        self.assertIsNone(run.explain(client, candidate, self.moment.date(), keep=keep))
+        self.assertFalse(model.sent)
+        self.assertIsNone(client.stopped)
+        client.ledger.close()
 
     def test_scoring_leaves_money_for_the_list(self):
         self.intake(*(paper(n) for n in range(400)))

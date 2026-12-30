@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Automatic retries exhausted</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PLAMI: Efficient Robot Agents for Long-Horizon Manipulation</h1>
           <p class="hero-copy">Sara Pieri, Paul Pacaud, Josef Sivic, Shizhe Chen, Cordelia Schmid</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,545 @@
             <p>Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-ablated, and thoroughly validated robotics framework. Evaluation protocols are strictly controlled and isolate privileged feedback from deployment signals.</p>
+      <p>The authors honestly document key limitations, including high inference latency and monetary costs for real-world robotics, reliance on manual safety validation on physical arms, partial observability issues during completion verification, and sensitivity to noisy depth sensors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-21T11:33:21.056477+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:20:55.288941+00:00.</p>
+        <p>Coverage: 142215 of 142215 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results
+VLA alone PLAMI (ours)
+Success (%)
+0
+20
+40
+60
+80
+100
+53.8
+71.4
++17.6
+RoboCasa365
+(Simulation)
+12.6
+55.6
++43.0
+RoboVoLo
+(Simulation)
+12.0
+94.0
++82.0
+UR5 Robot
+(Real)
+Figure 1.Overview of PLAMI.Our vision-language agent plans subtasks for a frozen VLA, monitors execution through structured reports
+and compact visual summaries, and selectively intervenes through policy retries or sensor-grounded direct control. All decisions rely on
+robot-accessible information, without privileged feedback.Right:PLAMI achieves higher success at lower inference cost than agent-only
+execution and substantially improves upon frozen VLAs across RoboCasa365 [28], RoboV oLo [5], and real-world manipulation tasks.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent-driven manipulation. All decisions
+rely solely on robot-accessible information, without privi-
+leged environment state or task success signals. We eval-
+uate PLAMI on RoboCasa365, RoboVoLo, and a real UR5
+robot. Our approach achieves state-of-the-art performance,
+with particularly strong gains on long-horizon tasks. On
+RoboCasa365, PLAMI improves task success by 16.7 points
+while reducing inference cost by a factor of 3.6 compared
+with an agent using basic observation and control tools. Ex-
+tensive ablations demonstrate the benefits of execution feed-
+back for monitoring and selective intervention.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>than
+doubling success on unseen composite tasks. On Robo-
+V oLo, it increases overall success from 12.6% to 55.6%,
+outperforming V oLoAgent by 13.8 percentage points. On
+the physical robot, PLAMI achieves 94.0% success across
+five tasks, compared with 12.0% for the policy alone, and
+succeeds in 80.0% of trials on the unseen task. Our abla-
+tions on RoboCasa365 show that combining agentic reason-
+ing with learned motor skills improves task success while
+reducing inference cost by 35% compared with agent-only
+execution using our proposed perception and control tools.
+Compared with an agent restricted to basic observation and
+motion commands, our approach achieves higher success at
+3.6×lower inference cost.
+Our contributions are summarized as follows:
+• We introduce PLAMI, a closed-loop agentic framework
+that integrates planning, monitoring, and intervention
+with a frozen VLA for </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reasoning about scene con-
+text, prior observations, indirect object references, and gen-
+eral knowledge. The benchmark is introduced together with
+V oLoAgent, an agent that orchestrates a frozen VLA policy
+and perception tools. Following the official protocol, we
+evaluate three trials per task, totaling 378 episodes.
+Evaluation Protocol.We evaluate task success using
+simulator-provided success signals, which are hidden from
+the agent during execution. All methods evaluated in our
+experiments use identical episode initializations within each
+benchmark. Following a protocol similar to OpenRUA [7],
+episodes terminate when the agent callsend episode,
+reaches 500 agent turns, or exceeds the time limit of 120
+minutes. We report success rates by task category on Robo-
+Casa365 and by suite on RoboV oLo, along with overall suc-
+cess rates averaged across all tasks.
+Agent and Policies.We use </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude Opus 5.5 by default,
+while using Claude Opus 4.6 on RoboV oLo for fair com-
+parison with prior work [5], both with default adaptive
+Table 1.Ablations on RoboCasa365.All variants use the same
+15 of the 50 target tasks with 10 trials each, with Xiaomi-Robotics-
+1 and Claude Opus 5.5. Seen denotes seen composites; Comp. in-
+cludes seen and unseen composites. Wall-clock time, agent infer-
+ence cost (API list price), and output tokens are means per episode.
+Success (%)↑Efficiency↓
+Method Seen Comp. Overall Time Cost Tokens
+(min) ($) (K)
+PLAMI (Ours)76.0 78.0 80.0 11.2 2.16 22.7
+Agent and Policy
+w/o Agent (policy alone) 36.0 28.0 41.3 3.4 – –
+w/o Agent (policy, 3 attempts) 44.0 43.0 53.3 8.3 – –
+w/o Policy (agent alone) 56.0 70.0 68.0 10.9 3.35 38.6
+w/o Policy (basic tools) 54.0 62.0 63.3 24.6 7.75 92.5
+Execution Feedback
+w/o Structured Feedback 66.0 73.0 77.3 11.9 2.04 23.3
+w/o Visual </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Verification 72.0 68.0 74.7 10.0 1.19 13.5
+Recovery and Intervention
+w/o Direct Control 40.0 39.0 52.0 12.3 0.31 3.5
+w/o Depth Queries 68.0 74.0 76.0 12.9 2.46 27.9
+Privileged Termination
+w/ Oracle Success Signal 82.0 90.0 93.3 11.1 2.00 22.1
+thinking. In simulation, we use released VLA checkpoints:
+Xiaomi-Robotics-1 [43] trained on the RoboCasa365 pre-
+training split, andπ 0.5 [35] trained on DROID [20]. The
+agent interacts with the environment exclusively through
+our tool interface, with no shell, file system, or web access.
+It cannot access simulator code, success signals, or eval-
+uation results. Each episode starts a fresh agent session,
+with no information carried over from previous episodes,
+and agent prompts are shared across tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost. By combining both,
+PLAMI achieves higher success (80.0%) than either com-
+ponent alone while reducing inference cost per episode by
+35% compared with the full-toolset agent. Compared with
+5
+Table 2.Policy and agent generalization on RoboCasa365.
+Overall success (%) on the 15 ablation tasks. Left: frozen poli-
+cies alone and within PLAMI, with Claude Opus 5.5. Right:
+agent models with Xiaomi-Robotics-1, and agent inference cost
+per episode. Full results are in Appendix B.
+Policy Alone PLAMI Agent Success Cost ($)
+Xiaomi-Robotics-1 41.3 80.0 Claude Opus 5.5 80.0 2.16
+RLDX-1 24.0 66.7 Claude Opus 4.6 58.7 13.46
+GR00T N1.5 8.7 67.3 GPT-6.2 Astra 79.3 1.24
+π0.5 6.7 76.0 Qwen3.8-27B 52.7 –
+the basic-tools agent, PLAMI improves success by 16.7 per-
+centage points while reducing episode duration, inference
+cost, and output token consumption by factors of 2.2, 3.6,
+and 4.1, respectively </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Control)
+leads to the largest performance drop among all proposed
+components, reducing overall success to 52.0%. Direct con-
+trol serves two purposes: restoring scene configurations that
+allow the policy to resume execution and completing sub-
+tasks that the policy fails to execute. By selectively inter-
+vening when policy execution is insufficient, PLAMI dou-
+bles composite task success from 39.0% to 78.0%. Metric
+depth queries ground motion targets in 3D space, improv-
+ing overall success from 76.0% to 80.0% while reducing
+episode duration and inference cost.
+Privileged Termination.PLAMI determines task comple-
+tion solely from robot-accessible observations (Sec. 3.3).
+We assess the impact of this requirement inw/ Oracle Suc-
+cess Signal(Tab. 1) by providing the agent with the sim-
+ulator&#x27;s success signal and terminating execution once the
+success predicate is satisfied. Overall </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success increases
+from 80.0% to 93.3%, with comparable output token con-
+sumption. All remaining failures arise from irrecoverable
+scene configurations, where required objects fall beyond
+the robot&#x27;s reach during execution. Upon inspection of the
+episodes solved only with the oracle signal, we find that
+PLAMI without oracle feedback terminates most of them
+Table 3.RoboCasa365 results.Success rates (%) on the 50 tar-
+get tasks, grouped into atomic, seen composite (Seen), and un-
+seen composite (Unseen) tasks. Single-action models and PLAMI
+(Xiaomi-Robotics-1, Claude Opus 5.5) are evaluated on identical
+task initializations over 10 trials per task. Other results are from
+the respective publications ( †from [42]). Best results are inbold,
+gray uses the simulator&#x27;s success signal. §Composites combined.
+Method Atomic Seen Unseen Overall
+Single-action models
+Xiaomi-Robotics-1 [43] 81.1 53.8 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>23.1 53.8
+RLDX-1 [21] 68.3 19.4 9.4 33.8
+GR00T N1.5 [3] 47.2 13.8 2.5 22.2
+π0.5 [35] 43.3 5.0 1.9 17.8
+Code-as-policy + VLM
+OpenRUA [7] 61.1 26.3 28.1 39.4
+VLM agents
+Harness VLA [47] 92.2 61.3 13.8 57.2
+PyRUA-Lean [40] 86.7 39.4 § –
+GPT-5.6-Sol [29]† 81.1 45.0 27.5 52.4
+OmniBrain-0 (RSI) [42] 74.4 36.3 15.0 43.2
+AdaRSI [45] 79.7 49.0 13.8 48.8
+PLAMI (Ours) 88.9 68.8 54.4 71.4
+after judging the task complete or likely complete. A sub-
+stantial part of the performance gap thus reflects access to
+simulator-specific success feedback rather than the ability
+to recover from execution failures.
+Policies and Agents.PLAMI is not tied to a specific policy
+or agent model (Tab. 2). With the agent fixed, all four frozen
+VLAs improve substantially, including weak policies such
+asπ 0.5 (6.7% to 76.0%), at a higher inference cost due to
+more frequent intervention. With the policy fixed, every
+agent, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboCasa365 Results.Table 3 compares PLAMI with
+single-action models, code-as-policy approaches, and VLM
+agents on the 50 RoboCasa365 target tasks. PLAMI
+achieves the highest reported overall success rate (71.4%),
+outperforming the best competing method (Harness VLA,
+57.2%) by 14.2 percentage points. The gains are particu-
+larly pronounced on unseen compositions, where PLAMI
+nearly doubles the success rate of the best competing
+method (OpenRUA, 54.4% vs. 28.1%). On atomic tasks,
+Harness VLA achieves a higher success rate (92.2% vs.
+88.9%), but under a more favorable evaluation protocol. It
+exploits the simulator&#x27;s success signal and practices each
+task on seed 0 before evaluation. As shown in Sec. 4.2,
+such privileged feedback substantially improves the suc-
+cess rate of PLAMI. OpenRUA [7], which follows a sim-
+ilar observation-only protocol without a learned policy,
+achieves 39.4% </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TAMP + VLM
+TiPToP [39] 3.3 1.2 20.8 22.9 12.6
+VLM agents
+V oLoAgent [5] 54.4 36.9 51.0 25.0 41.8
+PLAMI (Ours) 68.8 52.2 60.4 40.6 55.6
+Single VLA call Multiple VLA calls Direct control
+RoboCasa365
+0
+50
+100Success (%)
+88.9
+Atomic
+68.8
+Comp.-
+seen
+54.4
+Comp.-
+unseen
+71.4
+All
+RoboVoLo
+0
+50
+100Success (%)
+68.8
+CS
+52.2
+Mem.
+60.4
+CR
+40.6
+WK
+55.6
+All
+Figure 4.Success by execution mode.Success rate (%) of
+PLAMI, split by how successful episodes were solved: with a sin-
+gle VLA call, multiple VLA calls (without direct control), or with
+direct robot control by the agent.
+lying frozen Xiaomi-Robotics-1 policy, PLAMI improves
+overall success by 17.6 percentage points, with the largest
+gain on unseen compositions (31.3 percentage points).
+RoboVoLo Results.Table 4 compares PLAMI with prior
+methods across the four RoboV oLo task suites. PLAMI
+achieves the highest reported success rate in all four </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>manipulation results.Success and partial-
+credit scores (%) over 10 trials per task, ordered by increasing
+task complexity. The fine-tunedπ 0.5 policy remains frozen dur-
+ing evaluation; the agent is Claude Opus 5.5.VLA-onlydenotes
+success without direct control.Seen tasksaggregates the four fine-
+tuning tasks;Store socks in draweris unseen.
+Success Score
+Taskπ 0.5 VLA-only PLAMIπ 0.5 PLAMI
+Place banana in box 20.0 80.0 100.0 27.5 100.0
+Sort 3 fruits 20.0 20.0 100.0 53.3 100.0
+Nest 3 cups 20.0 50.0 90.0 57.5 97.5
+Stack 3 cubes 0.0 0.0 100.0 35.0 100.0
+Store socks in drawer 0.0 0.0 80.0 0.0 95.5
+Seen tasks 15.0 37.597.543.399.4
+Overall 12.0 30.094.034.798.6
+distributed. World Knowledge and Memory, the suites with
+the largest gains over V oLoAgent, also exhibit the highest
+reliance on direct control (51.3% and 44.7%, respectively),
+reflecting difficulties in executing agent-generated </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real-Robot Deployment.We deploy PLAMI on a UR5
+robot equipped with a Weiss WSG50 gripper and three fixed
+Orbbec Femto Mega RGB-D cameras. We consider five
+tabletop manipulation tasks, four requiring long-horizon
+planning. Theπ 0.5 policy [35] is fine-tuned on four tasks
+using 50 teleoperated demonstrations per task collected
+with a Meta Quest controller, leavingStore socks in drawer
+unseen by the policy. We conduct 10 trials per task with
+randomized object placements and distractors, subject to
+a 20-minute time limit. A human evaluator assesses task
+completion, assigning partial credit for correctly executed
+grasps and placements. Full success requires completing
+all steps correctly and in the specified order. Trials that
+reach the time limit are scored on the steps completed by
+then. The agent uses the same perception and control inter-
+face as in simulation, with robot-specific </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapters provid-
+ing observations and control primitives. For safe deploy-
+ment, each direct-control motion is planned in joint space
+and checked against joint-position, velocity, acceleration,
+workspace, and collision constraints. Motions require hu-
+man approval before execution, and safety violations are
+reported to the agent for replanning (see Appendix D).
+Results.Table 5 reports task success, partial-credit scores,
+and VLA-only success,i.e., success achieved without direct
+7
+Table 6.Execution efficiency of PLAMI.Means over 50 tri-
+als and ranges across task-level means. The remaining≈2% of
+episode time corresponds to observation and bookkeeping. Times
+exclude operator approval. Per-task results are in Appendix D.
+Overall efficiencyMean Range
+Duration (min) 6.5 2.0–14.3
+Agent cost ($) 1.16 0.19–3.05
+Direct-control motions 19.0 2.3–42.3
+Episode time breakdownTime (s) Share (%)
+Agent </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference 190 49
+VLA execution 70 18
+Direct control 122 31
+control. PLAMI succeeds in 94.0% of the 50 trials, com-
+pared with 12.0% forπ 0.5 alone, with a mean partial-credit
+score of 98.6%. On the four tasks seen by the policy, it
+improves success from 15.0% withπ 0.5 alone to 97.5%, an
+absolute gain of 82.5 percentage points. While the VLA can
+execute intermediate steps, as reflected by its 43.3% partial-
+credit score, errors often prevent task completion. By moni-
+toring execution and recovering from these failures, PLAMI
+completes all tenStack 3 cubestrials, whereas the policy
+alone fails every trial. Of the 47 successful trials, 15 are
+completed exclusively through VLA calls, while 32 involve
+direct intervention. This reflects the ability of PLAMI to
+leverage learned motor skills when effective and selectively
+intervene when the policy fails to grasp or place objects cor-
+rectly or </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This appendix presents implementation details of PLAMI
+(Sec. A), extended ablation studies (Sec. B), additional sim-
+ulation results (Sec. C), real-world results (Sec. D), and a
+discussion of limitations (Sec. E). Additional visualizations
+are included at the end of the document.
+Summary of findings.A central challenge in agentic ma-
+nipulation [5, 7, 47] is determining when to rely on learned
+motor skills and when and how to intervene. PLAMI ad-
+dresses this challenge through a unified execution inter-
+face that combines structured execution reports, compact
+visual summaries, and sensor-grounded direct control, en-
+abling adaptive decisions to continue, retry, or intervene
+using only robot-accessible information. Our experiments
+provide three key insights. (1) Visual monitoring is particu-
+larly valuable when policy generalization is limited: remov-
+ing visual verification reduces </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unseen composite success
+from 80.0% to 64.0%. (2) Direct control can restore con-
+ditions for effective policy execution: 36.6% and 66.7% of
+intervention-assisted successes on RoboCasa365 and Robo-
+V oLo, respectively, are first achieved during subsequent
+VLA execution. (3) Agent–policy coordination improves
+success (80.0% vs. 68.0%) while reducing agent inference
+cost ($2.16 vs. $3.35 per episode) on the RoboCasa365 ab-
+lation subset, compared with agent-only execution using
+the same perception and direct-control tools. Experiments
+across four VLA policies, five agent models, and three eval-
+uation settings further demonstrate the framework&#x27;s appli-
+cability beyond a single agent–policy configuration.
+A. Framework Implementation</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent runtime.We run Claude Code (version 2.1) in non-
+interactive mode, usingclaude-opus-5-5[2] on Robo-
+Casa365 and the real robot, andclaude-opus-4-6on
+RoboV oLo. System-level instructions are appended to the
+Sandbox
+Agent
+reasoning
+prompts,
+tool-call logs
+Tool server
+run_policy check_policy
+observe query_depth
+move_to + 8 more
+13 predefined tools
+Simulator
+or real robot
+with the frozen VLA
+Hidden from
+the agent:
+code,
+environment state,
+success signal
+tool calls</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>commands
+sensor data
+Figure 7.Sandboxed evaluation setting.The agent runs in a
+sandbox and reaches the simulator or real robot only through a
+tool server that exposes 13 predefined tools. Simulator code, en-
+vironment state, and the success signal remain hidden from the
+agent.
+default system prompt, with no additional user or project
+settings. All built-in tools are disabled, restricting the agent
+to our tool interface. Each episode uses a fresh session, lim-
+ited to 500 turns and 120 minutes (20 minutes on the real
+robot). Agent inference cost is the list-price cost reported
+by Claude Code at session termination, covering all input,
+cache, and output tokens, thinking tokens included.
+Sandboxed setting.Figure 7 summarizes our setting,
+which rests on three choices.Sandboxed agent:the agent
+runs in a container and interacts with the environment only
+through a tool server, with access only </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference cost, and output tokens are
+averaged over all episodes. Cost per success is the total inference cost divided by the number of successful episodes.
+Success (%)↑Efficiency↓
+Time (min) Cost ($) Tokens (K)
+Method Atomic Seen Unseen Overall to success per episode per episode per success per episode
+PLAMI (Ours)84.0 76.0 80.0 80.0 7.7 11.2 2.16 2.70 22.7
+w/o Policy (agent alone) 64.0 56.0 84.0 68.0 9.2 10.9 3.35 4.92 38.6
+w/o Policy (basic tools) 66.0 54.0 70.0 63.3 16.9 24.6 7.75 12.24 92.5
+w/o Direct Control 78.0 40.0 38.0 52.0 6.8 12.3 0.31 0.59 3.5
+w/o Visual Verification 88.0 72.0 64.0 74.7 7.1 10.0 1.19 1.59 13.5
+w/o Structured Feedback 86.0 66.0 80.0 77.3 9.2 11.9 2.04 2.64 23.3
+w/o Depth Queries 80.0 68.0 80.0 76.0 9.4 12.9 2.46 3.24 27.9
+w/ Oracle Success Signal 100.0 82.0 98.0 93.3 10.6 11.1 2.00 2.14 22.1
+Policy alone 68.0 36.0 20.0 41.3 – 3.4 – – –
++ up to 2 retries 74.0 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success
+drops from 76.0% to 40.0% and from 80.0% to 38.0%, re-
+spectively.
+Uncertainty.We estimate uncertainty for three primary
+comparisons using 20,000 paired bootstrap samples, resam-
+pling seeds within each of the 15 tasks. The reference is
+the per-episode mean of three PLAMI runs (80.2% over-
+all), rather than the single run reported in Tab. 10. Rel-
+ative to this reference, overall success decreases by 12.2
+percentage points for the full-toolset agent alone (95%
+CI:[−19.1,−5.6]), 16.9 points for the basic-tools agent
+([−24.0,−9.6]), and 28.2 points without direct control
+([−34.7,−21.8]). These intervals are conditional on the se-
+lected 15 tasks.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental setup.PLAMI determines task completion
+from robot-accessible observations, without simulator suc-
+cess feedback. In thew/ Oracle Success Signalvariant, the
+simulator&#x27;s success predicate is monitored throughout exe-
+Table 12.Per-task results of PLAMI and baselines.Successful
+trials out of 10 for each of the 15 RoboCasa365 ablation tasks.
+Policy denotes Xiaomi-Robotics-1 alone; Basic and Alone denote
+the basic-tools and full-toolset agent-only baselines, respectively.
+Task Policy Basic AlonePLAMI
+Atomic
+TurnOffStove 6 9 8 9
+TurnOnMicrowave 6 9 6 10
+CoffeeSetupMug 6 9 9 6
+TurnOnSinkFaucet 6 3 2 7
+NavigateKitchen 10 3 7 10
+Seen composite
+PrepareCoffee 2 5 9 8
+PackIdenticalLunches 3 2 2 9
+DeliverStraw 2 6 5 5
+RinseSinkBasin 4 4 3 7
+SetUpCuttingStation 7 10 9 9
+Unseen composite
+RecycleBottlesByType 0 7 9 9
+PortionHotDogs 1 9 10 8
+BreadSelection 2 10 9 8
+CuttingToolSelection 5 7 9 </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unsorted, while PLAMI completes the task. (c)
+The agent alone succeeds, while PLAMI places the mug under the
+dispenser but fails the simulator&#x27;s placement check.
+cution, and the episode terminates automatically once it is
+satisfied. All other components remain unchanged. This
+comparison assesses the impact of privileged success feed-
+17
+back, as used in prior work [40, 47].
+Completion assessment.Oracle feedback increases over-
+all success from 80.0% to 93.3% (Tab. 10), recovering
+27 episodes that PLAMI fails while losing 7 previously
+successful episodes. In 24 of the 27 recovered episodes,
+PLAMI ends the episode after judging the task complete or
+likely complete. In many of these, the final scene is con-
+sistent with the instruction, and the failure stems from the
+strictness of the simulator&#x27;s success predicate rather than
+from the manipulation itself (Fig. 9). For example, a </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mug
+standing under the dispenser is rejected for exceeding a
+4 cm tolerance, a sausage resting on its plate for not lying at
+the plate center, and a rinsed basin because the spout stops
+5◦ short of the required 30 ◦. These criteria rely on exact
+thresholds or on execution history that robot observations
+do not reveal. Much of the gap to the oracle therefore re-
+flects the benchmark&#x27;s success definition rather than an in-
+ability to perform the task.
+Effect of privileged feedback.The oracle primarily en-
+ables continued execution when success has not yet been
+achieved. Among the 27 recovered episodes, the median
+time to first success is 14.4 minutes, with 16 succeeding af-
+ter PLAMI&#x27;s original termination time. On the 113 episodes
+solved by both variants, oracle feedback reduces execution
+time by only 0.8 minutes on average. Overall inference
+cost and episode duration remain comparable, </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 13 evaluates PLAMI with four released RoboCasa365
+policies, keeping Claude Opus 5.5, the tool interface, and
+agent instructions unchanged. Each frozen policy is eval-
+uated alone and within PLAMI on the same 150 task–seed
+pairs.
+Policy generalization.PLAMI substantially improves suc-
+cess across all four VLAs: Xiaomi-Robotics-1 (41.3% to
+80.0%), RLDX-1 (24.0% to 66.7%), GR00T N1.5 (8.7% to
+67.3%), andπ 0.5 (6.7% to 76.0%). These gains also ex-
+tend to composite tasks, where standalone VLA success is
+particularly low (3.0–28.0%). Notably, weaker standalone
+policies can still perform well within PLAMI:π0.5 achieves
+80.0% composite success despite its low standalone perfor-
+CoffeeSetupMug
+Task: place mug under dispenser
+Agent: mug is under the spout
+Rule: mug axis &gt; 4 cm off spout
+PortionHotDogs
+Task: bun and sausage per plate
+Agent: both plates are complete
+Rule: sausage not at </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.Tasks and trials per task are listed in Tab. 7. On
+RoboCasa365, trials use seeds 0–9 with a fixed hash seed
+to ensure identical scene initializations across our evaluated
+methods. On RoboV oLo, trials use seeds 0–2 across all re-
+leased tasks (32 Common Sense, 30 Memory, 32 Complex
+References, and 32 World Knowledge), using the released
+task instructions.
+Success criterion.On both benchmarks, an episode counts
+as successful if the benchmark&#x27;s success predicate holds at
+any simulation step. This signal is hidden from the agent
+and does not terminate execution; the agent independently
+decides when to callend episode. This first-achievement
+criterion is consistent with prior policy and agent evalua-
+tions on these benchmarks [5, 7, 28, 47]. We adopt this
+criterion for comparability with prior work, leaving com-
+pletion assessment and termination to the agent.
+Episode limits.Episodes </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While PLAMI demonstrates the benefits of combining
+learned motor skills with agentic reasoning, several chal-
+lenges remain. Although our framework substantially re-
+duces inference overhead compared with agent-only exe-
+cution, its efficiency remains insufficient for many prac-
+tical applications, with agent inference latency and cost
+constituting the main bottlenecks. The effectiveness of
+our approach also depends on the complementary capa-
+bilities of the underlying VLA and agent. Improvements
+in learned manipulation skills and more efficient reasoning
+models could therefore directly benefit our framework with-
+out requiring changes to its overall design. Operating ex-
+clusively on robot-accessible information introduces chal-
+lenges in execution assessment, as partial observability can
+lead to uncertainty about task completion. Similarly, inac-
+curate depth measurements and spatial </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grounding errors can
+limit the precision of direct control. Although our recov-
+ery mechanisms improve robustness to policy failures, cer-
+tain physical states remain irrecoverable within the robot&#x27;s
+capabilities, such as when objects fall outside its reach-
+able workspace. Finally, while our real-world experiments
+demonstrate the effectiveness of agent-driven intervention
+on a physical robot, direct-control motions currently re-
+quire human approval as an additional safety precaution.
+More efficient reasoning, richer spatial representations, and
+stronger autonomous safety mechanisms are promising di-
+rections toward practical deployment.
+25
+(a) Nest 3 cups: time limit (score 0.75) &quot;stack the pink cup into the yellow cup, then stack the blue cup into the pink cup&quot;
+VLA
+100 s
+Pink cup nested
+VLA failure
+267 s
+Blue cup left out
+Control failure
+509 s
+Cup tipped on approach
+Replanning
+630 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +611,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

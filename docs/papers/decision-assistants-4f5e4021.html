@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Decision Assistants</h1>
           <p class="hero-copy">Shashwat Goel, Shashwat Chandra, Advay Pal, Albert Catalan-Tatjer, Nikhil Chandak, Jonas Geiping</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.37771">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,307 @@
             <p>As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better decisions. We take a step towards this vision by training language models to predict the consequences of any action in free-form natural language. Users can then...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers an original, rigorously designed framework for evaluating and supervising non-formally verifiable natural language predictions by grounding them in hindsight outcomes. The methodology, ablations, baselines, and cross-model evaluations are transparently documented and methodologically sound.</p>
+      <p>The authors explicitly discuss key limitations, including the lack of longitudinal human user studies, potential behavioral regressions on unrelated capabilities or search tasks, and the domain gap where trained models do not close the margin on frontier models in scientific prediction.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-30T06:09:36.541019+00:00.</p>
+        <p>Coverage: 136929 of 136929 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expressed in them. This makes predictions
+long-form and non-trivial to verify, even though we do eventually know the ground-truth
+outcomes. We evaluate long-form predictions withreader outcomes—we ask a reader model
+what the long-form prediction implies about verifiable downstream prediction questions. A
+higher Brier skill score on multiple-choice questions about important effects of the action
+implies the long-form predictions are more informative, as they lead to better calibrated
+beliefs (Band et al., 2024). We thus move beyond human preference evaluations of long-form
+outputs, instead grounding them in verifiable real-world outcomes.
+We train models with Reinforcement Learning using Reader Outcome Rewards (ROR),
+augmented with a subsequent turn from the reader model that penalizes any violations
+of writing quality rubrics. Across model sizes ranging from 26B to 594B, we obtain </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long-form prediction lies in how it informs its reader. As illustrated in
+Figure 2, we measurereader outcomes, inspired by Qin et al. (2026). A reader model uses the
+long-form prediction to answer verifiable downstream questions. These questions are cho-
+sen independently of the long-form prediction, and kept hidden when it is solicited. Specifi-
+3
+Source(s)
+Open-ended question
+?
+Downstream questions
+?
+?
+?
+Reference hidden
+Reference answer
++ source(s)
+Resolved answers
+?
+?
+?
+Verification
+Figure 3:Data curation.We collect personal, public, and scientific decision instances
+from web documents. We use language models to write open-ended questions about the
+consequences of these actions, and also relevant downstream verifiable questions, without
+being shown the reference answer to avoid biases. We then use the reference answer to
+resolve the downstream questions and filter samples.
+cally, we </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curate multiple-choice questions about important events affected by the action, and
+ask the reader model to assign probabilities to the choices based on the long-form prediction.
+For each downstream question, we score the reader&#x27;s probabilities against the observed
+outcome using the Brier skill score, 2ptrue − ∑k p2k, which is a proper scoring rule (Sarıtas ¸,2024; Damani et al., 2026), assigning the mean over downstream predictions as the score
+of the long-form prediction. This evaluation is grounded in observed outcomes, while
+incentivizing more correct, calibrated, and reader-understandable long-form predictions.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026). For Inkling 2 Mini and Small, we use StableReinforce, the default loss for
+asynchronous RL in the Tinker Cookbook (Thinking Machines Lab, 2026c). Appendix A
+details the training settings. We use 32 distinct prompts, and 16 rollouts per prompt (group
+size) for a single training batch. We use Qwen 4 35B for all ablations since we can run it on
+our own GPUs.
+Reader.We use Claude Haiku 5.5 (Anthropic, 2026a) at high reasoning effort as the reader
+that assigns probabilities to the downstream multiple-choice questions (MCQs) based on
+the policy&#x27;s long-form prediction. For our main training runs, a second turn asks Haiku
+to flag violations of seven writing quality criteria using the prompt in Appendix D.2.
+Each flag incurs a small reward penalty, 0.01 for Qwen 4 35B, and 0.02 for Inkling models.
+Without this, we found regressions in writing quality that may not affect the reader </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model&#x27;s
+comprehension as illustrated later. We considered self-training without Haiku, but found
+Qwen 4 35B was too lenient at grading the writing quality rubrics for its own outputs,
+even though self-training achieves at par Brier Skill Scores. To ensure our results generalize
+across reader models, we report all results with a stronger, different family reader model,
+GPT 6.2 Sol at high effort (OpenAI, 2026a), following recommendations on reward model
+overoptimization (Gao et al., 2023).
+Evaluation Data.During development, we use a validation set from Q3 2026. Only after our
+final models had been trained, we curated a test set from Q4 2026 (October 1 to December 15)
+6
+Sol 6.2Haiku 5.5Muse EmberLuna 6Inkling 2 MiniQwen 4 35BTerra 6.1
+DeepSeek V4.1 Flash
+Kimi K3.1 ProInkling 2 Small
+Sonnet 5.5Qwen 4 MaxOpus 5.5Muse WonderGemini 4 NeonFable 5.2Inkling 2 MiniAstra 6.3Qwen 4 35BInkling 2 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>personal decisions, all except Astra 6.3 on public decisions.
+of 650 samples each for public, personal and scientific decisions. This ensured we made no
+new decisions based on the test set. The test set is after the post-training knowledge cutoff
+of Inkling 2, which is September 26th 2026 (Thinking Machines Lab, 2026a).</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 reports test set results for various frontier models, and both the initial and trained
+models. We observe that larger models within each model family (GPT, Claude, Inkling
+2, Qwen 4) tend to perform better across the three domains, as expected. Our RL with
+Reader Outcome Rewards (ROR) training leads to large improvements across domains,
+breaking the size trend, with even our trained 35B model outperforming all frontier models
+on personal decisions, and most on public decisions.
+Frontier models generally perform better on our scientific decisions split than personal
+decisions. Notably, Astra 6.3, Fable 5.2, and Gemini 4 Neon clearly beat the random guessing
+baseline on personal decisions, and also demonstrate a step-change increase on science even
+compared to Astra 6.2 and Opus 5.5.
+7
+If Germany publicly attributes an attempted drone strike to Russia, what will happen to </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the improvements from training are not only fitting to our implementation
+of reader outcome rewards, we compare the initial and trained models on direct multiple-
+choice prediction and three alterative reader outcome objectives.
+Direct MCQ prediction. We use the trained model to directly answer the MCQs in the test
+set, instead of giving a long-form answer to the open-ended question.
+Structured forecasts. Instead of letting the model output unstructured prose, we ask it to
+provide a list of multiple long-form outcomes along with numeric probabilities it assigns to
+each of them. We use the same Sol 6.2 (High) reader, which is needed because the events in
+the structured response to the open-ended question do not necessarily line up exactly with
+the downstream MCQs.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mini Qwen Small20
+25
+30
+35
+40
+45Brier skill (%)
+30.5 31.0
+36.135.4 37.4 38.3
+Direct MCQ
+Mini Qwen Small
+0.00
+0.02
+0.04
+0.06Gain (nats/token)
+0.013
+-0.002
+0.0250.019 0.015
+0.049
+Reference log likelihood
+Mini Qwen Small
+−4
+−2
+0
+2
+4
+6
+Brier skill gain (pp)
+-2.5 -3.0
+-0.6
++2.8 +3.1
++4.9
+Multi-turn belief update
+Mini Qwen Small20
+25
+30
+35
+40
+45Brier skill (%)
+25.3 27.2
+32.335.0 36.0 37.8
+Structured forecasts
+Inkling 2 Mini Qwen 4 35B Inkling 2 Small Initial Our Trained
+Figure 9:Our training improves on alternate evaluation designs across models.We train
+with unstructured prose outputs rewarded by downstream MCQ prediction, and show the
+trained model improves even if we skip the long-form prediction step and directly answer
+MCQs, or use three alternate long-form reader designs.
+Multi-turn belief updates. A good long-form forecast should improve the beliefs of its
+reader (Qin et al., 2026). We </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model this by first asking the reader model to make its own
+initial prediction directly on the downstream questions. We then show it the long-form
+forecast in the second turn, and ask it to revise the downstream predictions. The information
+gain is then measured as the increase in the reader&#x27;s Brier Skill in this second turn. Note that
+for this evaluation, the reader is asked about its own beliefs, and not base its predictions
+entirely on what the long-form prediction implies. The reader has the downstream questions,
+whereas the decision assistant does not, so the reader has strictly more Shannon information.
+Only if we bound the test-time compute available to the reader, it might still benefit from
+the long-form prediction (Xu et al., 2020). We indeed find this to be the case, with GPT 6.2
+Sol at Low reasoning effort having positive gain, and High reasoning effort having negative.
+So </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we use GPT 6.2 Sol (Low) for this evaluation.
+Reference log-likelihood gain. Instead of predicting downstream questions, we could
+also measure whether the long form reduces perplexity in directly predicting the ground
+truth outcome of the original open-ended question. For this we use the Qwen 3.5 35B base
+model, as we find base models have lower perplexity both with and without conditioning
+on the long-form prediction. Such log-likelihood objectives have been used to evaluate
+summaries (Egan et al., 2022), and more recently for long-form writing (Gurung &amp; Lapata,
+2025) and user simulation (Gandhi et al., 2026).
+Figure 9 shows consistent improvements from our training across the four alternate evalua-
+tion styles. In particular, improvement in direct MCQ prediction shows that our trained
+model is not only learning to write better long-form, it makes more calibrated predictions
+even on </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our experiments establish improvements in predicting consequences on back-tests where
+we already know ground-truth outcomes for grading. Ideal evidence that would confirm
+the trained models are better decision assistants would involve a longitudinal human study,
+where people actually ask the model to predict consequences in situations they care about,
+and make a decision accordingly. Then, after some time when the outcomes of the action
+taken are known, we can check both how good the predictions were, and how helpful users
+found the model. We can also use human predictions to better align reader models. We
+did not have the resources to perform human studies, but release the models and recipe
+openly to enable them. The distribution of actions taken is also different from those not
+taken, and it is unclear how to measure whether models trained on the former are still good
+at the latter, </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In addition to evaluating our trained models under the alternative metrics described in
+Section 3.5, we also train Qwen 4 35B with each of the four alternative objectives, keeping
+the settings from the main RL run and omitting the writing quality penalty for all four
+alternatives. The supplement gives the prompts.
+Figure 14 compares all six policies (initial, our trained, and the four alternate trained) on
+our main evaluation. Policies optimized on all four alternative objectives also improve
+significantly upon the initial model, but are unable to beat training with our objective, which
+is perhaps expected given the evaluation objective here is our objective.
+On the other hand, Figure 15 demonstrates that training with our objective improves on
+all other objectives, sometimes (e.g. multi-turn reader and structured forecast) as much as
+training with the other objective itself. Our </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training also improves MCQ evaluations, and
+reference log-likelihood gain evaluations, but for the latter the improvements are much
+lesser than using reference likelihood itself as the objective for training. Qualitatively, we
+found reference log-likelihood improvements difficult to interpret, and often influenced by
+the use of similar writing style or lexical overlap. We thus chose our objective almost on
+principle.
+24</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Initial Structured Multi-turn Reference
+likelihood
+Direct
+MCQ
+Our RL0.20
+0.25
+0.30
+0.35
+0.40Brier skill
+0.228
+0.297
+0.318 0.309 0.311
+0.361
+Figure 14:The alternate objectives lead to improvements on our main evaluation style.
+However, setting the training objective to match the evaluation style (our objective) perhaps
+unsurprisingly leads to the best performance on the evaluation style.
+Initial Alt. RL Our RL0.20
+0.25
+0.30
+0.35
+0.40
+0.45Brier skill0.272
+0.363 0.360
+Structured forecast
+Initial Alt. RL Our RL0.20
+0.25
+0.30
+0.35
+0.40
+0.45Brier skill
+0.310
+0.399
+0.374
+Direct MCQ
+Initial Alt. RL Our RL
+-0.03
+0.00
+0.03
+Δ Brier skill
+-0.030
++0.027 +0.031
+Multi-turn reader
+Initial Alt. RL Our RL
+0.00
+0.03
+0.05
+0.08Δ log likelihood / token-0.002
++0.063
++0.015
+Reference likelihood
+Figure 15:Our objective improves on evaluations with all alternate objectives.We find
+large improvements from our </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training on MCQ, structured forecast, and multi-turn evals.
+For reference log likelihood, training with the objective itself still leads to large gains over
+training with our objective, but we found the improvements harder to interpret and not
+always aligned with our judgement.
+25</blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We now test how our training generalizes to other third party evaluations.
+SciPredict.On 142 SciPredict questions (Sehwag et al., 2026), we sample four responses
+per question in the original multiple-choice format with background. Haiku 5.5 maps each
+response to option probabilities. The resulting 1 −Brier score rises from 0.11 to 0.16 for
+Qwen 4 35B and from 0.20 to 0.30 for Inkling 2 Small.
+26
+SCORESCORE Tyner et al. (2026) asks whether published literature in social- and
+behavioural-science hold up in independent replications. We use the 257 claims whose
+released replication outcomes. Each sample consists of the original paper&#x27;s abstract, the
+claim tested and the original finding. It asks for the probability that the replication finds a
+significant effect in the same direction. We sample four responses per claim and average
+their scores. We report Brier skill relative to always </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>75% 80%
+0.34
+0.36
+0.38
+PreTrainBench
+35% 40% 45%
+0.0
+0.1
+0.2
+OpenForesight
+50% 60% 70% 80%
+0.50
+0.55
+0.60
+0.65
+0.70
+ForecastBench
+10% 20%
+50%
+60%
+70%
+80%
+90%
+100%
+1 − RMS calibration error
+HLE-Diamond
+Brier skill
+Accuracy
+Qwen 4 35B
+Inkling 2 Small
+Initial
+RL-trained
+Baseline
+Figure 17:We observe improvements on out of distribution scientific prediction bench-
+marks across the Qwen 35B and Inkling 2 594B models. However, we find regressions on
+other benchmarks, especially with the Inkling 2 models.
+In Figure 17, we find that our training generalizes to other, verifiable question scientific
+prediction benchmarks. However, we see that Inkling 2 Small regresses on forecasting
+benchmarks. We hypothesize this is perhaps due to the lower reasoning tokens in our
+selected checkpoint. We do find the trained Inkling model makes lesser searches, and even
+when pushed to make the same number of </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>searches, it does not improve. This indicates
+a potential regression in its search abilities, which we did not train for in this work. We
+27
+are hopeful that data mixing commonly used in standard post-training pipelines would
+mitigate some of these issues.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +373,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +389,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:16</li><li>Last seen by Paper Scout: 2026-12-28 06:38:51</li></ul>
-            <ul><li>arXiv: 2612.37771</li><li>arXiv IDs: 2612.37771</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-22</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-26 05:41:16</li><li>Last seen by Paper Scout: 2026-12-30 05:42:30</li></ul>
+            <ul><li>arXiv: 2612.37771</li><li>arXiv IDs: 2612.37771</li><li>Hugging Face Daily Papers IDs: 2612.37771</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

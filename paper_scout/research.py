@@ -24,13 +24,20 @@ def settings():
         return tomllib.load(stream)
 
 
-def load_encoder():
+def screen_version():
+    """Bind cached topic decisions to the screen, weights, thresholds and model revision."""
+    return sha256(Path(__file__).read_bytes() + SETTINGS.read_bytes() + HEAD.read_bytes()).digest()
+
+
+def load_encoder(*, local_only=False):
     from huggingface_hub import snapshot_download
     from model2vec import StaticModel
     path = os.environ.get("PAPER_SCOUT_SCREEN_MODEL")
     if not path:
-        path = snapshot_download(MODEL, revision=REVISION, token=False,
+        path = snapshot_download(MODEL, revision=REVISION, token=False, local_files_only=local_only,
                                  allow_patterns=["config.json", "model.safetensors", "tokenizer.json"])
+    if local_only and not Path(path).is_dir():
+        raise FileNotFoundError("missing local topic model")
     return StaticModel.from_pretrained(path, normalize=True)
 
 

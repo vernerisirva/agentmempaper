@@ -30,6 +30,7 @@ from typing import Any
 
 from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
 from paper_scout.provider_errors import ProviderHealth
+from paper_scout.route_monitor import route_name
 
 PREFLIGHT_VERSION = "credential-preflight-v1"
 BUDGET_VERSION = "operational-budget-v4"
@@ -190,14 +191,12 @@ class RunBudget:
     ledger: Any = field(default=None, repr=False, compare=False)
     primary_block: str | None = None
     primary_refusals: int = 0
+    preferred_route_probe: Any = field(default=None, repr=False, compare=False)
+    preferred_ids: set = field(default_factory=set, repr=False, compare=False)
 
     def record_router_response(self, call, seconds):
         """Public aggregates only. Do not retain request identifiers or response bodies."""
-        name = call.get("openrouter_provider")
-        # Never copy arbitrary provider response strings into public metrics.
-        if name not in ("Baidu", "Wafer", "DigitalOcean", "DeepInfra", "DeepSeek",
-                        "Alibaba", "CoreWeave", "Nebius", "Parasail", "Pearl Research"):
-            name = "other" if name else "unattributed"
+        name = route_name(call.get("openrouter_provider"))
         row = self.router_responses.setdefault(name, dict(
             calls=0, success=0, contract_failures=0, other_failures=0,
             elapsed_ms=0, prompt_tokens=0, cached_prompt_tokens=0, completion_tokens=0,

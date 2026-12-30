@@ -126,7 +126,7 @@ class ScientificPriority(unittest.TestCase):
         late = paper("late", title="Agentic Memory late", seen="2026-10-13 12:00:00", published="2026-10-11")
         real = operational_run.retry_state
 
-        def deferred(canonical_id, prior, now):
+        def deferred(canonical_id, prior, now, **_):
             return replace(real(canonical_id, [], now=now), reason="adjudication_deferred")
         stored = {"late": [{"assessed_at": "2026-10-14T00:00:00+00:00",
                             "execution": {"outcome": "adjudication_deferred"}}]}

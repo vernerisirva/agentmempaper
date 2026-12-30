@@ -78,12 +78,17 @@ MAX_OPERATIONAL_ATTEMPTS = 3
 #: A failed attempt is not retried until the cooldown elapses, so one provider outage
 #: cannot consume the whole budget inside a single hour.
 RETRY_COOLDOWN_HOURS = 20
+#: Until this moment, PDFs above 20 MB were refused, and on arXiv that was the reason for nearly
+#: every "manuscript unavailable" (74 of 76 papers checked on 28 December 2026). The stored rows
+#: stay as they are, but such attempts use up at most all but one of a paper's attempts.
+LARGER_PDF_SINCE = datetime(2026, 12, 29, tzinfo=UTC)
 
 RETRY_POLICY = {
     "version": OPERATIONAL_POLICY_VERSION,
     "max_operational_attempts": MAX_OPERATIONAL_ATTEMPTS,
     "retry_cooldown_hours": RETRY_COOLDOWN_HOURS,
     "technical_outcomes": sorted(TECHNICAL_OUTCOMES),
+    "one_new_attempt_after_larger_pdf_limit": LARGER_PDF_SINCE.isoformat(),
     "in_run_retries_unchanged": "primary 1, adjudicator 2, 3 requests total",
 }
 
@@ -187,11 +192,13 @@ def _parse_time(value: Any) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
 
-def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None = None) -> RetryState:
+def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None = None,
+                arxiv: bool = False) -> RetryState:
     """Decide whether one paper may be assessed on this run.
 
     Rows may arrive in any order; recency is taken from ``assessed_at`` and ties fall
     back to the supplied order, so a caller that already sorts by row id keeps its order.
+    ``arxiv`` says that the paper has an arXiv PDF, see ``LARGER_PDF_SINCE``.
     """
     now = now or datetime.now(UTC)
     rows = list(rows)
@@ -209,6 +216,9 @@ def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None 
         # Every attempt carried an unparseable or absent timestamp. Report the last row
         # in the supplied order rather than nothing; the cooldown simply cannot apply.
         last_outcome = outcome_of(attempts_rows[-1])
+    refused = sum(1 for row in attempts_rows if arxiv and outcome_of(row) == "manuscript_unavailable"
+                  and (stamp := _parse_time(_payload(row).get("assessed_at"))) is not None and stamp < LARGER_PDF_SINCE)
+    used = attempts - refused + min(refused, MAX_OPERATIONAL_ATTEMPTS - 1)
     last_attempt_at = last_at.isoformat() if last_at else None
 
     def state(eligible: bool, reason: str) -> RetryState:
@@ -220,7 +230,7 @@ def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None 
         # The decisive case: a scientific decision exists, so the paper is done whether
         # it was promoted or not, and re-running it would duplicate a settled result.
         return state(False, "completed_scientific_assessment")
-    if attempts >= MAX_OPERATIONAL_ATTEMPTS:
+    if used >= MAX_OPERATIONAL_ATTEMPTS:
         return state(False, "retry_budget_exhausted")
     if last_at is not None and now - last_at < timedelta(hours=RETRY_COOLDOWN_HOURS):
         return state(False, "retry_cooldown")

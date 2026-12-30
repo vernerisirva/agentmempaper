@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Automatic retries exhausted</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors</h1>
           <p class="hero-copy">Woonho Ko, Minjun Kim, Hyun-kyu Ko, Younghyun Kim, Woojeong Baek, Eunbyung Park</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,399 @@
             <p>Multi-agent video world models generate future observations for agents moving through a shared environment. A central challenge is maintaining scene consistency across agents, especially when generating regions not visible in their initial frames. Existing approaches share information across agents but leave spatial...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper presents a clearly formulated architectural contribution addressing an established limitation in multi-agent video generation. The technical specification is comprehensive, the empirical study is rigorously executed with standardized baseline adaptations and established external metrics, and component ablations confirm the design rationale.</p>
+      <p>The authors clearly acknowledge limitations including restricting evaluation to two agents, the computational scalability of scaling to many agents, and the lack of persistent 3D anchor memory across successive autoregressive chunks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T00:25:57.457776+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:17:42.000208+00:00.</p>
+        <p>Coverage: 70648 of 70648 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-agent video world models generate future observa-
+tions for agents moving through a shared environment. A
+central challenge is maintaining scene consistency across
+agents, especially when generating regions not visible in
+their initial frames. Existing approaches share informa-
+tion across agents but leave spatial correspondences be-
+tween their video tokens largely implicit. We propose a
+multi-agent video world model with 3D Anchor Attention,
+which uses shared 3D anchors to guide information ex-
+change across agents according to scene geometry. These
+anchors gather features from video tokens and share them
+across agents for consistent scene generation. We sam-
+ple anchors along target camera rays and refine uncertain
+anchor depths along each ray during generation, align-
+ing anchors with scene surfaces to connect video tokens
+corresponding to the same scene locations across </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens correspond to the same scene
+locations. This can lead to inconsistent content and spatial
+structure across agents when generating views of the same
+region. To explicitly guide information sharing about the
+same scene locations, we connect video tokens across views
+through a common spatial reference.
+In this paper, we propose a multi-agent video world
+model with3D Anchor Attention, which provides this com-
+mon spatial reference through shared 3D anchors. Each an-
+chor connects video tokens across agents through its projec-
+tions into their views. During generation, it gathers features
+from tokens near its projected locations and shares its ag-
+gregated feature with these tokens. This allows information
+from one agent&#x27;s video to guide what other agents generate
+in the regions where the same anchors are projected, en-
+couraging scene consistency. To place these anchors, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we
+introduceAnchor Sampling, which samples anchors in re-
+gions visible in the agents&#x27; input frames, as well as regions
+not visible in either those frames. Since the scene geometry
+in these unseen regions is unknown before generation, an-
+chors sampled there may not initially lie on scene surfaces.
+To align these anchors with scene surfaces, ourAnchor Re-
+finementprogressively adjusts their positions during gener-
+ation, improving spatial correspondences across agents.
+To train our multi-agent video world model, we collect a
+dataset of static scenes using Unreal Engine 5 (UE5) and
+a dataset of dynamic scenes using Valdrada [43], an ur-
+ban simulator with moving vehicles and pedestrians. Both
+datasets contain paired RGB videos and camera poses from
+two agents following independent trajectories through a
+shared environment. We also introduceSharedScene-Bench
+to evaluate scene consistency </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We jointly generate the future observations ofNagents
+moving through a shared environment. Fig. 2 provides an
+overview of our framework. We generate the rollouts au-
+toregressively, one chunk at a time. For each chunk,refer-
+ence framescomprise (i) the agents&#x27; initial frames of that
+chunkI 0 ={I (n)0 }Nn=1, (ii) the first frames of their entire
+rollouts, and (iii) selected history frames. We refer to the
+future frames to be generated within the chunk astarget
+frames.
+For each agentn, we represent reference and target
+frames as latentsz (n)ref andz (n), respectively, using a pre-
+trained V AE. Their corresponding camera poses are denoted
+byP (n)ref andP (n), and the agent&#x27;s text prompt byc (n). We
+omit agent indices when referring to all agents collectively,
+e.g.,z={z (n)}Nn=1, and similarly forz ref,P ref,P, andc.
+We model the joint conditional distribution as follows,
+pθ(z|z ref , Pref </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use flow matching [28] with a diffusion transformer
+(DiT) [33, 46] backbone to jointly generate the agents&#x27; tar-
+get latents. The model uses reference frames as visual con-
+text, while camera poses and text prompts guide the view-
+points and content of the generated videos, respectively.
+Reference conditioning.The visual references consist of
+the current chunk&#x27;s initial framesI 0, the first frames of the
+entire rollouts, and selected history frames. To select the
+history frames, we pool all agents&#x27; past frames and choose
+those whose camera frustums overlap most with those of
+the target frames. We concatenate all agents&#x27; reference and
+noisy target latent tokens into a single sequence along the
+token dimension and feed it to the DiT.
+Camera and prompt conditioning.We express all ref-
+erence and target camera poses relative to the camera pose
+of the first agent&#x27;s initial frameI (1)0 in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one.
+feed-forward network (FFN) operate independently on each
+agent&#x27;s token stream. After each chunk, we add the gener-
+ated frames and their poses to the shared history pool and
+use each agent&#x27;s final frame as the initial frame for the next
+chunk.
+3.2. 3D Anchor Attention
+3D Anchor Attention exchanges information across the tar-
+get frames and the current chunk&#x27;s initial framesI0 through
+Kanchors shared by all agents:
+A={(p k, hk)}Kk=1,(2)
+wherep k ∈R 3 is an anchor&#x27;s position andh k ∈R da its
+latent feature. We omit superscripts in Eq. 2 for brevity and
+define the corresponding indices as needed below.
+Within each DiT block, the module sequentially per-
+forms video-to-anchor cross-attention (write), anchor pro-
+cessing, and anchor-to-video cross-attention (read), as
+shown in Fig. 2(c). We initialize each anchor feature as
+h0k =q+ PE(p (0)k ) +e k, wherep (0)k denotes the initial </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At the start of each chunk, we construct observed and unob-
+served anchor sets,A obs andA unobs, as shown in Fig. 2(b).
+Their union formsA, withK=K obs +K unobs.
+Observed anchors.We use a pretrained 3D geometry
+model [23] to estimate depth maps from each agent&#x27;sI 0,
+and backproject these into the shared 3D coordinate. We re-
+tain anchor candidate coordinates within the sampling depth
+range and selectK obs anchors using farthest point sam-
+pling [34] with depth-normalized distances to cover diverse
+scene regions with a limited number of anchors. Their po-
+sitions remain fixed throughout generation.
+4
+Figure 4.Qualitative comparison onSharedScene-Bench.Top: initial frames and camera trajectories, with thicker camera poses
+marking the frames shown below. Red and blue borders distinguish agents; time progresses from left to right. Our method maintains scene
+consistency across agents in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>previously unobserved regions (green boxes), where baselines show discrepancies (red boxes).
+Unobserved anchors.To extend coverage beyond the ge-
+ometry observed in the initial framesI 0, we generate candi-
+dates at16logarithmically spaced depths along camera rays
+passing through token centers in each agent&#x27;s target frames.
+Using the depth maps estimated fromI 0, we remove candi-
+dates lying in free space between the corresponding camera
+centers and estimated surfaces, as well as those close to ob-
+served anchors. From the remaining candidate setC valid,
+we selectK unobs anchors using the target camera posesP:
+Aunobs = GreedySample
+(︁
+Cvalid, P;Kunobs
+)︁
+.(6)
+This greedy sampling mechanism favors candidates that
+project into more token regions across target frames of all
+agents, ranking them by the sum of the corresponding re-
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1.Quantitative comparison onSharedScene-Benchin static and dynamic scenes.All baselines are adapted to the same backbone
+and input setting. Best and second-best results within each setting are highlighted in bold and underlined, respectively. Arrows indicate
+whether higher or lower values are better.
+Static scenes Dynamic scenes
+Scene consistency Camera control Visual quality Fidelity Scene consistency Camera control Visual quality Fidelity
+Method TSED↑MEt3R↓RPE↓Rot.↓Trans.↓FVD↓FID↓PSNR↑SSIM↑LPIPS↓ TSED↑MEt3R↓RPE↓Rot.↓Trans.↓FVD↓FID↓PSNR↑SSIM↑LPIPS↓
+Solaris [37] 0.277 0.379 0.432 0.989 3.643 93.69 17.82 11.99 0.336 0.474 0.403 0.271 0.3661.003 2.633 71.78 12.84 13.30 0.417 0.395
+γ-World [29] 0.154 0.432 0.449 1.051 3.692 97.77 19.16 11.98 0.334 0.480 0.127 0.355 0.369 1.036 2.916 69.31 12.62 12.66 0.395 0.430
+MultiWorld [54] 0.182 0.401 0.431 1.042 1.718 75.38 16.49 12.70 0.360 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The sampled positions of unobserved anchors may deviate
+from scene surfaces, causing their projections to connect
+video tokens from different scene locations. We refine these
+positions along their source rays at selected DiT blocks us-
+ing features from 3D Anchor Attention. Note that we only
+refine unobserved anchors&#x27; positions while observed anchor
+positions remain fixed.
+The position of each unobserved anchor afterrrefine-
+ment stages is parameterized by its source ray and depth:
+p(r)k =o k +ρ (r)k dk, r= 0, . . . , R,(7)
+wherer= 0corresponds to the sampled anchor&#x27;s initial
+state. Here,o k is the source camera center andd k is the ray
+direction with a unitz-component in source camera coordi-
+nates. Thus,ρ (r)k represents camera-axis depth. Adjusting
+this depth moves the anchor along its source ray while pre-
+serving its projection in the source frame. Fig. 3 illustrates
+an anchor&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We jointly optimize video generation and anchor refinement
+using a flow-matching objective and an auxiliary depth loss.
+Video generation.For the target latentszof all agents,
+we construct noisy latentsz σ = (1−σ)z+σϵ, whereϵ∼
+N(0,I)andσ∈[0,1]is the noise level. With conditioning
+inputsy= (z ref , Pref , P, c), we train the DiT to predict the
+velocityϵ−z:
+Lflow =E z,y,ϵ,σ
+[︂
+w(σ)∥v θ(zσ, σ;y)−(ϵ−z)∥ 22
+]︂
+,(9)
+wherew(σ)is the noise-level-dependent loss weight.
+Anchor depth supervision.We use MapAnything [23] to
+estimate depth from the training target frames and obtain a
+depth targetρ ∗k at each unobserved anchor&#x27;s source token
+location. We supervise the predicted log-depth at every re-
+finement stage using
+Ldepth = 1RKunobs
+R∑︂
+r=1
+Kunobs∑︂
+k=1
+⃓⃓⃓u(r)k −logρ ∗k⃓⃓⃓ .(10)
+This loss encourages unobserved anchors to move toward
+the estimated surfaces along their source rays. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Target-frame
+depth estimates are used only for training supervision.
+Joint objective.The overall objective is
+L=L flow +λ depthLdepth,(11)
+where we setλ depth = 0.1in all experiments.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>new trajectories
+in both static and dynamic environments. The benchmark
+covers five different types of trajectory: (i) view conver-
+gence, (ii) synchronized panning, (iii) one-sided alignment,
+(iv) opposing views, and (v) transient overlap. It comprises
+126static evaluation cases in UE5 and100dynamic eval-
+uation cases in Valdrada. We evaluate scene consistency
+and visual quality separately in the static and dynamic set-
+tings. Further details on dataset collection and benchmark
+construction are provided in the supplementary material.
+Implementation details.We use Wan 2.2 TI2V-5B [47]
+as the video generation backbone. All experiments involve
+two agents. For each evaluation case, we start from a single
+given frame per agent and autoregressively generate145-
+frame rollouts in chunks of49frames at a resolution of
+320×576. The reference frames include4shared history
+frames per chunk. For </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the first chunk, all reference frames
+for each agent are copies of its given initial frame. With a
+total batch size of8, we train our model for100,000steps
+on the static dataset and fine-tune it for another50,000steps
+on the dynamic dataset, using the respective checkpoints for
+evaluation. Each chunk usesK obs = 512observed anchors
+andK unobs = 1024unobserved anchors, with refinement
+applied after every third DiT block through block27, yield-
+ingR= 9stages.
+Baselines.We compare our model with Solaris [37],γ-
+world [29], and MultiWorld [54]. We adapt all three to our
+dataset and camera-conditioned setting. All methods use
+the same video backbone, reference frames, camera poses,
+text prompts, and training and inference settings.
+Evaluation metrics.We evaluate cross-agent scene con-
+sistency using TSED [61], MEt3R [2], and reprojection er-
+ror (RPE) [53]. TSED measures epipolar consistency </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>un-
+der the given camera poses, MEt3R compares dense fea-
+tures aligned via estimated 3D geometry, and RPE measures
+reprojection consistency using poses and geometry recon-
+structed from generated videos. We evaluate camera con-
+trol using rotation and translation errors between estimated
+and target camera poses, and image and video quality using
+FID [18] and FVD [44], respectively. We measure frame fi-
+delity against ground-truth videos using PSNR, SSIM [50],
+and LPIPS [63]. Further implementation details, baseline
+adaptations, and evaluation protocols are provided in the
+supplementary material.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative comparisons.Table 1 compares methods
+onSharedScene-Benchin static and dynamic scenes. Our
+model achieves the highest TSED and lowest MEt3R in
+both settings, indicating better scene consistency across
+agents. It also achieves the lowest RPE in static scenes and
+competitive RPE in dynamic scenes, reflecting strong geo-
+metric consistency. Beyond scene consistency, our model
+follows target camera trajectories more accurately in both
+settings, with better visual quality in static scenes and com-
+petitive quality in dynamic scenes. It further achieves the
+best frame fidelity in both settings, indicating closer agree-
+ment with ground-truth videos.
+Qualitative comparisons.Fig. 4 compares videos gener-
+ated by different methods given the same initial frames and
+camera trajectories. As the agents move and reveal regions
+not visible in their initial frames, the baselines generate </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across
+agents.
+Anchor Refinement.We evaluate the log-depth and pro-
+jection errors of unobserved anchors across refinement
+stages on validation samples at different noise levels. Log-
+depth error measures the absolute difference between an-
+chor and surface depths in log space. Projection error mea-
+sures the pixel distance between an anchor and its corre-
+sponding surface point after projection into another agent&#x27;s
+frame. At each noise level, we perform a single forward
+pass and average the errors over validation samples. As
+Table 2.Ablation study on static scenes inSharedScene-Bench.
+All variants are evaluated at50,000training steps. Top: compo-
+nents are added progressively to the joint self-attention baseline.
+Bottom: unobserved anchor counts vary withK obs = 512in the
+full model. Best and second-best results per block are bold and
+underlined, respectively.
+Scene consistency Visual </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quality Fidelity
+Variant TSED↑MEt3R↓FVD↓FID↓PSNR↑LPIPS↓
+Component ablation
+Joint-only (Solaris [37]) 0.280 0.372 96.86 17.56 11.74 0.490
++ 3D Anchor Attention 0.519 0.339 69.32 16.82 13.66 0.389
++ Greedy sampling (Unobserved) 0.529 0.331 66.45 16.54 13.55 0.396
++ Observed Anchors 0.634 0.316 63.8017.18 14.07 0.371
++ Anchor Refinement (Ours)0.672 0.30168.1916.31 14.46 0.357
+Anchor count ablation
+Kunobs = 5120.601 0.314 70.4016.3014.38 0.358
+Kunobs = 1024(Ours)0.672 0.301 68.1916.31 14.46 0.357
+Kunobs = 20480.649 0.309 70.38 17.18 14.35 0.359
+shown in Fig. 5(a), both errors decrease over refinement
+stages at all noise levels, with the largest reduction at the
+first refinement stage and smaller improvements thereafter.
+Larger residual errors remain atσ= 1.0. Fig. 5(b) further
+shows that unobserved anchors progressively move toward
+scene surfaces. These results suggest that refinement </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Component Ablation.Table 2 evaluates our components
+by progressively extending the joint self-attention baseline
+used in Solaris [37]. We first add 3D Anchor Attention
+with1536randomly sampled unobserved anchors and then
+replace random sampling with our greedy sampling strat-
+egy, keeping the anchor count unchanged. We next replace
+512unobserved anchors with observed anchors, resulting
+inK unobs = 1024andK obs = 512, and finally enable
+anchor refinement. Each successive component improves
+scene consistency, as reflected by higher TSED and lower
+MEt3R. The full model outperforms the joint-only baseline
+across all reported metrics. Compared with the variant with-
+out refinement, anchor refinement also yields higher PSNR,
+lower LPIPS, and lower FID, although FVD increases.
+Number of Anchors.Using the full model, we vary
+Kunobs ∈ {512,1024,2048}while fixingK obs = 512.
+Our default setting </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented3D Anchor Attentionfor maintaining scene
+consistency across agents in multi-agent video world mod-
+els. By sampling and refining shared 3D anchors, our
+method guides information exchange between video tokens
+across agents that correspond to the same 3D regions of
+the scene. Experiments onSharedScene-Benchdemon-
+strate improved scene consistency in both static and dy-
+namic scenes, with superior visual quality in static scenes.
+Limitations and future work.Our experiments are lim-
+ited to two agents, and further evaluation is needed to assess
+scene consistency and scalability with more agents. While
+our model uses reference frames to retain past observations,
+it does not maintain anchor features as persistent memory
+across chunks. Reusing these features as an external 3D
+memory could allow the model to accumulate scene infor-
+mation and support consistent generation over </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scene consistency.For TSED [61], we uniformly sample
+24frames from each agent&#x27;s145-frame rollout and eval-
+14
+Figure 8.Examples from our datasets.The top four rows show static scenes spanning indoor spaces, urban environments, and natural
+landscapes with diverse visual styles. The bottom row shows dynamic urban scenes with vehicles and pedestrians.
+uate synchronized cross-agent pairs. Following the de-
+fault TSED settings, we use SIFT [31] matches with a ra-
+tio threshold of0.75and compute symmetric epipolar dis-
+tances using ground-truth camera poses and intrinsics. A
+pair is consistent if it has at least10matches and a me-
+dian distance belowTpixels, withT= 4. We evaluate
+only pairs whose ground-truth counterparts satisfy the same
+criterion. We compute MEt3R [2] using its official imple-
+mentation with DUSt3R [49] point maps and DINO [6] fea-
+tures upsampled by FeatUp [12]. We use the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same sampled
+frames as for TSED and average the scores computed in
+both directions. We evaluate pairs with at least30%overlap
+estimated from ground-truth images, using the same selec-
+tion across methods. For reprojection error (RPE), we use
+WorldScore&#x27;s DROID-SLAM [11, 42, 53] evaluation with
+ground-truth intrinsics for each agent&#x27;s145-frame rollout.
+Camera control.Following CamI2V [64], we estimate
+poses with GLOMAP [32] using every third frame and
+fixed ground-truth intrinsics. Estimated and ground-truth
+poses are each expressed relative to their first frame, with
+translations normalized by the maximum camera-center dis-
+tance from it. Rotation and translation errors are separately
+summed over16evenly spaced frames.
+Visual quality.We evaluate image and video generation
+quality using FID [18] and FVD [44], respectively, compar-
+ing the distributions of generated and ground-truth </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3D reconstruction.We further examine geometric con-
+sistency by using Depth Anything 3 [27] to reconstruct
+3D scenes and estimate camera trajectories from gener-
+ated videos, without providing ground-truth camera poses.
+As shown in Fig. 9, reconstructions from our videos more
+closely match the ground-truth scene layouts, preserving the
+Table 4.Effect of cross-agent correspondence supervision.We
+compare Solaris and our model with and without the correspon-
+dence loss on static scenes inSharedScene-Bench. All variants are
+evaluated at100,000training steps. Parentheses show the change
+from the variant withoutL corr (green: better, red: worse).
+Scene consistency Visual quality Fidelity
+Variant TSED↑MEt3R↓FVD↓FID↓PSNR↑LPIPS↓
+Joint-only 0.277 0.379 93.69 17.82 11.99 0.474
++L corr 0.280(+0.003)0.358(−0.021)87.66(−6.03)18.44(+0.62)12.12(+0.13)0.469(−0.005)
+Ours 0.742 0.297 67.00 15.69 14.70 </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trees and paths. In
+dynamic scenes, it also generates moving objects more con-
+sistently across agents, as illustrated by the vehicle high-
+lighted in green. The baselines exhibit differences in scene
+structure or object appearance and presence across agents.
+16
+Table 5.Generalization to unseen scenes.We evaluate on134
+cases from32Blender maps not used for training. All models
+use20training maps, except Ours †, which uses59. All models
+are trained for100,000steps. Best and second-best results among
+models trained on20maps are shown in bold and underlined, re-
+spectively.
+Method Scene consistency Visual quality Fidelity
+TSED↑MEt3R↓FVD↓FID↓PSNR↑LPIPS↓
+Solaris [37] 0.107 0.440 113.7 24.10 12.89 0.501
+γ-world [29] 0.050 0.532 113.5 26.34 12.92 0.507
+MultiWorld [54] 0.078 0.46498.8 21.2513.77 0.455
+Ours0.643 0.314103.7 22.91 14.86 0.376
+Ours† 0.652 0.308 72.3 17.73 16.66 0.339
+Additional </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B.2). We use the same rollout length,
+inference settings, and evaluation metrics as in the main ex-
+periments.
+Quantitative results.Table 5 compares models trained
+on the original20maps and separately reports our model
+trained on59maps, denoted by Ours †. Under the same
+training data conditions, our model achieves the highest
+TSED and lowest MEt3R, indicating stronger cross-agent
+scene consistency in unseen scenes. It also achieves the best
+PSNR and LPIPS. Expanding the training dataset further
+improves all reported metrics, with particularly pronounced
+gains in visual quality and fidelity. These results suggest
+that broader training-scene coverage improves generaliza-
+tion while preserving strong cross-agent scene consistency.
+Qualitative results.Fig. 14 shows paired rollouts in un-
+seen scenes generated by our model trained on the expanded
+59-map dataset. The generated videos maintain </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +465,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

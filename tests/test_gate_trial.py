@@ -1,7 +1,8 @@
 """The gate trial's money, identity and order, with a scripted provider and a temporary private ledger."""
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
 from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import random
@@ -99,7 +100,9 @@ class TrialCase(unittest.TestCase):
 
     def open(self, usage=(0, None)):
         self.reasons = []
-        return trial.open_run(self.path, self.plan, router_usage=usage, reasons=self.reasons)
+        contexts = {c["case"]: (self.context, self.coverage, "raw") for c in self.plan["cases"]}
+        return trial.open_run(self.path, self.plan, trial.largest(contexts, trial.now().date()),
+                              router_usage=usage, reasons=self.reasons)
 
     def cycle(self, provider, usage=(0, None)):
         owner = self.open(usage)
@@ -136,6 +139,55 @@ class MoneyTests(TrialCase):
         self.assertEqual(spent["openrouter"], 3 * int(0.02 * USD))
         with closing(sqlite3.connect(self.path)) as db:
             self.assertEqual(trial.committed(db), sum(spent.values()))
+
+    def test_status_counts_panel_answers_only_but_charges_all_checks(self):
+        plan = self.plan
+        self.plan = dict(cases=[dict(plan["cases"][1], case="check")])
+        self.contexts["check"] = self.contexts["G02"]
+        self.cycle(Provider(self.context))
+        report = trial.status(self.path, plan)
+        self.assertEqual(report["answered"], {"primary": 0, "adjudicator": 0})
+        self.assertGreater(report["committed_usd"], 0)
+        self.plan = plan
+        self.cycle(Provider(self.context))
+        report = trial.status(self.path, plan)
+        self.assertEqual(report["answered"], {"primary": 3, "adjudicator": 3})
+        self.assertAlmostEqual(report["spent_usd"]["openrouter"], 0.08)
+
+    def test_shared_slots_count_a_plan_once_then_only_issued_requests(self):
+        day = trial.daily_budget
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_daily_budget SET attempts=294")
+        owner = self.open()
+        self.assertTrue(owner)
+        self.assertEqual(day.attempts_used(self.path, DAY), 300)
+        runner = trial.Runner(self.path, owner, self.plan, Provider(self.context))
+        runner.planned = runner.planned[:1]   # One actual request, the remaining work stops.
+        runner.run(self.contexts)
+        self.assertEqual(day.attempts_used(self.path, DAY), 300)
+        trial.close(self.path, owner)
+        self.assertEqual(day.attempts_used(self.path, DAY), 295)
+        self.cycle(Provider(self.context))
+        self.assertEqual(day.attempts_used(self.path, DAY), 300)
+
+    def test_insufficient_shared_slots_leave_money_unheld(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE operational_daily_budget SET attempts=294")
+            db.execute("""INSERT INTO operational_provider_calls VALUES(
+                       'other','owner',?,'google','m',1,1,1,?,1,'estimated')""", (str(DAY), str(DAY)))
+        before = self.google(), self.router()
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["daily_paper_limit_reached"])
+        self.assertEqual((self.google(), self.router()), before)
+        self.assertEqual(self.rows("SELECT count(*) FROM gate_trial_runs_v1"), [(0,)])
+
+    def test_interrupted_trial_counts_the_plan_without_double_counting_the_hold(self):
+        self.open()
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        self.assertIsNotNone(self.open())
+        self.assertEqual(trial.daily_budget.attempts_used(self.path, DAY), 96)
 
     def test_the_reserves_of_production_are_left_alone(self):
         for google, interest, room in ((4.6, 4.0, 0.9), (2.0, 4.0, 1.0), (4.6, 1.0, 0.9), (7.0, 4.0, 0)):
@@ -228,6 +280,78 @@ class MoneyTests(TrialCase):
         trial.Runner(self.path, owner, self.plan, provider).run(self.contexts)
         self.assertEqual(provider.sent, [])
 
+    def test_a_late_run_holds_nothing_for_requests_it_could_never_send(self):
+        """On 27 December a delayed second run held 18 cents for 36 requests that all cost more than that at most."""
+        self.production(DAY + timedelta(days=1), google=5.45, router=2.95)   # Five cents are left on each provider.
+        self.clock(DAY + timedelta(days=1), 20)
+        before = self.path.read_bytes()
+        with patch.object(trial, "bound", lambda *a: USD // 20 + 1):
+            self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["no_money_left_today"])
+        self.assertEqual(self.rows("SELECT COUNT(*) FROM gate_trial_runs_v1"), [(0,)])
+        # A paper that is short enough is still read, and only that one can count as tried if the run is lost.
+        costs = {"G01": USD, "G02": USD // 20, "G03": USD}
+        self.path.write_bytes(before)
+        owner = trial.open_run(self.path, self.plan, lambda role, case, *_: costs[case], router_usage=(0, None))
+        self.assertEqual(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner),
+                         [(json.dumps([["primary", "G02", 0, 1], ["adjudicator", "G02", 0, 1]]),)])
+
+    def test_the_random_order_picks_the_days_papers_and_the_longest_is_read_first(self):
+        self.plan["cases"] = [dict(self.plan["cases"][1], case=f"G{i:02d}") for i in range(1, 13)]
+        cents = dict(zip((c["case"] for c in self.plan["cases"]), (5, 9, 30, 7, 9, 58, 6, 8, 10, 12, 59, 40)))
+        owner = trial.open_run(self.path, self.plan, lambda role, case, *_: cents[case] * USD // 100, router_usage=(0, None))
+        planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner)[0][0])
+        self.assertEqual([p[1] for p in planned if p[0] == "adjudicator"],   # Equal ones keep the random order.
+                         ["G06", "G03", "G10", "G09", "G02", "G05", "G08", "G04", "G07", "G01"])
+        self.assertEqual([p[1] for p in planned if p[0] == "primary"], [f"G{i:02d}" for i in range(1, 13)])
+
+    def test_a_long_retry_or_repeat_waits_for_the_first_readings(self):
+        self.plan["cases"] = self.plan["cases"][:2]
+        self.cycle(Provider(self.context))
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("UPDATE gate_trial_calls_v1 SET status='format_failure' WHERE case_id='G02' AND role='adjudicator'")
+        self.plan["cases"].append(dict(self.plan["cases"][1], case="G04"))
+        tomorrow = DAY + timedelta(days=1)
+        self.production(tomorrow)
+        self.clock(tomorrow)
+        cents = dict(G01=50, G02=40, G04=10)   # G02 is a retry and G01 a repeat. They cost more, and still go later.
+        owner = trial.open_run(self.path, self.plan, lambda role, case, *_: cents[case] * USD // 100, router_usage=(0, None))
+        planned = json.loads(self.rows("SELECT planned FROM gate_trial_runs_v1 WHERE owner=?", owner)[0][0])
+        self.assertEqual([p[1:] for p in planned if p[0] == "adjudicator"], [["G04", 0, 1], ["G02", 0, 2], ["G01", 1, 1]])
+
+    def test_the_largest_cost_uses_the_days_price_and_the_longer_retry(self):
+        now, later = (trial.largest(self.contexts, day) for day in (date(2026, 12, 30), date(2026, 12, 31)))
+        self.assertEqual(later("primary", "G01", 0, 1), 2 * now("primary", "G01", 0, 1))
+        for role in form.MODELS:
+            self.assertGreater(now(role, "G01", 0, 2), now(role, "G01", 0, 1))
+            payload = form.request(role, self.context, self.coverage)
+            self.assertEqual(now(role, "G01", 0, 1), trial.bound(form.PROVIDER[role], payload, date(2026, 12, 30)))
+
+    def test_the_workflow_step_compares_the_real_costs_with_the_hold(self):
+        with (patch.object(trial, "manifest", lambda: self.plan), patch.object(trial, "load", lambda *_: self.contexts),
+              patch.object(trial.daily_budget, "provider_daily_budget", lambda: (0, None)), redirect_stderr(io.StringIO())):
+            for maximum, held in ((2 * USD, False), (USD // 100, True)):
+                with patch.object(trial, "bound", lambda *a: maximum), redirect_stdout(io.StringIO()) as out:
+                    trial.main("open", self.path)
+                self.assertEqual(out.getvalue() != "owner=\n", held)
+
+    def test_a_second_trigger_on_the_same_day_asks_nothing_twice(self):
+        provider = Provider(self.context)
+        self.cycle(provider)
+        sent, paid = len(provider.sent), self.google()
+        for hour in (13, 20, 21):
+            self.clock(DAY, hour)
+            self.assertIsNone(self.open())
+            self.assertEqual(self.reasons, ["nothing_pending"])
+        self.assertEqual((len(provider.sent), self.google()), (sent, paid))
+        for moment in (22, 23):
+            self.clock(DAY, moment)
+            self.assertIsNone(self.open())
+            self.assertEqual(self.reasons, ["too_late_today"])
+        self.clock(DAY + timedelta(days=1), 0)   # It crossed midnight, and the new day's production has not run.
+        self.assertIsNone(self.open())
+        self.assertEqual(self.reasons, ["science_has_not_run_today"])
+
     def test_an_interrupted_run_counts_its_whole_hold_and_its_requests_as_tried(self):
         self.open()
         held = self.rows("SELECT google_hold+openrouter_hold FROM gate_trial_runs_v1")[0][0]
@@ -262,7 +386,8 @@ class MoneyTests(TrialCase):
         for usage, held in ((None, 0), ((2.95, None), 0.05), ((0, 0.01), 0.01)):
             with self.subTest(usage):
                 self.setUp()
-                self.open(usage)
+                with patch.object(trial, "bound", lambda *a: USD // 100):
+                    self.open(usage)
                 self.assertAlmostEqual(self.rows("SELECT openrouter_hold FROM gate_trial_runs_v1")[0][0] / USD, held)
 
 

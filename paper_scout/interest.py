@@ -33,6 +33,11 @@ HIGH = ("Continual learning", "Knowledge transfer", "Latent reasoning", "Interna
         "JEPA", "Agent evaluation", "Silent failure detection", "Epistemic calibration")
 SECONDARY = ("Multi-agent systems", "Training stability", "Inference efficiency", "Novel LLM architectures")
 OUTSIDE = "Outside these topics"
+#: The owner asked on 28 December 2026 to move these from HIGH to VERY HIGH. The lists above are part of the prompt,
+#: and the prompt is the fixed instrument behind every stored score and the reference file. So it still says
+#: HIGH, and ``raised`` moves these papers up when a score is read. All stored scores stay in use, and no
+#: paper has to be scored again. Changing the prompt needs a new VERSION, reference file and scores.
+RAISED = ("Agent evaluation", "Silent failure detection", "Epistemic calibration")
 TOPICS = [*VERY_HIGH, *HIGH, *SECONDARY, OUTSIDE]
 FIELDS = ["Machine learning methods", "Language and speech", "Vision and graphics", "Robotics and control",
           "Computer systems and hardware", "Software engineering", "Security and privacy",
@@ -220,9 +225,25 @@ def inspiration(item):
     return round(value if "idea" not in item or len(item["idea"].split()) >= 4 else min(value, 40))
 
 
-def scales(item):
+def raised(item):
+    """Relevance on the owner's current scale: the prompt's HIGH band, 65-85, becomes its VERY HIGH band, 80-100.
+
+    Below 45 a paper is not about the topic, whatever its label says, and nothing changes. Between
+    45 and 65 the lift grows evenly, so no paper overtakes another one of the same topic.
+    """
+    value = item["relevance"]
+    if item["topic"] not in RAISED or value < 45:
+        return value
+    return round(45 + (value - 45) * 35 / 20) if value < 65 else min(100, value + 15)
+
+
+def _given(item):
     return {k: inspiration(item) if k == "inspiration" else item[k] for k in SCALES
             if k == "inspiration" or k in item}
+
+
+def scales(item):
+    return _given(item) | dict(relevance=raised(item))
 
 
 def load_reference(path=REFERENCE):
@@ -233,10 +254,10 @@ def load_reference(path=REFERENCE):
 
 
 def make_reference(items):
-    """How often each value occurs per scale in a fixed set of papers."""
+    """How often each value occurs per scale in a fixed set of papers, as the prompt gave it."""
     counts = {k: [0] * 101 for k in SCALES}
     for item in items:
-        for key, value in scales(item).items():
+        for key, value in _given(item).items():
             counts[key][value] += 1
     return counts
 

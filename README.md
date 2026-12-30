@@ -6,6 +6,10 @@ The research monitor reads Hugging Face Daily Papers, arXiv, OpenAlex and Semant
 
 The project retains its specialist digests, research cards, citations, provenance, assessment limitations, curation and archives. The [30-day evaluation](reports/paper_scout/research-monitor-evaluation.md) gives measured coverage, sampled precision, cost and known misses.
 
+On scheduled science runs, a specialist search can find a submission before the dated arXiv listing catches up. After the `agent_memory` digest, the monitor's locally cached classifier also checks newly stored direct `arxiv:` records with complete metadata in its current categories and seven-day window. Papers already marked relevant, DOI-keyed aliases and previously stored records stay on their ordinary paths. Missing category evidence or a missing local model leaves discovery to the regular monitor.
+
+Only confident matches enter the private `early_arxiv_screen` table. They count as individual discoveries and confer no submission-day coverage. The library and scientific walk check the stored manuscript metadata and classifier version again. Regular monitor labels take precedence. Specialist notifications, scientific admission checks and spending limits are unchanged.
+
 ## Active and historical libraries
 
 | Track | Site output | State | Curation |
@@ -618,7 +622,14 @@ unscored, the page says so. An abstract that addresses its reviewer is scored al
 scales. Each score becomes a rank against a fixed set of 400 papers
 ([`interest_reference_v1.json`](config/interest_reference_v1.json)), so days stay
 comparable. The weights are relevance 35, novelty 25, inspiration 20, credibility 15
-and community 5. Inspiration is the best two of transferable method, unexpected
+and community 5. Agent evaluation, silent failure detection and epistemic calibration
+count as very high interests. The scoring prompt still calls them high. At read time,
+the adjustment maps the 65–85 relevance band to 80–100 and keeps the original scores
+intact. New lists record the three topics under `raised`. Older lists keep the scores
+originally shown. Reranking can also change the scores of other papers compared
+alongside these three topics. The "top" share shown for topic fit compares
+the moved value with reference papers that were not moved, so it is generous for these three
+topics. Inspiration is the best two of transferable method, unexpected
 connection and open question, whatever the topic. Votes can only help. The best 36 are
 then compared side by side. The list holds five picks, five reserves and at most one
 wildcard, with two papers per topic and one per story. A wildcard must name people from
@@ -654,10 +665,36 @@ new, shows the authors' own words and says why. Publication stops if such a stat
 appear again. The match is by exact wording, so list only distinctive statements. A paraphrase
 of the same error is not recognised. The original output stays in the private state for audits.
 
-**What stays separate.** Each card shows the authors' finding, the AI texts, reading
-relevance, methodological limitations and the independent scientific assessment as
-separate fields. The full-text review never moves a paper in
-this list, and doubts never remove one.
+**What stays separate.** Each card shows the authors' finding, the AI texts, relevance to
+the reader, methodological limitations and the scientific assessment as separate fields,
+and what each of the two AI readers said. The full-text review never moves a new paper in
+this list, and doubts never remove one. A paper that nobody has assessed, whose review
+failed for a technical reason or whose version changed is *awaiting assessment*. That is
+missing evidence and is never worded like *disputed* or *did not pass*, which are findings.
+
+On today's main cards, expand **Author quotes** to read the evidence, personal
+relevance, research suggestions, reviewer comments and related papers. The current
+scientific decision, limitations and manuscript links stay visible. A withdrawn
+explanation gives way to the authors' opening words and a visible withdrawal notice.
+
+**Reviewed papers.** A second section
+([`interest_reviewed.py`](paper_scout/interest_reviewed.py)) names up to three papers that
+two AI readers have already read in full. Only results on the public Radar are used, and
+nothing is reviewed for it. A paper needs a relevance of 80 of 100. Each has its own topic.
+One of the three may be disputed, if its novelty or its ideas are among the best fifth, and
+it gets the last place when it fits almost as well as the next paper. A paper that a list
+has shown returns only when its assessment has changed, at most one a day. The
+section is a workflow step of its own after the list and its report are stored, so not even
+a crash there can change, cost or hold back the list. A second run of the day keeps the
+papers that the first one chose. Choosing is free. The explanations of its cards are written
+and checked like all others, from what the list left of its share and for at most $0.25 a
+day. While the list may need a second run, $0.50 stays free for it, and after a list that
+was cut short nothing is asked. Related papers come from the local encoder. Papers listed in
+[`interest_held.json`](config/interest_held.json) wait.
+
+**What changed since the last visit.** The page carries the present assessment of every
+paper on a list of the last two weeks. The reader's own browser remembers what it showed
+and names the papers assessed since. Nothing is sent anywhere.
 
 The normal daily run starts the [workflow](.github/workflows/interest-feed.yml) at its
 end, whether or not it succeeded. The fallback cron is a second try. It spends only the
@@ -751,6 +788,38 @@ AI review** (deferred), **First AI review inconclusive** (primary-only), **AI
 assessment inconclusive** (both models read it), and unavailable assessments from
 possible topical matches. An inconclusive scientific result, primary-only or not, is
 retained, not repeatedly assessed until it passes.
+
+### Serving-provider monitoring
+
+The coverage page compares the latest reconciled scheduled or clock-driven science
+day with measured days in the previous 14 UTC dates for the same model pair and
+conditional policy. Manual dispatches, recovery, unknown workloads and experiments
+are excluded from this comparison. Historical reports without individual route
+judgment counters contribute only pooled decisions and available response counts.
+Missing or inconsistent breakdowns stay unknown. Public metrics use a fixed list
+of names. Unrecognized provider strings become “other” and missing names become
+“unattributed”. A previously anonymous bucket retains its original label.
+
+Each timed OpenRouter call counts once, including contract failures and retries.
+Only the successful adjudicator of a completed pair gets a scientific judgment.
+Objections divide withheld passes by completed required adjudications. Disagreements
+add uncertain-primary audits to the denominator and their disagreements to the
+numerator. Historical comparison uses the same server after 50 required judgments
+and falls back to the full earlier mix for smaller or unidentified routes. To check for differences
+in composition, the dashboard also applies earlier objection rates within each
+queue and prompt length band (below or at least 32,768 tokens) to current papers.
+It reports only common strata with at least five historical judgments. Topic, time,
+methodological difficulty and routing selection can still confound the comparison.
+
+Investigate a change in objection rate of at least 15 percentage points when the
+two 95% Wilson intervals do not overlap. Other flags cover a 30-point call-share
+shift, disappearance from a share of at least 15%, or a doubling or halving of mean
+cost or latency. The respective denominators must reach 15 current and 50 previous
+observations. Missing attribution and explicit no-endpoint refusals are diagnostic
+flags at any count. The latter can reflect price limits. These are exploratory
+warnings, without correction for repeated monitoring. A drop in traffic cannot establish
+an outage or a change in model quality. Flags never alter scientific
+decisions, routing, funding or retry behavior.
 
 ### Shared daily limits
 
@@ -966,25 +1035,6 @@ matches exact report filenames to GitHub events and attempts, the
 and the December 19 individual recovery. Original reports remain unchanged.
 Unmatched historical cases retain unknown attribution.
 
-### Order by reading score (switched off)
-
-[`interest_queue.py`](paper_scout/interest_queue.py) can order the scientific reviews by the
-reading score. It is prepared and tested, and [`queue_policy.json`](config/queue_policy.json)
-keeps it off. Reviews waiting for their second reader and fresh Tier 1 papers come first. The
-other turns repeat a pattern of twenty: nine for new papers with 80 points or more, nine for the
-best of the other papers, one drawn at random from what is left and one for the longest wait. A
-manuscript that cannot be opened uses up its turn. Eligibility, limits, budgets, reviewers and the
-promotion decision are the same in both orders, and no paper loses its place in the queue.
-
-**Switching it on** is the owner's decision, after the gate trial has ended and the owner's own
-blind test supports it. Change `"current"` to `"interest"`. The next daily run uses it, never
-before 4 January 2027. The run report then counts `attempts_by_lane`, and every nominated paper
-carries its lane. Scores of library papers stay private.
-
-**Switching it off** is the same word back. Nothing is stored that the current order would have
-to undo. If the scores are missing, cover less than half of the queue or cannot be read, the run
-says so and uses the current order by itself.
-
 ## User-Friendly Daily Reading
 
 Do not watch individual GitHub Actions run pages for daily reading. Actions are useful for debugging failed runs, but the reading surfaces are, in order:
@@ -1148,7 +1198,9 @@ The Paper Scout Backfill workflow runs a separate unpaid recovery on Monday thro
 
 Recovery starts immediately before the 30-day window and works back to January 1, 2026. A calendar in private SQLite tracks every date, in any year, as it ages out of the window. Two dates per run are the default, with a hard maximum of three. The first slot always continues the backward sweep. The second goes to a date that no daily or weekly listing verified while it was recent, or that failed before. A failed date goes first and then waits longer between tries, up to four weeks. A missed date in 2027 therefore never waits for the sweep of 2026, and never delays it by more than one slot per run. Each date starts at four pages of 250 records. Retries can grow to 16 pages. A day closes only when the reported total, raw count, unique IDs and complete metadata agree. A permanently capped or malformed date remains visible for investigation. The monitor covers the union of cs.AI, cs.CL, cs.LG and cs.MA, using the existing topical classifier.
 
-An overlapping [arXiv API](https://info.arxiv.org/help/api/user-manual.html) lookup sorts older submissions by last update. It checks up to four pages of 250 for updates since three UTC dates ago. Coverage can be incomplete after outages or a busy interval. Queries are serial and spaced at least three seconds apart. A provider failure stops further history queries for that run. New relevant papers follow normal selection, suppression and budget controls. Recovery discoveries do not displace current digest items unless separately sighted by the ordinary monitor.
+An overlapping [arXiv API](https://info.arxiv.org/help/api/user-manual.html) lookup sorts older submissions by last update. It checks up to four pages of 250 for updates since three UTC dates ago, extending to the last complete sweep after a longer gap. Coverage can remain incomplete after outages or a busy interval. Queries are serial and spaced at least three seconds apart. A timeout, truncated response or dropped connection stops submission queries but still permits the independent revision lookup on the same throttled client. HTTP errors, Retry-After, DNS and TLS failures stop both. A revision interruption preserves complete pages and marks the sweep incomplete. A submission date requires a complete scan before ingestion.
+
+GitHub reruns reuse the original date plan in restored state, skip finished dates and skip a successful uncapped revision sweep. A new workflow run starts a fresh plan. Coverage lists the incomplete recovery dates with attempt counts and shows repeated failures first. New relevant papers follow normal selection, suppression and budget controls. Recovery discoveries do not displace current digest items unless separately sighted by the ordinary monitor.
 
 **Revision policy.** Keep first publication, the observed version history, immutable content hashes, receipts and spending. Match strong identifiers across all libraries before updating metadata. A title alone cannot authorize an overwrite. Record changes to normalized title or abstract as possible material revisions. A later version does not inherit the previous manuscript's verified promotion. Preserve the earlier assessment and show that the revision is unreviewed. A metadata edit, citation change or version increment alone never triggers another paid review. Reassessment of a completed manuscript requires a separate decision after verifying a changed manuscript hash and substantive changes to claims, methods, results or limitations. No automatic re-review is enabled.
 

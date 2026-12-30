@@ -45,6 +45,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(months[-1]["future"],16)
         self.assertIsNone(months[0]["retrieved"])
 
+    def test_failed_refresh_does_not_erase_a_mature_verified_day(self):
+        day = "2026-12-15"
+        result = dict(route=day, retrieved_unique=100, available=100, screened=100, raw=100,
+                      relevant_unique=20, incomplete=False)
+        good = dict(flow("2026-12-22",71), arxiv_days=[result])
+        bad = dict(flow("2026-12-23",71), arxiv_days=[dict(result, error="timeout", incomplete=True)])
+        self.assertEqual(observed_days([good,bad])[day]["retrieved"],100)
+        fresh = dict(flow(day,71), arxiv_days=[result])
+        self.assertFalse(observed_days([fresh,bad])[day]["complete"])
+
     def test_known_zero_is_distinct_from_unknown_and_private_values_are_excluded(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/"state.db"
@@ -71,6 +81,30 @@ class CoverageTests(unittest.TestCase):
         rows = daily([a,b,b,c,flow("2026-12-15",120)],{})
         self.assertEqual((rows[1]["growth"], rows[1]["attempts"], rows[1]["completed"]), (15,8,6))
         self.assertIsNone(rows[-1]["growth"])
+
+    def test_incomplete_recovery_attempts_and_partial_revision_progress_are_visible(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/"state.db"
+            with sqlite3.connect(path) as db:
+                db.executescript(SCHEMA)
+                db.executemany("INSERT INTO arxiv_scan_days VALUES(?,'2026-12-15',?,0,NULL,10,NULL,NULL,'PRIVATE')",
+                               [("2026-10-15", 1), ("2026-10-16", 3)])
+                db.execute("INSERT INTO arxiv_scan_days VALUES('2026-10-17','2026-12-15',4,1,7,7,1,1,NULL)")
+                db.execute("INSERT INTO arxiv_revision_runs VALUES('2026-12-15',12,6,4,2,0,'PRIVATE')")
+            publish(Path(temp), [], path, TODAY, navigation(""), False)
+            page = (Path(temp)/"coverage.html").read_text()
+            raw = (Path(temp)/"data/coverage.json").read_text()
+            self.assertNotIn("PRIVATE", raw+page)
+            october = json.loads(raw)["months"][9]
+            self.assertEqual((october["retrieved"], october["eligible"], october["added"]), (7,1,1))
+            self.assertEqual(october["days"][15]["attempts"], 3)
+            self.assertIn("Submission dates awaiting retry (2) · Repeated failures (1)", page)
+            self.assertLess(page.index("2026-10-16 · 3 attempts"), page.index("2026-10-15 · 1 attempt"))
+            self.assertIn("Partial sweep. 12 older updates checked, 4 papers added and 2 records refreshed.", page)
+            with sqlite3.connect(path) as db:
+                db.execute("UPDATE arxiv_scan_days SET complete=1, eligible=1, added=0 WHERE complete=0")
+            publish(Path(temp), [], path, TODAY, navigation(""), False)
+            self.assertNotIn("awaiting retry", (Path(temp)/"coverage.html").read_text())
 
     def test_clearance_requires_sustained_scientific_progress(self):
         days = [flow((TODAY-timedelta(days=i)).isoformat(),100+i*2) for i in range(15,0,-1)]

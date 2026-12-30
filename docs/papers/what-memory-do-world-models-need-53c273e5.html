@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Automatic retries exhausted</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>What Memory Do World Models Need?</h1>
           <p class="hero-copy">Mingxuan Cui, Shihua Zhang, Haiquan Lu, Xinchao Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,249 @@
             <p>Interactive video world models must preserve a scene&#x27;s appearance and spatial layout on revisits. This requires earlier visual information, but retaining the growing history as memory is increasingly costly. To reduce this cost, learned memory compression condenses long-range context into compact states but can lose...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript provides a well-motivated architectural formulation with extensive empirical validation, clear baselines, granular metric breakdowns, and thorough ablation experiments without methodological circularity.</p>
+      <p>The work explicitly acknowledges the reliance on calibration histories for static head allocation, the extra auxiliary memory required for codec parameters and descriptors, and the remaining challenges in perfect spatial layout retention during complex revisits.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-11T20:51:14.053014+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-29T06:22:59.362634+00:00.</p>
+        <p>Coverage: 64612 of 64612 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both. In AptMem, the Summary Codec learns a
+compact key–value (KV) summary of long-range context,
+while the Exemplar Selector retains representative original
+KV entries for visual detail. At each attention computation,
+each head reads its assigned memory form—exemplars, sum-
+maries, or both—allowing different heads to draw on these
+complementary forms of history selectively. To select the
+memory structure for each attention head, we also propose
+Response-based Head Allocation alongside Summary Codec
+training. For each head, we measure how exemplar-only,
+summary-only, and joint memory change its attention re-
+sponse relative to full history. These response errors and
+each memory form&#x27;s KV storage guide candidate assign-
+ments, which we evaluate using whole-model response error
+and video quality while keeping the backbone frozen. On
+WBench, AptMem achieves higher aggregate quality </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Codeclearns compact KV summaries of broader
+historical context. Together, they provide the detail and sum-
+mary that AptMem allocates across heads. At each attention
+computation, a head reads exemplars (E), summaries (S), or
+both (ES), alongside recent observations kept uncompressed
+for immediate temporal context. Training uses full-history
+attention outputs and final model predictions as supervision,
+preparing the summaries for use with or without exemplars.
+Alongside Summary Codec training, we propose
+Response-based Head Allocationto select one of these three
+memory structures for each head. On sample histories used
+for calibration, we compare each head&#x27;s attention output
+under each structure with its output using full history; these
+deviations define its response errors. Together with the stor-
+age required by each structure, these errors guide candidate
+assignments of E, S, and ES </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across heads. We screen these
+assignments using the model&#x27;s final-prediction error against
+full history and the quality of generated videos. The back-
+bone remains frozen throughout, and the chosen assignment
+remains fixed during generation.
+On WBench&#x27;s 158 navigation cases with the 14B LingBot-
+World v2 backbone [6, 26], our method achieves an Overall
+score of 78.30, compared with 78.13 for full-history KV ,
+with gains in four of the five evaluation dimensions (Ta-
+ble 2). We also profile the cost of generating a 381-frame
+video (Fig. 1): our implementation runs 1.41× as fast as
+full-history KV with 42.6% lower peak GPU memory, under
+identical runtime settings (Sec. 4.5).
+Our contributions are:
+• We study memory design in autoregressive video world
+models at the level of individual attention heads, with
+selective access to detailed original evidence, compressed
+temporal context, or </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserving the node&#x27;s earliest original KV and its posi-
+tion. The descriptors serve only to associate entries; attention
+reads the retained original KV .
+To preserve early scene information, every token in the
+first latent frame initializes a separate node, and representa-
+tives from a protected initial span of frames remain available
+throughout generation. We select from the evolving history
+by scoring nodenas
+pn = log(1 +ν n) +λ rrn −λ δδn,(1)
+where νn counts assigned entries, rn is normalized recency,
+and δn measures variation among the node&#x27;s matched de-
+scriptors. With nonnegative weights λr and λδ, the score
+favors repeated, recent, and consistent observations. We
+retain up to a prescribed number of highest-scoring repre-
+sentatives, then add protected entries not already selected.
+This final set determines the stored-KV cost. Matching and
+selection require no learned </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>features held constant during training;
+red dashed arrows: gradient paths. DiT weights remain frozen.
+Summary Codec.To represent history beyond the selected
+exemplars, the codec in Fig. 3(a) updates a compact state
+as new history arrives. Asummary bankcontains M state
+vectors, orslots, denoted U and initialized from learned
+states U0. KV leaving R after one clean update forms an
+update packet (K, V). The slots incorporate this packet
+through cross-attention followed by a feed-forward update:
+˜︁U=U+σ(g w)A θ(U, Fθ(K, V)),
+U + = ˜︁U+σ(g f ) FFNθ( ˜︁U). (2)
+Here θ denotes codec parameters, Fθ projects packet fea-
+tures, and Aθ uses slots as queries over those features. The
+feed-forward network FFNθ refines the updated slots, and
+learned sigmoid gates σ(gw), σ(gf ) control the two additive
+updates. Layer normalization LNθ and two affine decoders,
+written together as Dθ, convert the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train summaries to match full-history outputs at indi-
+vidual heads and at the model output (Fig. 3(c)). The same
+frozen DiT serves as a full-historyteacherand a compressed-
+historystudent, both using memory derived from the same
+fixed observations. Examples cover motion, revisits, and
+stationary views, with queries sampled during denoising and
+at the clean pass. This exposes the summaries to different
+uses of stored history.
+For a student output ˆ︁yand teacher target y, we measure
+response error by normalized mean squared error:
+E(ˆ︁y, y) =mean[(ˆ︁y−y)2]max(mean[y2], ϵ).(5)
+Normalization accounts for the teacher output&#x27;s scale; ϵ &gt;0
+prevents division by a near-zero mean squared magnitude.
+Local response matching.Local matching isolates the
+effect of replacing a head&#x27;s history. With queries and exact
+context held fixed, we compare its S and ES outputs with
+its full-history output. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>describing how the
+current latent chunk should change during denoising. The
+whole-model loss Lglobal compares the student&#x27;s YES (θES )
+with the fixed teacher target Yfull using Eq. (5). Backpropa-
+gation through the student updates θES while leaving DiT
+weights unchanged.
+The objective combines both forms of supervision:
+L=L global + λ2L
+L∑︂
+ℓ=1
+(︁
+Lℓ,Slocal +L ℓ,ESlocal )︁.(6)
+Here L is the number of layers, and averaging over layers and
+roles makes the local-supervision weight λ≥0 independent
+of their count. Thus θS receives local supervision, while
+θES receives both objectives. Gradients through successive
+bank updates train the codec to retain information for later
+queries. We then fix the trained codecs and select a memory
+mode for each head.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With both summary roles trained, Response-based Head
+Allocation selects which memory each head receives. We
+calibratethis choice by comparing E, S, and ES on fixed
+sample histories before deployment. For the set of all layer–
+heads G, assigning mg ∈ {E, S, ES}to each g∈ G de-
+fines a memory assignment m. Its stored KV must satisfy
+5
+CKV(m)≤B KV on these histories, where CKV counts bytes
+and BKV is the budget. Head-level errors guide proposals
+for whole-model screening and video evaluation.
+Response scores and structure selection.Calibration
+phases Φ cover motion, revisits, and stationary views. As
+in local training, each head&#x27;s modes are compared using
+matched queries. Let ¯E ϕ,zg,m be its mean response error from
+Eq. (5) for mode m, phase ϕ, and state z∈ {noisy,clean}.
+Noisy and clean states correspond to denoising and the clean
+pass, respectively. The mode score is
+cg(m) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>redistribute
+exemplars at a finer scale and test whether summaries im-
+prove exemplar-based responses. Each change from mg to
+m′ contributes cg(m′)−c g(mg) to the candidate&#x27;s score
+change; lower total changes receive priority.
+The local scores describe reads with fixed queries. To
+assess their combined effect, we rebuild each candidate&#x27;s
+memory from the same clean history and run the frozen DiT
+on matched inputs, recomputing queries as in whole-model
+training. Candidates meeting limits on average and worst-
+event flow-prediction error against full history and on stored
+KV proceed to video evaluation, which selects the deployed
+assignment by generated-video quality.
+Generation with the selected memory.Each head&#x27;s mode
+remains fixed during generation, while its memory evolves
+after each chunk. The head maintains exact context and
+only its assigned historical branches. After a clean </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>update,
+let ng(mg) count its stored exact entries, exemplars, and
+decoded summary slots. Shared storage counts once and
+separate copies individually; temporary current-chunk KV
+is excluded. Memory retained between chunks costs
+C(m) = 2b
+∑︂
+g∈G
+dgng(mg)
+⏞ ⏟⏟ ⏞
+CKV(m)
++Caux(m),(8)
+Table 2. WBench Navigation158 (seed 42): five dimensions and
+official Overall. Qwen3.8-27B judges adherence and causality. All
+methods cover every applicable case. Scores are 0–100 (higher is
+better); shading marks 1st 2nd 3rd and bold marks maxima.
+Method Qual. Setting Inter. Cons. Phys. Overall
+Full-history KV 80.81 80.68 81.83 83.74 63.62 78.13
+FIFO 79.96 79.91 73.00 80.57 54.96 73.68
+Attention Sink 80.59 79.10 80.11 81.73 60.58 76.42
+Deep Sink 81.04 79.26 81.14 82.90 62.07 77.28
+Deep Forcing 81.20 79.43 82.34 82.86 58.52 76.87
+Relax Forcing 81.49 80.97 82.25 80.27 61.09 77.21
+WorldKV 80.50 78.73 80.39 82.22 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation protocol.We evaluate on WBench&#x27;s 158 navi-
+gation cases using the frozen 14B LingBot-World v2 back-
+bone in its causal four-step configuration [6, 26]. All meth-
+ods share the benchmark inputs, camera trajectories, gen-
+eration seed, and video lengths of 189–573 frames at 24
+fps. We use WBench&#x27;s official dimension grouping with
+6
+Table 4. Single-B200 efficiency with FlashAttention-2 reference
+attention (381 frames, 832×464 ): mean warmed latency, two-run
+maximum NVML peak, and final retained BF16 KV payload as
+GiB and a fraction of full history. Lower is better.
+Method Latency (s) Peak (GiB) KV (GiB) KV/Full (%)
+Full-history KV 210.81 155.60 110.45 100.00
+FIFO 136.22 76.16 24.16 21.88
+Attention Sink 134.63 76.16 24.16 21.88
+Deep Sink 139.34 77.06 24.16 21.88
+Deep Forcing 128.63 80.19 18.41 16.67
+Relax Forcing 98.80 155.65 110.45 100.00
+WorldKV 118.10 135.07 73.63 66.67
+Ours </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AptMem achieves the highest Overall score (78.30) among
+the eight methods in Table 2, improving four of the five
+dimensions over Full KV . Its strong Setting and Consistency
+scores suggest that selective historical context can preserve
+scene content and coherence as generation proceeds. The
+following ablations examine how the two memory forms and
+their placement contribute to this result.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Complementary historical representations.Table 3 first
+compares three uniform memory assignments: protected
+exemplars at every head (All E), summaries at every head
+(All S), and both at every head (All ES). All configurations
+using summaries share the same codec checkpoint. All ES
+achieves the highest Consistency among these three, accom-
+panied by a higher auxiliary Avg.16. This pattern supports
+the complementarity of original visual evidence and com-
+pressed context: summaries can represent history beyond
+the selected entries, while exemplars retain details that are
+difficult to compress.
+Selecting each head&#x27;s representation improves Consis-
+tency further over All ES. The head-level response contrasts
+in Fig. 6 help explain why: adding a summary reduces
+some heads&#x27; errors against full history and increases oth-
+ers. Response-based Head Allocation uses these differences
+to propose </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.We profile all methods on the same 381-frame
+case with seed 137 and matching generation settings, using
+one B200 per run with GPU-resident history. Each configu-
+ration receives one warm-up followed by two timed genera-
+tions. Table 4 reports mean generation latency, the maximum
+sampled GPU-memory usage across the two runs, and final
+retained KV . Full KV and Ours both use FlashAttention-2
+reference attention. Figure 1 combines these cost measure-
+ments with Navigation158 quality.
+Time and memory.Our method runs 1.41× as fast as
+Full KV while reducing peak GPU memory by 42.6% and
+retaining roughly one quarter of its KV payload. The chunk
+curves in Fig. 4 show how this benefit develops: Full KV
+becomes more expensive as history accumulates, while our
+chunk latency stays relatively stable after conditioning. Com-
+pact history reduces the growing read workload; the </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate AptMem and Full KV on Navigation158 using three additional generation seeds. Both methods use
+matched inputs and generation settings for each seed. Table A2 reports the mean scores across the three seeds. Across the
+three additional seeds, AptMem maintains aggregate quality comparable to Full KV , with a mean Overall score of 77.80 versus
+77.77. These results further support the main finding that head-specific memory allocation preserves full-history-level quality
+with substantially lower memory cost.
+Table A2. Navigation158 results averaged over three additional generation seeds. Scores are 0–100 (higher is better); bold marks maxima.
+Method Qual. Setting Inter. Cons. Phys. Overall
+Full KV 80.90 78.9381.43 83.93 63.6377.77
+Ours81.07 79.8081.27 83.53 63.3077.80</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +327,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

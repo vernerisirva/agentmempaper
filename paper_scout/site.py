@@ -1335,6 +1335,10 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
         suppression_select = "CASE WHEN qs.canonical_key IS NULL THEN 0 ELSE 1 END AS quality_suppressed" if has_suppressions else "0 AS quality_suppressed"
         suppression_join = "LEFT JOIN quality_suppressions qs ON qs.canonical_key = p.canonical_key AND qs.active = 1" if has_suppressions else ""
         broad_clause = "OR p.broad_ai=1" if "broad_ai" in {r[1] for r in db.execute("PRAGMA table_info(papers)")} else ""
+        from paper_scout.early_arxiv import matches
+        early = matches(db)
+        if early:
+            broad_clause += " OR p.canonical_key IN (SELECT value FROM json_each(?))"
         rows = db.execute(
             f"""
             SELECT p.*, n.digest_date, n.notified_at, {suppression_select}
@@ -1347,7 +1351,7 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
               p.published_date DESC,
               p.first_seen_at DESC,
               p.relevance_score DESC
-            """
+            """, (json.dumps(list(early)),) if early else ()
         ).fetchall()
         sighting_rows = db.execute(
             "SELECT canonical_key, source, source_id FROM sightings ORDER BY id"
@@ -1359,6 +1363,9 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
     papers: list[LibraryPaper] = []
     for row in rows:
         canonical_id = str(row["canonical_key"])
+        topics, topic_score = early.get(canonical_id, (
+            _json_list(row["research_topics"]) if "research_topics" in row.keys() else [],
+            (row["research_score"] or 0) if "research_score" in row.keys() else 0))
         row_sightings = sightings_by_key.get(canonical_id, [])
         first_seen_at = str(row["first_seen_at"]) if row["first_seen_at"] else None
         appeared_in_latest_run = canonical_id in latest_keys
@@ -1386,8 +1393,8 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 title=_redact_secrets(str(row["title"])),
                 authors=[_redact_secrets(author) for author in _json_list(row["authors_json"])],
                 abstract_summary=_redact_secrets(str(row["abstract_summary"] or row["abstract"] or "")),
-                research_topics=_json_list(row["research_topics"]) if "research_topics" in row.keys() else [],
-                research_score=(row["research_score"] or 0) if "research_score" in row.keys() else 0,
+                research_topics=topics,
+                research_score=topic_score,
                 screening_abstract=_redact_secrets(str(row["abstract"] or row["abstract_summary"] or "")),
                 reason=_redact_secrets(str(row["relevance_reason"] or "")),
                 score=int(row["relevance_score"]),

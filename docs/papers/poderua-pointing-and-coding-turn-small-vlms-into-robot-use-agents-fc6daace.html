@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
+          <h1>PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents</h1>
+          <p class="hero-copy">Chongyu Fan, Gaowen Liu, Ramana Rao Kompella, Sijia Liu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.45377">Open paper</a>
+            <a class="paper-detail-link" href="poderua-pointing-and-coding-turn-small-vlms-into-robot-use-agents-fc6daace.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Chongyu Fan, Gaowen Liu, Ramana Rao Kompella, Sijia Liu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-28</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-28</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control. End-to-end policies, i.e., vision-language-action models (VLAs) and world-action models (WAMs), entangle 3D geometry and kinematics inside their weights and degrade under spatial pertu...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous, reproducible, and technically solid architectural framework that avoids circular evaluation and addresses major computational bottlenecks in robot learning. The extensive empirical evaluation across simulated and physical platforms demonstrates substantial improvements over established baselines.</p>
+      <p>The authors identify operational limitations including restriction to quasi-static tabletop manipulation, reliance on clean depth sensor readings, lack of integrated collision checking, and the need to extend to mobile and deformable object manipulation.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-30T06:13:23.233680+00:00.</p>
+        <p>Coverage: 103653 of 103653 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Enabling robots to perform long-horizon manipulation requires combining high-level visual-language
+reasoning with low-level control. End-to-end policies,i.e., vision-language-action models (VLAs)
+and world-action models (WAMs), entangle 3D geometry and kinematics inside their weights and
+degrade under spatial perturbations. Frontier-model agents incur high API costs and latency. Compact
+vision-language model (VLM) agents rely on external SAM 3 detectors and auxiliary VLAs, or
+discretize outputs into coarse step tokens. We introduce PodeRUA, a robot-use agent (RUA) built on
+code at every stage. Its 2B VLM, PodeRUA-2B, runs without external detectors or frontier models.
+The agent acts in code: Every turn, PodeRUA-2B writes a Python cell that predicts 2D positions in
+the camera image and 3D offsets as arguments to harness primitives. The harness has 9 primitives in
+three modules (state </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>manager,3D vision solver, andmotion controller). It deprojects 2D positions to
+3D points, switches between global and wrist cameras, and keeps the code history across turns.Code
+also writes its training data:Code engines, one per task cluster, convert offline simulator rollouts into
+multi-turn Python cells without frontier-model calls.Code further accelerates inference: A smaller
+vocabulary, 8-bit quantization, and code-template-based speculative decoding reduce per-turn latency
+from 1.17 s to 0.22 s on a single GPU without sacrificing success rate. As a result, a successful episode
+requires less model inference time (0.6 s) than VLAs such as π0.5 (4.1 s). Across 82 tasks, PodeRUA-
+2B reaches 90.2% success on LIBERO and retains 58.7% on the perturbed LIBERO-PRO suites,
+where the compared end-to-end policies retain at most 50.0%. On bimanual RoboDojo, it reaches
+30.1%, ahead ofπ 0.5 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>✓
+PodeRUA (Ours) ✓ ✓ ✓ ✓ ✓ ✓
+To answer these questions, we proposePodeRUA, a
+robot-use agent (RUA) that leverages code as a unifying
+mechanism across agent design, training data generation,
+and inference. In brief, a 2B VLM (PodeRUA-2B) writes
+executable code inside a detector-free harness (Q1), code
+engines generate its training data (Q2), and code tem-
+plates accelerate its decoding (Q3). We elaborate on
+these three code-centric designs below.
+More specifically,first, to addressQ1(Sec. 3), we rep-
+resent robot actions as executable code. As shown in
+Fig. 1(a), PodeRUA-2B operates within a harness that
+executes the generated code. Requiring neither external
+detectors such as SAM 3 nor frontier models, the harness
+uses itsstate managerto process inputs and record state
+feedback, prompts PodeRUA-2B to write a Python cell
+with the 2D positions (u, v)in the camera image and
+3D offsets it </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicts, and calls its3D vision solverto
+deproject 2D positions to 3D points and itsmotion con-
+trollerto move the arm and gripper in a multi-turn loop.
+Second, to addressQ2(Sec. 4), we let code write the train-
+ing data. As illustrated in Fig. 1(b),code engines, one
+per task cluster, write multi-turn trajectories of images
+and cells from offline simulator rollouts without frontier-
+model calls. Through3D-to-2D contact grounding, a
+code engine takes the surface point p⋆s (the point on the
+object&#x27;s visible surface that depth measures) and the con-
+tact point p⋆c (where the gripper fingers close, often inside
+the object), projects p⋆s into the global or wrist camera
+to get its 2D position (u⋆, v⋆), and writes the 3D offset
+δ⋆ =p ⋆c − ˆps into the cell, where ˆps is the surface point
+deprojected from (u⋆, v⋆). Throughfailure-recovery syn-
+thesis, it injects a perturbation during the grasp </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so that the grasp misses; the perturbed turn is masked from the loss,
+and the turns after it, which lift the arm, re-ground the object, and re-grasp it, teach PodeRUA-2B to recover.Third, to
+addressQ3(Sec. 5), we speed up the decoding of code. A smaller vocabulary and 8-bit weights make each forward
+pass cheaper, and, since code is predictable, speculative decoding through code templates checks many drafted tokens
+in one forward pass, cutting the time per turn from 1.17 s to 0.22 s on one RTX A6000 while LIBERO-PRO success
+stays between 58.3% and 58.6%; as shown in Fig. 1(c), a successful episode then needs only 0.6 s of model time, less
+than end-to-end policies such as π0.5 and Fast-WAM.Fourth, inSec. 6and Fig. 1(d), we show the performance of
+PodeRUA-2B on LIBERO, LIBERO-PRO, RoboDojo, and a real robot. Our main contributions are:
+❶ Agent-wise, we make code the action: We build a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike agent harnesses that bundle external detectors (e.g., SAM 3 (Carion et al., 2025)), grasp planners (Liu et al.,
+2026), auxiliary VLAs (Si et al., 2026), or 3D object meshes (Hu et al., 2026a), our harness is small: It has 9 primitives
+(about 230 lines of Python) in three modules (state manager,3D vision solver, andmotion controllerinTable 2), uses
+only deterministic math, and keeps the same primitives for all 82 tasks:
+State manager.To track execution status and format multi-turn inputs (Table 2, Group 1), thestate managerprovides
+two primitives: robo.tcp_state, which returns the active arm and the 3D position ptcp ∈R 3 of its TCP (tool
+center point) in the world frame; and robo.gripper_state, which returns the gripper width wgrip ∈R and a
+holding flag bhold =I[w grip &gt; wmin] under closure commands, which tells whether an object is grasped. Together with
+4</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task clustering.Rather than writing a separate script or running frontier-model exploration for every task, we observe
+that tasks across LIBERO and RoboDojo share a few kinds of interaction,e.g., reaching and lifting objects, hanging
+items onto fixtures, stacking by size, packing objects into containers, operating drawers and knobs, and sweeping. In
+Stage 1 (Fig. 1(b), left), we group the n benchmark tasks into K clusters (K≪n ) by kind of interaction, so one code
+template covers all tasks of a cluster, which differ only in target objects, orientations, and receptacles.
+7
+Code engine construction.For each cluster k∈ {1, . . . , K}, we write one code engine (Engine k), a Python program
+that writes the cells of every task in the cluster.Fig. 4shows the code engine of the pick-and-place cluster on a
+RoboDojo stacking task: It holds one code template with the 2D positions and 3D offsets left </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>open, and each simulator
+rollout fills them with values from its own scene. For each rollout, the code engine (1) reads the ground-truth poses and
+sizes of the blocks from the simulator and computes the surface point p⋆s and the contact point p⋆c of the block to move
+and of the block it goes on; (2) converts each pair of points into a 2D position (u⋆, v⋆) and a 3D offset δ⋆ (Sec. 4.2); (3)
+fills the code template with these values to write the cell; and (4) runs the cell in the simulator to record the RGB frames
+It and state feedback st. Only rollouts that pass the simulator&#x27;s success check are kept, and no frontier model is called,
+so the data grow without API costs.Fig. A6(App. C) shows the code engine of Fig. 4.
+Code engine each w(…) writes one line of the cell
+for var in (&quot;src_0&quot;, &quot;dst_0&quot;):
+w(f&quot;_p = robo.deproject(&#x27;cam_head&#x27;, u= 𝑢⋆ , v= 𝑣⋆ , …)&quot;)
+w(f&quot;{var} = [_p[0] + 𝛿⋆𝑥 , _p[1] + </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To address Q3, we speed up the code generation of PodeRUA-2B with three changes: A smaller vocabulary, 8-bit
+weights, and speculative decoding through code templates (Table 4). The key design principle is to exploit the
+predictability of code, so that one forward pass can check many drafted tokens instead of writing a single one.
+Table 4: Inference speed-up methods: Time per turn replayed on one RTX A6000 at batch size 1, and LIBERO-PRO success rate
+over all four suites (SR, %). All settings decode greedily with vLLM (Kwon et al., 2023).
+Setting Time per turn (s) Speedup LIBERO-PRO SR
+16-bit weights 1.171.0× 58.5
++ Smaller vocabulary 0.961.2× 58.6
++ 8-bit weights 0.661.8× 58.4
++ Speculative decoding through code templates 0.22 5.4× 58.3
+Smaller vocabulary.The output layer of the backbone scores all 248,320 tokens of its vocabulary at every pass,
+although the cells use a small part of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Chen et al., 2023) exploits such predictable
+text: A small draft model proposes the next k tokens, and one forward pass of the model checks all of them at once.
+Since we decode greedily, the pass keeps the longest prefix of the draft that matches the model&#x27;s greedy choices and
+then appends the model&#x27;s own next token. Instead of a separate draft model, we draft from code, with two sources that
+run on the CPU (Fig. 5): Template rules and an n-gram table of the training data.Template rulesgive the characters
+that the code template forces next. For instance, after depth=robo.depth_at(&#x27;wrist&#x27;, the template forces
+u=226, v=281)), which repeats the 2D position given torobo.deproject.The n-gram table, in the spirit of
+retrieval-based drafting (He et al., 2024), records which token most often follows each short context in the training data.
+To draft, we look up the longest context of the current </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models, datasets, and training setups.PodeRUA-2B is built on RynnBrain1.1-2B (Li et al., 2026) as the VLM
+backbone. For datasets, LIBERO (Liu et al., 2023) has four suites, Spatial, Object, Goal, and Long ( 10 tasks each),
+and RoboDojo (Chen et al., 2026b) comprises 42 bimanual tasks. We train one LoRA model per benchmark (r= 64 ,
+α= 128 , dropout 0.05, BF16) for 20 epochs with global batch size 32 (lr = 3×10 −4, cosine schedule with 5%
+warmup). In each recovery trajectory, the perturbed turn with the missed grasp is masked from the loss but stays in the
+context, so PodeRUA-2B sees the miss and its state feedback.
+Evaluation and baselines.Following each benchmark&#x27;s official protocol, we evaluate on LIBERO (Liu et al., 2023)
+and LIBERO-PRO (Zhou et al., 2025) usingsuccess rate(SR, %), and on RoboDojo (Chen et al., 2026b) using SR
+andprogress score(Score, 0–100), running in our harness </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboProbe (Zhang et al., 2026a), and uni-robot-agent (Yuan et al., 2026a). TheCompact
+VLM Agentsare Guava (Liu et al., 2026), RoMA (Hu et al., 2026b), and PEAR (Tang et al., 2026).
+10
+Table 5: Success rates (%) on LIBERO (Liu et al., 2023) (Orig.: Average over its four suites) and LIBERO-PRO (Zhou et al., 2025)
+(mean of the position and task perturbations), with averages (Avg.) over the three suites without Long and over all four suites.Best
+and second-best results are inboldand underlined ; &#x27;–&#x27; denotes unreported results.
+Method Model Orig. LIBERO-PRO Avg.Spat. Obj. Goal Long w/o Long All
+End-to-End Policies
+OpenVLA (Kim et al., 2025b) 7B VLA 76.5 0.0 0.0 0.0 0.0 0.0 0.0
+π0 (Black et al., 2025b) 3.3B VLA 94.2 0.0 0.0 0.0 0.0 0.0 0.0
+π0.5 (Black et al., 2025a) 3.4B VLA 96.9 10.5 9.0 19.0 4.5 12.8 10.8
+X-VLA (Zheng et al., 2025) 0.9B VLA 98.1 0.0 5.0 5.0 5.0 3.3 3.8
+π0.5 (RLinf) (Yu et </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025a) 3.4B VLA 95.3 50.5 74.5 43.5 31.5 56.2 50.0
+VPP2 (Guo et al., 2026) 14B W AM 98.8 56.0 52.5 46.0 25.5 51.5 45.0
+Frontier-Model Agents
+CaP-X (Fu et al., 2026) Gemini 3 Pro – 13.0 20.0 21.5 3.8 18.2 14.6
+Pigey-Agent (Galanti et al., 2026) Opus 4.7 – 73.0 54.0 33.0 – 53.3 –
+CaAP (Huang et al., 2026a) DeepSeek-V4.1-Flash – 59.7 57.6 44.4 – 53.9 –
+RoboDuo (Wang et al., 2026a) GPT-6 Astra – 69.0 42.0 38.0 23.0 49.7 43.0
+Compact VLM Agents
+Guava (Liu et al., 2026) 4B VLM – 25.5 60.0 38.5 – 41.3 –
+RoMA (Hu et al., 2026b) 27B VLM – 70.8 53.4 44.0 – 56.1 –
+PEAR (Tang et al., 2026) 27B VLM 74.4 68.1 82.1 47.5 – 65.9 –
+PodeRUA PodeRUA-2B 90.2 66.7 87.9 50.6 29.5 68.4 58.7</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results on LIBERO and LIBERO-PRO.InTable 5, we show that PodeRUA-2B is more robust to distribution shifts
+than the compared methods. On LIBERO, PodeRUA-2B reaches 90.2% SR. Under the LIBERO-PRO perturbations,
+it keeps 68.4% without Long and 58.7% with it, above the end-to-end policies (at most 56.2% and 50.0%) and the
+frontier-model and compact VLM agents. End-to-end policies rely on action sequences memorized from the training
+scenes, so they keep executing them when object positions or task instructions change (Zhou et al., 2025). PodeRUA-2B
+instead finds the target named by the instruction in the current image at every turn, and code computes the motion from
+it, so its motion changes with the scene and the instruction. Against the agents, the 3D offset makes the difference:
+PodeRUA-2B learns from code-engine data where to contact each object, and removing the offset costs the most SR </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+the RoboDojo ablation (Sec. 6.3).
+Table 6: Success rates (SR, %) and progress scores (Score) on RoboDojo (Chen et al., 2026b) across its five dimensions and their
+average (Avg.). Formatting follows Table 5.
+Method Model Generalization Precision Long-Horizon Memory Open Avg.SR Score SR Score SR Score SR Score SR Score SR Score
+End-to-End Policies
+π0 (Black et al., 2025b) 3.3B VLA 2.56 3.94 0.75 3.56 2.00 6.19 2.11 3.47 0.25 0.25 1.53 3.48
+π0.5 (Black et al., 2025a) 3.4B VLA 8.17 13.37 5.50 12.40 14.67 23.54 4.56 5.78 1.67 1.98 6.91 11.41
+ResW AM (Fan et al., 2026b) 2.3B W AM 6.50 9.12 14.75 21.31 15.75 25.52 9.00 9.97 1.00 1.14 9.40 13.41
+Frontier-Model Agents
+RoboProbe (Zhang et al., 2026a) GPT-5.5 0.00 0.19 0.00 0.42 0.00 0.51 1.67 1.67 2.75 2.87 0.88 1.13
+RoboProbe (Zhang et al., 2026a) DeepSeek-V4.1-Flash 1.67 2.42 0.00 1.75 0.00 2.12 1.67 2.17 6.25 6.50 1.92 2.99
+RoboProbe (Zhang </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is its strongest dimension ( 52.67%, against 9.00% for
+11
+ResWAM, a WAM of similar size), because its code history keeps what it has seen, such as block colors and slot
+positions, in Python variables; the ablation in Sec. 6.3 confirms this.
+Real-world manipulation.As shown inTable 7, PodeRUA-2B also achieves strong performance on a real-world
+Franka Research 3 robotic arm, with further experimental details provided inApp. D. Averaged over the three tasks,
+PodeRUA-2B succeeds in 84.4% of trials, 14.4 points above π0.5, the strongest end-to-end policy, and it is the best on
+every task. Its margin is largest onStack, the task that needs the most precise placement: 63.3% against 43.3% for π0.5.
+In addition,Fig. 7(a)shows the setup: Two ZED 2i stereo cameras on the right and left sides provide images and stereo
+depth, and a wrist camera on the Franka Hand gives an extra view without </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depth.Fig. 7(b)shows the start and end of
+the three tasks:Open(&quot;Open the top drawer, put the red eraser inside, and close the drawer.&quot;),Put(&quot;Put the cucumber
+on the plate.&quot;), andStack(&quot;Stack the three blocks into a tower.&quot;).
+Fig. 8shows aStacktest episode. PodeRUA-2B stacks the blocks in six turns, two pick-and-place cycles of three turns
+each. Before each placement, it grounds the current tower in the image, so the deprojected 3D point gives the tower&#x27;s
+current height, and the same 3D offset sets where to release. End-to-end policies have to infer this height from images
+alone, andStackis their weakest task in Table 7.
+Table 7: Success rates (%) on three real-world tasks with a Franka Research 3 arm (30 trials per task). Best in bold, second
+underlined.
+Method Model Open Put Stack Avg.
+Fast-W AM (Yuan et al., 2026b) 12.4B W AM 56.7 63.3 30.0 50.0
+GR00T-N1.6 (NVIDIA et al., 2025) 3.3B </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VLA 60.0 76.7 23.3 53.3
+LaW AM (Chen et al., 2026a) 2.6B W AM 80.0 90.0 36.7 68.9
+π0.5 (Black et al., 2025a) 3.4B VLA 80.0 86.7 43.3 70.0
+PodeRUA PodeRUA-2B 93.3 96.7 63.3 84.4
+(a) Real-robot setup Put scene at the first turn
+Right side camera
+ZED 2i, stereo depth
+Left side camera
+ZED 2i, stereo depth
+Franka Research 3
+Wrist camera
+on the Franka Hand
+(b) Tasks Right side camera at the start and the end
+Open
+&quot;Open the top drawer , put
+the red eraser inside, and
+close the drawer .&quot;
+Start
+End
+gap
+eraser
+Put
+&quot;Put the cucumber on the
+plate.&quot;
+Start
+End
+cucumber
+plate
+Stack
+&quot;Stack the three blocks into
+a tower .&quot;
+Start
+End
+block
+base
+Figure 7: Real-world setup and tasks, with(a)the layout of the robot and the cameras and(b)the three real-world test tasks.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>InFig. 9, we show that the 3D offset and the recovery trajectories both help, and the 3D offset helps most.w/o 3D
+offsetwrites δ⋆ =0 (Eq. (4)) into every cell, so the TCP moves straight to the surface point;w/o recoveryreplaces the
+recovery trajectories with normal ones, keeping the number of trajectories. Without the 3D offset, RoboDojo SR falls
+from 30.08% to 11.58%, because deprojection gives a point on the object&#x27;s surface rather than the contact point inside
+it, so grasps and placements end at the wrong height or position. Without recovery trajectories, SR falls to23.83%.
+In Fig. 9, we also show that the code history helps.w/o code historyremoves the earlier cells of an episode from
+the model&#x27;s context, in training and at test time, but keeps the state feedback of each turn. Without the code history,
+RoboDojo SR drops from 30.08% to 16.83%, most on Memory (52.67%→23.33% ): The </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advance robot learning. PodeRUA-2B runs locally without frontier-model
+calls or external detectors, which lowers the cost of deploying code-generating robot policies and keeps camera data off
+third-party servers. Robot manipulation policies can damage objects or injure people if they act on wrong predictions;
+our real-world experiments ran inside a fixed workspace box with a speed limit and under human supervision, and
+broader real-world use would require further safety checks such as collision checking. We do not foresee other societal
+consequences that must be specifically highlighted here.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D Real-World Setup
+Robot, cameras, and tasks.We use a Franka Research 3 arm with a Franka Hand, two side ZED 2i stereo cameras,
+and a wrist camera, on three tasks:Open(&quot;Open the top drawer, put the red eraser inside, and close the drawer.&quot;),Put
+(&quot;Put the cucumber on the plate.&quot;), andStack(&quot;Stack the three blocks into a tower.&quot;). Each turn, PodeRUA-2B sees the
+rectified left images of both side cameras (640×360) and the wrist image (320×180) (Fig. 7).
+Harness on the real robot.The three modules keep the same primitives as in simulation (Sec. 3.1). The3D vision
+solvercomputes depth on the GPU server by semi-global block matching on each side camera&#x27;s rectified stereo pair and
+deprojects the predicted 2D position with calibrated extrinsics; the wrist camera has no depth and serves as an extra
+view. Themotion controllersends Cartesian targets to the arm at 20 Hz inside a fixed workspace </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>box, at most 8 cm/s,
+and stops when the arm stalls or ends more than 2 cm short of a target. Thestate managerkeeps the code history and its
+Python variables for each episode and returns the TCP position, gripper width, and holding flag after every cell.
+Training data.We convert the teleoperated demonstrations into cells with the same 3D-to-2D contact grounding as
+in simulation (Sec. 4.2): at each grasp, release, and drawer-contact event, the recorded TCP position gives the contact
+point; its projection gives the 2D position, snapped to the object that the base model points at; and the 3D offset from
+the deprojected surface point to the contact point is written into the cell.
+Training.One model serves all three tasks: a new LoRA (rank 64, α= 128 ) on RynnBrain1.1-2B, trained for 500
+steps with32samples per step and learning rate3×10 −4 with cosine decay.
+Test episodes. Figs. A7 and </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 98/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 05:42:28</li><li>Last seen by Paper Scout: 2026-12-30 05:42:28</li></ul>
+            <ul><li>arXiv: 2612.45377</li><li>Hugging Face Daily Papers IDs: 2612.45377</li><li>arXiv IDs: 2612.45377</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="poderua-pointing-and-coding-turn-small-vlms-into-robot-use-agents-fc6daace.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents. Chongyu Fan, Gaowen Liu, Ramana Rao Kompella, Sijia Liu. 2026-12-28. https://arxiv.org/abs/2612.45377</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

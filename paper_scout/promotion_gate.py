@@ -44,6 +44,9 @@ TIGHT_PRICES = {'prompt': .26, 'completion': .80, 'request': 0}
 # December 18: repeated paid responses omitted required scientific fields.
 # Re-admit only after a controlled check against the unchanged schema.
 EXCLUDED_ROUTES = {ADJUDICATOR_MODEL: ("alibaba",)}
+# Disabled until the frozen provider pilot, independent review and owner approval.
+# The alternative does not replace the pinned model, schema, exclusions or caps.
+PREFER_WAFER = False
 
 
 @dataclass(frozen=True)
@@ -190,6 +193,15 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
                     # Restrict the actual provider offer before the independent
                     # dispatch check. Rates are USD per million tokens.
                     payload['provider']['max_price'].update(TIGHT_PRICES)
+                elif PREFER_WAFER and role == 'adjudicator' and budget.preferred_route_probe is not None:
+                    # Only the reserved automatic science walk supplies this probe.
+                    # Never widen the tight budget or change a contract retry.
+                    from paper_scout.wafer_route import prefer
+                    try:
+                        payload = prefer(payload, budget.preferred_route_probe)
+                    except CostCeilingExceeded:
+                        budget._stop("provider_route_unavailable")
+                        raise
     elif settings.provider == 'google':
         payload['reasoning_effort'] = GOOGLE_REASONING_EFFORT
     else:
@@ -307,7 +319,7 @@ def call_model(role, settings, context, payload, client, calls, run_id, *, final
             retry = 'connection_retry_failed'
             raw = _post(settings, payload, client)
             retry = 'connection_retry_received_response'
-        return _validate_response(role, settings, context, raw, call, run_id)
+        return _validate_response(role, settings, context, raw, call, run_id, payload=payload)
     except UnreservedInference as exc:
         calls.pop()
         timed = False
@@ -379,7 +391,7 @@ def _post(settings, payload, client):
         paid_endpoint.reset(token)
 
 
-def _validate_response(role, settings, context, raw, call, run_id):
+def _validate_response(role, settings, context, raw, call, run_id, *, payload=None):
     response = json.loads(raw)
     if not isinstance(response, dict):
         raise ValueError('invalid response envelope')
@@ -390,6 +402,12 @@ def _validate_response(role, settings, context, raw, call, run_id):
             value = response.get(field)
             if isinstance(value, str) and re.fullmatch(r'[\w .:/-]{1,128}', value):
                 call['openrouter_' + field] = value
+    if (PREFER_WAFER and payload and role == "adjudicator" and settings.provider == "openrouter"
+            and "only" in payload["provider"]):
+        from paper_scout.wafer_route import verify
+        # Keep the generation ID, host and reported bill for reconciliation
+        # even when the new policy quarantines this response.
+        verify(raw, payload, active_run_budget.get())
     error = response.get("error")
     if "model" in response and response["model"] != settings.model:
         call["model_mismatch"] = True

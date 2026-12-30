@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines</h1>
+          <p class="hero-copy">Yifei Wu, Luping Wang, Jiyu Luo, Weigao Chen, Haoran Geng, Wenchao Wu, Rui Zhang, Yonghe Zhang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.45300v1">Open paper</a>
+            <a class="paper-detail-link" href="fastrsi-technical-report-fast-non-intrusive-recursive-self-improvement-on-production-6247cc1d.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yifei Wu, Luping Wang, Jiyu Luo, Weigao Chen, Haoran Geng, Wenchao Wu, Rui Zhang, Yonghe Zhang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-28</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-28</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.45300">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers reload unchanged weights and recapture CUDA graphs. Without a queueing model, coding agents waste GPU trials, while serial host work leaves GPUs underutilized; live patching risks stale graph...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>FastRSI addresses a well-defined systems bottleneck in automated serving optimization with sound engineering abstractions and comprehensive empirical rigor. Claims are supported by robust multi-hardware, multi-workload experiments with strict controls and zero-dependency stock certification.</p>
+      <p>The authors explicitly discuss constraints, including single-node reservation boundaries, forward recovery rather than in-place rollback due to peak HBM constraints, empirical rather than formal verification of token-probability shift, and the escalation to worker replacement (R3) when encountering uncaptured initializers or native extension changes.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-30T06:14:05.386024+00:00.</p>
+        <p>Coverage: 86530 of 86530 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as
+workers reload unchanged weights and recapture CUDA graphs. Without a queueing model, coding agents waste GPU
+trials, while serial host work leaves GPUs underutilized; live patching risks stale graph replay, and replacing the engine
+breaks upstream compatibility.
+We presentFastRSI, a removable closed-loop optimization system for unmodified production inference engines
+behind a five-method adapter without forks. First, its runtime replaces anengine generation(scheduler, memory pools,
+and captured graphs) rather than the worker process: native constructors over resident workers, communicators, and
+weights (R2) rebuild generations in 4.4–8.8 s on SGLang stress suites and 13.6–30.2 s on a 511 GB MoE, while
+incompatible edits use worker-group replacement ( R3) with pre-CUDA </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>staging and weight-vault reuse. Second,
+RevaFX, FastRSI&#x27;s internal performance model, replays the engine&#x27;s unmodified Python scheduler on a virtual clock,
+pairing FX capacity checks with candidate ranking without throughput vetoes. Third, fresh upstream processes certify
+promoted artifacts with zero FastRSI dependencies (R4).
+Evaluated with DeepSeek-V4.1-Flash on SGLang and SGLang-Diffusion across RTX PRO 5000, H20,
+and H800 clusters (plus SGLang/vLLM R2/R3 suites), FastRSI reaches 2.26 × the trial rate of serial cold restarts
+in an 8-candidate replay and lifts certified online throughput by 11.7%–42.9% over cold-restart search across five
+standard-checkpoint ablations (+6.6% online and +47.7% obs/h on a 4 h, 511 GB MoE run). Promoted artifacts deliver
+1.59–3.89× online LLM speedups (up to 5.30× Batch-128) and 1.46× faster Wan2.2 generation with exact RGB frames,
+beating external </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prediction.
+We presentFastRSI, a removable closed-loop opti-
+mization system for unmodified production inference
+engines. Without maintaining a persistent fork, FastRSI
+integrates a generation-based runtime, an internal perfor-
+mance model (RevaFX), and fresh-process certification
+behind one versioned adapter, exporting a standalone
+launch configuration and candidate patch with zero run-
+time dependency upon handback. We make four contri-
+butions:
+• Coordinated Handover and Resource Owner-
+ship (§4.1):FastRSI acquires exclusive device
+ownership through HostHandover behind a five-
+operation EngineAdapter, nesting three man-
+aged lifetimes inside that host reservation (aSession
+Vault Lsess of CUDA Driver VMM allocations and
+page-locked memfd host segments, aWorker Group
+Lproc, and anEngine Generation Lgen) and restor-
+ing stock serving via journaled handback.
+• Generation-Based </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reconstruction (§4.2–§4.3):
+FastRSI relies on quiesced R2 (Lgen rebuilds over
+resident workers) and R3 (worker-group replace-
+ment with vault reuse) as its common transition
+backbone, keeping R0/R1 as optional policy plugins.
+Separating vault content, resident asset epochs, and
+installed code snapshots enables provenance-routed
+R2 checks, quantized-attribute restoration, and co-
+ordinated IPC graph retirement across SGLang and
+vLLM.
+• Integrated RevaFX Performance Model (§5):Op-
+erating as FastRSI&#x27;s internal modeling and attribu-
+tion subsystem without throughput-regression ve-
+toes,RevaFXpairs FX capacity checks, 12-family
+operator pricing, and CPU virtual-clock replay of
+the unmodified SGLang scheduler (73.2% chrono-
+logical directional agreement on 120/164 eligible
+comparisons) with Worker.profile() tracing,
+dual-space candidate lineage, and graph replay track-
+ing.
+• Pre-CUDA </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Staging and Fresh-Process Certifi-
+cation (§6):Queue-owned leases overlap simula-
+tion, JIT compilation, and pre- cudaSetDevice
+module imports behind active GPU trials, achieving
+2.26× the trial rate of serial cold restarts while iso-
+lating deployment certification inside fresh upstream
+processes (R4).
+We evaluate FastRSI end to end across 51 campaigns
+driven by DeepSeek-V4.1-Flash on SGLang and
+SGLang-Diffusion, alongside dual-engine SGLang and
+vLLM lifecycle suites on NVIDIA RTX PRO 5000, H20,
+and H800 clusters (§7). Holding the agent backbone
+and verification harness fixed, FastRSI improves certi-
+fied online throughput by 11.7%–42.9% over serial cold-
+restart search across five standard-checkpoint ablations
+(+6.6% online and +47.7% higher observation rate in a
+4 h, 511 GB MoE run). Across eight LLM deployments
+and Wan2.2 video diffusion, promoted artifacts reach
+1.59–3.89× online </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Step 6):Warm R0–R3 scores never directly up-
+date the certified incumbent; advancing the warm
+frontier triggers multi-regime evaluation in a fresh
+upstream process (R4), confirming an incremental
++9.52% online gain at the tuned configuration before
+FastRSI restores stock serving.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paign, owning Triton/FlashInfer/CUTLASS compile
+caches, checkpoint digests, the handover journal,
+and anout-of-process weight vaultthat pairs share-
+able 2 MiB CUDA Driver VMM allocations (man-
+aged by vmm_vaultd) with page-locked shared
+5
+FastRSI Technical Report Technical Report·December 2026
+(a) Managed Lifetimes Within HostHandover (Lsess, Lproc, Lgen)
+Policy &amp; Code: Sched., Kernels
+Exec. State: KV Pools, Graphs
+Bindings: Mapped Weights
+Worker Group: PIDs, Ctx,
+NCCL
+Session Vault: VMM/SHM, JIT
+LgenLprocLsess
+R0/R1 Opt. Policy Plugins
+R2 Generation Rebuild
+Native Lgen; keep Lproc
+R3 Group Replacement
+New Lproc + Lsess V ault
+R4 Fresh Certification
+Hook-free stock process
+Escalation (R0–R3)
+(b) Quiesced Generation Reconstruction (R2) &amp; Vault Handover (R3)
+In-Process R2 Transition (Quiesced Generation Retirement &amp; Native Construction):</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rebuilt at quiesced boundaries via native engine con-
+structors on every R2 transition, owning candidate
+configs, rebound Python/Triton callables, request
+schedulers, model runners, paged KV/state pools,
+workspaces, and captured CUDA graphs.
+Five-operation EngineAdapter.Rebuilding Lgen
+as a unit delegates internal object wiring back to the en-
+gine&#x27;s own constructors behind a narrow five-operation
+coordinator contract that isolates engine-specific re-
+tirement rules inside versioned adapters. At Lproc
+startup, (1) interpose_factories() wraps allo-
+cators and thread creators, and (2) capture_model_
+assets() records weight slabs or quantized ob-
+jects together with loader provenance Aw. On each
+R2 transition, (3) retire_generation(g) frees
+CUDA graphs, IPC handles, KV pools, and queues,
+(4) construct_generation(cg+1) invokes native
+constructors over resident communicators and weights,
+and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(5) verify_quiescence() confirms drained
+streams and complete generation retirement. SGLang&#x27;s
+singleton-pool worker runsretire-then-constructto bound
+peak memory under 77%–94% HBM occupancy, whereas
+vLLM 0.30+&#x27;s decoupled block manager supports
+construct-then-handoverunder the same coordinator.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inside FastRSI
+FX memory accounting and unmodified scheduler re-
+play.Because closed-loop RSI progresses astrial rate
+× proposal yield, accelerating GPU reloads alone leaves
+the coding agent blind to queueing dynamics and device-
+memory limits: in an early unguided MoE campaign,
+the agent averaged 304 shell greps per valid observa-
+tion while its valid-observation rate fell from 3.35 to
+1.91 obs/h. Standalone discrete-event simulators [6] reim-
+plement scheduling separately and drift as upstream en-
+gines evolve, whereas static FLOP estimates miss prefill–
+decode interference [5] and memory fragmentation.
+FastRSI&#x27;s internal performance-modeling subsystem,
+RevaFX, closes this gap by reusing engine scheduling
+code across four stages (Figure 4a). First,FX graph
+capturedecomposes sharded weights, allocator- and slab-
+aligned CUDA-graph workspaces, and activation buffers
+across candidate </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>topologies Tdist, predicting per-rank
+KV capacity that matches physical multi-GPU OOM
+outcomes on 91/91 (100%) configurations. Second,op-
+erator loweringmaps dense and MoE GEMMs, paged
+and linear attention, normalization, quantization, and col-
+lectives into 12 shape-parameterized OpDescriptor
+families. Third,scheduler replayexecutes the engine&#x27;s
+unmodifiedPython request queue, radix/paged KV allo-
+cator, and chunked-prefill scheduler on a CPU virtual
+clock over zero-byte tensor descriptors via Virtual
+WorkerShim. Across two reference SGLang traces
+(including 448 cached prefix tokens), replay matches
+batch composition and KV allocation on 277/277 distinct-
+prompt and 273/273 shared-prefix steps; reusing the
+engine scheduler removes policy-implementation drift,
+though modeled completion times can still diverge un-
+der unmodeled timing perturbations. Fourth, DagClock
+critical-path </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tification (R4), and Implementation
+Prior to throughput scoring, LLM candidates undergo fast
+warm fidelity screening on fixed teacher-forced calibra-
+tion sequences Dcal, bounding the mean absolute target-
+token probability shift:
+∆pcal(c) = 1|Dcal| ∑(x,y)∈Dcal 1|y| |y|∑t=1⃓⃓pc(yt |x,y &lt;t)
+−p ref(yt |x,y &lt;t)
+⃓⃓ ≤0.060.
+(4)
+Equation (4) serves as an empirical screening proxy
+that accommodates parallel floating-point reassocia-
+tion [42, 43] rather than full-vocabulary TV equivalence,
+while downstream task accuracy is verified separately in
+R4. Video-diffusion candidates instead require PSNR ≥
+28 dB during exploration and exact evaluated RGB frame
+SHA-256 agreement upon promotion.
+Long-lived workers retain allocator arenas and warm
+caches that can materially inflate in-loop scores: on PCIe
+Qwen3.6-27B, an unverified warm plateau overstated
+fresh-process throughput by 1.36×, while on H20 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GLM-
+5.3, a scheduler tweak posted a +414% warm gain yet
+regressed −5.1% on fresh startup. FastRSI therefore
+separates the warm search incumbent fwarm from the cer-
+tified deployment incumbent fcert. Beating fwarm triggers
+multi-regime evaluation in a fresh upstream process (R4,
+line 16) with all FastRSI wrappers and vault sockets re-
+moved, latching fwarm and updating fcert only when R4
+confirms fidelity, downstream accuracy, and non-drifted
+primary-objective improvement. Consequently, a warm-
+drifted outlier rejected by R4 does not permanently pin
+fwarm, though moderate warm underestimates can still
+prevent valid candidates from reachingR4.
+FastRSI ships as a removable Python wheel of
+82 modules organized in a seven-layer unidirec-
+tional DAG ( core→primitives→engine
+→evaluation→runtime→campaign→
+api/cli), bundling RevaFX&#x27;s C99 DagClock solver
+and a 400-line C vault library that </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate FastRSI across 51 closed-loop campaigns
+on three GPU platforms: PCIe 5.0 8 ×NVIDIA RTX
+PRO 5000 (Blackwell SM120, 72 GB GDDR7),
+NVSwitch 8 ×NVIDIA H20 (Hopper SM90, 141 GB
+HBM3e), and NVSwitch 8 ×NVIDIA H800 (Hopper
+SM90, 80 GB HBM3). Serving campaigns run over
+SGLang 0.5.13 and SGLang-Diffusion 0.5.12 (4 ×H20
+on Wan2.2) under active search budgets of 2 h for stan-
+dard runs, 4 h for the 511 GB MoE, and 6 h for extended
+runs, complemented by dual-engine SGLang 0.5.13 and
+vLLM 0.30+ lifecycle and fault-injection suites (§7.4).
+Total serving-node usage reaches H8 = 18 ∑ j n jTj &gt;750
+8-GPU-equivalent node-hours (excluding remote coding-
+agent API inference), encompassing all 51 campaigns,</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>100-step stress sequences.
+Every R4 batch first benchmarks the paired stock S0
+10
+FastRSI Technical Report Technical Report·December 2026
+Table 3:End-to-end search breadth driven by DeepSeek-V4.1-Flash across fork-free upstream SGLang 0.5.13 and SGLang-Diffusion 0.5.12,
+certified in fresh upstream processes (R4, zero FastRSI dependencies) on NVIDIA RTX PRO 5000, H20, and H800 (dual-engine SGLang + vLLM
+R2/R3 lifecycle portability is audited in Table 6).Stock S0 lists paired online throughput (c=48 or 32);Batch-128speedups are relative to paired
+Batch-128S0baselines (1,304.9, 621.8, 807.8, 1,053.4, 596.4, 894.8, 761.5, and 1,164.2 tok/s across rows 1–8, respectively).
+Workload &amp; Architecture Cluster &amp; Stock Engine Budget StockS0FastRSI Online (R4) Batch-128 (R4) Discovered Standalone
+Configuration / Source Patch
+Qwen3.6-27B (Dense BF16) 8×H20 SGLang 2 h 1,514.4 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MMLU-Pro and GSM8K subsets. Wall-
+clock budgets count active search time only, pausing
+during exclusive out-of-line R4 batches (which remain in-
+cluded in H8), and valid-observation rates (obs/h) divide
+fidelity-passing trials by active search time. Through-
+out §7,upstreamrefers to the original engine release
+executing the exported config and standalone diff with
+zero FastRSI hooks; from 2.0 s nvidia-smi sam-
+ples, we compute mean GPU utilization and active duty
+D20 = 1N ∑Nt=1 1{¯ut ≥20%}.
+Coding-agent backbone and comparison controls.
+Every FastRSI campaign and internal ablation uses the
+cost-efficient open-weightDeepSeek-V4.1-Flashcod-
+ing agent (distinct from the 511 GB DeepSeek-V4.1-
+Flash serving checkpoint tuned in Table 3). We separate
+complete-workflow external comparisons(§7.2), which
+evaluateRSInfer[14] andRedRSI-Serve[13] under
+matched 2 h serving-side budgets and identical </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>request
+traces in fresh server processes of each system&#x27;s required
+runtime (custom runtime for RSInfer, fork server with-
+out search RPCs for RedRSI-Serve, and hook-free up-
+stream SGLang R4 for FastRSI), fromcontrolled internal
+ablations(§7.3). Because external workflows differ in
+orchestration, forks, and pre-existing optimizations, our
+internal ablations isolate subsystem causality by hold-
+ing the DeepSeek-V4.1-Flash agent, base prompts,
+non-treatment tools, lineage manager, fidelity gates, and
+R4 protocol fixed. Across paired runs, we vary only Fas-
+tRSI&#x27;s internal mechanisms betweenCold(serial native
+restarts; managed R2/R3, staging/vault, and RevaFX
+off),Warm(FastRSI w/o RevaFX: managed R2/R3
+and staging/vault on; RevaFX off), andFull(complete
+FastRSI with both managed R2/R3 transitions and in-
+loop RevaFX modeling on). All ratios and percentage
+deltas are computed from unrounded </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tem Comparison
+Cross-stack optimization breadth (Table 3).Across
+nine end-to-end deployments spanning five model fami-
+lies and three GPU platforms (with dual-engine vLLM
+R2/R3 portability audited in §7.4), FastRSI achieves
+1.59–3.89× online LLM speedups (1.66–5.30 × at
+Batch-128) and 1.46× Wan2.2 video-diffusion speedup
+(7.36 s/vid, 489.1 vid/h, identical evaluated RGB frames)
+11
+FastRSI Technical Report Technical Report·December 2026
+Table 4:Comparison of complete optimization workflows under matched 2 h serving-side search budgets and identical workload traces. Each
+promoted single-candidate deployment is measured in a fresh server process of its required runtime (custom runtime for RSInfer; fresh fork server
+without search RPCs for RedRSI-Serve; hook-free upstream SGLang R4 for FastRSI).Paired S0 lists stock online throughput evaluated on each
+system&#x27;s node (speedup =Fresh </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Online/PairedS0 );Managed / Trialsreports managed R2/R3 reuse transitions over total GPU trials;GPU Duty
+(Mean)reports D20 and campaign mean ( § on 8×H20 [SM90] using our stock upstream checkpoints without custom rsinfer-packages
+porting, Qwen3.6-27B completed evaluation while attempted runs on the three MoE checkpoints and a separate control apply EAGLE update
+returned HTTP 400).
+Deployment &amp; Cluster (2 h
+Budget)
+System PairedS0Fresh Online (tok/s) Batch-128 Holdout-8 TPOT (ms) Managed / Trials GPU Duty (Mean)
+Qwen3.6-27B (Dense BF16) RSInfer [14] § 1,514.4 1,483.1 (0.98×) 2,732.8 253.1 27.08 Custom units 6.7% (3.4%)
+8×NVIDIA H20 RedRSI-Serve [13] 1,525.9 3,789.1 (2.48×) 3,461.11,051.52.71 Engine fork RPC 12.1% (7.0%)
+FastRSI1,514.44,577.8(3.02×)3,602.41,030.02.40 Managed (55/58) 33.1%(23.6%)
+Qwen3.6-27B (Cross-Fabric) RedRSI-Serve [13] 1,134.9 2,118.5 (1.87×) 1,763.4942.83.46 Engine </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fork RPC 14.1% (6.6%)
+8×NVIDIA H800FastRSI1,134.93,737.3(3.29×)2,677.2789.13.18 Managed (21/25) 24.8%(16.8%)
+Qwen3.8-Flash
+(MoE+LinAttn)
+RedRSI-Serve [13] 1,052.0 2,625.3 (2.50×) 3,208.3 715.0 7.24 Engine fork RPC 16.7% (8.9%)
+8×NVIDIA H20FastRSI1,052.0 2,643.9 (2.51×)3,381.5 814.5 4.55 Managed (40/45) 26.4%(15.8%)
+GLM-5.3-Flash (NVFP4 MoE) RedRSI-Serve [13] 581.6 599.2 (1.03×) 666.2 352.0 9.38 Engine fork RPC 12.4% (8.1%)
+8×RTX PRO 5000FastRSI615.51,314.4(2.14×)1,520.8 465.5 6.43 Managed (32/41) 32.8%(27.4%)
+in fresh upstream processes ( R4). Three architectural
+patterns explain where FastRSI uncovers its largest gains.
+First, interconnect bandwidth governs parallelism and
+batching: on NVSwitch 8×H20 Qwen3.6-27B, FastRSI
+adopts DP=2,TP=4 with NEXTN, FlashInfer linear at-
+tention, ReplaySSM, and breakable prefill graphs to
+reach 4,577.8 tok/s (3.02 ×), whereas on PCIe 8 ×RTX
+PRO 5000, </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>S0)
+2.65×
+3.02×
++14.2%
+3.48×
+3.88×
++11.7%
+3.31×
+3.89×
++17.5%
+1.49×
+2.14×
++42.9%
+1.35×
+1.67×
++23.1%
+(b) Aligned Multi-Hour Subsystem Ablation Across Five Deployments
+Paired Same-Node Stock S0 (1.00×)
+Cold Baseline (serial restarts)
+FastRSI (Full System)
+Figure 6:Flagship code-evolution trajectory and multi-hour ablations in fresh upstream processes ( R4). (a) On 6 h 8×RTX PRO 5000 Qwen3.8-
+Flash (109 trials, 65 source edits), a candidate discovered at 30 min and certified in R4 (2,681.7 tok/s, 3.31×) matches the 6 h endpoint of serial
+Coldsearch (2,677.3 tok/s, managed R2/R3 and internal RevaFX off) in one-twelfth of the search time. Full FastRSI reaches 3,146.3 tok/s (3.89×
+online, 5.30× Batch-128), adding +9.52% over its configuration-only counterpart (2,872.7 tok/s) via a 37-line short-convolution weight cache.
+(b) Across five standard-checkpoint (2–6 h) ablations holding the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DeepSeek-V4.1-Flash agent and R4 protocol fixed, FastRSI lifts certified
+R4 online throughput by 11.7% to 42.9% (from unrounded tok/s) overColdsearch (+6.6% online and +47.7% obs/h in the 4 h, 511 GB MoE
+run; §7.3).
+Table 5:Subsystem ablations: (A) RevaFX capacity screening, chronological directional agreement (282 GPU trials, 250 valid-parent pairs,
+164 pairs with measured |∆| ≥1%), live Full vs. Warm R4 ablation, and retrospective static-veto false-prune rates (77 hardware winners);
+(B) configuration-conditional fresh-process (R4) source-patch isolation and quantized-MoE warm R2; (C) 8-candidate 4-stage pipeline replay
+(8×H20 GLM-5.3-Flash); and (D) audited 511 GB DeepSeek-V4.1-FlashR2transitions.
+A. RevaFX Modeling &amp; Veto Analysis Evaluated Cohort Observed Agreement / Loss Operational Effect
+Capacity feasibility check 91 stress; 966 live admitted91/91 stress;0 live OOMsScreens </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Switch Sum GPU Util. Mean (P50)
+P0: Serial cold (8 stock boots) 1,564.1 s 1,023.6 s 24.1% (0.0%)
+P1: SerialR0/R2+ Vault 889.9 s (1.76×) 338.0 s 34.8% (7.1%)
+P2: + Pre-stage (serial, no overlap) 892.3 s (1.75×) 337.7 s 34.7% (6.1%)
+P3: + Async (1.29×vs.P2) 691.3 s(2.26×)278.8 s 43.3%(48.1%)
+D. 511 GB MoE (8×H20 Micro-Gate) Ref. Cold Launch FastRSIR2Cold/Tx Ratio
+T1/T2: Cap 64 / Overlap sched. 317.57 s17.14 / 13.61 s 18.5×/ 23.3×(0 ckpt FD)
+T3/ Revert (residual-norm layer) 317.57 s30.20 / 27.62 s 10.5×/ 11.5×
+and a live Full versus Warm ablation. Per-rank ca-
+pacity screening matches physical multi-GPU OOM out-
+comes on 91/91 stress configurations and incurs zero
+unexpected GPU OOMs across 966 admitted live checks.
+Across 282 chronologically ordered GPU trials (250 with
+valid logical parents, of which 164 exhibit |∆| ≥1%
+parent-relative throughput change), calibrating strictly on
+prior </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>receipts R&lt;k yields 120/164 (73.17%) directional
+agreement: 80/105 (76.19%) on config-only edits and
+40/59 (67.80%) on code-touching edits, reaching 25/29
+(86.21%, Spearman ρ=0.748) on H20 Qwen3.6-27B and
+16/18 (88.89%) on PRO 5000 Qwen3.6-27B.
+In the live 2 h 8×H20 Qwen3.6-27B ablation, enabling
+RevaFX inside FastRSI ( Full vs. Warm) lifts certi-
+fied R4 Batch-128 throughput by +31.3% (3,602.4 vs.
+2,743.8 tok/s) and online throughput by +5.4% (4,577.8
+vs. 4,341.8 tok/s across 58 vs. 42 trials). Retrospec-
+tively applying a hard−2% or −5% simulated-regression
+veto across the 77 observed hardware winners in 250
+valid-parent trials instead prunes 18/77 (23.4%) or 13/77
+(16.9%) of true winners (56 or 43 total trials), confirm-
+ing why RevaFX ranks candidates without throughput
+vetoes.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0% → 48.1%) and 511 GB DeepSeek-V4.1-Flash R2 transitions
+(13.61–30.20 s vs. 317.57 s reference launch). (c) Configuration-conditional fresh-process ( R4) source-patch deltas (37-line short-conv cache
++9.52% vs. fork-decoupled RedRSI diff −1.94%) and 9/9 transitions per engine across three R2→R3→R2 cycles. (d) Dual-architecture 100-step
+resource-drift stability across 8×H20 (SM90) and 8×RTX PRO 5000 (SM120).
+layer. A synthesized 37-line weight cache popu-
+lates before stream capture when not torch.cuda.
+is_current_stream_capturing(), so both ea-
+ger prefill and captured decode graphs to reuse cast
+weights for +9.52% higher online throughput (2,872.7 →
+3,146.3 tok/s, +273.6 tok/s) and 4.4% lowerBS=1 TPOT
+(4.83 → 4.62 ms). On Wan2.2, our DiT conditioning
+KV cache similarly reuses text projections across all 20
+denoising steps.
+Earlier PCIe patches contribute +4.41% online through-
+put </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hour search gains.In a controlled 8-candidate replay
+on 8 ×H20 GLM-5.3-Flash with 12 s think intervals
+(Table 5C, Figure 7b), serial cold restarts ( P0) spend
+1,023.6 s of 1,564.1 s switching (0.0% median GPU uti-
+lization), whereas serial R0/R2 and vault transitions (P1)
+cut switch time by 67.0% to finish in 889.9 s (1.76 ×
+speedup, 7.1% median utilization). Serial pre-staging
+without concurrency ( P2, 892.3 s, 6.1% median uti-
+lization) provides no standalone gain, but adding asyn-
+chronous overlap (P3) lowers wall time to 691.3 s (2.26×
+vs. P0 at 48.1% median GPU utilization), delivering an
+incremental 1.29×P3 -over-P2 speedup (−22.5% wall
+time) and trimming 58.9 s of exposed transition wait.
+Across five paired multi-hour ablations on standard
+(&lt;100 GB) LLM checkpoints (Figure 6b), full Fas-
+tRSI (Full) outperforms serial Cold search by 11.7%–
+42.9% in certified R4 online throughput. </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MoE.On DeepSeek-V4.1-Flash (111.7 GiB/GPU peak
+reserved HBM; Table 5D), a reference cold launch includ-
+14
+FastRSI Technical Report Technical Report·December 2026
+Table 6:Bounded-duration stability, dual-engine ( SGLang + vLLM)
+portability, removability, and fresh-process ( R4) correctness audits.
+Panel A reports runtime lifecycle audits; Panel B summarizes down-
+stream accuracy (100-problem MMLU-Pro and GSM8K subsets,
+1%/item granularity) and open-loop Poisson strict-SLO compliance
+(λ=3.0 req/s, TTFT r ≤1,000 ms, TPOT r ≤25 ms).
+A. Runtime Stability, Portability &amp; Removability
+Audit &amp; Scope Pass Observed Endpoint / Latency
+SM120 100-step
+(8×PRO)
+100/100R2:4.36–5.91 s(−44.7% mix)
+SM120 mem / FD
+(1→100)
+0 drift64,023→57,927 MiB; FD 2,423–2,424
+SM90 100-step (8×H20)100/100R2:7.07–8.81 s(−46.5% mix)
+SM90 mem / FD
+(1→100)
+0 drift120,120→113,760 MiB; FD 2,129–2,130
+Dual R2/R3 (3 cyc./eng.) </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>9/9 ea.Med.5.87/33.78 s(SGL/vLLM)
+Fault recovery (4 classes)4/4 16.1 smean; nextR25.39 s
+Workloads / venv
+handback
+5/5, 27/27Clean stock restore, 0 residual files
+B. Fresh-Process (R4) Accuracy &amp; Strict-SLO Verification
+Deployment (S0→R4) MMLU-Pro GSM8K Strict SLO
+8×H20 Qwen3.6-27B 79%→81% 90%→90%100.0%
+8×PRO Qwen3.6-27B 79%→79% 89%→91%100.0%
+8×H20 Qwen3.8-Flash 40%→40% 71%→69%100.0%
+8×PRO Qwen3.8-Flash 36%→40% 60%→58%100.0%
+8×PRO GLM-5.3-Flash 86%→87% 31%→35%100.0%
+8×H20 GLM-5.3-Flash 85%→90% 29%→32%100.0%
+8×H20 DeepSeek-V4.1 88%→88% 89%→88%100.0%
+4×H20 Wan2.2-T2V-A14BRGB SHA-256 exactDiT (20-step)
+ing cold JIT compilation and full-bucket graph capture
+takes 317.57 s. Across four audited in-process R2 transi-
+tions reusing warm Lsess compile caches and candidate-
+specific graph buckets (covering a 64-request cap, overlap
+scheduling, and a residual-norm edit plus forward revert,
+with 0 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Removability
+Figure 7d and Table 6 evaluate bounded-duration stability,
+dual-engine portability, correctness, and clean removal:
+• Dual-architecture 100-step resource stability (Ta-
+ble 6A):Across two 100-step GLM-5.3-Flash se-
+quences (each mixing 24 R2, 60 R3-VMM, and 16
+resident steps), all 200/200 steps pass on Blackwell
+PCIe (8×RTX PRO 5000) and Hopper NVSwitch
+(8×H20). Relative to paired stock cold restarts over
+the same 100-step transition mix, mean transition
+latency drops from 81.65 s to 45.19 s (−44.7%) on
+PRO 5000 and from 131.81 s to 70.47 s (−46.5%) on
+H20, with R2 rebuilds remaining within 4.36–5.91 s
+on PRO 5000 and 7.07–8.81 s on H20 (8.59 s median
+on an 86-R2 stress run). Endpoint device memory
+shows no positive growth (64,023 → 57,927 MiB
+and 120,120 → 113,760 MiB), open FDs vary by
+at most one (2,423–2,424 and 2,129–2,130), and
+4/4 high-pressure reloads succeed at </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compliance
+(TTFTr ≤ 1,000 ms, TPOTr ≤ 25 ms) in fresh
+R4 processes, compared with 97.4% for RSInfer
+and 99.1% for PCIe S0. Empirical target-token
+shift stays within ∆pcal ≤0.060 (∆pcal =0.0185 on
+511 GB DeepSeek-V4.1-Flash), Wan2.2 produces
+SHA-256 identical evaluated RGB frames, and
+across all sevenS0→R4 LLM pairs on 100-problem
+MMLU-Pro and GSM8K subsets (1%/item granu-
+larity), downstream accuracy shows no degradation
+beyond two-item sampling variance (Table 6B).
+• Removable plugin lifecycle (Table 6A):Across
+27/27 isolated virtual-environment cycles spanning
+packaging, wheel install, live attach, stock hand-
+back, wheel uninstall, and stock retest, uninstalling
+FastRSI leaves zero residual plugin files, hooks, or
+runtime dependencies in audited environment paths.
+15
+FastRSI Technical Report Technical Report·December 2026</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reconfigurable inference engines and handover scope.
+Production serving stacks treat parallel layouts, sched-
+ulers, memory pools, and kernels as boot-time con-
+stants; elevating anengine generation( Lgen) into a first-
+class lifecycle boundary inside SGLang and vLLM ac-
+celerates R2 rebuilds by 2.6–9.8× over paired R3 han-
+dovers (10.5–23.3× cold-launch-to-transition ratio on a
+511 GB checkpoint) without clean-slate rewrites. Today,
+HostHandover assumes reserved single-node alloca-
+tions during an optimization window and quiesces the
+prior server before handoff; extending generation recon-
+struction to multi-node disaggregation and hitless shadow
+handovers remains open work.
+In-process update contract and failure semantics.
+Although generation reconstruction narrows retained
+state, arbitrary Python or native edits remain unsafe in
+process: dynamic loader provenance records only </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ex-
+ecuted materialization paths, so edits to module-level
+initializers, default-argument or decorator bindings, com-
+piled C++/CUDA libraries ( .so), loader-time weight
+repacking, or uncaptured quantized attributes escalate
+to R3. Keeping an 8-GPU worker group resident also
+occupies HBM during isolated single-GPU kernel mi-
+crobenchmarks, making sleepable host-pinned weight
+vaults paired with RevaFX&#x27;s zero-GPU topology sweeps
+and live DagClock price feedback a natural extension.
+Because SGLang&#x27;s retire-before-construct order discards
+the old generation before rebuilding to cap peak HBM,
+failed builds recover forward via R3 rather than rolling
+back in place, and our 100-step suites verify bounded-
+duration stability rather than a formal guarantee over
+unbounded runs.
+Coding-agent scaling versus runtime bandwidth.
+Closed-loop serving RSI depends jointly on proposal
+quality and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verification throughput, and recent systems
+allocate budgets differently: µSmith [17] runs multi-
+day frontier agents ( Claude Opus 5.5 ), RedRSI-
+Serve [13] pairs inner solvers with frontier outer meta-
+auditors ( Gemini/Codex), and RSI-Kernel [20] in-
+vests upfront policy-learning tokens. We fix a single
+cost-efficient open-weight agent ( DeepSeek-V4.1-
+Flash) to isolate runtime acceleration without confound-
+ing agent budgets. Pairing FastRSI with stronger frontier
+models over longer horizons should raise kernel-synthesis
+ceilings orthogonally, whereas under short budgets pro-
+posal stochasticity means higher trial rates widen discov-
+ery opportunities without guaranteeing a higher terminal
+score on every individual run.
+Modeling, selection recall, fidelity, and trust.Replay-
+ing the engine&#x27;s native scheduler inside RevaFX elimi-
+nates policy-implementation drift, though </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>misestimated
+operator timings can still perturb simulated queues. Fresh-
+process R4 certification prevents inflated warm scores
+from advancing fcert (for instance, 2048- versus 4096-
+token chunking on 8×H800 differed by 2% in-loop but
+17.0% in R4); rejecting warm-drifted R4 failures stops
+fwarm from pinning too high, yet moderate in-loop un-
+derestimates can still screen out valid candidates, trading
+certification cost against recall. Finally, ∆pcal is an em-
+pirical screening proxy rather than a formal equivalence
+proof, and FastRSI operates as a trusted experimentation
+runtime rather than a sandbox for adversarial code.</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 91/100</li>
+              <li>Screening category: Self-improving AI</li>
+              <li>Tags: Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-28</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 05:47:52</li><li>Last seen by Paper Scout: 2026-12-30 05:47:52</li></ul>
+            <ul><li>arXiv: 2612.45300</li><li>arXiv IDs: 2612.45300</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="fastrsi-technical-report-fast-non-intrusive-recursive-self-improvement-on-production-6247cc1d.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines. Yifei Wu, Luping Wang, Jiyu Luo, Weigao Chen, Haoran Geng, Wenchao Wu, Rui Zhang, Yonghe Zhang. 2026-12-28. https://arxiv.org/abs/2612.45300v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

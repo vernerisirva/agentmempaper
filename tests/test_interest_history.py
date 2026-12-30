@@ -14,7 +14,7 @@ import yaml
 from paper_scout import interest, interest_budget, interest_history as history, interest_page, interest_run as run
 from paper_scout.models import ClassificationResult
 from paper_scout.runtime_snapshot import STATE_PATHS
-from test_interest_run import ABSTRACT, FakeGemini, FeedCase, TODAY, paper
+from test_interest_run import ABSTRACT, FakeGemini, FeedCase, TODAY, paper, listing
 
 WORKFLOW = Path(__file__).parent.parent / ".github/workflows/interest-history.yml"
 
@@ -239,6 +239,21 @@ class HistoryTests(HistoryCase):
         self.assertEqual(set(reasons), {"todays_list_comes_first"})
         self.report(dict(listed=11, unscored=1))   # one paper without an answer does not hold up the rest
         self.assertTrue(history.open_run(self.root, []))
+
+    def test_after_transition_history_rechecks_live_queue_and_unchecked_cards(self):
+        self.moment = self.moment.replace(day=31)
+        self.library([self.old(1)])
+        self.finish_list()
+        self.assertEqual(history.left_by_the_list(self.root, self.moment.date()), 0)
+        # A newly discovered paper was not included in the already stored report.
+        run.record_listing(self.path, self.moment.date(), listing([paper(9999, day=self.moment.date())]), today=self.moment.date())
+        self.assertIsNone(history.left_by_the_list(self.root, self.moment.date()))
+        self.score()
+        self.assertEqual(history.left_by_the_list(self.root, self.moment.date()), 0)
+        # Missing text receipt is not a verified abstract fallback.
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("DELETE FROM interest_texts_v1")
+        self.assertIsNone(history.left_by_the_list(self.root, self.moment.date()))
 
     def test_an_incomplete_listing_leaves_money_for_a_second_list(self):
         self.library([self.old(1)])

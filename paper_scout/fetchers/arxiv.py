@@ -13,7 +13,8 @@ from paper_scout.query_planner import PlannedQuery
 LOGGER = logging.getLogger(__name__)
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV = "{http://arxiv.org/schemas/atom}"
-CATEGORIES = "(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA)"
+MONITOR_CATEGORIES = ("cs.AI", "cs.LG", "cs.CL", "cs.MA")
+CATEGORIES = "(" + " OR ".join(f"cat:{name}" for name in MONITOR_CATEGORIES) + ")"
 
 
 class ArxivFetcher:
@@ -54,13 +55,17 @@ class ArxivFetcher:
                 reported = int(total) if total is not None else None
                 if reported is not None and reported < 0:
                     raise ValueError("invalid arXiv total")
-                if reported is not None:
-                    available = reported if available is None else max(reported, available)
+                if pages and reported != available:
+                    raise ValueError("inconsistent submission total")
+                available = reported
                 batch = parse_arxiv_feed(payload)
                 if any(p.title.lower() == "error" and not (p.arxiv_id or "")[:1].isdigit() for p in batch):
                     raise ValueError("arXiv returned an error entry")
             except (HttpRequestError, ValueError, ET.ParseError) as exc:
                 error = getattr(exc, "kind", type(exc).__name__)
+                # urllib can wrap a reset during connection setup instead of raising it directly.
+                if error == "network" and isinstance(getattr(exc.__cause__, "reason", None), ConnectionResetError):
+                    error = "connection_error"
                 break
             pages += 1
             raw += len(batch)
@@ -68,7 +73,7 @@ class ArxivFetcher:
                 if paper.arxiv_id and paper.title and paper.published_date == day.isoformat():
                     papers[paper.arxiv_id] = paper
             if not batch or (raw >= available if available is not None else len(batch) < page_size):
-                complete = len(papers) == available if available is not None else len(papers) == raw
+                complete = len(papers) == raw == available if available is not None else len(papers) == raw
                 break
         return SourceFetchResult(raw, list(papers.values()), pages, not complete,
                                  available=available, page_error=error,
@@ -79,28 +84,56 @@ class ArxivFetcher:
         query = f"{CATEGORIES} AND submittedDate:[199101010000 TO {through:%Y%m%d}2359]"
         papers = {}
         raw = pages = 0
+        seen = set()
+        available = last_update = None
         for _ in range(max_pages):
-            payload = self.http.get_text("https://export.arxiv.org/api/query", params={
-                "search_query": query, "start": raw, "max_results": page_size,
-                "sortBy": "lastUpdatedDate", "sortOrder": "descending"})
-            root = ET.fromstring(payload)
-            if root.tag != f"{ATOM}feed":
-                raise ValueError("unexpected revision feed")
-            batch = parse_arxiv_feed(payload)
+            try:
+                payload = self.http.get_text("https://export.arxiv.org/api/query", params={
+                    "search_query": query, "start": raw, "max_results": page_size,
+                    "sortBy": "lastUpdatedDate", "sortOrder": "descending"})
+                root = ET.fromstring(payload)
+                if root.tag != f"{ATOM}feed":
+                    raise ValueError("unexpected revision feed")
+                total = root.findtext("{http://a9.com/-/spec/opensearch/1.1/}totalResults")
+                total = int(total) if total is not None else None
+                start = root.findtext("{http://a9.com/-/spec/opensearch/1.1/}startIndex")
+                if start is not None and int(start) != raw:
+                    raise ValueError("unexpected revision offset")
+                batch = parse_arxiv_feed(payload)
+                if (pages and total != available) or (total is not None and total < raw + len(batch)):
+                    raise ValueError("inconsistent revision total")
+                available = total
+                if not batch and raw != total:
+                    return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True,
+                                             page_error="unverified_revision_total")
+                page = {}
+                boundary = False
+                for paper in batch:
+                    if not paper.arxiv_id or not paper.updated_date or not paper.published_date:
+                        raise ValueError("missing revision identity or dates")
+                    updated = date.fromisoformat(paper.updated_date)
+                    submitted = date.fromisoformat(paper.published_date)
+                    # Check all rows, even those excluded from the revision candidates.
+                    if paper.arxiv_id in seen or (last_update and updated > last_update):
+                        raise ValueError("duplicate or misordered revision page")
+                    seen.add(paper.arxiv_id)
+                    last_update = updated
+                    if updated < since:
+                        boundary = True
+                    elif submitted <= through and updated > submitted:
+                        page[paper.arxiv_id] = paper
+            except (HttpRequestError, ValueError, ET.ParseError) as exc:
+                # Only complete pages are usable. The sweep itself remains unresolved.
+                return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True,
+                                         page_error=getattr(exc, "kind", type(exc).__name__))
             pages += 1
             raw += len(batch)
-            boundary = False
-            for paper in batch:
-                if not paper.arxiv_id or not paper.updated_date or not paper.published_date:
-                    raise ValueError("missing revision identity or dates")
-                updated = date.fromisoformat(paper.updated_date)
-                submitted = date.fromisoformat(paper.published_date)
-                if updated < since:
-                    boundary = True
-                elif submitted <= through and updated > submitted:
-                    papers[paper.arxiv_id] = paper
-            if boundary or len(batch) < page_size:
+            papers.update(page)
+            if boundary or raw == total:
                 return SourceFetchResult(raw, list(papers.values()), pages)
+            if total is None and len(batch) < page_size:
+                return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True,
+                                         page_error="unverified_revision_total")
         return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True, page_limit_reached=True)
 
     def fetch_by_id(self, arxiv_id: str) -> PaperCandidate | None:
@@ -151,6 +184,7 @@ def parse_arxiv_feed(xml_text: str) -> list[PaperCandidate]:
                 publication_date_source=published.source,
                 updated_date=_date_part(_text(entry, f"{ATOM}updated")),
                 raw={"entry_id": entry_id},
+                arxiv_categories=tuple(tag.get("term", "") for tag in entry.findall(f"{ATOM}category")),
             )
         )
     return papers

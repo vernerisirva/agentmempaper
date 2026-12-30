@@ -19,7 +19,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from paper_scout import authors, interest
-from paper_scout.batch_population import MIN_TITLE_IDENTITY_LENGTH
 from paper_scout.deduplication import normalize_text
 from paper_scout.interest_budget import RAISED_DAYS, USD
 from paper_scout.interest_run import SAME_STORY, WORKERS, Client, _votes, connect, explain, finished, metrics, reserved, send, value
@@ -84,25 +83,45 @@ WAITING = dict(revised="an earlier version was reviewed, the current one has not
                historical="an old review is no longer used", details="no current full-text review")
 
 
-def radar(root):
-    """Find a paper's public Radar row. Reserved papers have no result there.
+def _exact_detail(root,row):
+    """Preserve direct OpenAlex reviews without a PDF link. Never rely on a title."""
+    detail = row.get("detail") or ""
+    review = row.get("review") or {}
+    if (not re.fullmatch(r"(?:(?:deep-research|engram|computer-vision)/)?papers/[\w.-]+\.html", detail)
+            or review.get("origin")!="production" or not review.get("reviewed_at")):
+        return None
+    try:
+        public = json.loads((root/"docs"/detail).with_suffix(".json").read_bytes())
+        key, quality = public["canonical_id"],public["scholarly_quality"]
+        if (re.fullmatch(r"openalex:W[0-9]+",key) and key in public["feed_identities"]
+                and public["detail_page"]=="papers/"+Path(detail).name
+                and not public.get("assessment_earlier_revision") and not quality.get("suppressed")
+                and quality.get("full_text_assessed") is True and not quality.get("manual_override")
+                and quality.get("full_text_url") and quality.get("source_content_hash")
+                and quality.get("assessed_at")==review["reviewed_at"]
+                and quality.get("status")=={"screened":"pass","inconclusive":"uncertain",
+                                             "insufficient":"insufficient"}[row["status"]]):
+            return key
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        return None
 
-    Two different papers can share a title, so a title counts only when one side has no arXiv identifier."""
-    ids, titles = {}, {}
+
+def radar(root):
+    """Only an unambiguous exact public identifier can convey a full review."""
+    ids = {}
     path = root / RADAR
     for row in json.loads(path.read_text())["papers"] if path.is_file() else ():
-        aid = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", row.get("manuscript") or "")
-        if aid and ("arxiv:" + aid[1] not in ids or row.get("review")):
-            ids["arxiv:" + aid[1]] = row
-        titles.setdefault(normalize_text(row["title"]), []).append((bool(aid), row))
-
-    def find(paper):
-        if paper["paper"] in ids:
-            return ids[paper["paper"]]
-        name, known = normalize_text(paper["title"]), paper["paper"].startswith("arxiv:")
-        rows = [row for has_id, row in titles.get(name, ()) if not (known and has_id)]
-        return rows[0] if len(rows) == 1 and len(name) > MIN_TITLE_IDENTITY_LENGTH else {}
-    return find
+        url = row.get("manuscript") or ""
+        aid = re.fullmatch(r"https://arxiv\.org/(?:abs|pdf)/([0-9]{4}\.[0-9]{4,5})(?:v[1-9][0-9]*)?(?:\.pdf)?",url)
+        doi = re.fullmatch(r"https://doi\.org/(10\.[0-9]{1,9}/[^\s?#]+)",url)
+        key = "arxiv:"+aid[1] if aid else "doi:"+doi[1].lower() if doi else _exact_detail(root,row) if not url else None
+        if not key:
+            continue
+        if key in ids and ids[key] != row:
+            ids[key] = {}
+        else:
+            ids[key] = row
+    return lambda paper: ids.get(paper["paper"], {})
 
 
 def held():
@@ -144,7 +163,7 @@ def _key(paper, row):
 
 
 def _names(paper, row):
-    """The page is found by title for a paper without an arXiv number, and a title can change. The record's key stays."""
+    """Keep the paper key and the verified public page across title changes."""
     return {_key(paper, row), paper["paper"]}
 
 
@@ -152,7 +171,10 @@ def _closed(papers, find, *tests):
     """What the tests block, under every name, so that a second record of the same paper is blocked as well."""
     blocked = lambda paper: any(test(paper) for test in tests)
     names = {name for p in papers if blocked(p) for name in _names(p, find(p))}
-    return lambda paper: blocked(paper) or not names.isdisjoint(_names(paper, find(paper)))
+    # A title may conservatively withhold a duplicate, never grant it a verdict.
+    titles = {normalize_text(p["title"]) for p in papers if blocked(p)}
+    return lambda paper: (blocked(paper) or normalize_text(paper["title"]) in titles
+                          or not names.isdisjoint(_names(paper, find(paper))))
 
 
 def then(paper, row, created):

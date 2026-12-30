@@ -22,6 +22,8 @@ START = date(2026, 1, 1)
 MAX_DAYS = 3
 DAY = timedelta(days=1)
 GAPS = tuple(date(2026, 12, d) for d in (24, 25, 26, 28, 30))
+# A rolling scan may predate arXiv indexing. Use the existing mature verification boundary.
+MATURE_DAYS = 7
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS arxiv_gap_checks (
@@ -40,7 +42,7 @@ CREATE TABLE IF NOT EXISTS arxiv_recovery_plans (
 """
 
 
-def plan_days(db, today, limit, verified=()):
+def plan_days(db, today, limit, verified=(), incomplete=()):
     """Continue below the oldest attempt. Reserve a slot for a missed or failed date.
 
     The daily and weekly listings cover the newest dates, in any year. A date that aged out
@@ -55,11 +57,23 @@ def plan_days(db, today, limit, verified=()):
     verified.update(date.fromisoformat(day) for day, in db.execute(
         "SELECT day FROM arxiv_gap_checks WHERE complete AND checked>=date(day,'+7 days')"))
     attempted = {date.fromisoformat(d) for d, *_ in rows}
+    mature = today - MATURE_DAYS * DAY
+    # Retry a known incomplete rolling date before it ages out of the 30-day window.
+    # One such date per bounded run leaves room for the original historical sweep.
+    # A later provisional rolling result must not hide an outstanding maturity check.
+    if db.execute("SELECT 1 FROM arxiv_gap_checks LIMIT 1").fetchone():
+        incomplete = set(incomplete).union(GAPS)
+    recent = set(incomplete) - verified
+    urgent = sorted(d for d in recent - attempted if START <= d <= mature and d > last)
     due, retry = [], []
     for day, done, attempts, checked in rows:
-        if not done and (day := date.fromisoformat(day)) <= last:
+        day = date.fromisoformat(day)
+        if not done and day not in verified and (day <= last or day in recent and day <= mature):
             waited = today - date.fromisoformat(checked[:10])
-            (due if waited >= min(7*(attempts-1), 28)*DAY else retry).append(day)
+            if waited >= min(7*(attempts-1), 28)*DAY:
+                (urgent if day > last else due).append(day)
+            elif day <= last:
+                retry.append(day)
     missing = [last - i*DAY for i in range((last-START).days+1)
                if last-i*DAY not in attempted and last-i*DAY not in verified]
     cursor = min(attempted, default=last+DAY)
@@ -67,6 +81,9 @@ def plan_days(db, today, limit, verified=()):
     # A failed date goes first, then waits up to four weeks between tries. So missed dates cannot
     # starve it, and a date that always fails cannot starve them.
     other = due + missed + retry
+    if urgent:
+        # Never schedule the same date twice, even if it is also on the historical cursor.
+        return (sorted(urgent)[:1] + sweep[:1] + other[:1] + sweep[1:] + other[1:])[:limit]
     if limit == 1 and rows and rows[-1][1] and due + retry:
         return (due + retry)[:1]
     return (sweep[:1] + other[:1] + sweep[1:] + other[1:])[:limit]
@@ -163,11 +180,11 @@ def _verified(result, day, today):
             and all(usable(p, today) and p.published_date == day.isoformat() for p in result.candidates))
 
 
-def repair_december(paths, *, observed=None, fetcher=None, screen=None, verified=(), retry=False):
+def repair_december(paths, *, observed=None, fetcher=None, screen=None, verified=()):
     """Add missing works only. Never move the historical cursor or edit a known paper.
 
-    A scheduled retry takes one extra day at most. Wait for indexing before
-    accepting an empty day. Recheck all early positives after seven days.
+    Only the scheduled planner certifies mature history. Do not retry
+    provisional listings here. They are rechecked after seven days.
     """
     today = (observed or datetime.now(UTC)).date()
     if set(paths) != set(TRACK_SITES) or not all(Path(p).is_file() for p in paths.values()):
@@ -179,28 +196,20 @@ def repair_december(paths, *, observed=None, fetcher=None, screen=None, verified
         done = set(verified)
         done.update(date.fromisoformat(d) for d, in db.execute("SELECT day FROM arxiv_scan_days WHERE complete"))
         checks = list(db.execute("SELECT day,checked,complete FROM arxiv_gap_checks ORDER BY checked"))
-    if retry and not checks:
-        return []
-    last = {}
-    for key, stamp, complete in checks:
-        day, checked = date.fromisoformat(key), date.fromisoformat(stamp)
-        last[day] = checked
-        if complete and (checked >= day + 7*DAY or today < day + 7*DAY):
-            done.add(day)
-    due = sorted((d for d in GAPS if d <= today and d not in done and last.get(d) != today),
-                 key=lambda d: (last.get(d, date.min), d))
+    done.update(date.fromisoformat(key) for key, *_ in checks)
+    due = [d for d in GAPS if d <= today and d not in done]
     if not due:
         return []
     fetcher = fetcher or ArxivFetcher(HttpClient(timeout_seconds=30, retries=1, min_interval_seconds=3.2))
     catalog = Catalog(stores, screen or SemanticScreen())
     report = []
-    for day in due[:1] if retry else due:
+    for day in due:
         result = fetcher.submission_day(day, 250, 4)
         issue = result.page_error
         eligible = added = None
         if not _verified(result, day, today):
             issue = issue or ("page_limit" if result.page_limit_reached else "unverified_count_or_metadata")
-        elif not result.candidates and today < day + 7*DAY:
+        elif not result.candidates and today < day + MATURE_DAYS*DAY:
             issue = "pending_indexing"
         else:
             eligible, added, _ = catalog.ingest(result.candidates, today.isoformat(), add_only=True)
@@ -215,7 +224,7 @@ def repair_december(paths, *, observed=None, fetcher=None, screen=None, verified
     return report
 
 
-def _plan(db, today, limit, verified, run_id):
+def _plan(db, today, limit, verified, run_id, incomplete=()):
     """A rerun of an already persisted workflow may finish its dates, never claim new ones."""
     if run_id:
         row = db.execute("SELECT days,revisions_complete FROM arxiv_recovery_plans WHERE run_id=?",
@@ -225,15 +234,15 @@ def _plan(db, today, limit, verified, run_id):
             if not len(dates) <= limit <= MAX_DAYS or limit < 1:
                 raise ValueError("recovery plan exceeds the requested limit")
             done = {d for d, in db.execute("SELECT day FROM arxiv_scan_days WHERE complete=1")}
-            return [d for d in dates if d.isoformat() not in done], bool(row[1])
-    dates = plan_days(db, today, limit, verified)
+            return [d for d in dates if d.isoformat() not in done and d not in verified], bool(row[1])
+    dates = plan_days(db, today, limit, verified, incomplete)
     if run_id:
         db.execute("INSERT INTO arxiv_recovery_plans(run_id,days) VALUES(?,?)",
                    (run_id, json.dumps([d.isoformat() for d in dates])))
     return dates, False
 
 
-def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verified=(), run_id=None):
+def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verified=(), run_id=None, incomplete=()):
     """Two dates by default. Failed days stay pending and never contribute partial counts."""
     observed = observed or datetime.now(UTC)
     today, now = observed.date(), observed.isoformat()
@@ -244,7 +253,7 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
     main = stores["agent_memory"]
     with main._connect() as db:
         db.executescript(SCHEMA)
-        planned, swept = _plan(db, today, limit, verified, run_id)
+        planned, swept = _plan(db, today, limit, verified, run_id, incomplete)
         last, = db.execute("""SELECT MAX(substr(checked_at,1,10)) FROM arxiv_revision_runs
                               WHERE error IS NULL AND capped=0""").fetchone()
     report = {"days": []}
@@ -263,7 +272,7 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
         eligible = added = None
         issue = None
         if complete:
-            eligible, added, _ = catalog.ingest(result.candidates, now)
+            eligible, added, _ = catalog.ingest(result.candidates, now, add_only=day in GAPS)
         else:
             issue = result.page_error or ("page_limit" if result.page_limit_reached else "unverified_count_or_metadata")
         with main._connect() as db:
@@ -312,9 +321,7 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verifie
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=2, choices=range(1, MAX_DAYS+1))
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--repair-december", action="store_true")
-    mode.add_argument("--retry-december", action="store_true")
+    parser.add_argument("--repair-december", action="store_true")
     args = parser.parse_args()
     paths = {t: load_config(track_id=t).sqlite_path for t in TRACK_SITES}
     from paper_scout.coverage import flow_reports, observed_days
@@ -322,14 +329,13 @@ if __name__ == "__main__":
     rolling = observed_days(flow_reports(Path("reports/paper_scout"),today))
     # A same-day response can predate indexing. Skip only verified, mature scans.
     verified = {date.fromisoformat(d) for d,row in rolling.items()
-                if row["complete"] and date.fromisoformat(row["checked"]) >= date.fromisoformat(d)+7*DAY}
+                if row["complete"] and date.fromisoformat(row["checked"]) >= date.fromisoformat(d)+MATURE_DAYS*DAY}
+    incomplete = {date.fromisoformat(d) for d, row in rolling.items() if not row["complete"]}
     if args.repair_december:
         result = dict(days=repair_december(paths, verified=verified), revisions={"skipped": True})
     else:
-        result = recover(paths, args.days, verified=verified, run_id=os.environ.get("GITHUB_RUN_ID"))
-        if (args.retry_december and args.days < MAX_DAYS and not result["revisions"].get("error")
-                and all(d["complete"] for d in result["days"])):
-            result["days"].extend(repair_december(paths, verified=verified, retry=True))
+        result = recover(paths, args.days, verified=verified, incomplete=incomplete,
+                         run_id=os.environ.get("GITHUB_RUN_ID"))
     print(json.dumps(result, indent=2))
     if result["revisions"].get("error") or any(not d["complete"] for d in result["days"]):
         print("::warning::Incomplete arXiv recovery. Verified progress retained and unfinished dates will be retried.")

@@ -27,7 +27,7 @@ from paper_scout.deduplication import normalize_text
 from paper_scout.http import _NoRedirect
 from paper_scout.operational_preflight import CostCeilingExceeded
 from paper_scout.promotion_protocol import reviewer_directed_text
-from paper_scout.provider_budget import prices
+from paper_scout.provider_budget import bound, prices
 from paper_scout.quality_llm import _reported_usage
 from paper_scout.runtime_snapshot import STATE_PATHS
 
@@ -502,8 +502,16 @@ def explain(client, paper, today, *, keep=0):
         return True
 
     for last in (False, True):
-        answer = client.call("write", interest.write_request(paper, consequence=consequence, rejected=problems),
-                             [paper["paper"]], keep=keep)
+        body = interest.write_request(paper, consequence=consequence, rejected=problems)
+        if today > interest_budget.RAISED_DAYS[1]:
+            # At the higher price, do not buy a draft when there is not even
+            # room for the minimum possible check. This is a conservative
+            # admission floor, not a smaller charge or a waiver of validation.
+            # Reserving the floor also stops concurrent drafts consuming it.
+            check_floor, _ = bound(interest_budget.PROVIDER, interest.payload("check", ""), client.ledger.day)
+            answer = client.call("write", body, [paper["paper"]], keep=keep + check_floor)
+        else:
+            answer = client.call("write", body, [paper["paper"]], keep=keep)
         if not answer and judged():
             break
         if not answer:
@@ -606,7 +614,14 @@ def score(root, owner, *, transport=send, today=None, similar=similarity, refere
         known = texts(db)
     missing = [p for p in feed if p["paper"] not in known]
     with ThreadPoolExecutor(WORKERS) as workers:
-        list(workers.map(lambda p: _explained(client, p, today), missing))
+        # Keep the Dec 30 behavior until the approved transition. At the dear
+        # price every main recommendation gets its turn before optional cards.
+        if dear:
+            for place in ("pick", "wildcard", "reserve"):
+                list(workers.map(lambda p: _explained(client, p, today),
+                                 [p for p in missing if p["place"] == place]))
+        else:
+            list(workers.map(lambda p: _explained(client, p, today), missing))
     result = write_feed(path, today, feed, stopped=client.stopped)
     # A paper that waited its whole week is dropped after this run, and the page says so.
     result.update(owner=owner, seconds=round(time.monotonic() - started), stopped=client.stopped, waiting=len(waiting),

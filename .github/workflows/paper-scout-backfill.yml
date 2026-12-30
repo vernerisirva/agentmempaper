@@ -145,8 +145,6 @@ jobs:
           set -o pipefail
           if [[ "$REPAIR" == true ]]; then
             python -m paper_scout.history --repair-december | tee arxiv-history.log
-          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            python -m paper_scout.history --days "$DAYS" --retry-december | tee arxiv-history.log
           else
             python -m paper_scout.history --days "$DAYS" | tee arxiv-history.log
           fi

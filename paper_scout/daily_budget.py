@@ -247,15 +247,23 @@ def plan_workflow_batch():
     day = utc_day()
     scope = os.getenv("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
     selection_at = datetime.now(UTC)
+    pool = [] if os.getenv("NORMAL_DAILY") == "true" and scope == "automatic" else None
+    maximum = min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY)))))
     try:
         selected, _ = select_operational_candidates(
             {t:configs[t] for t in ACTIVE_TRACKS}, day.isoformat(),
             now=selection_at,
             assessment_sources={t:c.sqlite_path for t,c in configs.items()},
             reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
-            walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY))))) * 2)
+            walk_limit=maximum * 2, comparison_pool=pool)
     except ResearchScreenUnavailable:
         return {"day": day.isoformat(), "aliases": [], "reason": "research_screen_unavailable"}
+    if pool is not None and selection_at.date() == day:
+        try:
+            from paper_scout.private_shadow import observe
+            observe(configs["agent_memory"].sqlite_path, selection_at, pool, selected, maximum)
+        except Exception:
+            print("::warning::Private queue comparison unavailable.", file=sys.stderr)
     return {"day": day.isoformat(), "selection_at": selection_at.isoformat(),
             "aliases": sorted({alias for c in selected for alias in c.identities})}
 

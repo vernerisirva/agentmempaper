@@ -769,7 +769,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
             assessment = assess_and_store_candidate(
                 config.quality, store, paper, canonical_id,
                 ClassificationResult(0, decision, "Stored relevance classification."),
-                curation_path=config.curation_path, stats=stats)
+                curation_path=config.curation_path, stats=stats, operational_access=True)
         except Exception as exc:  # noqa: BLE001 - retain metrics and fail closed on unknown spend.
             logging.getLogger(__name__).warning("Operational assessment failed for %s: %s",
                                                 canonical_id, type(exc).__name__)

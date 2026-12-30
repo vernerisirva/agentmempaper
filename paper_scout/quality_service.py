@@ -64,6 +64,7 @@ def assess_and_store_candidate(
     direct_pdf_url: str | None = None,
     curation_path: Path | None = None,
     manual_assessment: dict | None = None,
+    operational_access: bool = False,
 ) -> QualityAssessment | None:
     if not config.enabled or config.mode == "off" or not _should_assess(config, classification.decision):
         return None
@@ -93,7 +94,15 @@ def assess_and_store_candidate(
         return _finalize_assessment(config, store, candidate, current, curation_path, stats, cache_hit=True)
     document: FullTextDocument | None = None
     extraction_errors: list[str] = []
-    if config.full_text.enabled and not no_full_text:
+    access_failure = None
+    if operational_access and config.full_text.enabled and not no_full_text:
+        from paper_scout.manuscript_access import acquire
+        document, access_failure = acquire(
+            candidate, config.full_text, lambda: locate_full_text_urls(candidate, direct_pdf_url or _direct_pdf_url(candidate)),
+            fetch_and_extract_pdf, force)
+        if access_failure:
+            extraction_errors.append(f"{canonical_id}: {access_failure}")
+    elif config.full_text.enabled and not no_full_text:
         oversized = set()
         for url in locate_full_text_urls(candidate, direct_pdf_url or _direct_pdf_url(candidate)):
             arxiv_key = arxiv_pdf_key(url)
@@ -126,6 +135,7 @@ def assess_and_store_candidate(
         if document is None or config.assessment.version != ASSESSMENT_VERSION:
             raise
         extraction_errors.append(f"{canonical_id}: {type(exc).__name__}")
+        access_failure = "extraction_failure"
         document = None
         selected = select(None)
     matching = store.get_current_quality_assessment(
@@ -171,6 +181,9 @@ def assess_and_store_candidate(
                     stats.credential_skipped.append(f"{canonical_id}: {preflight.reason}")
                 return None
         assessment = assess_with_optional_quality_llm(candidate, selected, deterministic, mode)
+        if operational_access:
+            from paper_scout.manuscript_access import annotate
+            assessment = annotate(assessment, access_failure)
         if assessment.execution.get("budget_stop") and not assessment.execution.get("calls"):
             # A cost refusal before dispatch must never replace a receipt or
             # consume a scientific retry for this manuscript.

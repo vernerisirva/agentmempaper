@@ -405,7 +405,10 @@ class _EnvelopeObject(dict):
     def __init__(self, pairs):
         super().__init__()
         self.duplicates = set()
+        self.billing_fields = []
         for key, value in pairs:
+            if key in {"usage", "cost"}:
+                self.billing_fields.append((key,value))
             if key in self:
                 self.duplicates.add(key)
             self[key] = value
@@ -440,6 +443,14 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
     # Leave ambiguous charges to the existing unknown-cost path. Preserve
     # unique usage even if the answer is malformed. Never retry this error.
     call['usage'] = _reported_usage({} if disputed else response)
+    if disputed and settings.provider == "google":
+        # Missing token counters retain the existing full commitment. Still pass
+        # through every potential over-quote via the largest numeric charge
+        # actually reported, even if a duplicate later provided a lower cost.
+        amounts = [_reported_usage({"usage": {"cost": value}})["cost_usd"]
+                   for k, item in response.billing_fields if k == "usage" and isinstance(item, dict)
+                   for field, value in item.billing_fields if field == "cost"]
+        call["usage"]["cost_usd"] = max((x for x in amounts if x is not None), default=None)
     call['billing'] = _billing(settings.provider, call['usage'])
     if settings.provider == 'openrouter' and not response.get('error'):
         for field in ('provider', 'id'):

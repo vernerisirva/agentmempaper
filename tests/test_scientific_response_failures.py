@@ -23,6 +23,10 @@ class Fault(RoleModels):
             choice = data["choices"][0]
             m = choice["message"]
             raw = json.dumps(data)
+            if self.defect == "duplicate_tokens":
+                return raw.replace('"prompt_tokens":', '"prompt_tokens": 10, "prompt_tokens":', 1).replace(
+                    '"cost": 0.001', '"cost": 123.0'
+                )
             if self.defect == "duplicate_cost":
                 return raw.replace('"cost":', '"cost": 123.0, "cost":', 1)
             if self.defect == "duplicate_usage":
@@ -195,7 +199,18 @@ class ScientificFailures(TestCase):
                 self.assertTrue(
                     call["invalid_envelope_json" if defect == "invalid" else "malformed_envelope"]
                 )
-                self.assertEqual(call["usage"]["cost_usd"], 0.001 if defect == "duplicate_model" else None)
+                self.assertEqual(
+                    call["usage"]["cost_usd"],
+                    (
+                        0.001
+                        if defect == "duplicate_model"
+                        else (
+                            None
+                            if second
+                            else {"duplicate_cost": 123.0, "duplicate_usage": 0.001}.get(defect)
+                        )
+                    ),
+                )
                 ledger.reserve.assert_called_once()
                 ledger.settle.assert_called_once()
                 self.assertEqual(ledger.reserve.call_args.args[0], ledger.settle.call_args.args[0])
@@ -207,3 +222,23 @@ class ScientificFailures(TestCase):
                 if second and defect != "duplicate_model":
                     self.assertGreater(_role_usage(result)["unknown_cost_calls"], 0)
         self.assertEqual(gate(Fault(False, "metadata")).execution["outcome"], "success")
+
+    def test_conflicting_google_usage_retains_bound_and_any_over_quote(self):
+        from datetime import date
+        from paper_scout.provider_budget import charge
+        from paper_scout.promotion_protocol import PRIMARY_MODEL as GEMINI
+        from paper_scout.operational_preflight import CostCeilingExceeded
+
+        for defect in ("duplicate_tokens", "duplicate_cost", "duplicate_usage"):
+            model = Fault(False, defect)
+            result = gate(model)
+            self.assertEqual(len(model.payloads), 1)
+            (call,) = result.execution["calls"]
+            self.assertIsNone(call["usage"]["prompt_tokens"])
+            args = ("google", GEMINI, date(2026, 12, 31), call["usage"], 4096, 10000000)
+            if defect == "duplicate_usage":
+                self.assertEqual(charge(*args), (10000000, "reserved"))
+            else:
+                self.assertEqual(call["usage"]["cost_usd"], 123.0)
+                with self.assertRaises(CostCeilingExceeded):
+                    charge(*args)

@@ -831,6 +831,12 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
         outcome = (assessment.execution or {}).get("outcome")
         usage = _role_usage(assessment)
         model_calls = usage["gemini_calls"] + usage["openrouter_calls"]
+        try:
+            from paper_scout.manuscript_access import measure_access
+            measure_access(metrics.access_recovery, stats.access_observation,
+                           candidate.retry.last_outcome, outcome, model_calls)
+        except Exception:
+            pass  # Passive counts cannot interrupt accounting or settlement.
         if hasattr(metrics, "_queue_events"):
             try:
                 from paper_scout.queue_trace import event

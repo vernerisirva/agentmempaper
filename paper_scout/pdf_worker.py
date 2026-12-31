@@ -24,10 +24,12 @@ MEMORY_BYTES = 2 * 1024 ** 3
 ENVIRONMENT = ("PATH", "LANG", "LC_ALL", "SYSTEMROOT", "VIRTUAL_ENV")
 
 
-def extract_large_pdf(payload: bytes, url: str, max_pages: int, max_characters: int, *, seconds: float = SECONDS):
+def extract_large_pdf(payload: bytes, url: str, max_pages: int, max_characters: int, normalize_crlf: bool = False, *, seconds: float = SECONDS):
     from paper_scout.full_text import ExtractedPage, FullTextDocument, ManuscriptTooLarge
 
     command = [sys.executable, "-m", "paper_scout.pdf_worker", url, str(max_pages), str(max_characters)]
+    if normalize_crlf:
+        command.append("--normalize-crlf")
     try:
         result = subprocess.run(command, input=payload, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                 timeout=seconds, cwd=Path(__file__).resolve().parent.parent,
@@ -53,7 +55,8 @@ def main() -> int:
     url, max_pages, max_characters = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     _limit()
     from paper_scout.full_text import _extract_pdf
-    document = _extract_pdf(sys.stdin.buffer.read(), url, max_pages, max_characters)
+    document = _extract_pdf(sys.stdin.buffer.read(), url, max_pages, max_characters,
+                            normalize_crlf=sys.argv[4:] == ["--normalize-crlf"])
     sys.stdout.write(json.dumps(asdict(document)))
     return 0
 

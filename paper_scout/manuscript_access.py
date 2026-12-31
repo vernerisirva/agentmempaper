@@ -22,6 +22,10 @@ from paper_scout.promotion_protocol import identity_from_document
 METADATA_BYTES = 1024 * 1024
 MAX_SOURCES = 3
 ARXIV = re.compile(r"https?://arxiv\.org/(?:abs|pdf)/([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?")
+# Metadata only. The direct fetch below always reconstructs the canonical HTTPS URL.
+ARXIV_ALTERNATE = re.compile(
+    r"https://(?:(?:export\.)?arxiv\.org/(?:abs|pdf|html)/|doi\.org/10\.48550/arXiv\.)"
+    r"([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?", re.ASCII | re.I)
 ZENODO = re.compile(r"10\.5281/zenodo\.([1-9][0-9]{0,12})", re.I)
 
 
@@ -115,35 +119,98 @@ def zenodo_source(candidate, record, maximum):
     return link, f
 
 
-def arxiv_revision(candidate, urls=()):
+def _check_raw_pins(candidate, raw, ids, revisions):
+    """Unnormalized vendor identifiers can veto a fetch but never authorize one."""
+    pins = []
+    dois = [raw.get("doi")]
+    for field in ("externalIds", "ids"):
+        values = raw.get(field)
+        if isinstance(values, dict):
+            pins.extend(v for k,v in values.items() if k.lower() == "arxiv")
+            dois.extend(v for k,v in values.items() if k.lower() == "doi")
+    for value in dois:
+        if value:
+            doi = re.sub(r"^(?:(?:https?://)?(?:dx\.)?doi\.org/|doi:\s*)", "", value.strip(), flags=re.I)
+            if doi.lower().startswith("10.48550/arxiv."):
+                pins.append(doi.split(".",2)[-1])
+    pins.extend(raw.get(key) for key in ("arxiv_id", "arxivId"))
+    for value in pins:
+        if not value:
+            continue
+        key = re.sub(r"^(?:arxiv:\s*|https?://(?:export\.)?arxiv\.org/(?:abs|pdf|html)/)", "",
+                     value.strip(), flags=re.I)
+        found = re.fullmatch(r"([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?", key, re.I)
+        if not found or (ids and found[1] not in ids) or (
+                found[2] and found[1]+found[2].lower() not in revisions):
+            raise Refusal("version_mismatch")
+
+
+def _revision(candidate, urls=()):
+    """Return a single pinned identity and whether it depends on an added source."""
     raw = candidate.raw if isinstance(candidate.raw, dict) else {}
-    ids = set()
-    revisions = set()
+    ids, revisions, alternate = set(), set(), set()
     locations = [raw.get("primary_location"), raw.get("best_oa_location"), *(raw.get("locations") or [])]
     landing = [item.get("landing_page_url") for item in locations if isinstance(item, dict)]
-    for value in (candidate.url, raw.get("entry_id"), raw.get("direct_pdf_url"), *urls, *landing):
-        m = ARXIV.fullmatch(re.split(r"[?#]", value, maxsplit=1)[0]) if isinstance(value, str) else None
-        if m:
+    links = [item.get("pdf_url") for item in locations if isinstance(item, dict)]
+    primary = (candidate.url, raw.get("entry_id"), raw.get("direct_pdf_url"), *urls, *landing)
+    for value in (*primary, *links):
+        if not isinstance(value, str):
+            continue
+        original_path = re.split(r"[?#]", value, maxsplit=1)[0]
+        path = original_path.strip().rstrip("/")
+        m = ARXIV.fullmatch(original_path)
+        if m and value in primary:
             ids.add(m[1])
             if m[2]:
                 revisions.add(m[1] + m[2])
+            continue
+        other = ARXIV_ALTERNATE.fullmatch(path) or ARXIV.fullmatch(path)
+        if other:
+            alternate.add((other[1], (other[2] or "").lower()))
+        elif re.match(r"https?://(?:(?:www\.|export\.)?arxiv\.org(?::\d+)?/(?:abs|pdf|html)/"
+                      r"|(?:dx\.)?doi\.org/10\.48550/arxiv\.)\d{4}\.", path, re.I):
+            # A malformed or unsupported pin must not be discarded in favour of another URL.
+            raise Refusal("version_mismatch")
     if candidate.arxiv_id:
         key, _, version = candidate.arxiv_id.partition("v")
         ids.add(key)
         if version:
             revisions.add(candidate.arxiv_id)
-    doi = re.fullmatch(r"10\.48550/arxiv\.(\d{4}\.\d{4,5})", candidate.doi or "", re.I)
+    if getattr(candidate, "source", None) == "arxiv":
+        source = re.fullmatch(r"([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?", candidate.source_id or "")
+        if not source and re.match(r"[0-9]{4}\.", candidate.source_id or ""):
+            raise Refusal("version_mismatch")
+        if source:
+            ids.add(source[1])
+            if source[2]:
+                alternate.add((source[1], source[2]))
+    doi = re.fullmatch(r"10\.48550/arxiv\.([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?", candidate.doi or "", re.I)
     if doi:
         ids.add(doi[1])
+        if doi[2]:
+            alternate.add((doi[1], doi[2].lower()))
+    elif (candidate.doi or "").lower().startswith("10.48550/arxiv.") and (ids or alternate):
+        raise Refusal("version_mismatch")
+    already_pinned = bool(revisions)
+    if alternate:
+        if not ids or any(key not in ids for key, _ in alternate):
+            raise Refusal("version_mismatch")
+        revisions.update(key + version for key, version in alternate if version)
     if len(ids) > 1 or len(revisions) > 1 or (ids and ZENODO.fullmatch(candidate.doi or "")):
         raise Refusal("version_mismatch")
-    return next(iter(revisions), None)
+    _check_raw_pins(candidate, raw, ids, revisions)
+    return next(iter(revisions), None), bool(revisions) and not already_pinned
+
+
+def arxiv_revision(candidate, urls=()):
+    return _revision(candidate, urls)[0]
 
 
 def bound_document(candidate, settings, revision, urls=()):
     maximum = min(50, settings.max_pdf_megabytes) * 1024 ** 2
     if revision:
-        if not re.fullmatch(r"[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*", revision) or revision != arxiv_revision(candidate, urls):
+        pinned, newly_bound = _revision(candidate, urls)
+        if not re.fullmatch(r"[0-9]{4}\.[0-9]{4,5}v[1-9][0-9]*", revision) or revision != pinned:
             raise Refusal("version_mismatch")
         link = "https://arxiv.org/pdf/" + revision
         file = None
@@ -161,24 +228,30 @@ def bound_document(candidate, settings, revision, urls=()):
     if file and (len(payload) != file["size"] or
                  "md5:" + hashlib.md5(payload, usedforsecurity=False).hexdigest() != file["checksum"]):
         raise Refusal("unverified_file")
-    doc = extract_large_pdf(payload, link, settings.max_pages, settings.max_extracted_characters)
+    doc = extract_large_pdf(payload, link, settings.max_pages, settings.max_extracted_characters, True)
     if doc.source_url != link or doc.content_hash != hashlib.sha256(payload).hexdigest():
         raise Refusal("unverified_file")
     if not identity_from_document(candidate, doc)["verified"]:
         raise Refusal("identity_mismatch")
+    if revision and newly_bound and not doc.pages:
+        raise Refusal("version_mismatch")
     if revision and doc.pages:
         labels = re.findall(r"arXiv:\s*([0-9]{4}\.[0-9]{4,5})(?:\s*v\s*([0-9]+))?\b",
                             doc.pages[0].text, re.I)
+        if newly_bound and not any(v and key + "v" + v == revision for key, v in labels):
+            raise Refusal("version_mismatch")
         if any(key != revision.split("v")[0] or (v and key + "v" + v != revision) for key, v in labels):
             raise Refusal("version_mismatch")
     return doc
 
 
-def acquire(candidate, settings, urls, fetch, refresh):
+def acquire(candidate, settings, urls, fetch, refresh, *, observations=None):
     """Return one document or a coarse access diagnosis. Never retry a rejected revision."""
     try:
         urls = tuple(urls()) if urls else ()
-        version = arxiv_revision(candidate, urls)
+        version, newly_bound = _revision(candidate, urls)
+        if observations is not None:
+            observations["added_pin"] = newly_bound
         if ZENODO.fullmatch(candidate.doi or ""):
             return bound_document(candidate, settings, None), None
         if version:
@@ -217,3 +290,23 @@ def annotate(assessment, reason):
     elif outcome != "manuscript_unavailable":
         return assessment
     return replace(assessment, execution={**run, "access_failure": reason or "other"})
+
+
+def measure_access(counts, observation, prior, outcome, calls):
+    """Fixed aggregate counters only. A successful turn is not proof of causal benefit."""
+    if not observation:
+        return
+    flags = {"observed": True, "conflict": observation.get("conflict", False)}
+    for group, active in (
+        ("added_pin", observation.get("added_pin")),
+        ("normalized", observation.get("normalized")),
+        ("prior_access", prior == "manuscript_unavailable"),
+        ("prior_coverage", prior == "text_coverage_failure"),
+    ):
+        if active:
+            flags[group] = True
+            flags[group + "_retrieved"] = observation["retrieved"]
+            flags[group + "_dispatched"] = bool(calls)
+            flags[group + "_completed"] = outcome == "success"
+    for key, value in flags.items():
+        counts[key] = counts.get(key, 0) + int(bool(value))

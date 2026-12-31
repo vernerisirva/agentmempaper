@@ -723,6 +723,7 @@ class OperationalMetrics:
     retries_exhausted: int = 0
     unavailable_manuscripts: int = 0
     coverage_failures: int = 0
+    access_recovery: dict = field(default_factory=dict)
     #: Tracks whose walk hit an unusable scientific path -- a disabled quality mode or a
     #: credential pair the gate refused -- after the walk had already started. It counts
     #: tracks, not papers, because the condition is run-global. A run-level preflight
@@ -796,6 +797,7 @@ class OperationalMetrics:
     def to_dict(self) -> dict:
         return {
             "version": OPERATIONAL_RUN_VERSION,
+            "access_recovery_v1": dict(self.access_recovery),
             "policy_versions": {
                 "operational_eligibility": OPERATIONAL_POLICY_VERSION,
                 "credential_preflight": PREFLIGHT_VERSION,

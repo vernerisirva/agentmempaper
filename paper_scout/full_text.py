@@ -465,7 +465,8 @@ def _bounded_pages(pages: list[ExtractedPage], budget: int) -> list[ExtractedPag
     return [ExtractedPage(p.page, _retain_page_text(p.text, n)) for p, n in zip(pages, allocations)]
 
 
-def _extract_pdf(payload: bytes, url: str, max_pages: int, max_characters: int) -> FullTextDocument:
+def _extract_pdf(payload: bytes, url: str, max_pages: int, max_characters: int,
+                 *, normalize_crlf: bool = False) -> FullTextDocument:
     try:
         from pypdf import PdfReader
     except ImportError as exc:  # pragma: no cover
@@ -484,6 +485,19 @@ def _extract_pdf(payload: bytes, url: str, max_pages: int, max_characters: int) 
             failed.append(index + 1)
         pages.append(ExtractedPage(index + 1, text))
     characters = sum(len(p.text) for p in pages)
+    # Do this only when it can avoid a gap. CRLF already becomes LF in canonical
+    # manuscript text. Require exact page-by-page equality under that same transform.
+    original_count = characters
+    if (normalize_crlf and max_characters < characters <= 2 * max_characters
+            and len(indices) == count and not failed):
+        compact = [ExtractedPage(p.page, p.text.replace("\r\n", "\n")) for p in pages]
+        size = sum(len(p.text) for p in compact)
+        if size <= max_characters and all(
+                canonical_manuscript_text(a.text) == canonical_manuscript_text(b.text)
+                and "\ufffd" not in canonical_manuscript_text(b.text)
+                and EXTRACTION_GAP not in b.text and "\x00" not in b.text and "(cid:" not in b.text
+                for a, b in zip(pages, compact)):
+            pages, characters = compact, size
     retained = _bounded_pages(pages, max_characters)
     complete = len(indices) == count and characters <= max_characters and not failed
     warnings = []
@@ -494,7 +508,9 @@ def _extract_pdf(payload: bytes, url: str, max_pages: int, max_characters: int) 
     if failed:
         warnings.append('Pages without extractable text (blank, image-only or failed): ' + ', '.join(map(str, failed)))
     return FullTextDocument(url, retained, hashlib.sha256(payload).hexdigest(), complete, warnings=warnings,
-        coverage={'extractor_version':'bounded-v2', 'format':'PDF', 'source_pages':count,
+        coverage={'extractor_version':'bounded-v2-lf' if original_count != characters else 'bounded-v2',
+            **({'before_line_normalization': original_count} if original_count != characters else {}),
+            'format':'PDF', 'source_pages':count,
             'attempted_pages':[i + 1 for i in indices], 'unreadable_pages':failed,
             'characters_before_extraction_limit':characters, 'max_pages':max_pages,
             'max_extracted_characters':max_characters})

@@ -110,7 +110,7 @@ def production(selected, prior):
         yield ((recent or backlog) if (j + prior) % 4 else (backlog or recent)).popleft()
 
 
-def original(items, day, prior):
+def original(items, day, prior, *, explored=None):
     """Frozen #142 prefix, including its single-copy tie break and debt precedence."""
     early = [w for w in items if w.second or w.c.fresh_core or w.c.core_debt]
     by_id = {id(w.c):w for w in early}
@@ -131,6 +131,8 @@ def original(items, day, prior):
             w = next((x for x in lanes[lane] if x.ref not in used), None)
             if w:
                 used.add(w.ref)
+                if explored is not None and lane == "R":
+                    explored.add(w.ref)
                 yield w
                 break
 
@@ -205,18 +207,18 @@ def compare(pool, selected, known, day, prior=0, cursor=0, seed="", limit=600, c
     plans = {"A":actual[:n]}
     rest = [w for w in items if not (w.second or w.c.fresh_core or w.c.core_debt)]
     fallback = sum(w.score is not None for w in rest) * 2 < len(rest)
+    exploration = {"B":set()}
     if fallback:
         plans["B"] = plans["A"]
     else:
         plans["B"] = []
         counts = Counter()
-        for w in original(items,day,prior):
+        for w in original(items,day,prior,explored=exploration["B"]):
             if counts[w.c.track] < limit:
                 counts[w.c.track] += 1
                 plans["B"].append(w)
             if len(plans["B"]) == n:
                 break
-    exploration = {}
     next_cursor = cursor
     for policy in ("D","J"):
         picks = list(rotate(items,policy,seed,offset=cursor,limit=limit,turns=n))

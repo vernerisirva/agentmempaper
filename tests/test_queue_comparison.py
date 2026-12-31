@@ -34,6 +34,24 @@ def setup(db):
 
 
 class Comparison(unittest.TestCase):
+    def test_retained_exploration_does_not_change_nomination_order(self):
+        rows = [row(i) for i in range(120)]
+        points = {f"work{i}": (97, "topic", 1) for i in range(120)}
+        for known, expected in ((points, 2), ({}, 0)):
+            flags = {}
+            args = rows, [r[1] for r in rows], known, TODAY
+            original = q.compare(*args)
+            self.assertEqual(original, q.compare(*args, flags=flags))
+            self.assertEqual(sum(f[4] for f in flags["B"][:40]), expected)
+            self.assertEqual(sum(f[4] for f in flags["A"] + flags["D"]), 0)
+            self.assertGreater(sum(f[4] for f in flags["J"]), 0)
+            if expected:
+                self.assertEqual([i for i,f in enumerate(flags["B"][:40]) if f[4]], [15,35])
+        flags = {}
+        q.compare(rows, [], points, TODAY, flags=flags, limit=15)
+        self.assertEqual(sum(f[4] for f in flags["B"]), 0)
+
+
     def test_deadlines_pending_overflow_and_rotation(self):
         rows=[row(1,second=True),row(2,core=True),row(2,"y",core=True)]
         items=q.frame(rows,{})

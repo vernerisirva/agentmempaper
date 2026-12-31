@@ -1,7 +1,7 @@
 """Private, aggregate-only diagnostics for an existing, trusted offline SQLite copy.
 
-Not installed in any job. No CLI, logger, network, writes, credentials or automatic
-exports. Never call this on a live writer or use it to obtain a state archive.
+No CLI, logger, network, writes or credentials. The trusted backfill reporting
+worker supplies a stationary copy. Never run on live data or obtain an archive.
 """
 from collections import Counter, defaultdict
 from contextlib import closing
@@ -77,6 +77,7 @@ def _ledger(counts, row):
     else:
         counts["unresolved_maximum_nano"] += mx
         counts["short_reservation"] += paid != mx
+        counts["shortfall_nano"] += mx - paid
 
 
 def _usage(counts, m, rates):
@@ -139,7 +140,7 @@ def _shadow(events, gaps, day):
     for g, router in _PAIRS:
         cap = g * pb.USD
         stops, uncertain, runs = set(), set(), {}
-        totals = defaultdict(Counter)
+        totals, supporting = defaultdict(Counter), defaultdict(Counter)
         for row, m in events:
             lane, mx = row["lane"], row["maximum"]
             family = ("science" if lane == "science" else
@@ -187,7 +188,21 @@ def _shadow(events, gaps, day):
             else:
                 action = "admitted"
             totals[lane][action] += 1
+            # Join outcomes only AFTER the admission classification. These are
+            # observed supports, never predictions or a source of further credit.
+            if action == "admitted":
+                accepted = supporting[lane]
+                accepted["calls"] += 1
+                accepted["attempted_slots"] += m["items"]
+                accepted["response_ok"] += m.get("response_ok") is True
+                if row["basis"] == "estimated":
+                    accepted["booked_nano"] += row["debit"]
+                else:
+                    accepted["unresolved_maximum_nano"] += mx
+                if lane in ("score", "historical", "recovered"):
+                    accepted["saved_scores"] += m["_saved"]
         answers.append(dict(gemini=g, router=router, observed_prefix=dict(totals),
+                            observed_support=dict(supporting),
                             incremental_router_work=None, realized_savings=None))
     return answers
 
@@ -312,6 +327,10 @@ def _history(db, day, rates, metadata):
                      total=u.get("total_tokens"), cached=u.get("cached_prompt_tokens"),
                      reasoning=u.get("reasoning_tokens"), reported_nano=None if money is None else
                      obs._cost(Decimal(str(money))))
+        for field in _COUNTERS:
+            if type(usage[field]) is float:
+                usage[field] = None  # The legacy client can retain nonintegral metadata.
+                counts["noninteger_counters"] += 1
         _gap(counts, usage["reported_nano"], r)
         proxy = _usage(counts, usage, rates)
         if proxy is not None and r["basis"] == "estimated":
@@ -360,12 +379,25 @@ def _exposure(db, day):
                 scout_router_nano=dollars("SELECT scout_router FROM operational_provider_days WHERE day=?"))
 
 
+def _saved(db, row, day, size):
+    # No paper IDs, score values or response fields cross the SQL boundary.
+    match = db.execute("""SELECT status, json_array_length(papers),
+                      (SELECT COUNT(*) FROM interest_scores_v1 s WHERE s.reference=i.reference
+                       AND s.day=i.day AND s.step='score' AND s.version='interest-v1')
+                      FROM interest_calls_v1 i WHERE i.reference=? AND i.owner=? AND i.day=?
+                      AND i.step='score' AND i.reference LIKE 'interest-v1-%'""",
+                       (row["reference"], row["owner"], day)).fetchone()
+    if not match or match[1] != size or (match[2] and match[0] != "complete"):
+        raise ValueError
+    return _num(match[2], size)
+
+
 def _snapshot(db, day):
     rates = pb.prices("google", obs.MODEL, date.fromisoformat(day))
     coverage = obs._coverage(db, day)
     present = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (obs.TABLE,)).fetchone()
     actual, lanes, financial = {}, defaultdict(Counter), Counter()
-    for r in db.execute("""SELECT reference,maximum,debit,basis,benchmark FROM operational_provider_calls
+    for r in db.execute("""SELECT reference,owner,maximum,debit,basis,benchmark FROM operational_provider_calls
             WHERE provider='google' AND model=? AND day=? AND benchmark IN (0,2)
             AND reference NOT LIKE 'interest-hold-%' AND basis!='unsent'""", (obs.MODEL, day)):
         actual[obs.ticket(r["reference"])] = r
@@ -388,6 +420,8 @@ def _snapshot(db, day):
             if (r["settled_us"] // 86400000000 != r["reserved_us"] // 86400000000
                     or not _num(m["items"], 1 if lane == "science" else 24)):
                 raise ValueError
+            if lane in ("score", "historical", "recovered"):
+                m["_saved"] = _saved(db, a, day, m["items"])
             _sample(lanes[lane], r, m, rates)
             balance = _num(m["prior"]) + (r["maximum"] if lane == "science" else _num(m["hold"]))
             peak = max(peak or 0, balance)

@@ -11,6 +11,10 @@ on:
     - cron: "37 14 * * 1-6"
   workflow_dispatch:
     inputs:
+      financial_only:
+        description: "Private financial aggregates only. Skip recovery, state changes and publication."
+        type: boolean
+        default: false
       history_only:
         description: "Only recover missing submission dates since January 2026 and recent revisions"
         type: boolean
@@ -41,7 +45,7 @@ concurrency:
 
 jobs:
   backfill:
-    if: github.ref == 'refs/heads/main' && !(inputs.december_repair && inputs.allow_state_initialize)
+    if: github.ref == 'refs/heads/main' && !inputs.financial_only && !(inputs.december_repair && inputs.allow_state_initialize)
     runs-on: ubuntu-latest
     env:
       HISTORY_ONLY: ${{ github.event.schedule == '37 14 * * 1-6' || inputs.history_only || inputs.december_repair }}
@@ -226,7 +230,13 @@ jobs:
           # wider blast radius than the transport needs.
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
-        run: python .github/scripts/paper_scout_state.py persist --report "${RUNNER_TEMP}/state-persist.json"
+        run: |
+          python .github/scripts/paper_scout_state.py persist --report "${RUNNER_TEMP}/state-persist.json"
+          # The verified persistence remains authoritative, even if the optional aggregate is omitted.
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
+            timeout -k 2 80 python -IB .github/scripts/private_finance.py persisted >/dev/null 2>&1 ||
+              echo "::warning::Private financial verification unavailable."
+          fi
 
       - name: Commit backfill updates
         id: commit-backfill-updates
@@ -277,3 +287,33 @@ jobs:
       - name: Publish recovery discoveries
         id: deployment
         uses: actions/deploy-pages@v4
+
+  private-finance:
+    if: >-
+      github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.financial_only == true &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      github.run_attempt == 1 && !inputs.history_only && !inputs.december_repair && !inputs.allow_state_initialize
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            paper_scout
+            config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the diagnostic dependency
+        run: grep -i '^jsonschema' requirements.txt | python -m pip install --disable-pip-version-check -r /dev/stdin
+      - name: Verify the private checkpoint and report aggregates
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: timeout -k 2 390 python -IB .github/scripts/private_finance.py manual >/dev/null 2>&1

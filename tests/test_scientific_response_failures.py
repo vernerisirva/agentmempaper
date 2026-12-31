@@ -22,6 +22,19 @@ class Fault(RoleModels):
         if second == self.role:
             choice = data["choices"][0]
             m = choice["message"]
+            raw = json.dumps(data)
+            if self.defect == "duplicate_cost":
+                return raw.replace('"cost":', '"cost": 123.0, "cost":', 1)
+            if self.defect == "duplicate_usage":
+                return raw.replace('"usage":', '"usage": {}, "usage":', 1)
+            if self.defect == "duplicate_model":
+                return raw.replace('"model":', '"model": "unexpected", "model":', 1)
+            if self.defect == "metadata":
+                return '{"metadata":{"content":"a","content":"b"},' + raw[1:]
+            if self.defect == "invalid":
+                return '{"choices":'
+            if self.defect == "root":
+                return "[]"
             if self.defect == "outer_duplicate":
                 return json.dumps(data).replace('"content":', '"content": "ambiguous", "content":', 1)
             if self.defect == "nonobject":
@@ -163,3 +176,34 @@ class ScientificFailures(TestCase):
             group = "after_contract" if defect == "schema" else "after_malformed"
             self.assertEqual((data[group], data[group + "_completed"]), (1, 1))
             self.assertTrue(all(type(v) is int for v in data.values()))
+
+    def test_accounting_ambiguity_fails_closed_without_a_retry(self):
+        from unittest.mock import Mock
+        from paper_scout.operational_preflight import RunBudget
+
+        for defect in ("duplicate_usage", "duplicate_cost", "duplicate_model", "invalid", "root"):
+            for second in (False, True):
+                ledger = Mock()
+                model = Fault(second, defect)
+                budget = RunBudget(ledger=ledger)
+                result = gate(model, budget=budget)
+                self.assertEqual(len(model.payloads), 1 + second)
+                self.assertEqual(
+                    result.execution["outcome"], "adjudication_deferred" if second else "protocol_failure"
+                )
+                call = result.execution["calls"][-1]
+                self.assertTrue(
+                    call["invalid_envelope_json" if defect == "invalid" else "malformed_envelope"]
+                )
+                self.assertEqual(call["usage"]["cost_usd"], 0.001 if defect == "duplicate_model" else None)
+                ledger.reserve.assert_called_once()
+                ledger.settle.assert_called_once()
+                self.assertEqual(ledger.reserve.call_args.args[0], ledger.settle.call_args.args[0])
+                self.assertFalse(ledger.settle.call_args.kwargs["unsent"])
+                self.assertEqual(
+                    ledger.settle.call_args.kwargs["wrong_model"],
+                    not second and defect == "duplicate_model",
+                )
+                if second and defect != "duplicate_model":
+                    self.assertGreater(_role_usage(result)["unknown_cost_calls"], 0)
+        self.assertEqual(gate(Fault(False, "metadata")).execution["outcome"], "success")

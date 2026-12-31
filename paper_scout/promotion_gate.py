@@ -399,24 +399,47 @@ def _post(settings, payload, client):
         paid_endpoint.reset(token)
 
 
-def _validate_response(role, settings, context, raw, call, run_id, *, payload=None):
-    # Preserve the existing decoder's usage fields for accounting. A repeated
-    # completion field is ambiguous even when the last value looks valid.
-    ambiguous = False
-    def envelope(pairs):
-        nonlocal ambiguous
-        result = {}
-        for key, value in pairs:
-            if key in result and key in ("choices", "model", "message", "finish_reason", "content",
-                                          "refusal", "tool_calls", "error"):
-                ambiguous = True
-            result[key] = value
-        return result
+class _EnvelopeObject(dict):
+    """Retain duplicate names locally. Never persist provider objects or reasoning."""
 
-    response = json.loads(raw, object_pairs_hook=envelope)
+    def __init__(self, pairs):
+        super().__init__()
+        self.duplicates = set()
+        for key, value in pairs:
+            if key in self:
+                self.duplicates.add(key)
+            self[key] = value
+
+
+def _validate_response(role, settings, context, raw, call, run_id, *, payload=None):
+    try:
+        response = json.loads(raw, object_pairs_hook=_EnvelopeObject)
+    except (ValueError, TypeError, RecursionError):
+        call["invalid_envelope_json"] = True
+        raise
     if not isinstance(response, dict):
+        call["malformed_envelope"] = True
         raise ValueError('invalid response envelope')
-    call['usage'] = _reported_usage(response)
+
+    # Only the envelope, selected choice and message govern the completion.
+    # A duplicate in unrelated provider metadata cannot invalidate the answer.
+    keys = response.duplicates
+    usage = response.get("usage")
+    disputed = "usage" in keys
+    if isinstance(usage, dict):
+        disputed |= bool(usage.duplicates.intersection({
+            "prompt_tokens", "completion_tokens", "total_tokens", "cost",
+            "prompt_tokens_details", "completion_tokens_details",
+        }))
+        for field, part in (("prompt_tokens_details","cached_tokens"),
+                            ("completion_tokens_details","reasoning_tokens")):
+            detail = usage.get(field)
+            disputed |= isinstance(detail, dict) and part in detail.duplicates
+    if "model" in keys:
+        call["model_mismatch"] = True
+    # Leave ambiguous charges to the existing unknown-cost path. Preserve
+    # unique usage even if the answer is malformed. Never retry this error.
+    call['usage'] = _reported_usage({} if disputed else response)
     call['billing'] = _billing(settings.provider, call['usage'])
     if settings.provider == 'openrouter' and not response.get('error'):
         for field in ('provider', 'id'):
@@ -442,7 +465,7 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
         call["model_mismatch"] = True
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
-    if ambiguous:
+    if disputed or keys.intersection({"choices", "model", "error", "provider", "id"}):
         call["malformed_envelope"] = True
         raise ValueError("ambiguous response envelope")
     choices = response.get('choices')
@@ -450,7 +473,7 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
         call["malformed_envelope"] = True
         raise ValueError('expected exactly one completion')
     choice = choices[0]
-    if not isinstance(choice, dict):
+    if not isinstance(choice, dict) or choice.duplicates.intersection({'finish_reason', 'message'}):
         call['malformed_envelope'] = True
         raise ValueError('malformed provider choice')
     finish = choice.get('finish_reason')
@@ -460,7 +483,7 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
     if call['finish_reason'] != 'stop':
         raise ValueError('missing, truncated or abnormal completion')
     message = choice.get('message')
-    if not isinstance(message, dict):
+    if not isinstance(message, dict) or message.duplicates.intersection({"refusal", "tool_calls", "content"}):
         call['malformed_envelope'] = True
         raise ValueError('missing completion message')
     if message.get('refusal'):

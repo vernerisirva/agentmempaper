@@ -17,6 +17,7 @@ def count_responses(totals, execution, last_outcome):
             continue
         tally(role)
         tally(role + "_malformed", call.get("malformed_envelope") is True)
+        tally(role + "_invalid_json", call.get("invalid_envelope_json") is True)
         tally(role + "_length", call.get("finish_reason") == "length")
         tally(role + "_contract", call.get("status") == "contract_failure")
 

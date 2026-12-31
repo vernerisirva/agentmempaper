@@ -35,6 +35,7 @@ class QualityRunStats:
     failures: list[str] = field(default_factory=list)
     extraction_failures: list[str] = field(default_factory=list)
     reused_receipt: bool = False
+    access_observation: dict = field(default_factory=dict)
     cache_hits: int = 0
     cache_misses: int = 0
     suppressed: list[str] = field(default_factory=list)
@@ -99,7 +100,12 @@ def assess_and_store_candidate(
         from paper_scout.manuscript_access import acquire
         document, access_failure = acquire(
             candidate, config.full_text, lambda: locate_full_text_urls(candidate, direct_pdf_url or _direct_pdf_url(candidate)),
-            fetch_and_extract_pdf, force)
+            fetch_and_extract_pdf, force, observations=stats.access_observation if stats else None)
+        if stats:
+            stats.access_observation.update(
+                retrieved=document is not None,
+                normalized=bool(document and document.coverage.get("extractor_version") == "bounded-v2-lf"),
+                conflict=access_failure == "version_mismatch")
         if access_failure:
             extraction_errors.append(f"{canonical_id}: {access_failure}")
     elif config.full_text.enabled and not no_full_text:

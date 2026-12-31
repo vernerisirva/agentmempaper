@@ -8,7 +8,7 @@ import re
 import sys
 from collections.abc import Iterable
 from dataclasses import replace
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from paper_scout.batch_population import (
@@ -499,12 +499,25 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
 
     build_time = args.build_time or f"{args.date}T00:00:00"
     scope = os.environ.get("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
+    from paper_scout import interest_queue
+    rotation_path = configs["agent_memory"].sqlite_path
+    rotation = interest_queue.load(rotation_path, os.getenv("PAPER_SCOUT_DAILY_RESERVATION"))
+    pool = [] if rotation else None
     try:
         selected, summaries = select_operational_candidates(
             {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
             now=datetime.fromisoformat(metrics.started_at),
             assessment_sources={track: cfg.sqlite_path for track, cfg in configs.items()},
-            reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True)
+            reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True, comparison_pool=pool)
+        if rotation:
+            from paper_scout.private_shadow import safe_pool
+            pool = safe_pool(pool, Path(rotation_path).resolve().parent.parent)
+            pool = interest_queue.bind_sources(pool,Path(rotation_path).resolve().parent.parent)
+            selected, budget.rotation_steps = interest_queue.restore(rotation,pool,datetime.now(UTC).date())
+            budget.rotation_progress = rotation["start"]
+            for track, summary in summaries.items():
+                summary.candidates = sorted((c for c in selected if c.track == track),
+                                            key=lambda c:c.canonical_id)
     except ResearchScreenUnavailable:
         # A workflow reservation may already exist. Settle it below with zero calls.
         selected, summaries = [], {}
@@ -516,6 +529,9 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     metrics.assessment_candidates = len(selected)
 
     def finish(code: int) -> int:
+        if rotation:
+            for summary in summaries.values():
+                summary.skipped_before_model.sort(key=lambda item:item.get("canonical_id",""))
         # Re-serialize after the walk: the summaries gain skipped_before_model during it.
         metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
         metrics.budget = budget.to_dict()
@@ -536,7 +552,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         print(json.dumps(record, indent=2, sort_keys=True))
         return code
 
-    for candidate in selected:
+    for candidate in ([] if rotation else selected):
         print(f"nominee {candidate.track} rank={candidate.rank} {candidate.canonical_id}"
               f" ({candidate.retry.reason})")
     if args.dry_run:
@@ -611,6 +627,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             active_run_budget.reset(token)
         daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
                                 budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
+                                rotation_progress=getattr(budget,"rotation_progress",None),
                                 hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls
                                           or budget.stopped_reason == "unknown_model_cost"))
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
@@ -668,8 +685,9 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
     # and skipped_before_model is grouped across runs.
     consumed: dict[str, str] = {}
     from collections import deque
-    backlog = deque(c for c in selected if c.queue == "backlog")
-    recent = deque(c for c in selected if c.queue != "backlog")
+    fixed = getattr(budget,"rotation_steps",None)
+    backlog = deque(c for c in selected if fixed is None and c.queue == "backlog")
+    recent = deque(c for c in selected if fixed is not None or c.queue != "backlog")
     attempted_identities: set[str] = set()
 
     def consume_slot(candidate) -> None:
@@ -741,6 +759,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
         store = PaperStore(config.sqlite_path)
         rows = store.quality_candidates(days=None, paper_id=candidate.canonical_id,
                                         early_listing=candidate.track == "agent_memory" and bool(candidate.topics))
+        if fixed is not None and not rows:
+            budget.rotation_progress += fixed[candidate.track,candidate.canonical_id]
         if not rows:
             # Nominated from the ranking but absent from the store. Count it, or the walk
             # audit silently loses a nomination: not walked, not skipped, not failed.
@@ -760,6 +780,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
             # specific reason is in the warning above and in budget.stopped_reason.
             leave_rest(candidate, "cost_ceiling_exceeded")
             return
+        if fixed is not None:
+            budget.rotation_progress += fixed[candidate.track,candidate.canonical_id]
         metrics.papers_walked += 1
         lane_results = metrics.queue_results[candidate.queue]
         lane_results["walked"] += 1

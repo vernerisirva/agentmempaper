@@ -192,7 +192,8 @@ def validate(records, cutoff):
                    {"retry_" + side + "_" + reason for side in ("direct", "shared") for reason in causes})
             skipped = sum(retry.get("retry_" + side + "_" + reason, 0)
                           for side in ("direct", "shared") for reason in causes)
-            require(retry.get("sent", 0) == h["summary"]["requests"]
+            require(retry.get("second", 0) == sum(g.get("retry_calls", 0) for g in h["by_status"].values())
+                    and retry.get("sent", 0) == h["summary"]["requests"]
                     and retry.get("eligible", 0) == skipped + retry.get("second", 0) + retry.get("retry_duplicate", 0)
                     and retry.get("eligible", 0) + retry.get("second", 0) <= retry.get("sent", 0)
                     and retry.get("first_budget_busy", 0) <= retry.get("first_budget", 0) <= h["summary"]["runs"]
@@ -203,6 +204,7 @@ def validate(records, cutoff):
                 keys = set("hold_nano booked_nano unused_nano run_seconds".split())
                 counts(t, keys)
                 require(not c["alternatives_blocked"] and set(t) == keys
+                        and t["booked_nano"] == sum(g["booked_nano"] for g in h["by_status"].values())
                         and t["hold_nano"] == t["booked_nano"] + t["unused_nano"])
                 keys = set("""requests saved peak busy_peak_nano exposure_peak_nano duration_ms concurrent_starts
                     alone_fits_after_wait waves budget_barriers eligible retry_room retry_waiting_money other_overlap
@@ -211,6 +213,7 @@ def validate(records, cutoff):
                     a = v[label]
                     counts(a, keys)
                     require(set(a) == keys and 1 <= a["peak"] <= width and a["requests"] == retry["sent"]
+                            and a["duration_ms"] >= v["observed"]["duration_ms"] > 0
                             and a["saved"] == h["summary"]["scored"] and a["eligible"] == retry.get("eligible", 0)
                             and a["busy_peak_nano"] <= a["exposure_peak_nano"] <= t["hold_nano"]
                             and a["retry_room"] + a["retry_waiting_money"] <= a["eligible"]

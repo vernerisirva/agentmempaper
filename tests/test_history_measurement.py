@@ -108,9 +108,20 @@ class WaveTests(unittest.TestCase):
         for arm, peak, duration in (("observed", 3, 16000), ("two", 2, 24000), ("four", 3, 16000)):
             a = metrics[arm]
             self.assertEqual((a["requests"], a["saved"], a["peak"], a["duration_ms"]), (5, 4, peak, duration))
-        for key, value in (("peak", 5), ("saved", True), ("extra", 0), ("eligible", fixture.CANARY)):
+        for key, value in (("peak", 5), ("saved", True), ("extra", 0),
+                           ("duration_ms", 0), ("eligible", fixture.CANARY)):
             bad = deepcopy(rows)
             bad[-1]["history"]["measurement_v1"]["two"][key] = value
+            with self.assertRaises(ValueError):
+                finance.validate(bad, day)
+
+    def test_cross_validate_receipts_and_debits(self):
+        day = date.fromisoformat(fixture.DAY)
+        rows = finance.generate(self.case.path, day)
+        for part, changes in (("timing", dict(booked_nano=60036001, unused_nano=239963999)),
+                              ("retries", dict(second=1, retry_shared_budget=0))):
+            bad = deepcopy(rows)
+            bad[-1]["history"]["measurement_v1"][part].update(changes)
             with self.assertRaises(ValueError):
                 finance.validate(bad, day)
 

@@ -110,7 +110,7 @@ def production(selected, prior):
         yield ((recent or backlog) if (j + prior) % 4 else (backlog or recent)).popleft()
 
 
-def original(items, day, prior):
+def original(items, day, prior, *, explored=None):
     """Frozen #142 prefix, including its single-copy tie break and debt precedence."""
     early = [w for w in items if w.second or w.c.fresh_core or w.c.core_debt]
     by_id = {id(w.c):w for w in early}
@@ -131,6 +131,8 @@ def original(items, day, prior):
             w = next((x for x in lanes[lane] if x.ref not in used), None)
             if w:
                 used.add(w.ref)
+                if explored is not None and lane == "R":
+                    explored.add(w.ref)
                 yield w
                 break
 
@@ -195,22 +197,23 @@ def rotate(items, policy, seed, *, threshold=85, offset=0, limit=600, turns=100)
         yield w, c, rev, offset, lane
 
 
-def compare(pool, selected, known, day, prior=0, cursor=0, seed="", limit=600, capacity=45):
+def compare(pool, selected, known, day, prior=0, cursor=0, seed="", limit=600, capacity=45, *, depth=100, flags=None):
     items = frame(pool, known)
     index = {strong(w.c):w for w in items}
     def chosen(w,c):
         return replace(w,copies=((c,None,w.seen),))
     actual = [chosen(index[strong(c)],c) for c in production(selected,prior) if strong(c) in index]
-    n = max(CAPACITIES)
+    n = max(max(CAPACITIES), min(depth, 300))
     plans = {"A":actual[:n]}
     rest = [w for w in items if not (w.second or w.c.fresh_core or w.c.core_debt)]
     fallback = sum(w.score is not None for w in rest) * 2 < len(rest)
+    exploration = {"B":set()}
     if fallback:
         plans["B"] = plans["A"]
     else:
         plans["B"] = []
         counts = Counter()
-        for w in original(items,day,prior):
+        for w in original(items,day,prior,explored=exploration["B"]):
             if counts[w.c.track] < limit:
                 counts[w.c.track] += 1
                 plans["B"].append(w)
@@ -219,6 +222,7 @@ def compare(pool, selected, known, day, prior=0, cursor=0, seed="", limit=600, c
     next_cursor = cursor
     for policy in ("D","J"):
         picks = list(rotate(items,policy,seed,offset=cursor,limit=limit,turns=n))
+        exploration[policy] = {row[0].ref for row in picks if row[4]=="explore"}
         plans[policy] = [chosen(row[0],row[1]) for row in picks]
         if policy == "J" and picks and capacity:
             next_cursor = picks[min(capacity,len(picks))-1][3]
@@ -232,6 +236,11 @@ def compare(pool, selected, known, day, prior=0, cursor=0, seed="", limit=600, c
                     retry=sum(w.c.retry.attempts>0 for w in a),
                     topics=len({w.topic for w in a if w.score is not None}),
                     median_days=median(waits) if waits else None, oldest_days=max(waits,default=None))
+    if flags is not None:
+        flags.update({p:[[int(w.c.fresh_core),int(w.c.queue=="backlog"),
+                          int(w.c.fresh_core and w.c.core_wait_seconds>=86400),int(w.c.core_debt),
+                          int(w.ref in exploration.get(p,()))] for w in rows]
+                      for p,rows in plans.items()})
     stats = {}
     refs = {p:[w.ref for w in plan] for p,plan in plans.items()}
     for k in CAPACITIES:

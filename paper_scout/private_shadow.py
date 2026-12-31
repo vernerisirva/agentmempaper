@@ -87,4 +87,13 @@ def observe(path, at, pool, selected, maximum):
         db.execute("BEGIN IMMEDIATE")
         if owner(db,day) == ids:
             db.execute(TABLE)
-            db.execute("INSERT OR IGNORE INTO queue_shadow_v1 VALUES(?,?,?,?,?)", (*ids,at.isoformat(),encoded))
+            inserted = db.execute("INSERT OR IGNORE INTO queue_shadow_v1 VALUES(?,?,?,?,?)",
+                                  (*ids,at.isoformat(),encoded)).rowcount
+        else:
+            inserted = 0
+    if inserted:
+        try:
+            from paper_scout.queue_trace import inventory
+            inventory(path,at,pool,known,selected,prior,cursor,q.token(ids),maximum,report)
+        except Exception:
+            pass  # The independent observer never changes the original plan or reservation.

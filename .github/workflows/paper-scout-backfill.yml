@@ -11,6 +11,10 @@ on:
     - cron: "37 14 * * 1-6"
   workflow_dispatch:
     inputs:
+      queue_only:
+        description: "Private queue aggregates only. Skip recovery, financial reporting and publication."
+        type: boolean
+        default: false
       financial_only:
         description: "Private financial aggregates only. Skip recovery, state changes and publication."
         type: boolean
@@ -45,7 +49,7 @@ concurrency:
 
 jobs:
   backfill:
-    if: github.ref == 'refs/heads/main' && !inputs.financial_only && !(inputs.december_repair && inputs.allow_state_initialize)
+    if: github.ref == 'refs/heads/main' && !inputs.financial_only && !inputs.queue_only && !(inputs.december_repair && inputs.allow_state_initialize)
     runs-on: ubuntu-latest
     env:
       HISTORY_ONLY: ${{ github.event.schedule == '37 14 * * 1-6' || inputs.history_only || inputs.december_repair }}
@@ -236,6 +240,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
             timeout -k 2 80 python -IB .github/scripts/private_finance.py persisted >/dev/null 2>&1 ||
               bash .github/scripts/finance_status.sh "$?" scheduled || :
+            timeout -k 2 85 python -IB .github/scripts/private_queue.py persisted >/dev/null 2>&1 ||
+              bash .github/scripts/queue_status.sh "$?" scheduled || :
           fi
 
       - name: Commit backfill updates
@@ -291,7 +297,7 @@ jobs:
   private-finance:
     if: >-
       github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
-      github.event_name == 'workflow_dispatch' && inputs.financial_only == true &&
+      github.event_name == 'workflow_dispatch' && inputs.financial_only == true && !inputs.queue_only &&
       github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
       github.run_attempt == 1 && !inputs.history_only && !inputs.december_repair && !inputs.allow_state_initialize
     runs-on: ubuntu-latest
@@ -319,3 +325,41 @@ jobs:
         run: |
           timeout -k 2 390 python -IB .github/scripts/private_finance.py manual >/dev/null 2>&1 ||
             bash .github/scripts/finance_status.sh "$?" manual
+
+  private-queue:
+    if: >-
+      github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && inputs.queue_only == true && !inputs.financial_only &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      github.run_attempt == 1 && !inputs.history_only && !inputs.december_repair && !inputs.allow_state_initialize
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/
+            /paper_scout/
+            /config/
+            /requirements.txt
+            /reports/paper_scout/operational-metrics-2026-12-31-*.json
+            /reports/paper_scout/operational-metrics-2027-01-*.json
+            /reports/paper_scout/operational-metrics-2027-02-01-*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the diagnostic dependency
+        run: grep -i '^jsonschema' requirements.txt | python -m pip install --disable-pip-version-check -r /dev/stdin
+      - name: Verify the private checkpoint and report aggregates
+        env:
+          QUEUE_ONLY: ${{ inputs.queue_only }}
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          timeout -k 2 390 python -IB .github/scripts/private_queue.py manual >/dev/null 2>&1 ||
+            bash .github/scripts/queue_status.sh "$?" manual

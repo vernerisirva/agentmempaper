@@ -499,12 +499,20 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
 
     build_time = args.build_time or f"{args.date}T00:00:00"
     scope = os.environ.get("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
+    comparison = None
+    try:
+        from paper_scout import queue_trace
+        if scope == "automatic" and queue_trace.enabled() and os.getenv("PAPER_SCOUT_DAILY_RESERVATION"):
+            comparison = []
+    except Exception:
+        pass
     try:
         selected, summaries = select_operational_candidates(
             {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
             now=datetime.fromisoformat(metrics.started_at),
             assessment_sources={track: cfg.sqlite_path for track, cfg in configs.items()},
-            reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True)
+            reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
+            **({"comparison_pool":comparison} if comparison is not None else {}))
     except ResearchScreenUnavailable:
         # A workflow reservation may already exist. Settle it below with zero calls.
         selected, summaries = [], {}
@@ -574,6 +582,11 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     try:
         day = daily_budget.reservation_day(path, owner)
         prior = daily_budget.start_day(path, day, owner)
+        if comparison is not None:
+            try:
+                queue_trace.begin(metrics, comparison)
+            except Exception:
+                pass
         budget.prior_daily_attempts = daily_budget.attempts_used(path, day)
         budget.prior_daily_spend_usd = prior
         budget.reservation_day = day
@@ -613,6 +626,11 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
                                 budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
                                 hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls
                                           or budget.stopped_reason == "unknown_model_cost"))
+        if comparison is not None:
+            try:
+                queue_trace.finish(path, day, owner, metrics, budget)
+            except Exception:
+                pass
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
         logging.getLogger(__name__).warning("Operational assessment run aborted: %s", type(exc).__name__)
         metrics.technical_failures += 1
@@ -801,12 +819,24 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
             record_skip(candidate, "scientific_path_unavailable")
             continue
         if stats.reused_receipt:
+            if hasattr(metrics, "_queue_events"):
+                try:
+                    from paper_scout.queue_trace import event
+                    event(metrics, candidate, None, 0, reused=True)
+                except Exception:
+                    pass
             metrics.skipped_before_model += 1
             record_skip(candidate, "existing_receipt")
             continue
         outcome = (assessment.execution or {}).get("outcome")
         usage = _role_usage(assessment)
         model_calls = usage["gemini_calls"] + usage["openrouter_calls"]
+        if hasattr(metrics, "_queue_events"):
+            try:
+                from paper_scout.queue_trace import event
+                event(metrics, candidate, assessment, model_calls)
+            except Exception:
+                pass
         if model_calls == 0:
             # Rejected by acquisition or the coverage gate before any request. It cost
             # nothing, so it does not consume the track's assessment slot; record why and

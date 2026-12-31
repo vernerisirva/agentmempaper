@@ -14,13 +14,13 @@ from paper_scout.operational_run import select_operational_candidates
 from paper_scout.workload import current
 
 
-def snapshot():
+def snapshot(*, measurement=None):
     configs = {t:load_config(track_id=t) for t in TRACK_SITES}
     publication = {}
     now = datetime.now(UTC)
     select_operational_candidates({t:configs[t] for t in ACTIVE_TRACKS}, now.date().isoformat(),
         assessment_sources={t:c.sqlite_path for t,c in configs.items()}, publication=publication,
-        screen_automatic=True, now=now)
+        screen_automatic=True, now=now, comparison_pool=measurement)
     # Union across active stores; a later metadata record can bridge two previous aliases.
     groups = {}
     deadlines = set()
@@ -145,7 +145,20 @@ def main(phase):
     if phase == "health":
         return write_health(tmp)
     if phase in ("before","discovered"):
-        point = snapshot()
+        measure = None
+        try:
+            from paper_scout import queue_trace
+            if phase == "discovered" and queue_trace.enabled(discovery=True):
+                measure = []
+        except Exception:
+            pass
+        point = snapshot(measurement=measure) if measure is not None else snapshot()
+        if measure is not None:
+            try:
+                queue_trace.arrivals(load_config(track_id="agent_memory").sqlite_path,
+                                     read_json(tmp/"discovery-before.json"), point, measure)
+            except Exception:
+                pass
         if os.environ.get("GITHUB_ACTIONS") == "true" and current()["purpose"] in (
                 "science", "backfill", "discovery"):
             from paper_scout.deadlines import record

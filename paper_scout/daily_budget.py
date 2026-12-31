@@ -292,4 +292,9 @@ if __name__ == "__main__":
             # stdout is reserved for the owner. Never include it or candidate IDs in reports.
             args.claim.with_name("assessment-skip.json").write_text(json.dumps({"reason": reasons[0]}))
             print(f"::warning::Scientific assessment skipped ({reasons[0]})", file=sys.stderr)
+        try:
+            from paper_scout.queue_trace import claim
+            claim(load_config(track_id="agent_memory").sqlite_path, day, owner)
+        except Exception:
+            pass  # Observation cannot reject or release a claim.
         print(owner or "")

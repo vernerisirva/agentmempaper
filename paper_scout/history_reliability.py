@@ -9,14 +9,13 @@ from dataclasses import InitVar, dataclass, replace
 
 USD = 1_000_000_000
 _STEP = object()
-TRANSIENT = frozenset((408, 429, 500, 502, 503, 504))
+TRANSIENT = frozenset((429, 500, 502, 503, 504))
 
 
 @dataclass(frozen=True)
 class Features:
     history_shadow: bool = False
     recovery_shadow: bool = False
-    billing_shadow: bool = False
 
 
 OFF = Features()
@@ -214,17 +213,6 @@ class State:
         receipt = replace(old, status=status, booked=cost, until=until)
         return replace(self, _transition=_STEP, attempts=self.attempts[:index] + (receipt,) + self.attempts[index+1:],
                        width=width, streak=streak, clock=now, stopped=stop)
-
-
-def evidence_label(http, *, features=OFF, direct=False, nonstream=False, one_send=False,
-                   receipt_bound=False, no_addons=False, conflict=True):
-    """Policy sensitivity label only. No credit, refund or ledger API."""
-    if features.billing_shadow is not True:
-        return "disabled"
-    if (type(http) is int and 400 <= http <= 599 and conflict is False
-            and all(v is True for v in (direct, nonstream, one_send, receipt_bound, no_addons))):
-        return "documented_token_exemption_candidate"
-    return "unresolved"
 
 
 @dataclass(frozen=True)

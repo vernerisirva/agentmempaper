@@ -8,7 +8,7 @@ import unittest
 from paper_scout import history_reliability as sim
 
 
-ON = sim.Features(True, True, True)
+ON = sim.Features(True, True)
 M = 1_000_000
 BASE = sim.Window(500*M, 500*M, 500*M, 500*M, 1500, True, True, True)
 GROUPS = tuple(sim.Group(i, 100*M) for i in range(1, 21))
@@ -28,7 +28,6 @@ class Safety(unittest.TestCase):
         self.assertIs(state.plan(GROUPS, 0), state)
         self.assertIs(state.observe(1, 1, 429, 0), state)
         self.assertEqual(sim.recovery([], 0), {})
-        self.assertEqual(sim.evidence_label(429), "disabled")
         tree = ast.parse(Path(sim.__file__).read_text())
         self.assertFalse(any(isinstance(n, ast.Import) for n in ast.walk(tree)))
         self.assertEqual({n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)},
@@ -161,16 +160,13 @@ class Safety(unittest.TestCase):
                 self.assertLessEqual(st.exposure, min(hold, *limits))
                 self.assertEqual(st.exposure, sum(40*M if x.status == 200 else 100*M for x in st.attempts))
 
-    def test_policy_label_never_changes_a_commitment(self):
-        args = dict(direct=True, nonstream=True, one_send=True, receipt_bound=True,
-                    no_addons=True, conflict=False)
-        for code in [429, 503, 400, 504]:
-            self.assertEqual(sim.evidence_label(code, features=ON, **args),
-                             "documented_token_exemption_candidate")
-            for key, v in args.items():
-                self.assertEqual(sim.evidence_label(code, features=ON, **{**args, key: not v}), "unresolved")
-        for code in (None, 200, "429", 0, 600):
-            self.assertEqual(sim.evidence_label(code, features=ON, **args), "unresolved")
+
+    def test_no_retry_expansion_for_http_408(self):
+        st = wave(sim.State(BASE))
+        stop = st.observe(1, 1, 408, 1, features=ON)
+        self.assertEqual(stop.exposure, GROUPS[0].maximum)
+        self.assertTrue(stop.stopped)
+        self.assertIs(wave(stop, now=100), stop)
 
 
 class Regrouping(unittest.TestCase):

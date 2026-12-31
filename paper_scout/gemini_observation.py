@@ -19,10 +19,11 @@ import time
 from time import perf_counter
 from types import MappingProxyType
 
-ENABLED = False
+ENABLED = True
 RETENTION_DAYS = 42
 CUTOFF_MARGIN = 2.0
 SCAN_SECONDS = 0.100
+WRITE_SECONDS = 0.750
 MODEL = "gemini-3.8-flash"
 LANES = {"science", "score", "historical", "recovered", "compare", "wildcard",
          "write", "check", "reviewed_write", "reviewed_check"}
@@ -76,6 +77,14 @@ class _Sample:
     maximum: int
     key: str
     fields: MappingProxyType
+    # In-memory limits only. Neither deadline goes to the observation table.
+    cutoff_us: int
+    until: float | None
+
+    def near_cutoff(self):
+        stamp = time.time_ns() // 1000
+        return (stamp < self.reserved_us or self.cutoff_us - stamp <= CUTOFF_MARGIN * 1e6
+                or self.until is not None and self.until - time.monotonic() <= CUTOFF_MARGIN)
 
 
 @passive
@@ -163,7 +172,9 @@ def begin(ledger, reference, lane, requested, items=1, keep=0, *, until=None):
                           recovery=ib.RECOVERY, minimum=ib.MINIMUM)
     if perf_counter() >= deadline:
         return None
-    return _Sample(stamp, str(day), lane, maximum, ticket(reference), MappingProxyType(fields))
+    sample = _Sample(stamp, str(day), lane, maximum, ticket(reference), MappingProxyType(fields),
+                     int(latest.timestamp() * 1e6), until)
+    return None if sample.near_cutoff() else sample
 
 
 def _unique(pairs):
@@ -258,17 +269,25 @@ def finish(sample, ledger, reference, raw, success):
     if not isinstance(sample, _Sample) or sample.key != ticket(reference):
         return
     stamp = time.time_ns() // 1000
-    if stamp < sample.reserved_us:
+    # The provider exchange can consume the whole margin. Give the next
+    # ordinary request (including an independent review) priority over this row.
+    if stamp < sample.reserved_us or sample.near_cutoff():
         return
+    deadline = perf_counter() + WRITE_SECONDS
+
+    def interrupted():
+        return perf_counter() >= deadline or sample.near_cutoff()
+
     fields = sample.fields | extract(raw) | {"response_ok": success is True}
     encoded = json.dumps(fields, allow_nan=False, separators=(",", ":"))
     today = datetime.fromtimestamp(stamp / 1e6, UTC).date()
     cutoff = str(today - timedelta(days=RETENTION_DAYS - 1))
-    if sample.day < cutoff:
+    if sample.day < cutoff or interrupted():
         return
     with closing(_connect(ledger, "rw")) as db, db:
         db.execute("PRAGMA trusted_schema=OFF")
         db.set_authorizer(_guard)
+        db.set_progress_handler(interrupted, 2048)
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("""SELECT debit,basis FROM operational_provider_calls
             WHERE reference=? AND owner=? AND day=? AND maximum=? AND model=?
@@ -287,6 +306,8 @@ def finish(sample, ledger, reference, raw, success):
                    (sample.key, sample.day, sample.lane, sample.reserved_us, stamp,
                     sample.maximum, debit, basis, encoded))
         db.execute("DELETE FROM gemini_observations_v1 WHERE day<?", (cutoff,))
+        if interrupted():
+            db.rollback()  # Only this observer transaction. Settlement is already durable.
 
 
 def coverage(db, day):

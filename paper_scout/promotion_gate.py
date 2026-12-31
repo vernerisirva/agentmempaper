@@ -400,7 +400,20 @@ def _post(settings, payload, client):
 
 
 def _validate_response(role, settings, context, raw, call, run_id, *, payload=None):
-    response = json.loads(raw)
+    # Preserve the existing decoder's usage fields for accounting. A repeated
+    # completion field is ambiguous even when the last value looks valid.
+    ambiguous = False
+    def envelope(pairs):
+        nonlocal ambiguous
+        result = {}
+        for key, value in pairs:
+            if key in result and key in ("choices", "model", "message", "finish_reason", "content",
+                                          "refusal", "tool_calls", "error"):
+                ambiguous = True
+            result[key] = value
+        return result
+
+    response = json.loads(raw, object_pairs_hook=envelope)
     if not isinstance(response, dict):
         raise ValueError('invalid response envelope')
     call['usage'] = _reported_usage(response)
@@ -429,11 +442,16 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
         call["model_mismatch"] = True
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
+    if ambiguous:
+        call["malformed_envelope"] = True
+        raise ValueError("ambiguous response envelope")
     choices = response.get('choices')
     if not isinstance(choices, list) or len(choices) != 1:
+        call["malformed_envelope"] = True
         raise ValueError('expected exactly one completion')
     choice = choices[0]
     if not isinstance(choice, dict):
+        call['malformed_envelope'] = True
         raise ValueError('malformed provider choice')
     finish = choice.get('finish_reason')
     call['finish_reason'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls', 'error') else None
@@ -443,6 +461,7 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
         raise ValueError('missing, truncated or abnormal completion')
     message = choice.get('message')
     if not isinstance(message, dict):
+        call['malformed_envelope'] = True
         raise ValueError('missing completion message')
     if message.get('refusal'):
         raise _ContentRejection('provider withheld completion')
@@ -450,6 +469,7 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
         raise ValueError('refusal or unexpected tool call')
     content = message.get('content')
     if not isinstance(content, str):
+        call['malformed_envelope'] = True
         raise ValueError('non-text completion')
     call['content_sha256'] = digest(content)
     # Preserve the exact final response, never provider hidden-reasoning fields.

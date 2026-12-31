@@ -886,6 +886,11 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None, *, hold
         if usage["unknown_cost_calls"] or usage["unattributed_calls"]:
             budget.stop_for_unknown_cost()
         _tally_adjudication(assessment, metrics, candidate.queue)
+        try:
+            from paper_scout.response_observation import count_responses
+            count_responses(metrics.response_recovery, assessment.execution, candidate.retry.last_outcome)
+        except Exception:
+            pass  # Observation must never affect accounting or technical retry state.
         if outcome == "success":
             lane_results["completed"] += 1
             metrics.papers_successfully_assessed += 1

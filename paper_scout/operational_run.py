@@ -744,6 +744,7 @@ class OperationalMetrics:
     unattributed_calls: int = 0
     #: Conditional adjudication (dual-promotion-v5). A primary assessment is a valid
     #: Gemini judgment made in this run; a resumed adjudication reuses an earlier one.
+    response_recovery: dict = field(default_factory=dict)
     primary_assessments: int = 0
     primary_passes: int = 0
     primary_uncertain: int = 0
@@ -798,6 +799,7 @@ class OperationalMetrics:
         return {
             "version": OPERATIONAL_RUN_VERSION,
             "access_recovery_v1": dict(self.access_recovery),
+            "response_recovery_v1": dict(self.response_recovery),
             "policy_versions": {
                 "operational_eligibility": OPERATIONAL_POLICY_VERSION,
                 "credential_preflight": PREFLIGHT_VERSION,

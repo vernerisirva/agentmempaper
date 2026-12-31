@@ -22,6 +22,8 @@ class Fault(RoleModels):
         if second == self.role:
             choice = data["choices"][0]
             m = choice["message"]
+            if self.defect == "outer_duplicate":
+                return json.dumps(data).replace('"content":', '"content": "ambiguous", "content":', 1)
             if self.defect == "nonobject":
                 data["choices"] = [None]
             elif self.defect == "null":
@@ -93,7 +95,16 @@ class ScientificFailures(TestCase):
 
     def test_bad_envelope_is_not_retryable_contract_json(self):
         for second in (False, True):
-            for defect in ("nonobject", "absent", "missing", "length", "null", "list", "numeric"):
+            for defect in (
+                "outer_duplicate",
+                "nonobject",
+                "absent",
+                "missing",
+                "length",
+                "null",
+                "list",
+                "numeric",
+            ):
                 with self.subTest(second=second, defect=defect):
                     model = Fault(second, defect)
                     result = roundtrip(gate(model))
@@ -113,3 +124,42 @@ class ScientificFailures(TestCase):
                     self.assertEqual(call["usage"]["cost_usd"], 0.001)
                     if second:
                         validate_deferred_receipt(result)
+
+    def test_usage_and_exact_reservation_survive_envelope_rejection(self):
+        from unittest.mock import Mock
+        from paper_scout.operational_preflight import RunBudget
+
+        for defect in ("outer_duplicate", "numeric", "list", "missing", "schema", "length"):
+            with self.subTest(defect=defect):
+                ledger = Mock()
+                model = Fault(False, defect)
+                budget = RunBudget(ledger=ledger)
+                result = gate(model, budget=budget)
+                (call,) = result.execution["calls"]
+                ref = call["budget_reference"]
+                ledger.reserve.assert_called_once_with(ref, "google", model.payloads[0])
+                ledger.settle.assert_called_once_with(ref, call["usage"], unsent=False, wrong_model=False)
+                self.assertEqual(call["usage"]["cost_usd"], 0.001)
+                self.assertEqual(len(model.payloads), 1)
+                self.assertEqual(result.execution["outcome"], "protocol_failure")
+                self.assertEqual(bool(call.get("malformed_envelope")), defect not in ("length", "schema"))
+
+    def test_monitor_counts_current_calls_only_and_leaves_receipts_unchanged(self):
+        from paper_scout.operational_run import OperationalMetrics
+        from paper_scout.response_observation import count_responses
+
+        for defect in ("schema", "numeric"):
+            stats = OperationalMetrics()
+            prior = roundtrip(gate(Fault(True, defect)))
+            with patch.dict("os.environ", ENV, clear=True):
+                result = roundtrip(resume_adjudication(prior, http=RoleModels()))
+            before = json.dumps([prior.execution, result.execution], sort_keys=True)
+            count_responses(stats.response_recovery, prior.execution, None)
+            count_responses(stats.response_recovery, result.execution, "adjudication_deferred")
+            self.assertEqual(before, json.dumps([prior.execution, result.execution], sort_keys=True))
+            data = stats.to_dict()["response_recovery_v1"]
+            self.assertEqual(data["primary"], 1)
+            self.assertEqual(data["adjudicator"], 3 if defect == "schema" else 2)
+            group = "after_contract" if defect == "schema" else "after_malformed"
+            self.assertEqual((data[group], data[group + "_completed"]), (1, 1))
+            self.assertTrue(all(type(v) is int for v in data.values()))

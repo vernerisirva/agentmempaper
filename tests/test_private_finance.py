@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -47,7 +49,8 @@ class MemoryChannel(finance.Channel):
         if suffix == "/collaborators?per_page=2":
             return self.people
         if suffix == "/releases/tags/" + finance.TAG:
-            return dict(tag_name=finance.TAG, id=43, draft=False, assets=list(self.files.values()))
+            return dict(tag_name=finance.TAG, id=43, draft=False, assets=[
+                f for f in self.files.values() if f["state"] == "uploaded"])
         if suffix == "/releases/43/assets?per_page=100":
             return list(self.files.values())
         raise AssertionError("unexpected path")
@@ -209,6 +212,7 @@ class PrivateFinance(unittest.TestCase):
         for i in (4,6):
             self.channel.new(i,f"paper-scout-finance-v1-g{i:08d}.json",b"old")
         self.channel.new(35,"unrelated.json",b"old")
+        self.binding = self.channel.inventory()[0]
         for _ in range(2):
             self.channel.publish(self.binding,self.rows,self.today,self.work)
         self.assertEqual(set(self.channel.files),{6,12,35,123})
@@ -229,6 +233,100 @@ class PrivateFinance(unittest.TestCase):
                 ch.publish(self.binding,self.rows,self.today,self.work)
             self.assertTrue({2,3,12}.issubset(ch.files))
             self.assertEqual(ch.calls.count("release"),1)
+
+    def test_list_only_starters_are_never_read_or_pruned(self):
+        for i, name in enumerate(("obsolete", "pending-fixture-paper-scout-state-g00000003.tar.gz"), 43):
+            self.channel.files[i] = dict(id=i, name=name, state="starter", size=140, digest=None,
+                                         updated_at="2026-12-15T12:15:00Z")
+        original = deepcopy(self.channel.files)
+        self.channel.new(4, "paper-scout-finance-v1-g00000004.json", b"old")
+        self.channel.new(5, "paper-scout-finance-v1-g00000005.json", b"old")
+        binding, _ = self.channel.inventory(uploading=True)
+        self.assertNotEqual(binding, self.binding)
+        self.channel.publish(binding, self.rows, self.today, self.work)
+        self.assertEqual(self.channel.inventory()[0], binding)
+        self.assertEqual(set(self.channel.files), {12, 43, 44, 5, 123})
+        for k, item in original.items():
+            self.assertEqual(item, self.channel.files[k])
+        self.assertEqual(self.channel.calls, ["release", "api", "api"])
+
+    def test_starter_exception_is_bounded_and_fail_closed(self):
+        base = dict(id=45, name="unused", state="starter", size=1, digest=None,
+                    updated_at="2026-12-30T00:00:00Z")
+        for mutation in (dict(name=finance.state.generation_asset(9)),
+                         dict(name="paper-scout-finance-v1-g00000009.json"),
+                         dict(name="paper-scout-state.tar.gz"), dict(id=12),
+                         dict(state="processing"), dict(digest="sha256:" + "1"*64),
+                         dict(updated_at="2026-12-31T00:00:00Z")):
+            with patch.dict(self.channel.files, {45: {**base, **mutation}}):
+                with self.assertRaises(finance.Failure) as failure:
+                    self.channel.inventory()
+                self.assertEqual(failure.exception.status, finance.Status.INVENTORY)
+        for i in range(3):
+            self.channel.files[45+i] = dict(base, id=45+i, name=f"unused{i}")
+        with self.assertRaises(finance.Failure):
+            self.channel.inventory()
+        self.assertFalse(self.channel.calls)
+
+    def test_both_release_views_must_still_agree(self):
+        row = self.channel.files[12]
+        for other in ([], [row, row], [dict(row, id=13)], [dict(row, size=1)],
+                      [dict(row, digest=None)], [dict(row, state="starter")]):
+            with self.assertRaises(ValueError):
+                finance.reconcile([row], other)
+        self.channel.new(40, "unrelated", b"x")
+        with self.assertRaises(finance.Failure) as failure:
+            self.channel.publish(self.binding, self.rows, self.today, self.work)
+        self.assertEqual(failure.exception.status, finance.Status.INVENTORY)
+        self.assertFalse(self.channel.calls)
+
+    def test_phase_labels_are_fixed_and_failures_are_private(self):
+        shell = SCRIPT.with_name("finance_status.sh")
+        codes = [(str(int(s)), s.name) for s in finance.Status]
+        for code, label in codes + [("124", "TIMEOUT"), ("137", "TIMEOUT"), (CANARY, "INTERNAL")]:
+            for mode, level, result in (("scheduled", "warning", 0), ("manual", "error", 1)):
+                task = subprocess.run(["bash", str(shell), code, mode], env={}, capture_output=True)
+                self.assertEqual(task.returncode, result)
+                self.assertEqual(task.stdout, f"::{level} title=Private finance status::FINANCE_{label}\n".encode())
+                self.assertFalse(task.stderr)
+        task = subprocess.run([sys.executable, "-IB", str(SCRIPT), "manual"],
+                              env=finance.python_env(), capture_output=True)
+        self.assertEqual(task.returncode, finance.Status.AUTH_CONTEXT)
+        self.assertFalse(task.stdout or task.stderr)
+
+    def test_categories_survive_nested_failures(self):
+        for trigger, code in ((ValueError(CANARY), finance.Status.MANIFEST_VERIFICATION),
+                              (sqlite3.DatabaseError(CANARY), finance.Status.DATABASE_INTEGRITY),
+                              (OSError(CANARY), finance.Status.CHECKPOINT_RESTORE)):
+            error = finance.state.StateError(CANARY)
+            error.__cause__ = trigger
+            with patch.object(finance.state, "restore", side_effect=error):
+                self.assertEqual(finance.restore_checkpoint(self.work / "receipt"), code)
+        for group, code in (([], finance.Status.VALIDATION), (self.rows, finance.Status.UPLOAD)):
+            with patch.object(self.channel, "cli", side_effect=RuntimeError(CANARY)):
+                with self.assertRaises(finance.Failure) as failure:
+                    self.channel.publish(self.binding, group, self.today, self.work)
+            self.assertEqual(str(failure.exception), code.name)
+        self.channel.corrupt = True
+        with tempfile.TemporaryDirectory() as work, self.assertRaises(finance.Failure) as failure:
+            self.channel.publish(self.binding, self.rows, self.today, Path(work))
+        self.assertEqual(failure.exception.status, finance.Status.READBACK_VERIFICATION)
+
+    def test_scheduled_warning_never_overrides_persistence(self):
+        workflow = yaml.safe_load((ROOT/".github/workflows/paper-scout-backfill.yml").read_text())
+        step = next(s for s in workflow["jobs"]["backfill"]["steps"] if s.get("id") == "persist-backfill-state")
+        # No gh, network, runtime token, actual snapshot or model in this test.
+        prefix = ('python() { echo persist; return "$RESULT"; }\n'
+                  'timeout() { echo "$CANARY"; echo "$CANARY" >&2; return 29; }\n')
+        for status, event, attempt, warned in (("0", "schedule", "1", True), ("0", "schedule", "2", False),
+                                               ("0", "workflow_dispatch", "1", False), ("7", "schedule", "1", False)):
+            run = subprocess.run(["bash", "-e", "-c", prefix + step["run"]], cwd=ROOT, capture_output=True,
+                                 env=dict(RESULT=status, CANARY=CANARY, GITHUB_EVENT_NAME=event,
+                                          GITHUB_RUN_ATTEMPT=attempt))
+            self.assertEqual(run.returncode, int(status))
+            self.assertEqual(run.stdout, b"persist\n" + (
+                b"::warning title=Private finance status::FINANCE_AGGREGATE_COMPUTATION\n" if warned else b""))
+            self.assertFalse(run.stderr)
 
     def test_manual_job_is_disjoint_and_no_schedule_added(self):
         workflow=yaml.safe_load((ROOT/".github/workflows/paper-scout-backfill.yml").read_text())

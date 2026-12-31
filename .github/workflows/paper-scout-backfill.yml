@@ -235,7 +235,7 @@ jobs:
           # The verified persistence remains authoritative, even if the optional aggregate is omitted.
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
             timeout -k 2 80 python -IB .github/scripts/private_finance.py persisted >/dev/null 2>&1 ||
-              echo "::warning::Private financial verification unavailable."
+              bash .github/scripts/finance_status.sh "$?" scheduled || :
           fi
 
       - name: Commit backfill updates
@@ -316,4 +316,6 @@ jobs:
         env:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
-        run: timeout -k 2 390 python -IB .github/scripts/private_finance.py manual >/dev/null 2>&1
+        run: |
+          timeout -k 2 390 python -IB .github/scripts/private_finance.py manual >/dev/null 2>&1 ||
+            bash .github/scripts/finance_status.sh "$?" manual

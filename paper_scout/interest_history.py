@@ -24,7 +24,7 @@ import sqlite3
 import time
 from datetime import timedelta
 
-from paper_scout import interest, interest_budget
+from paper_scout import history_measurement, interest, interest_budget
 from paper_scout.batch_population import _row_identities, identities
 from paper_scout.interest_run import (BATCH, SCORE_DAYS, SMALL_BATCH, Client, announce, chunks, connect, first_scores,
                                       finished, now, prepare, reserved, send)
@@ -232,11 +232,12 @@ def open_run(root, reasons):
     return None
 
 
-def score(root, owner, *, transport=partial(send, timeout=ANSWER), pause=20, minutes=MINUTES):
+def score(root, owner, *, transport=partial(send, timeout=ANSWER), pause=20, minutes=MINUTES, meter=None):
     """Spend one hold on the next papers. Each answer is saved before the next request."""
     path, today, started = root / STATE_PATHS[0], now().date(), time.monotonic()
     papers = waiting(library(root, today))
     client = Client(path, owner, transport, pause, tier=interest_budget.FLEX, until=started + 60 * minutes)
+    client.history_meter = meter
     done = {}
     for own in (True, False):   # every paper of the library before the first recovered one
         client.score_lane = "historical" if own else "recovered"
@@ -275,10 +276,22 @@ def main(argv=None):
         announce(open_run(args.root, reasons), reasons, EXPECTED)
     elif args.step == "score":
         owner = os.environ["PAPER_SCOUT_INTEREST_RUN"]
-        report = score(args.root, owner)
+        try:
+            meter = history_measurement.Meter()
+        except Exception:
+            meter = None
+        report = score(args.root, owner, meter=meter)
+        private = json.dumps(report)
+        if meter is not None:
+            try:
+                counters = meter.private()
+                if history_measurement.valid(counters, report["requests"]):
+                    private = json.dumps(dict(report, retry_v1=counters))
+            except Exception:
+                pass
         with connect(args.root / STATE_PATHS[0]) as db, db:
             db.execute(REPORTS)
-            db.execute("INSERT OR REPLACE INTO interest_history_v1 VALUES(?,?,?)", (owner, report["day"], json.dumps(report)))
+            db.execute("INSERT OR REPLACE INTO interest_history_v1 VALUES(?,?,?)", (owner, report["day"], private))
         print(json.dumps(report))   # Counts only. Titles stay private.
     else:
         print(json.dumps(progress(library(args.root, now().date()))))

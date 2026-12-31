@@ -243,16 +243,23 @@ WHERE i.day=? AND i.step='score' AND c.provider='google' AND c.model=? AND c.ben
 """
 
 
-def _history(db, day, rates, metadata):
+def _history(db, day, rates, metadata, events, blocked):
+    meters, flags = {}, {}
     totals, groups = Counter(), defaultdict(Counter)
     reports, matched = {}, defaultdict(lambda: [0, 0, 0])
     for row in db.execute("""SELECT owner,json_extract(report,'$.requests'),json_extract(report,'$.failed'),
-                            json_extract(report,'$.scored'),json_extract(report,'$.stopped')
+                            json_extract(report,'$.scored'),json_extract(report,'$.stopped'),
+                            json_extract(report,'$.retry_v1'),json_extract(report,'$.seconds')
                             FROM interest_history_v1 WHERE day=?""", (day,)):
         totals["runs"] += 1
         if not re.fullmatch("[0-9a-f]{32}", row[0]):
             raise ValueError
         reports[row[0]] = list(row[1:4])
+        if row[5] is not None:
+            try:
+                meters[obs.ticket(row[0])] = (_parse(row[5]), row[6], row[1])
+            except Exception:
+                pass
         for key, value in zip(("requests", "failed", "scored"), row[1:4]):
             totals[key] += _num(value, 100000)
         totals["exhausted_runs"] += row[4] == "interest_share_exhausted"
@@ -307,6 +314,14 @@ def _history(db, day, rates, metadata):
         legacy = obs._tier(u.get("service_tier"))
         counts["tier_uncorroborated"] += bool(m) and legacy != "unknown" and served != legacy
         counts["legacy_flex_echo"] += legacy == "flex"
+        if meters:
+            retryable = (not complete and not r["status"].startswith("finish_")
+                         and (requested == "flex" or code in (429, 500, 502, 503, 504) or kind == "transport"))
+            if (kind in ("unknown", "interrupted") or (requested == "unknown" and not retryable
+                    and not complete and not r["status"].startswith("finish_"))):
+                retryable = None
+            flags[obs.ticket(r["reference"])] = (obs.ticket(r["owner"]), attempt[1] == "2",
+                                                 attempt[1] == "1" and retryable)
         if attempt[1] == "2":
             counts["retry_calls"] += 1
         elif kind in ("interrupted", "unknown"):
@@ -351,7 +366,14 @@ def _history(db, day, rates, metadata):
             counts["policy_match" if (r["debit"], r["basis"]) == (bill, basis) else "check_bill"] += 1
     totals["report_mismatches"] = sum(matched[owner] != values for owner, values in reports.items())
     reconciled = totals["runs"] > 0 and not totals["report_mismatches"]
-    return dict(summary=totals, matched_report=reconciled, by_status=dict(groups))
+    result = dict(summary=totals, matched_report=reconciled, by_status=dict(groups))
+    if reconciled and len(meters) == len(reports):
+        try:
+            from paper_scout import history_waves
+            result["measurement_v1"] = history_waves.compare(meters, events, flags, blocked)
+        except Exception:
+            pass  # An optional diagnostic cannot invalidate ordinary financial evidence.
+    return result
 
 
 def _exposure(db, day):
@@ -455,7 +477,7 @@ def _snapshot(db, day):
     coverage["alternatives_blocked"] = bool(blocked)
     return dict(schema=1, day=day, coverage=coverage, rates_nano=list(rates),
                 ledger=financial, lanes=dict(lanes), exposure=exposure,
-                history=_history(db, day, rates, metadata), shadow=_shadow(events, blocked, day))
+                history=_history(db, day, rates, metadata, events, blocked), shadow=_shadow(events, blocked, day))
 
 
 def summarize(path, day):

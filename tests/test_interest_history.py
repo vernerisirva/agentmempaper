@@ -425,13 +425,17 @@ class HistoryTests(HistoryCase):
         self.assertRegex(owner, "^[0-9a-f]{32}$")
         out = io.StringIO()
         with patch.dict("os.environ", PAPER_SCOUT_INTEREST_RUN=owner), redirect_stdout(out), \
-                patch.object(history, "score", lambda root, o: dict(self.score_with(root, o))):
+                patch.object(history, "score", lambda root, o, **kw: dict(self.score_with(root, o, **kw))):
             history.main(["score", "--root", str(self.root)])
         self.assertNotIn("private title", out.getvalue())
+        self.assertNotIn("retry_v1", out.getvalue())
+        stored = json.loads(self.rows("SELECT report FROM interest_history_v1")[0][0])
+        self.assertEqual(stored.pop("retry_v1")["sent"], 1)
+        self.assertEqual(json.loads(out.getvalue()), stored)
         self.assertEqual(json.loads(self.rows("SELECT report FROM interest_history_v1")[0][0])["scored"], 1)
 
-    def score_with(self, root, owner, real=history.score):
-        return real(root, owner, transport=Tiered(), pause=0)
+    def score_with(self, root, owner, real=history.score, **kw):
+        return real(root, owner, transport=Tiered(), pause=0, **kw)
 
     def test_an_expected_pause_is_quiet_and_anything_else_is_red(self):
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):

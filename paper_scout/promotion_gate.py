@@ -433,18 +433,22 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
     if not isinstance(choices, list) or len(choices) != 1:
         raise ValueError('expected exactly one completion')
     choice = choices[0]
+    if not isinstance(choice, dict):
+        raise ValueError('malformed provider choice')
     finish = choice.get('finish_reason')
     call['finish_reason'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls', 'error') else None
     if finish == 'content_filter':
         raise _ContentRejection('provider withheld completion')
     if call['finish_reason'] != 'stop':
         raise ValueError('missing, truncated or abnormal completion')
-    message = choice['message']
+    message = choice.get('message')
+    if not isinstance(message, dict):
+        raise ValueError('missing completion message')
     if message.get('refusal'):
         raise _ContentRejection('provider withheld completion')
     if message.get('tool_calls'):
         raise ValueError('refusal or unexpected tool call')
-    content = message['content']
+    content = message.get('content')
     if not isinstance(content, str):
         raise ValueError('non-text completion')
     call['content_sha256'] = digest(content)
@@ -453,6 +457,8 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
     try:
         value = parse_response(content, role, context)
     except ResponseContractError as exc:
+        # Keep the existing contract and immutable raw content. No repair or
+        # additional retries. A complete JSON object can still fail validation.
         call.update(status='contract_failure', contract_error=exc.reason)
         call['attempt_binding_sha256'] = attempt_binding(call, run_id)
         raise

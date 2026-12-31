@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus</h1>
           <p class="hero-copy">Guanyu Wang, Xu Chu</p>
           <div class="paper-detail-actions">
@@ -39,8 +39,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.45062">arXiv</a></div>
+            <ul><li>arXiv</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.45062">DOI</a><a href="https://arxiv.org/abs/2612.45062">arXiv</a><a href="https://openalex.org/W7255070735">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,212 @@
             <p>Recursive self-improvement (RSI) methods based on iterative weight updates typically construct training signals from the previous generation&#x27;s problem-solving experience and rely primarily on reinforcement learning (RL) to update the language model&#x27;s weights. During RL, however, gradient interference across problems...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>ReAscent provides a clear conceptual framing and solid comparative baseline results on benchmark tasks. However, Appendix A.5 explicitly states that the evaluation split was used both to select intermediate teachers across multi-round peak checkpoint searches and to report final performance, introducing potential evaluation leakage without an independent held-out evaluation set.</p>
+      <p>The authors acknowledge high computational costs per round, uncertainty surrounding stopping criteria and teacher selection heuristics, and the lack of theoretical explanation for parameter space shifts induced by distillation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:08:11.199582+00:00.</p>
+        <p>Coverage: 53931 of 53931 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReAscent enables recursive self-improvement in
+language models by alternating on-policy distilla-
+tion (OPD) and reinforcement learning (RL). As
+shown in Figure 2, we first apply RL to the pre-
+trained base model M0 to obtain the initial teacher
+T0. In round r, we freeze the previous teacherTr−1
+and initialize a student of the same size from M0.
+Through OPD, the student inherits the teacher&#x27;s
+problem-solving strategies, closely matches its per-
+formance, and returns to a learning state in which
+acquisition outpaces forgetting. The student Sr
+then trains independently using Group Relative Pol-
+icy Optimization (GRPO). The resulting model Tr
+takes over as the teacher for the next generation.
+The base model, training set D, verification rules
+V, and model size remain fixed across rounds.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We evaluate ReAscent on six datasets
+spanning mathematical reasoning, code generation,
+and question answering. For mathematical reason-
+ing, MathQA (Amini et al., 2019) presents math-
+ematical word problems with five answer choices,
+whereas GSM8K (Cobbe et al., 2021) requires mul-
+tiple steps of arithmetic reasoning. For code gener-
+ation, we use TACO (Li et al., 2023), which covers
+diverse algorithms and difficulty levels. A gen-
+erated Python solution is considered correct only
+if it passes all test cases. For question answer-
+ing, CommonsenseQA (Talmor et al., 2019) tests
+commonsense reasoning in everyday situations ,
+MedXpertQA (Zuo et al., 2025) tests expert-level
+medical reasoning , and FinRAG (Chen et al., 2021;
+Zhu et al., 2021) requires numerical reasoning over
+tables and accompanying text in financial reports.
+Baselines.We use the initial teacher T0, trained
+to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method MathQA GSM8K TACO MedXpertQA CommonsenseQA FinRAG Macro-average
+GRPO 88.98 96.06 75.89 39.39 87.06 93.35 80.12
+Satori 91.26 96.44 77.98 42.22 87.71 95.65 81.88
+RLoop 91.46 96.13 78.68 42.98 87.88 95.95 82.18
+RISE 90.72 96.29 77.55 41.46 88.12 94.90 81.51
+ReAscent 92.93 97.35 80.16 44.18 88.86 96.45 83.32
+Gain over GRPO+3.95 +1.29 +4.27 +4.79 +1.80 +3.10 +3.20
+Table 2: Accuracy (%) on the six tasks. ReAscent consistently outperforms the initial GRPO teacher across all six
+tasks. For GRPO, we report the accuracy of the initial teacher. For ReAscent, we report the highest accuracy among
+the GRPO checkpoints saved across the rounds shown in Figure 3. Accuracy gains over the initial GRPO teacher
+are reported in percentage points.
+Accuracy (%) Initial GRPO Round peak Best round
+TACO
+76
+78
+80
+0 1 2 3 4 5 6 7 8 9
+75.89 76.41
+78.85 79.37
+78.68 78.68
+79.20 79.46 80.07 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5-9B
+as the base model and perform full-parameter fine-
+tuning throughout all training stages. Each training
+run is conducted on a single server equipped with
+eight NVIDIA H200 141GB GPUs. For both OPD
+and GRPO, we use the Adam optimizer with a con-
+stant learning rate of 1×10 −6 and a weight decay
+coefficient of 0.1. We use a global batch size of
+32 prompts and a sampling temperature of 1.0 in
+both stages, with 4 reasoning trajectories sampled
+per prompt for OPD and 8 for GRPO. In the main
+experiments, the OPD loss is a sampling-based es-
+timate of the reverse KL divergence. At evaluation
+time, we use greedy decoding to generate one re-
+sponse per problem, with a maximum length of
+8,192 tokens.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gains from GRPO
+One possible explanation for the performance gains
+of ReAscent is that the initial teacher has not yet
+converged and could achieve comparable perfor-
+mance through continued GRPO alone. To ex-
+amine this possibility, we compare two training
+procedures starting from the same teacher check-
+point. We either continue GRPO directly from
+the teacher&#x27;s weights and optimizer state or reset
+the optimization starting point through OPD as in
+ReAscent. Both procedures perform the same num-
+ber of additional GRPO epochs.
+As shown in Table 3, ReAscent surpasses the
+initial teacher on both tasks, whereas direct con-
+tinuation leads to a decline in accuracy over the
+matched training windows. The teacher&#x27;s learning
+state value turns negative as forgetting outweighs
+acquisition, while the student recovers a positive
+learning state through OPD. These results sug-
+gest that resetting the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Parameter Updates
+As discussed earlier, we hypothesize that the OPD-
+based reset preserves the teacher&#x27;s problem-solving
+ability while restoring a positive learning state by
+placing the student in a region of parameter space
+more favorable for further training. We observe that
+despite their similar performance, the OPD student
+and its teacher follow different parameter update
+directions during subsequent GRPO training. This
+difference may partly explain the recovery of the
+student&#x27;s learning state.
+To test this hypothesis, we train both models
+for the same number of GRPO steps and exchange
+the directions of their net parameter updates while
+keeping each model&#x27;s initial weights and update
+magnitude fixed. As shown in Table 5, the stu-
+Dataset Initial weights Update direction Acquisition rate↑Forgetting rate↓Learning state value↑
+MedXpertQA
+Teacher Teacher 7.29 9.58−2.29Student7.51 7.40 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although ReAscent requires no additional training
+data, each round of on-policy distillation incurs ad-
+ditional computational costs, as the student must
+sample new reasoning trajectories and the teacher
+must provide token-level supervision. Determining
+when to initiate a new round of distillation under
+a fixed computational budget remains challenging.
+The learning state value reflects the balance be-
+tween acquisition and forgetting over the preceding
+training window, and a value near zero may indicate
+either a short-term fluctuation or a sustained perfor-
+mance plateau. Estimating the expected gains from
+continuing reinforcement learning versus initiating
+a new round of distillation is therefore essential for
+determining the timing of iterations and allocating
+computational resources efficiently.
+Selecting an appropriate teacher for each round
+presents another challenge in recursive </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-
+improvement. The model with the strongest
+problem-solving ability may not be the most effec-
+tive teacher for the next generation. As discussed
+in Section 3, the next generation&#x27;s performance
+depends on both the problem-solving ability inher-
+ited through distillation and the subsequent gains
+from reinforcement learning. Students trained by
+different teachers may achieve similar performance
+after distillation yet exhibit different acquisition
+and forgetting rates during reinforcement learning.
+Directly comparing these rates requires training a
+separate student for each candidate teacher. How
+to efficiently predict the relative performance of
+these students after both stages of training remains
+an open problem.
+The extent to which recursive self-improvement
+can sustain performance gains across generations
+also remains unclear. Although ReAscent can over-
+come the performance </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train a separate model for each of the six tasks.
+Table 6 summarizes the data splits. Across gener-
+ations, we keep the training questions and verifi-
+cation rules fixed. Each student generates its own
+responses during both OPD and GRPO.
+Dataset Train Eval. Evaluation split
+MathQA 4,096 2,985 Official test
+GSM8K 4,096 1,319 Official test
+TACO 4,096 1,149 Custom
+MedXpertQA 1,536 919 Custom
+CommonsenseQA 4,096 1,221 Official validation
+FinRAG 4,096 2,000 Custom
+Table 6: Training and evaluation set sizes and the source
+of the evaluation split for each task.
+For MathQA, GSM8K, CommonsenseQA, and
+FinRAG, we first sort the eligible training examples
+by identifier. Using random seed 17, we sample
+4,096 questions uniformly without replacement for
+each training set. We then use seed 18 to draw a
+separate development set of 512 questions per task
+from the remaining examples.
+We describe the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because the GRPO reward reflects both response
+format and answer correctness, accuracy can con-
+tinue to change even after the mean reward stabi-
+lizes. We track mean reward and training accuracy
+over consecutive training windows and periodically
+evaluate checkpoints on the same set of questions.
+Plateau criterion.Under our standard protocol,
+we save and evaluate a checkpoint every 32 GRPO
+steps. We treat a stable mean reward as an initial
+indication that training is approaching a plateau.
+We then examine changes in checkpoint accuracy
+to determine whether further training still improves
+performance. Each new peak in evaluation accu-
+racy within a round resets the 96-step observation
+window. We continue training through temporary
+declines and end the round when three consecu-
+tive evaluations fail to exceed the previous peak.
+All rounds using this stopping rule ended before
+step </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>512.
+Teacher selection.For each task, we use the eval-
+uation split in Table 6 both to select teachers and
+to report performance. At the end of round r, we
+select the saved GRPO checkpoint with the highest
+accuracy in that round as the next teacher Tr. If
+several checkpoints tie for the highest accuracy, we
+select the earliest one. The checkpoint immediately
+after distillation serves only as the starting point
+for GRPO and is ineligible for teacher selection.
+In our method, Kr denotes the number of GRPO
+updates from the end of distillation to the selected
+checkpoint. The computational budget also in-
+cludes the additional updates used to confirm the
+plateau. In every completed round of student train-
+ing, the selected checkpoint preceded step 512. We
+run up to nine rounds per task.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +278,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +294,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-28</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 12:20:24</li><li>Last seen by Paper Scout: 2026-12-30 12:20:24</li></ul>
-            <ul><li>arXiv: 2612.45062</li><li>arXiv IDs: 2612.45062</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-28</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 12:20:24</li><li>Last seen by Paper Scout: 2026-12-31 05:52:47</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.45062</li><li>arXiv: 2612.45062</li><li>OpenAlex: W7255070735</li><li>arXiv IDs: 2612.45062</li><li>OpenAlex IDs: W7255070735</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

@@ -1,14 +1,14 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-30](2026-12-30.md).
+Latest daily digest: [2026-12-31](2026-12-31.md).
 
-# Paper Scout Digest - 2026-12-30
+# Paper Scout Digest - 2026-12-31
 
 ## Run Summary
 
-- **Run ID:** 131
+- **Run ID:** 132
 - **Candidates fetched:** 101
-- **New unique papers:** 91
+- **New unique papers:** 87
 - **Relevant:** 10
 - **Maybe relevant:** 0
 - **Irrelevant:** 91
@@ -22,316 +22,176 @@ Latest daily digest: [2026-12-30](2026-12-30.md).
 - semantic_scholar: incomplete discovery window for 'Engram'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'conditional memory language model'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'frozen memory reader adaptation'; single-page record limit reached.
-- semantic_scholar failed for 'tokenizer-agnostic Engram': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar: incomplete discovery window for 'tokenizer-agnostic Engram'; single-page record limit reached.
 
 ## Highly Relevant
 
-### [Deterministic Addresses Constrain Reads, Not Ordinary Writes: Deletion Boundaries in Conditional-Memory Language Models](https://arxiv.org/abs/2612.46491v1)
+### [One View Does Not Fit All: Adaptive Memory Transformation Routing for LLM Agents](https://arxiv.org/abs/2612.10320v2)
 
-- **Authors:** Nikolaos Komianos, Pranadarth Prakash
-- **Date:** 2026-12-29
-- **Source:** arxiv
-- **Relevance:** relevant (92/100)
-- **Reason:** Studies model-integrated conditional memory; matched title/abstract rules: conditional-memory, hashed-ngram-memory.
-- **Tags:** conditional-memory, hashed-ngram-memory
-- **Abstract summary:** Conditional-memory language models retrieve from deterministic n-gram addresses. We ask whether erasing those rows removes a learned mapping while preserving another. We fit rare-string, single-token continuations in pretrained Pythia (410M, 1.4B) and Qwen2.5 (0.5B, 1.5B) with retrofitted memory, then test storage w...
-
-### [Are Engrams in Large Language Models the Same?](https://arxiv.org/abs/2612.42002)
-
-- **Authors:** Xiaoce Wang, Weihan Meng, Junxiao Yang, Han Zhong, Minlie Huang
-- **Date:** 2026-12-25
+- **Authors:** Zhenyu Lei, Jundong Li
+- **Date:** 2026-12-07
 - **Source:** openalex
-- **Relevance:** relevant (92/100)
-- **Reason:** Studies model-integrated conditional memory; matched title/abstract rules: conditional-memory.
-- **Tags:** engram, conditional-memory
-- **Abstract summary:** Many recent large language models have adopted conditional memory modules similar to DeepSeek's Engram. But do they play the same role across models? Their effects on reasoning differ sharply. Surprisingly, shuffling Engram entries leaves reasoning accuracy nearly unchanged on average, with moderate drops in both Qw...
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** Long-term memory enables language agents to retain information beyond a bounded context window. Existing systems typically transform interaction histories through consolidation, augmentation, or relational structuring, applying a fixed transformation across queries. We show that these transformations offer complementary benefits: each improves some queries while degrading others, and no single transformation consi...
 
-### [MARS: Memory-Aware Routing for Session-Level LLM Assistants](https://arxiv.org/abs/2610.23583v1)
+### [The COUNT: Counting N-grams Unlocks Scaling on Host Memory and Training-Free Adaptation](https://arxiv.org/abs/2610.20456v1)
 
-- **Authors:** Minghan Wang, Jinhang Zuo, Zhongxiang Dai, Zhiyong Wang, Fang Kong
-- **Date:** 2026-10-16
+- **Authors:** Ian Magnusson, Noah A. Smith, Pang Wei Koh
+- **Date:** 2026-10-14
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Long-term LLM assistants must repeatedly decide what prior context to expose and which model should answer as an interaction evolves. Existing memory systems and model routers usually make these decisions separately, although memory construction changes the evidence, distractors, and difficulty of the resulting inpu...
+- **Abstract summary:** The scaling relationship of compute and performance for language models (LMs) has been extensively studied; more recently, models are being designed to scale memory use, as well. In particular, adding embeddings for n-grams scales memory separately from compute use, because each pass only processes individual embedd...
 
-### [From Memory Hits to Answerable Evidence: Query-Conditioned Memory Compilation for Long-Term Agent Memory](https://arxiv.org/abs/2610.23313v1)
+### [XferAgent: Cross-Agent Experience Transfer for Self-Improving LLM Agents](https://arxiv.org/abs/2610.19581v1)
 
-- **Authors:** Shangze Li, Yanyu Yao, Derong Xu, Zhi Zheng, Tong Xu
-- **Date:** 2026-10-16
+- **Authors:** Weihao Li, Jun Bai, Shijie Chen, Qincheng Lu, Xinyu Wang, Ziyang Song
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** Large language model (LLM) agents can reuse experience from prior task executions to improve performance on subsequent tasks. Although existing methods enable cross-agent experience sharing, differences in agents' execution histories and task requirements make shared experiences difficult to reuse effectively. We propose XferAgent, a framework for cross-agent experience transfer that organizes reusable experience...
+
+### [Cortex: Consolidating Context into Parametric Memory](https://arxiv.org/abs/2610.20399v1)
+
+- **Authors:** Jintian Zhang, Feng He, Xinnian Liang, Ziwen Xu, Haoming Xu, Haojing Huang, et al.
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** Context can improve large language model performance, but these gains may be lost after context removal. Inspired by biological systems consolidation, we formulate Memory Consolidation (MC) as internalizing these gains while preserving non-target capabilities, connecting context-specified editing, skill learning, and behavioral steering under a common objective. We introduce a five-task-family testbed measuring co...
+
+### [The COUNT: Counting N-grams Unlocks Scaling on Host Memory and Training-Free Adaptation](https://arxiv.org/abs/2610.20456v1)
+
+- **Authors:** Ian Magnusson, Noah A. Smith, Pang Wei Koh
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** The scaling relationship of compute and performance for language models (LMs) has been extensively studied; more recently, models are being designed to scale memory use, as well. In particular, adding embeddings for n-grams scales memory separately from compute use, because each pass only processes individual embedding rows, which are much smaller than the storage used for the whole embedding table. However, exist...
+
+### [MemCode: Discrete Semantic Representations for Long-Term Agent Memory](https://arxiv.org/abs/2610.19472v1)
+
+- **Authors:** Xin Li, Liang Hu, Duoqian Miao, Ming Peng, Qi Zhang
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** Long-term memory remains a fundamental bottleneck for large language model (LLM) agents across sessions. Existing systems typically adopt a write-then-retrieve paradigm, storing context-dependent dialogue fragments and retrieving them via nearest-neighbor search in a continuous embedding space. This design yields unstable access units and systematically misses logically related but lexically distant evidence. We p...
+
+### [Selective Reasoning for Typed Decision Models: When to Start, Read, and Stop](https://arxiv.org/abs/2610.19644v1)
+
+- **Authors:** Bin Zheng, Zheng Chen
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** Typed decision models need an interface that can use additional reasoning while retaining candidate outputs. We train a shared candidate-answer reader on a frozen Qwen3.5-4B backbone to unify direct decisions with on-demand, interruptible reasoning. The reader returns distributions from empty and partial reasoning prefixes. A benefit gate starts reasoning, a natural-state trigger requests explicit reads, and an en...
+
+### [Learning to Read Out: Unembedding Dynamics in Language Model Pretraining](https://arxiv.org/abs/2610.21025v2)
+
+- **Authors:** Matteo He, William F. Shen, Alex Iacob, Andrej Jovanovic, Xinchi Qiu, Nicholas D. Lane
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** When does a language model acquire a capability? Developmental studies usually answer this by tracking when models start producing the correct token. But that prediction passes through the unembedding matrix, or readout, which is itself still being learned during pretraining. We show that a model's hidden states can encode task information before its own readout expresses it, so timelines read from outputs conflat...
+
+### [Interpreting Language Model Parameters](https://arxiv.org/abs/2610.20748v1)
+
+- **Authors:** Lucius Bushnaq, Dan Braun, Oliver Clive-Griffin, Bart Bussmann, Nathan Hu, Michael Ivanitskiy, et al.
+- **Date:** 2026-10-14
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
+- **Tags:** untagged
+- **Abstract summary:** Mechanistic interpretability aims to uncover how neural networks use their parameters to implement their impressive neural algorithms. Although previous work has uncovered substantial structure in the intermediate representations that networks use, little progress has been made to understand how the parameters and nonlinearities of networks perform computations on those representations. In this work, we present a...
+
+### [AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement](https://arxiv.org/abs/2610.18083v1)
+
+- **Authors:** Wenhao Zhou, Jiajun Song, Haitao Wang, Zipeng Qiu, Yingqi Peng, Ruida Xu, et al.
+- **Date:** 2026-10-13
 - **Source:** arxiv
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Long-term agent memory requires recovering answer-relevant evidence dispersed across turns and sessions. Existing systems increasingly use structured memories and adaptive retrieval, yet often pass retrieved or expanded units directly to the reader, coupling memory addressing with evidence presentation and leaving t...
+- **Abstract summary:** Scaling recursive self-improvement requires additional computation to produce useful research progress in reaching persistent objectives. Intuitively, more researcher agents can explore more hypotheses, but early evaluation scores might misrepresent their promise, shared findings could lose their applicability condi...
 
-### [SimOPD: Relational Knowledge Transfer for On-Policy Distillation](https://arxiv.org/abs/2610.23306v1)
+### [Memory Echo in Single-Agent Long-Term Memory: Lifecycle Evaluation and Provenance-Guided Mitigation](https://arxiv.org/abs/2610.17763v1)
 
-- **Authors:** Kai Tang, Xing Zheng, Haobo Wang, Guangcheng Zhu, Shenzhi Yang, Zhengqing Zang, et al.
-- **Date:** 2026-10-16
+- **Authors:** Yufeng Li, Sheng Yao, Peng Zeng, Dezhang Kong, Shi Lin, Changting Lin, et al.
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** A key challenge in on-policy distillation (OPD) is extracting effective supervision from teacher knowledge. Supervision from token probabilities may underutilize internal knowledge, while direct hidden-state matching forces the student to shift to the teacher's feature space and complicates cross-architecture transfer. Inspired by contrastive learning's use of relationships between instances, we propose \textbf{Si...
+- **Abstract summary:** Long-term memory supports agents across sessions. Repeated retrieval and write-back can let one historical claim occupy multiple retrieval positions and influence current answers without independent evidence. Existing work examines retrieval, updating, and question answering, leaving same-source record accumulation and post-correction persistence underexplored. Motivated by research in social cognition and memory...
 
-### [Beyond Success Rate: Interventional Evaluation of Memory in Vision-Language-Action Systems](https://arxiv.org/abs/2610.23372v1)
+### [Backpropagating Verifier Rewards Through Continuous Flow Language Models](https://arxiv.org/abs/2610.19080v3)
 
-- **Authors:** Keyuan Luo, Yi Xie, Wanyun Ling, Yuanzhe Li, Ziyue Li, Zhuoqi Zeng
-- **Date:** 2026-10-16
+- **Authors:** Xu Han, Jiajing Hu, Li-Ping Liu
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** When we say that a robot uses memory, does that memory actually play a role? Success-rate ablations alone cannot establish the use of task-relevant facts: they change information and computation together, while aggregate rates can hide offsetting gains and losses. We propose an Interventional Memory Evaluation Protocol (IMEP) for vision-language-action (VLA) systems to address four questions: (1) Does memory provi...
+- **Abstract summary:** Reinforcement learning (RL) has substantially improved the reasoning of autoregressive and discrete-diffusion language models. Language models that generate continuous token embeddings are emerging as a strong alternative, but RL post-training for them remains understudied. We propose CFRL, a post-training framework for continuous flow language models. Such a model denoises token embeddings over multiple steps and...
 
-### [Execution Before Memory: Diagnosing Memory Failures in Video World Models](https://arxiv.org/abs/2610.23542v1)
+### [Plant Memory: Technical Language Processing and a Verified Maintenance Ontology for Agent-Accessible Failure Knowledge from SAP PM Work Orders](https://arxiv.org/abs/2610.19131v1)
 
-- **Authors:** Weiyang Jin, Jiwen Yu, Sihan Xu, Yuwei Niu, Xihui Liu
-- **Date:** 2026-10-16
+- **Authors:** Akash Raj
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** A memory test for a video world model should say whether the scene was set, whether the asked change was carried out, and whether the last frame shows the result. Current tests fold these into one number, so a low score is easy to read as forgetting. When the change is not carried out, the hidden state transition cannot appear, so the test is not really a test of memory. We introduce MIST, an evaluation that separ...
+- **Abstract summary:** Maintenance work orders are the largest written record of how industrial equipment fails, yet in most plants they are close to unusable for analysis. Short texts are abbreviated and misspelt, asset identity is buried in free text, work-type labels contradict the work described, and the fields that matter most for reliability (symptom, root cause, action taken) are usually empty. As a result, diagnostic knowledge s...
 
-### [From Memory Hits to Answerable Evidence: Query-Conditioned Memory Compilation for Long-Term Agent Memory](https://arxiv.org/abs/2610.23313v1)
+### [Beyond Belief Nesting: Rethinking Higher-Order Theory of Mind in Large Language Models](https://arxiv.org/abs/2610.17777v1)
 
-- **Authors:** Shangze Li, Yanyu Yao, Derong Xu, Zhi Zheng, Tong Xu
-- **Date:** 2026-10-16
+- **Authors:** Shanshan You, Zhengqi Wang, Hao Liu, Yuqin Liu, Ya He, Xin Hao, et al.
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Long-term agent memory requires recovering answer-relevant evidence dispersed across turns and sessions. Existing systems increasingly use structured memories and adaptive retrieval, yet often pass retrieved or expanded units directly to the reader, coupling memory addressing with evidence presentation and leaving the final context redundant or incomplete. To address this gap, we propose MemCompile, a query-condit...
+- **Abstract summary:** Theory of mind (ToM), the ability to reason about others' mental states, underlies effective communication and coordination. Its higher-order form enables reasoning over nested perspectives in strategic interactions. However, existing evaluations often equate belief-nesting depth with reasoning order, allowing nominally higher-order questions to admit lower-order shortcuts. We formalize effective order through the...
 
-### [Local proxies for memory-efficient training](https://arxiv.org/abs/2610.23145v1)
+### [Coupled Harness--Model Evolution for Scientific Equation Discovery](https://arxiv.org/abs/2610.17740v1)
 
-- **Authors:** Wu S. Zihan, Brian A. Yuan, Guillaume Bellec
-- **Date:** 2026-10-16
+- **Authors:** Pengze Li, Jiaquan Zhang, Encheng Su, Yunbo Long, Zihang Zeng, Xinping Liu, et al.
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Local learning algorithms can reshape resource requirements of artificial intelligence. The memory bottleneck of standard end-to-end backpropagation lies in the need to store all network activations until the loss gradient has been propagated back through. Local learning avoids this, but typically at a cost in accuracy. We study how to achieve accurate and memory efficient local learning in transformers. For each...
+- **Abstract summary:** Large language models (LLMs) are increasingly used to discover scientific equations from experimental data. Such a discovery system has two parts that must work together: a library of executable computational tools and the model's tool-use policy. The tools supply the solving capability, from diagnosing structure in the data to fitting candidate equations; the policy plans and orchestrates their use. Yet existing...
 
-### [Writability and the Pathway: A Controlled Study of Knowledge Injection into Addressed Memory](https://arxiv.org/abs/2610.21553v1)
+### [Program Learning with Verifiable Rewards: Distilling Expert Traces into Programs](https://arxiv.org/abs/2610.19148v3)
 
-- **Authors:** Wei Gao, Cheng Tian, Duan Yang, Jianqing Yin
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Addressed conditional memory provides a local surface for post-hoc knowledge injection, but a successful write need not transfer to a new question or preserve untargeted behavior. This study combines a controlled GPT-2 comparison with production-memory experiments on Qwen3.8-Flash-Next-FP8 and DeepSeek-V4.1-Flash. N...
-
-### [CoDA: Co-Evolution of Data Engines and Action Policies](https://arxiv.org/abs/2610.22362v1)
-
-- **Authors:** Tianjiao Yu, Zhilin Ou, Yifan Shen, Xinzhuo Li, Yuanzhe Liu, Onkar Kishor Susladkar, et al.
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Generative simulation can automate robot environment construction, but physically valid environments are not necessarily useful for training. The challenge is to identify environments that address a policy's failures and supervision that helps it overcome them. We introduce CoDA, a framework in which a simulation da...
-
-### [MLExpert: Towards a Generalist Agentic Model for Autonomous Machine Learning Engineering](https://arxiv.org/abs/2610.22344v1)
-
-- **Authors:** Shangheng Du, Jinxin Shi, Shuaiyu Zhang, Yiming Wu, Junpeng Zhao, Shiyang Feng, et al.
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language models (LLMs) are expanding from assisting scientific research and engineering to autonomously developing and improving AI systems, advancing AI for AI (AI4AI) as a pathway toward recursive self-improvement (RSI). Workflow-driven machine learning engineering (MLE) systems provide a practical path towa...
-
-### [PlayPolicy: Dexterity from Supervised Play](https://arxiv.org/abs/2610.22340v2)
-
-- **Authors:** Botao He, Yiming Dou, Yiannis Aloimonos, Jitendra Malik, Akash Sharma, Ruoshi Liu
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** How can robots autonomously collect the contact-rich experience needed to learn dexterous manipulation? We present PlayPolicy: Dexterity from supervised play (DSP), a framework in which a robot learns a play policy from minutes of human play through behavior cloning, then deploys it autonomously to collect hours of interaction data to train a world model. During inference, the same play policy then guides model-pr...
-
-### [Robust Reinforcement Learning for Dynamic Treatment Regimes under Model and Measurement Uncertainty](https://arxiv.org/abs/2610.22336v1)
-
-- **Authors:** Chengze Xie, Xuan Wang, Ying Ding, Hairong Wang, Yan Li
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** We develop a robust reinforcement learning (RL) framework for learning adaptive treatment policies that generalize across patients and remain reliable under errors in the measured biomarker and shifts in the disease dynamics. By modeling the patient as a hidden context, we address generalization and robustness in a...
-
-### [Lean Graph Search for Formal Theorem Proving](https://arxiv.org/abs/2610.22339v1)
-
-- **Authors:** Yihan Xu, Jia-Chen Gu, Junyi Zhang, Di Wu, Haikang Deng, Po-Nien Kung, et al.
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Retrieving relevant lemmas is crucial for formal theorem proving, enabling provers to build machine-checkable proofs from established mathematical results. Recent retrieval systems match library declarations to a target theorem or its intermediate proof steps, but make limited use of multi-hop dependencies among dec...
-
-### [ACEdit: Stable Multi-Turn Image Editing via Asymmetric Conditioning](https://arxiv.org/abs/2610.22328v1)
-
-- **Authors:** Sara Dorfman, Nir Goren, Gal Barak, Daniel Cohen-Or, Or Patashnik
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Image editing models produce impressive results for individual edits, but their quality often deteriorates over multiple editing turns. Each editing turn introduces small distribution shifts that accumulate over successive edits, creating a gap between the input distributions encountered during the editor's original...
-
-### [Training Reasoning Models to Generate Diverse Scientific Ideas](https://arxiv.org/abs/2610.22324v1)
-
-- **Authors:** Manya Wadhwa, Pranav Narayanan Venkit, Hiroaki Hayashi, Yu Li, Tuhin Chakrabarty, Chien-Sheng Wu
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** One of the first steps of a research pipeline is generating ideas. Large Language Models (LLMs) are increasingly used to automate this step, but most of this work optimizes the quality of individual ideas, while overlooking diversity. In our work, we study document-grounded ideation, focusing on increasing the diver...
-
-### [A team of Gemini 4 Argon agents beats Minecraft](https://arxiv.org/abs/2610.22319v1)
-
-- **Authors:** Maxence Faldor, Satinder Singh, Roberta Raileanu
-- **Date:** 2026-10-15
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** We placed four Gemini 4 Argon agents in a sandboxed Minecraft survival world and gave them one goal: defeat the Ender Dragon. Each agent controlled a player via an open-source library called Mineflayer and coordinated with its teammates through in-game chat and shared memory. No one assigned roles or wrote game logi...
-
-### [Hy-Memory-30B-A3B: Attributed Reinforcement Learning for Long-Term Memory Writing](https://arxiv.org/abs/2610.22196v1)
-
-- **Authors:** Tianxiang Fei, Jiazheng Kang, Mao Zheng, Xingyan He, Xiang Yu
-- **Date:** 2026-10-15
+- **Authors:** Vishvesh Bhat, Muhammad Ahmed Mohsin, Asad Aali
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** External-memory systems extend language-model applications beyond a context window, but their quality depends critically on the model executing the write path: deciding what to retain, how precisely to represent it, and how new evidence should update persistent state. Existing frameworks typically place a general-purpose large language model behind framework-specific prompts. This raises serving cost, and a writer...
+- **Abstract summary:** Small language models struggle with tool-use tasks that require following multi-step procedures. Whether these failures reflect limited capability or missing procedural knowledge remains unclear. We introduce Program Learning with Verifiable Rewards (PLVR), which distils expert traces into reusable programs without updating model weights. Frontier models turn recurring operations in the traces into typed primitive...
 
-### [Writability and the Pathway: A Controlled Study of Knowledge Injection into Addressed Memory](https://arxiv.org/abs/2610.21553v1)
+### [MERIT: Multimodal Evidence Reasoning over Image Tables](https://arxiv.org/abs/2610.17937v1)
 
-- **Authors:** Wei Gao, Cheng Tian, Duan Yang, Jianqing Yin
-- **Date:** 2026-10-15
+- **Authors:** Haoyang Jiang, Zhuotong Fan, Mingyang Yi, Ju Fan, Lanqing Hu, Xiao Zan
+- **Date:** 2026-10-13
 - **Source:** openalex
 - **Relevance:** relevant (10/100)
 - **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
 - **Tags:** untagged
-- **Abstract summary:** Addressed conditional memory provides a local surface for post-hoc knowledge injection, but a successful write need not transfer to a new question or preserve untargeted behavior. This study combines a controlled GPT-2 comparison with production-memory experiments on Qwen3.8-Flash-Next-FP8 and DeepSeek-V4.1-Flash. Newly initialized modules attached to frozen GPT-2 are tested in a 2 x 2 design: row-only versus row-...
-
-### [From Long Context to Selective Memory:A Survey of Memory-Centric Compression for Large Language Models](https://arxiv.org/abs/2610.21165v1)
-
-- **Authors:** Chaogui Gou
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Long-context capability has become essential for large language models (LLMs) to handle complex tasks, yet continuously expanding the context window does not remove the computational, storage, and information-selection pressures incurred at inference time. Existing work on prompt compression, KV-cache management, efficient serving, retrieval augmentation, and agent memory is usually discussed in isolation, leaving...
-
-### [How language model agents reshape price competition](https://arxiv.org/abs/2610.21711v1)
-
-- **Authors:** Martin Bichler, Philip Hierhager, Kassian Köck, Fabian Pieroth
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Repeated Bertrand competition is a stringent benchmark for algorithmic pricing: in homogeneous-goods markets, standard learning procedures typically select the stage-game Nash outcome with prices near marginal cost. We show that LLM pricing agents can escape this benchmark, depending on deployment decisions. LLMs outperform standard online learners through faster adaptation, but this advantage largely disappears a...
-
-### [Not All Change Is Damage: Update-Matched Unlearning for Large Language Models](https://arxiv.org/abs/2610.21230v2)
-
-- **Authors:** Jie Li, Youming Tao, Bowei He, Meng Ding
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Unlearning aims to remove selected knowledge from large language models to mitigate privacy and safety risks while preserving useful capabilities. For models that continue to be fine-tuned after release, this goal is insufficient: they must also resist relearning the deleted knowledge while preserving plasticity, the ability to learn new tasks. Existing defenses train against simulated relearning while trying to p...
-
-### [LTM: Latent Transition Based In-Context Memory for Vision-Language-Action Models](https://arxiv.org/abs/2610.21362v1)
-
-- **Authors:** Qixin Sun, WenLong Gao, Xiansheng Chen, Zhongyuan Wang, Si Liu, Pengwei Wang
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Robotic manipulation often requires remembering interactions that are no longer visible. We introduce Latent Transition Memory (LTM), which stores history as compact latent transitions between consecutive observations. Instantiated on $π_{0.5}$ as LTM-$π$, our method uses a frozen latent action encoder, a lightweight adapter, and causal KV caching for incremental inference without memory-specific semantic annotati...
-
-### [MemComposer: Learning to Assemble Memories for LLM Agents via Reinforcement Learning](https://arxiv.org/abs/2610.21091v2)
-
-- **Authors:** Yixuan Xie, Xueqiang Xu, Xinyi Fan, Xinxi Lyu, Tao Feng, Xing Fan, et al.
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Agent memory enables large language model (LLM) agents to reuse past experiences without updating their parameters. However, semantic similarity alone does not guarantee memory usefulness: downstream performance depends on how memories are selected and presented to the agent. We propose MemComposer, a memory composer that jointly examines the current query and retrieved candidates to decide which experiences to in...
-
-### [JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs](https://arxiv.org/abs/2610.21412v1)
-
-- **Authors:** Kunlun Zhu, Tao Feng, Xu Han, Heng Wang, Ling Yang, Xiangru Tang, et al.
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language model (LLM) agents now fix software, operate computers and serve customers, but their harnesses, the programs that run them, call a large LLM at every step, which makes long tasks slow and costly. Most of these calls end in a multiple-choice decision, such as which tool to call next. Decision models such as Jev answer these questions directly, at a fraction of an LLM call's time and price. We ask ho...
-
-### [CoLU: Confidence-Weighted Layerwise Unlearning for Large Language Models](https://arxiv.org/abs/2610.22721v1)
-
-- **Authors:** Jingkai Guo, Ziyi Zhao, Chaitali Chakrabarti, Deliang Fan
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Large language model (LLM) unlearning aims to forget certain information while preserving others, without retraining from scratch. SoTA methods such as NPO, SimNPO, and SatImp balance forgetting and retain through whole model fine-tuning, while FOM-UL explores selective layer updates. Prior works show that suppressing target information can damage retained knowledge. This trade-off can vary across layers even unde...
-
-### [Multimodal Filesystem Memory For Long-Horizon Embodied Agents](https://arxiv.org/abs/2610.22686v2)
-
-- **Authors:** Chloe Su, Jiahan Li, Zhenting Qi, Chaoran Cheng, Haoyu Chen, Sejoon Jun, et al.
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Agents operating over long horizons need an effective memory that allows them to reuse their experience throughout long interactions. If the entire history of an interaction is retained, it becomes difficult to find the relevant experience, while compressing it into summaries may result in the loss of visual and spatial details that are required later on. We present \textbf{MFM}, a multimodal filesystem memory arc...
-
-### [Functional Subnetwork Localization for Efficient Continual Learning in Large Language Models](https://arxiv.org/abs/2610.21537v1)
-
-- **Authors:** Shuoran Jiang, Wentao Zhu, Yang Xiang, Dongfeng Li, Yunan Zhang, Mengchen Zhao, et al.
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Biological intelligence continually adapts to new information while retaining prior skills through localized plasticity. In contrast, continual learning in large language models (LLMs) remains vulnerable to catastrophic forgetting. A promising direction is to identify functionally specialized subnetworks within LLMs that enable targeted and resource-efficient adaptation. Using gradient-attribution profiling, we lo...
-
-### [When Plans Change, Remember: Replanning-Guided Visual Memory for Vision-Language-Action Models](https://arxiv.org/abs/2610.22556v1)
-
-- **Authors:** Victoria Smelova, Daniil Kazachkov, Georgiy Kazantsev, Iuliia Tsvetkova, Egor Cherepanov, Nikita Kachaev, et al.
-- **Date:** 2026-10-15
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Long-horizon, multi-stage Vision-Language-Action (VLA) policies often require visual information that is no longer present in the current observation. Retaining the complete observation history is computationally expensive and highly redundant, motivating selective visual memory. We introduce RePlanMem-VLA (Replanning-Guided Keyframe Memory for VLA), which turns a policy's own plan revisions into an online memory-...
-
-### [When Skills Remain But Access Fails: Factorized Skill Memory for Continual Skill Internalization](https://arxiv.org/abs/2610.15492v2)
-
-- **Authors:** Haomiao Qiu, Yining Tang, Hongyi Wan, Changfeng Sun, Ziyue Qiao, Miao Zhang
-- **Date:** 2026-10-11
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: no substantive title/abstract evidence of Engram-style or related model-integrated conditional memory.
-- **Tags:** untagged
-- **Abstract summary:** Skill internalization aims to give language models persistent access to procedures without retrieving skill descriptions at inference time. When a model fails on a previously learned task, has it lost access to the relevant procedure, or does it struggle to carry it out? We examine how supplying the correct skill identifier changes performance on earlier tasks. At a checkpoint where the model fails every request i...
+- **Abstract summary:** Table reasoning with language models typically assumes access to clean textual tables. In practice, tables are often serialized into text, which can corrupt cell contents, distort structural relationships, and discard visual cues, leaving the model to reason over incomplete evidence. In contrast, table images retain this information, but using it requires both accurate perception and reasoning grounded in the rele...

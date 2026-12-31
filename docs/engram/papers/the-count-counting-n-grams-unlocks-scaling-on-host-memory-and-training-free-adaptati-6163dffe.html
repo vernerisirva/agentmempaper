@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/the-count-counting-n-grams-unlocks-scaling-on-host-memory-and-training-free-adaptati-6163dffe.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>The COUNT: Counting N-grams Unlocks Scaling on Host Memory and Training-Free Adaptation</h1>
           <p class="hero-copy">Ian Magnusson, Noah A. Smith, Pang Wei Koh</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,698 @@
             <p>The scaling relationship of compute and performance for language models (LMs) has been extensively studied; more recently, models are being designed to scale memory use, as well. In particular, adding embeddings for n-grams scales memory separately from compute use, because each pass only processes individual embedd...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents an impactful, well-executed architectural and systems technique with sound theoretical motivation, clear methodology, thorough scaling comparisons across varied baselines, and complete reproducibility details.</p>
+      <p>The authors explicitly discuss inference sensitivity to hyperparameters (K and J), throughput bottlenecks during high batch decoding, and performance degradation when pruning count tables for memory-constrained deployments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:07:55.393219+00:00.</p>
+        <p>Coverage: 77252 of 77252 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The scaling relationship of compute and performance for language models (LMs)
+has been extensively studied; more recently, models are being designed to scale
+memory use, as well. In particular, adding embeddings for n-grams scales mem-
+ory separately from compute use, because each pass only processes individual
+embedding rows, which are much smaller than the storage used for the whole em-
+bedding table. However, existing methods train embeddings from scratch, which
+needs expensive GPU memory for fast reading and writing. Meanwhile, the ordi-
+nary memory of the host system is cheap and underutilized by these training meth-
+ods. To scale on host memory, we introduce COUNT (Counting Offline Unlocks
+N-gram Transformers), which builds n-gram embeddings without adding learned
+parameters by storing precomputed n-gram counts on host. We use the corpus fre-
+quencies to weight together the LM&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own unembeddings of the next tokens most
+often following the current n-gram history. At a fixed compute budget, COUNT
+can be added as an additional input embedding for pretraining 1B-parameter LMs
+to improve validation loss as much as an LM with 57% more compute. If GPU
+memory is limited, using COUNT to let backbone parameters fill GPU memory
+gives better performance than splitting memory with additional learned n-gram
+embeddings. Beyond efficiency, COUNT allows switching in a different table of
+n-gram counts from a domain-specific corpus at inference time to adapt to a new
+task without any training.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>n-gram history that is a suffix of the current context. Existing work integrates such
+1
+arXiv:2610.20456v1  [cs.CL]  14 Oct 2026
+COUNT (Ours)
+Host Memory GPU Memory
+J longest suffixes
+ht,j = (xt−n+1, . . . , xt)
+Top-K Frequent Continuations TK
+Count score Next token
+S(wk | ht,j ) wk
+S(wk | ht,2) wk
+S(wk | ht,1) wk
+B ∈ R|V|×d
+1
+J
+∑
+j,k
+S(wk | ht,j ) B[wk]
+Token embedding
+et
++
+ft
+block 1
+...
+block L
+LM head
+Language model
+backbone
+Shared
+weights
+Fixed corpus data Learned parameter
+Runtime value / operation Selected row
+2.4
+2.6
+2.8
+3
+3.2
+3.4
+3.6
+3.8
+4
+4.2
+1018 1019 1020
++89.3% +84.6%
++46.1% +69.4%
++65.8%
++53.8%
++56.6%
+Loss (nats/token)
+Standard transformer COUNT
+60M 100M 190M 370M
+600M 760M 1B
+Training compute C = 6N D(FLOPs)
+Figure 1:Left:COUNT uses corpus n-gram frequencies to score continuations and gather rows of
+the unembedding matrix into an additional input embedding,f t. The count </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scoreS(w|h)can be
+stupid backoff (Brants et al., 2007), or any other frequency score based oncount(h, w)/count(h).
+Unlike n-gram embeddings learned from scratch, COUNT&#x27;s additional storage can be offloaded
+to host RAM at training time.Right:COUNT reaches validation loss equivalent to a standard
+transformer trained with 46–89% more compute. It does this without increasing compute by instead
+scaling n-gram statistics on otherwise unused host RAM by up to 797 GB. Solid curves are the
+compute-optimal fits of each method&#x27;s scaling law. Each violet guide shows the extra compute
+required to make a standard transformer reach the loss of an optimally trained COUNT run. Figure 2
+shows task loss and downstream accuracy.
+count-based language modeling or related corpus-retrieval methods with neural LMs (Khandelwal
+et al., 2020; Li et al., 2022; Liu et al., 2025b). But unlike scaling dense input </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representations, these
+fuse raw next-token distributions at the output.
+We proposeCOUNT, Counting Offline Unlocks N-gram Transformers, which builds n-gram embed-
+dings with precomputed corpus next-token statistics stored in host RAM. COUNT connects the ex-
+pressivity of learned embeddings with the read-only storage of count-based scores. For each n-gram
+history, corpus counts supply a fixed list of frequent next tokens. The backbone LM&#x27;s unembedding
+head already learns representations of these predicted next tokens, so COUNT uses frequency scores
+to weight and combine unembeddings of next tokens as a new input embedding summed with the
+token embedding. This adds no learned parameters, and since the large counts table is read-only,
+it does not need to use GPU memory. Since COUNT&#x27;s count tables are computed offline, they can
+also be cheaply recomputed over new corpora to change its </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>embeddings at inference time with no
+additional parameter training.
+We train COUNT on a range of backbone LMs from 60M–1B parameters and token to parameter
+ratios from 10 to 40, allowing us to observe how COUNT interacts with traditional parameter and to-
+ken scaling. We find that standard transformers without COUNT would need 46–89% more compute
+to achieve the same language modeling loss as COUNT and 6–56% more compute to match down-
+stream task loss. Moreover, COUNT achieves Pareto-optimal tradeoffs between loss and learned
+parameter count in comparisons with learned n-gram embeddings, which need more GPU RAM to
+increase performance comparably. COUNT also improves performance more than output-level fu-
+sion of corpus counts. We also experiment with swapping in target-domain n-gram statistics at infer-
+ence time and get training-free improvements in domain-specific evaluations in math, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>COUNT (Figure 1) constructs n-gram embeddings as an additional input to the LM backbone with-
+out adding any learned parameters. We use a precomputed, frozen tableT K that maps each ofH
+stored n-gram histories to itsKmost frequent next tokens and their scores, derived cheaply from
+n-gram counts and approximating conditional probabilities of next tokens.K≪ |V|, the number
+of continuations retained per history, is chosen to retain just the head of the next-token distribu-
+tion, where the n-gram LM is more robust. Leth t,j be the longest stored suffix ofx 1:t at thej-th
+highest order ofn. The lookupT K[ht,j]returns its top-Knext tokensw k and their count scores
+S(wk |h t,j), such as the stupid-backoff scores in Equation 2.
+We use the LM&#x27;s unembedding head as a basisB∈R |V|×d, whose rows we weight by these scores
+to form the COUNT embeddingf t. Reusing this matrix avoids adding any learned </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters for
+COUNT. The continuation scores are sparse over the vocabulary, retaining onlyKcandidates per
+history, but their weighted combination produces a dense vector in the model&#x27;s embedding space.
+{(wk, S(wk |h t,j))}Kk=1 =T K[ht,j], f t = 1J
+JX
+j=1
+KX
+k=1
+S(wk |h t,j)B[w k].(1)
+We add the COUNT embedding and the token embeddinge t together as the input to the first trans-
+former block,h (0)t =f t +e t.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>COUNT can make use of any count-based n-gram LM to score continuations. In our experiments
+we usestupid backoff(Brants et al., 2007) to score observed continuations by their count ratio
+and otherwise back off to a shorter history with a discount. All of this can be done offline, before
+pretraining, at a fraction of the cost of training a large LM on the same corpus.
+LetC(h, w)count occurrences of a historyhfollowed by tokenwin the reference corpus,C(h)
+count the history, andC(w)count the token. The table stores every historyhof the retained lengths
+withC(h)≥c min, wherec min is the history-count threshold.Stupid backoffscores:
+S(w|h) =
+
+
+
+C(w)/ Pw′∈V C(w ′), h=∅,
+C(h, w)/C(h), h̸=∅, C(h, w)&gt;0,
+0.4S(w|h[1 :]), h̸=∅, C(h, w) = 0.
+(2)
+Here∅is the empty history, whose score is the unigram frequency. The backoff scoresS(w|h)
+need not sum to one and are used without renormalization.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To represent a standard transformer backbone across a wide range of scales, we use configurations
+from the OLMo-core ladder up to 1B parameters and a token to parameter ratio ofD/N= 40,
+a typical scale for pretraining development experiments. With these configurations we compare
+standard transformers, COUNT, or learned n-gram embeddings. We report training budgets as the
+token-to-parameter ratioD/N, whereDis the number of training tokens andNcounts backbone
+parameters excluding input embeddings but including the output head. Our comparisons useD/N∈
+{10,20,40}. We pretrain onallenai/dolma3_mix-6T-1025-7Band use the same corpus
+to obtain n-gram counts. Appendix A.1 gives the model ladder and optimization settings.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We count n-grams through order six over the full Dolma 3 (Olmo et al., 2026) pretraining corpus and
+construct continuation scores using the stupid-backoff procedure in Section 2.3. To vary table size,
+we select which n-gram orders to store, prune low-count n-grams, discard histories below a history-
+count threshold, retain the top-Kcontinuations, and quantize their scores. Since host RAM is
+inexpensive, our flagship experiments use the largest n-gram table which is sized to saturate the host
+RAM available on our compute nodes. That 797 GB table serves the 370M, 600M, 760M, and 1B
+backbones; the 60M, 100M, and 190M backbones use a 17.1 GB table built by the same procedure
+with tighter count thresholds, so COUNT&#x27;s table capacity grows with backbone size across the
+ladder. See Appendix A.2 for all configurations of our primary table.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>There are many approaches to learning n-gram embeddings in the literature (Section 7); we compare
+COUNT with Over-Encoding (Huang et al., 2025) as implemented in LongCat (Liu et al., 2026) for
+its released codebase and models, demonstrated at large scales. Over-Encoding augments token
+embeddings with learned representations of n-gram histories. LetN L be the maximum learned
+n-gram order. Each n-gram ordern∈ {2, . . . , NL}usesRhash functions, indexed byr. Each
+hash selects a row from its own embedding tableT n,r ∈R Mn,r×ds, whereM n,r is the number of
+rows andd s is the n-gram embedding width. Learned projectionsP n,r ∈R d×ds map the retrieved
+embeddings to model width, giving the n-gram contributionq t and additively updated transformer
+input:
+qt =
+NLX
+n=2
+RX
+r=1
+Pn,r Tn,r
+
+
+
+
+n−1X
+j=0
+xt−j|V| j
+
+ modM n,r
+
+ , h (0)t =e t +q t.(3)
+The tables and projections are learned jointly </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We summarize OLMo-core&#x27;s language-modeling and downstream evaluation suites with three ag-
+gregates.
+LM validation lossis the mean token cross-entropy, in nats, across 11 validation sources based on
+Paloma (Magnusson et al., 2024): C4, Dolma Books, Dolma Common Crawl, Dolma peS2o, Dolma
+Reddit, Dolma Stack, Dolma Wiki, ICE, M2D2 S2ORC, Pile, and WikiText-103.
+Task lossis the mean bits per byte (BPB) of reference answers from 74 downstream task con-
+figurations spanning knowledge and science, code, math and numerical reasoning, commonsense,
+reading and cloze, and symbolic and pattern reasoning. Likelihood metrics such as task loss give
+more stable comparisons of small base LMs than discrete metrics, which are noisier across model
+sizes and training budgets (Magnusson et al., 2025; Heineman et al., 2025), so task loss is our pri-
+mary downstream metric.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.1
+1.2
+1.3
+1.4
+1.5
+1.6
+1.7
+1.8
+1.9
+2
+2.1
+1018 1019 1020
++45.8%
++56.3%
++39.8%
++26.4%
++40.1%
++5.7%
++8.5%
+Bits per byte
+Task loss
+1018 1019 1020
+30
+32
+34
+36
+38
+40
+Downstream accuracy
+Downstream accuracy (%)
+Training computeC = 6N D(FLOPs; log scale)
+Standard transformer COUNT
+60M 100M 190M 370M 600M 760M 1B
+Figure 2: COUNT improves performance without increasing compute or learned parameters. By
+storing up to 797GB of n-gram frequencies, COUNT allows scaling on host RAM.Left:task loss
+against training compute at token to parameter ratiosD/N∈ {10,20,40}. The solid curves min-
+imize fitted scaling laws for each arm, showing compute optimal performance (Hoffmann et al.,
+2022), and violet guides show the additional compute required to make a standard transformer reach
+the loss of an optimally trained COUNT run.Right:downstream accuracy for the same runs.
+Downstream accuracyis the mean </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 (right) compares LM loss, and Figure 2 task loss and downstream accuracy, for standard
+transformers and COUNT across 60M–1B parameter backbone LMs. COUNT improves down-
+stream accuracy over standard transformer at matched compute at almost all budgets, by storing up
+to 797GB of n-gram frequencies in host RAM.
+We fit loss as a function of backbone size and training tokens separately for each method and loss
+metric, then select the fitted model/data allocation that minimizes loss at each compute budget (Hoff-
+mann et al., 2022):
+bL(N, D) =E+ AN α + BDβ , bLopt(C) = minN,D: 6N D=CbL(N, D).(4)
+HereE,A,B,α, andβare all fitted parameters. In our experiments, using COUNT improves
+LM loss as much as using 46–89% more compute. Meanwhile, task loss with COUNT improves
+comparably to a 6–56% increase in compute. Like other n-gram memory techniques, COUNT
+increases performance by scaling </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 compares standard transformers, COUNT, and learned n-gram embeddings with 60M–1B
+backbones by total learned parameters. Learned parameters are the primary driver of additional
+5
+Standard transformer Learned n-gram only COUNT
+60M backbone 100M backbone 190M backbone 370M backbone 600M backbone 760M backbone 1B backbone
+Pareto frontier
+D/N = 10
+2.6
+3
+3.4
+3.8
+4
+LM val loss
+1.2
+1.4
+1.6
+1.8
+2
+Task loss (BPB)
+100M 300M 1B 3B
+30
+32
+34
+36
+38
+40
+Downstream accuracy (%)
+D/N = 20
+100M 300M 1B 3B
+D/N = 40
+100M 300M 1B 3B
+Total learned parameters (log2 scale)
+Figure 3: For a given budget of total learned parameters (a hardware-agnostic measure that drives
+GPU memory footprint) COUNT delivers best LM loss across a range of backbone model scales
+from 60M–1B, and downstream accuracy (bottom row) follows the same trend with more noise.
+Each column uses the indicated token to parameter ratioD/N∈ </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike tables of n-gram embeddings learned from scratch, COUNT tables store scores over a shared
+vocabulary of next tokens; COUNT maps these scores into embeddings using the same unembedding
+6
+0.00 0.01 0.02 0.03 0.04 0.05
+Task Loss: BPB decrease
+Math
+Law
+Biomedical
+¡3 ¡2 ¡1 0 1 2 3
+Task Accuracy: increase (percentage points)
+Math
+Law
+Biomedical
+D=N = 10 D=N = 20 D=N = 40 Domain mean
+Figure 4: The count-based continuation scores in COUNT can be cheaply fit on new domains and
+swapped in at inference time with no training. We find in-domain task loss improves on all domains
+when interpolating 1:3 between a domain-specific table and the domain general table used in pre-
+training this 1B parameter COUNT checkpoint. Accuracy results are more mixed but still increase
+on average for math and law domains. Each point is a result on one subtask at one training budget.
+Count-based late-fusion </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test an inference-time switch to a domain-specific n-gram count table, we construct math,
+biomedical, and law tables of 83.398, 81.723, and 80.151 GB, respectively, compared with 797.487
+GB for the original general-domain table. The math table uses 10.66B tokens from the Dolmino
+Math subset of Olmo 3 midtraining data (Olmo et al., 2026). The biomedical and law tables use
+the health and crime-and-law topic splits of Dolma 3&#x27;s olmOCR science-PDF source, containing
+95.39 and 12.34 billion tokens. All use the pretraining tokenizer and n-grams through order six;
+Appendix A.2 gives the construction settings.
+For each order, we combine the tables&#x27; candidate sets and interpolate their scores asS λ(w|h) =
+(1−λ)S general(w|h) +λS domain(w|h), with zero contribution from a table when a candidate is
+absent from its row. We vary the domain-table weightλ∈ {0,0.25,0.5,1};λ= 0uses the original
+table </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The amount of host RAM at training time may be greater than what is available at deployment, so
+we ask how performance will degrade if we use a smaller n-gram count table at inference time. We
+replace the same model&#x27;s original table with general-domain tables of 459.222, 142.037, 68.458, and
+17.114 GB at each training budget. These tables vary in history-count and n-gram-count thresholds.
+7
+D/N = 10 D/N = 20 D/N = 40
+Table evaluations Standard transformer
+2.6
+2.7
+2.8
+68.5 142 459 797
+LM loss
+Cross-entropy (nats)
+Table size (GB, log scale)
+1.2
+1.25
+1.3
+17.1 68.5 142 459 797
+T ask loss
+Bits per byte (BPB)
+Table size (GB, log scale)
+36
+37
+38
+39
+17.1 68.5 142 459 797
+T ask accuracy
+Accuracy (%)
+Table size (GB, log scale)
+Figure 5: The n-gram table used in COUNT can be replaced at inference time with more compressed
+versions. This allows the method to work on host-RAM constrained deployments </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a graceful
+and predictable performance degradation.
+T raining (8×H200, batch 32)
+learned n-gram embeddings GPU-resident
+20k 40k 60k 80k
+Tokens per second per H200
+Standard transformer 55,836
+Learned n-gram 54,890 (98.3%)
+COUNT 52,008 (93.1%)
+Prefill (1×H200, batch 1)
+learned n-gram embeddings host-offloaded
+50k 100k 150k
+Tokens per second per H200
+116,017
+111,403 (96.0%)
+111,110 (95.8%)
+Decode (1 ×H200, batch 1)
+learned n-gram embeddings host-offloaded
+100 200 300 400 500
+Tokens per second per H200
+340.2
+319.3 (93.9%)
+326.3 (95.9%)
+Figure 6: COUNT retains most of the training and inference throughput of a standard transformer.
+Its throughput is similar to learned n-gram embeddings, and further optimizations would not have
+far to go to recover both methods to full standard transformer throughput. These measurements use
+the 1B configurations for each method, and other configurations </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While COUNT adds no learned parameters and can hide the host-resident table lookup time behind
+backbone LM GPU compute, we still need to measure its costs in practice. Adding no learned
+parameters means no added cost in theC= 6N Dsense and in parameter memory, but gathering
+selected unembedding rows is real work that the estimate omits and GPU footprint depends on
+more than parameters, so we measure throughput (Figure 6) and peak GPU memory (Table 10)
+directly. These experiments use the 1B backbone parameter checkpoints of COUNT, learned n-
+gram embeddings, and standard transformer. We measure training throughput as median tokens per
+second (TPS) of optimization steps 50-100 on 8 H200 GPUs. For inference we measure prefill and
+decode on one H200 after warm-up batches. Appendix A.4 gives the measurement configurations
+and Appendix B.2 reports additional measured settings.
+COUNT has a </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>small impact on throughput at the 1B backbone scale, retaining 93.1–97.8% of
+standard transformer training throughput, 95.5–95.8% for prompt prefill, and 95.9–96.7% for au-
+toregressive decoding. We use three optimizations to recover most of the standard transformer&#x27;s
+throughput: (1) compiled, multithreaded host lookup; (2) prefetching lookups for training and pre-
+8
+fill tokens while the GPU processes the preceding batch; and (3) a fused embedding reduction that
+gathers and sums candidate vectors without storing them separately.
+We also optimize the learned n-gram embedding baseline that we compare against: (1) we imple-
+ment sparse optimizer updates for only the retrieved embedding rows, avoiding a full-table gradient
+update at each step. At 190M with a 17.1 GB learned n-gram table, full-table optimizer updates ran
+at 4.4% of standard transformer training throughput and updates to </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieved rows only at 96.3%, and
+the 1B learned baseline in Table 7 trains at 98.3%. (2) We implement inference-time host offloading
+to gather learned embedding rows on the CPU and transfer them to the GPU, retaining 95.9–96.0%
+of standard transformer prefill throughput and 93.9–96.0% of decode throughput, similar to COUNT.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>There has been much work on learning embeddings for n-grams, especially in the past two years,
+with the motivation that scaling embeddings increases performance predictably (Tao et al., 2024).
+The core problem all such work grapples with is that independently representing all|V|n possible n-
+grams is quickly intractable. One line of work uses multiple hashes of the n-grams to allow collisions
+that partially cancel out over different hash functions (Roy et al., 2022; Huang et al., 2025; Liu et al.,
+2026). Other work builds embeddings of an n-gram based on learned representations of the tokens
+that it shares with lower n-gram orders (Zhou et al., 2026) or combines token embeddings that make
+up the current n-gram suffix at inference time without any training (Qu et al., 2026). Yet another
+approach is to use an auxiliary model to embed the n-grams (Yu et al., 2025). Similarly, the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>n-gram log probabilities added to its output logits, yielding a multiplicative combi-
+nation of the two distributions. This work on late fusion of next-token frequencies also demonstrates
+domain adaptation at inference time (Khandelwal et al., 2020; Li et al., 2022). In contrast to these
+approaches, our method can be seen as an early fusion combination of count-based and neural LMs
+where the count-based next-token distribution is represented directly in the shared embedding space
+of the neural LM. We compare late fusion to COUNT in Appendix B.1 and find that late fusion does
+not benefit from inclusion in pretraining and does not improve generalist performance as much as
+COUNT.
+Outside of academic literature, nanoGPT speed-run submissions concurrent with COUNT (PR #367
+and PR #380) and unpublished experiments discussed in a blog post by Infini-gram author Jiacheng
+Liu retrieve a sample </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REPRODUCIBILITY STATEMENT
+Section 2 defines COUNT and the stupid-backoff scoring it uses, and Section 3.3 defines the learned
+n-gram baseline in the same notation. Every pretraining run follows the OLMo-core ladder and
+recipe in Appendix A.1; the primary n-gram table&#x27;s construction is stated in full in Appendix A.2, to-
+gether with the smaller general-domain tables and the domain-specific tables in Table 3. Section 3.4
+and Appendix A.3 specify the evaluation suite, metrics, and aggregations, and Appendix A.4 records
+the hardware, batch sizes, and timing procedure behind every throughput number, with the complete
+measurements in Appendix B.2. Appendix B reports the additional results behind the ablations and
+inference-time sweeps. We release the n-gram counts extracted from the full Dolma 3 pretraining
+corpus, the table-building and training code, and pretrained checkpoints for COUNT and </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decay to zero over the final 10% of each successive reporting interval
+(WSD-S)
+Token budgets Reporting endpoints atD/N= 10,20, and40
+Global batch 262,144 (60M and 100M), 524,288 (190M), 786,432 (370M), 983,040
+(600M), 1,310,720 (760M), and 1,572,864 (1B)
+COUNT Unembedding matrixBas the next-token basis; tables storeK= 32
+candidates per history and training usesK= 8andJ= 6with em-
+bedding amplification; 17.1 GB table at 60M–190M and 797.5 GB at
+370M–1B</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learned n-gram embed-
+dings
+Orders two and three, four hash tables per order, embedding widthd/8
+projected tod; rows set by the 1:1 ratio: 0.40M rows across the eight
+tables at 60M, 0.79M at 100M, 1.19M at 190M, 2.11M at 370M, 2.63M
+at 600M, 3.16M at 760M, and 4.21M at 1B (0.04–2.16 GB of bfloat16
+table weights). The table weights are updated with sparse row-wise
+AdamW on retrieved rows, using the backbone learning-rate schedule
+and betas, with zero weight decay
+17
+0 100 200 300 400 500 600 700 800
+Size (GB)
+History
+threshold
+N-gram
+floor
+17.11412,319 27
+68.4583,255 7
+142.0371,536 7
+459.222460 7
+797.487265 7
+K = 1K = 2K = 4 K = 8 K = 16 K = 32
+Order at K = 32: n = 1 n = 2 n = 3 n = 4 n = 5 n = 6 K sweep
+Figure 7: The size of our n-gram tables depends on several configurations. History and n-gram
+occurrence thresholds limit the number of rows in the table. Each order of n-gram is its own </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We build smaller tables from intermediate artifacts, which have their own count thresholds and limits
+on the number of continuation candidates retained per history.
+Our primary general-domain table stores the topK= 32continuations for every history of order
+one through six seen at least 265 times, after dropping order-4 to order-6 n-grams with fewer than
+seven occurrences, and occupies 797.487 GB.
+Figure 7 shows how the general-domain table sizes depend on the n-gram order, the history-count
+threshold, the per-n-gram count floor, andK; sizes are decimal gigabytes including headers. For
+storage, we quantizelog 10 S(w|h)to 256 levels per order, spanning the smallest retained finite log
+score through zero, and convert the decoded values to natural-log scores at read time.
+The domain tables in Table 3 are built from the Dolmino Math subset of Dolma 3 (10.66B tokens)
+and from the Health and </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our downstream evaluations use OLMES task configurations (Gu et al., 2025) through
+ai2-olmo-eval0.9.0, except for the GSM8K and MATH accuracy evaluations described below.
+LM validation loss averages token cross-entropy within each of the 11 sources before averaging
+sources. Task loss averages the 74 per-configuration BPB values, which include reference-answer
+scoring for code, math and open-ended tasks that report no accuracy; the accuracy aggregate covers
+the 41 multiple-choice configurations. Figure 8 groups the configurations into task categories; sub-
+18
+ject subsets, splits, prompt formats and language variants count separately, and every configuration
+keeps equal weight. The configurations derive from the following parent benchmarks.
+•Knowledge and science:ARC-Easy and ARC-Challenge (Clark et al., 2018);
+MMLU (Hendrycks et al., 2021a), as its four subject groups on the validation </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare COUNT with two output-side fusion variants using the same tables andK= 8, but
+only the longest matching historyh t,1 rather than averaging orders, as the neural LM cannot correct
+noisy low order predictions in late fusion. Letp t(w) =p θ(w|x 1:t)be the standard transformer&#x27;s
+20
+next-token distribution andW t the candidates returned byT K[ht,1], with scoresS(w|h t,1)from
+Equation 2. WriteA t = Pw∈Wt S(w|h t,1)for their retained mass.Additive fusionfollows theprobability interpolation used by kNN-LM (Khandelwal et al., 2020) and infini-gram (Liu et al.,
+2025b), adapted here to top-Kstupid-backoff scores by capping the retained mass at one:
+qt(w) = S(w|h t,1)max{1, At} , m t = min{At,1},
+paddt (w) = (1−λmt)pt(w) +λqt(w).
+(5)
+Multiplicative fusioninstead keeps at leastε= 10 −4 total mass for non-candidates, distributed
+uniformly:
+emt = min{At,1−ε},
+bqt(w) =
+
+
+
+S(w|h </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 7–9 report every measured setting behind Figure 6. Rates are tokens per second per executing
+H200; parentheses give each treatment&#x27;s share of the standard transformer. Table 10 reports the
+peak GPU memory of the same measurements. The learned baseline&#x27;s training rate is a single
+measurement. Placement refers to the additional n-gram storage: COUNT&#x27;s count tables are host-
+resident in all measurements, while the backbone&#x27;s unembedding matrix is GPU-resident for every
+method.
+21
+0 0.05 0.1 0.15
+Math
+Law
+Biomedical
+Task Loss: BPB decrease
+-4 -2 0 2 4 6 8
+Math
+Law
+Biomedical
+Task Accuracy: increase (percentage points)
+D/N = 10 D/N = 20 D/N = 40 Domain mean
+Additive
+0 0.05 0.1 0.15
+Math
+Law
+Biomedical
+Task Loss: BPB decrease
+-4 -2 0 2 4 6 8
+Math
+Law
+Biomedical
+Task Accuracy: increase (percentage points)
+D/N = 10 D/N = 20 D/N = 40 Domain mean
+Multiplicative
+0 0.05 0.1 </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(97.8%) 52,008 (93.1%) 54,532 (97.7%)
+22
+Table 8: Prefill throughput on one H200 by batch size and n-gram storage placement.
+Batch 1
+GPU-resident
+Batch 8
+GPU-resident
+Batch 1
+Host-resident
+Batch 8
+Host-resident
+Standard transformer 116,017 122,389 116,017 122,389
+Learned n-gram 115,181 (99.3%) 122,091 (99.8%) 111,403 (96.0%) 117,402 (95.9%)
+COUNT — — 111,110 (95.8%) 116,931 (95.5%)
+Table 9: Decode throughput on one H200 with CUDA graphs by batch size and n-gram storage
+placement.
+Batch 1
+GPU-resident
+Batch 256
+GPU-resident
+Batch 1
+Host-resident
+Batch 256
+Host-resident
+Standard transformer 340.2 19,216 340.2 19,216
+Learned n-gram 290.8 (85.5%) 18,795 (97.8%) 319.3 (93.9%) 18,448 (96.0%)
+COUNT — — 326.3 (95.9%) 18,586 (96.7%)
+Table 10: Peak GPU memory in GiB per executing GPU for each throughput measurement, as
+allocated (reserved) high-water marks of the PyTorch allocator. Training is </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sharded across eight
+H200s; inference runs on one H200. The learned n-gram baseline&#x27;s GPU-resident table holds 2.16
+GB.
+Workload Batch Standard transformer Learned n-gram COUNT
+GPU-resident n-gram storage
+Training 32 60.8 (61.7) 63.4 (64.6) —
+Prefill 1 4.4 (6.1) 6.4 (12.2) —
+Prefill 8 14.4 (20.1) 16.4 (21.9) —
+Decode 1 4.0 (4.9) 6.0 (6.9) —
+Decode 256 47.4 (110.8) 49.4 (115.1) —
+Host-resident n-gram storage
+Training (J= 6, 17.1 GB) 32 60.8 (61.7) — 61.0 (62.0)
+Training (J= 1, 17.1 GB) 32 60.8 (61.7) — 60.9 (62.0)
+Training (J= 6, 797.5 GB) 32 60.8 (61.7) — 61.0 (62.0)
+Training (J= 1, 797.5 GB) 32 60.8 (61.7) — 60.9 (62.0)
+Prefill 1 4.4 (6.1) 4.4 (4.8) 4.4 (6.1)
+Prefill 8 14.4 (20.1) 14.4 (19.5) 14.4 (18.9)
+Decode 1 4.0 (4.9) 4.0 (4.7) 4.0 (4.9)
+Decode 256 47.4 (110.8) 47.4 (115.1) 47.4 (105.4)
+23</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from the trained 1B COUNT model, we test its sensitivity to two inference-time settings
+without retraining: the number of candidates kept per order,K, and the number of longest matching
+orders averaged,J(Figures 13 and 14). Both show some tolerance in LM loss and especially task
+accuracy. However, larger departures from the trained settings lose most of COUNT&#x27;s improvement
+over the standard transformer. A sensitivity sweep that pretrains each configuration may retain more
+of the improvement.
+D/N = 10 D/N = 20 D/N = 40
+Inference-K evaluations Standard transformer
+2.6
+2.7
+2.8
+2.9
+3
+3.1
+3.2
+3.3
+3.4
+3.5
+3.6
+1 2 4 8 16 32
+LM loss
+Cross-entropy (nats) 1.2
+1.25
+1.3
+1.35
+1.4
+1 2 4 8 16 32
+T ask loss
+Bits per byte (BPB) 35
+36
+37
+38
+39
+1 2 4 8 16 32
+T ask accuracy
+Accuracy (%)
+Candidates per n-gram order (K, log scale)
+Figure 13: Inference-Ksweep for the 1B COUNT model with its original </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>COUNT applies embedding amplification,
+√
+dLayerNorm(·), to its combined input. Figure 16 ab-
+lates it within 190M COUNT: amplification lowers both LM and task loss at every budget. Figure 17
+adds amplification to the standard transformer itself across the ladder: it improves LM loss at the
+24
+D/N = 10 D/N = 20 D/N = 40
+Inference-J evaluations Standard transformer
+2.6
+2.7
+2.8
+2.9
+3
+3.1
+3.2
+3.3
+3.4
+1 2 3 4 5 6
+LM loss
+Cross-entropy (nats) 1.2
+1.25
+1.3
+1.35
+1.4
+1.45
+1.5
+1.55
+1 2 3 4 5 6
+T ask loss
+Bits per byte (BPB) 36
+37
+38
+39
+1 2 3 4 5 6
+T ask accuracy
+Accuracy (%)
+Longest matching orders retained (J)
+Figure 14: Inference-Jsweep for the 1B COUNT model with its original 797.487 GB table and
+K= 8fixed.
+3.1
+3.2
+3.3
+10 20 40
+Training budgetD/N
+LM val loss
+1.45
+1.5
+1.55
+1.6
+1.65
+10 20 40
+Training budgetD/N
+Task loss (BPB) 31
+32
+33
+10 20 40
+Training budgetD/N
+Downstream accuracy (%)
+nmax = 3 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 18 compares the standard unembedding basis with reusing the input token embeddings as
+COUNT&#x27;s basis at 1B. The unembedding basis gives lower LM and task loss and higher accuracy at
+all three training budgets. The token-embedding basis still lowers LM loss relative to the standard
+transformer, but has worse task loss and accuracy.
+2.55
+2.6
+2.65
+2.7
+2.75
+2.8
+10 20 40
+Training budgetD/N
+LM val loss
+1.2
+1.25
+1.3
+10 20 40
+Training budgetD/N
+Task loss (BPB)
+36
+37
+38
+39
+40
+10 20 40
+Training budgetD/N
+Downstream accuracy (%)
+COUNT: unembedding basis COUNT: token-embedding basis Standard Transformer
+Figure 18: 1B COUNT with an unembedding or token-embedding basis.
+26</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +764,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/mlexpert-towards-a-generalist-agentic-model-for-autonomous-machine-learning-engineer-24c9b024.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MLExpert: Towards a Generalist Agentic Model for Autonomous Machine Learning Engineering</h1>
           <p class="hero-copy">Shangheng Du, Jinxin Shi, Shuaiyu Zhang, Yiming Wu, Junpeng Zhao, Shiyang Feng, Xin Li, Liang He, Xiangchao Yan, Bo Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,367 @@
             <p>Large language models (LLMs) are expanding from assisting scientific research and engineering to autonomously developing and improving AI systems, advancing AI for AI (AI4AI) as a pathway toward recursive self-improvement (RSI). Workflow-driven machine learning engineering (MLE) systems provide a practical path towa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a scoped and well-formalized post-training framework for long-horizon agentic ML engineering. Empirical evaluation is rigorous, employing independent external benchmarks with hidden test sets, multiple seeds with uncertainty statistics, baseline comparisons, and clear ablation studies.</p>
+      <p>The work acknowledges varying performance gains across specific task domains (such as zero reward on 3D scene densification and slight regression on time-series forecasting) and specifies computational boundaries per task.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:14:00.239484+00:00.</p>
+        <p>Coverage: 65424 of 65424 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each experiment reflects several preceding decisions, and a long
+MLE run contains many such costly experiments. Training must therefore select useful supervision
+from long interaction trajectories and learn from intermediate outcomes as they become available.
+To address these challenges, we propose a post-training method for autonomous long-horizon MLE
+optimization and apply it to train MLExpert, a 35B Mixture-of-Experts agentic model. We design
+the Kaggle-MLE Factory to construct executable tasks and an interaction harness for model-directed
+experimentation. Hierarchical agentic SFT transfers general tool-use and coding capabilities to
+MLE through outcome-guided supervision. Windowed Interaction RL (WIRL) treats the multi-turn
+decisions between successive experiment results as an execution window and assigns it a shared
+outcome-based reward. Asynchronous collection and policy </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correction support policy updates
+before the trajectory ends. On MLE-Bench Lite, MLExpert improves the average medal rate of the
+base model from 37.9% to 72.7%, achieving performance comparable to larger frontier models
+such as Kimi-K3 and GLM-5.3. Further experiments show that MLExpert improves performance on
+NatureBench Lite, agent scaffold optimization, and algorithm optimization, suggesting that the
+learned optimization capability generalizes to other tasks.
+/githubCode
+ Model</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimization tasks. Our key contributions are:
+• We introduceMLExpert, a 35B MoE model for autonomous MLE, trained with hierarchical agentic
+2
+SFT and WIRL. WIRL links execution feedback to multi-turn decisions within execution windows
+and combines local progress rewards with policy correction for asynchronous online learning.
+• We build theKaggle-MLE Factoryand anInteraction Harnessto provide executable tasks and
+model-directed long-horizon interaction for training and evaluation.
+• Extensive experiments show that MLExpert improves the base model&#x27;s average medal rate from
+37.9% to 72.7% on MLE-Bench Lite, improves performance on NatureBench Lite, and generalizes
+to agent scaffold and algorithm optimization tasks.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon MLE optimization requires general tool-use, coding skills, and domain-specific decision
+making. We therefore use two-stage hierarchical agentic SFT. In the first stage, coding and tool-use
+trajectories from diverse agentic tasks are used to learn basic tool-use and code revision capabilities.
+The second stage adopts teacher trajectories from MLE domain and literature-derived scientific tasks
+to improve algorithm design, experimental analysis, and iterative optimization.
+Complementary MLE demonstrations.MLE adaptation data cover both task initialization and
+sustained optimization. For trajectories whose first complete solution executes successfully and
+reaches a quality threshold, we extract the interaction prefix from task start through the corresponding
+execution feedback as aninitial-solution trajectory, typically covering task understanding, algorithm
+design, and code </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on SFT, we further optimize the long-horizon decision policy using execution feedback from
+the model&#x27;s own exploration. In MLE, solution quality is available only after training and evaluation,
+and each result depends on multiple rounds of analysis, code revision, and tool interaction. We
+introduce Windowed Interaction RL (WIRL), which groups consecutive model decisions made between
+successive experiment results into an execution window𝑢𝑚. Each window is conditioned on the
+accumulated interaction history and associated with the outcome of the corresponding experiment
+launched through theexecute_code tool (Sec. 3.2). The first window starts from the initial task
+state. This allows policy updates to use feedback from completed experiments without waiting for
+the entire task trajectory to finish.
+5
+Window rewards and shared optimization weights.MLE tasks use different evaluation </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics
+and score scales, so we use task-specific medal thresholds as a common reference for solution quality
+and compare each valid submission with the most recent valid submission in the trajectory to capture
+local optimization progress. The reward of execution window𝑢𝑚 is
+𝑅𝑚 =
+ 
+
+−1.0,execution error caused by model actions,
+−0.6,no such error but no scorable submission,
+−0.4+𝑇 𝑚,valid submission below the medal threshold,
+1.0+𝑇 𝑚,bronze or silver medal,
+2.0+𝑇 𝑚,gold medal.
+(2)
+Here, 𝑇𝑚 denotes the local performance trend and is set to0for the first valid submission. For
+subsequent valid submissions,𝑇𝑚 ∈ {−0.2, 0, 0.2} according to whether performance decreases,
+remains unchanged, or improves relative to the previous valid submission, accounting for the direction
+of the task metric. Unlike standard GRPO [10], WIRL directly uses the verifiable execution reward </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+the shared optimization weightb𝐴𝑚 =𝑅 𝑚, without group-relative normalization, and applies it to all
+main-model output tokens included in training within window𝑢𝑚.
+Asynchronous collection and policy correction.Since experiment durations vary, WIRL asyn-
+chronously collects windows with trusted execution feedback to form training batches. A long
+trajectory may span multiple policy updates, so its model calls may be generated by rollout policies
+that differ from the current training policy. We therefore apply token-level policy correction using
+log-probabilities recorded during collection. For output token𝑡 from model call𝑗 in window𝑢𝑚, let
+ℓ𝜃,𝑚𝑗𝑡, ℓold𝑚𝑗𝑡, andℓroll𝑚𝑗𝑡 denote its log-probabilities under the current training policy, the policy fixed
+before the update, and the rollout policy, respectively:
+𝑞𝑚𝑗𝑡 =exp
 
-        <ul></ul>
+ℓold𝑚𝑗𝑡−ℓ roll𝑚𝑗𝑡
+
+, 𝑐 𝑚𝑗𝑡 =sg 𝑞𝑚𝑗𝑡 1[𝑞 min≤𝑞 𝑚𝑗𝑡≤𝑞 max],(3)
+where </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We primarily evaluate our trained models on MLE-Bench Lite [8], a 22-task subset of
+MLE-Bench consisting of historical Kaggle competitions for end-to-end machine learning engineering.
+6
+Table 1| Main results on MLE-Bench Lite.We report performance (%) under the unified MLExpert
+Harness and, where available, under general-purpose agentic coding harnesses. Bold and underline
+markthebestandsecond-bestdistinctvaluesineachmetriccolumn,includingties. Detailedevaluation
+results are provided in Appendix D.1.
+Model
+MLExpert Harness General-Purpose Harness
+Med+ Gold Silver Bronze Medal Harness Medal
+Same-scale baselines (35B total,∼3B active)
+Qwen3.6-35B-A3B 62.1 22.7 7.6 7.6 37.9 Claude Code 42.4
+Ornith-1.5-35B-A3B 57.6 22.7 12.1 4.5 39.4 Claude Code 47.0
+Nex-N2.5-mini 66.7 24.2 13.69.147.0 Claude Code 36.4
+Larger frontier models
+DeepSeek-V4-Pro Preview 86.4 40.9 13.69.163.6 – </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>–
+MiniMax M3 81.8 54.5 13.6 0.0 68.2 Codex 54.5
+GLM-5.3 90.9 59.1 13.6 0.0 72.7 Claude Code77.3
+Kimi-K395.5 63.69.1 0.0 72.7 Claude Code 72.7
+GPT-5.5 xhigh 81.8 45.522.74.5 72.7 Codex 68.2
+GPT-5.6 Sol 90.9 59.1 13.6 4.577.3Codex 72.7
+MLExpert (Ours) 84.8 50.0 16.7 6.1 72.7 Claude Code 69.7
+We report the percentage of tasks awarded each medal tier (Gold, Silver, and Bronze), the percentage
+receiving any medal (Any Medal), and the percentage exceeding the median human score (Med+),
+with Any Medal as the primary metric. All five metrics are computed over the 22 tasks and reported
+as percentages. We also evaluate on NatureBench [12], following the ten-task Lite subset used in
+Frontis-MA1 [7].
+Baselines.We compare MLExpert against two groups of models: (1)same-scale models, including
+Qwen3.6-35B-A3B [13], Ornith-1.5-35B-A3B [14], and Nex-N2.5-mini [15]; and (2)larger frontier
+models, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>including DeepSeek-V4-Pro Preview [16], MiniMax M3 [17], GLM-5.3 [18], Kimi-K3 [19],
+GPT-5.5 [20], and GPT-5.6 Sol [21].
+Implementation details.Each MLE task is assigned a maximum of 3,000 interaction steps and a 12-
+hourruntime, using20vCPUs, 220GBofRAM,andasingleNVIDIAH200GPU.MLExpertisinitialized
+from Qwen3.6-35B-A3B. General SFT uses coding and tool-use trajectories from StepFun [22]. For
+MLE SFT, we collect teacher trajectories from Kaggle-MLE Factory tasks, MLE-Dojo [23] tasks, and
+scientific tasks derived from Nature-family papers. Any training tasks overlapping with MLE-Bench
+or NatureBench [12] are excluded. Data statistics, training hyperparameters, and implementation
+details are provided in Appendix C.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MLExpert achieves the highest medal rate among same-scale models and reaches the perfor-
+mance level of larger frontier models.As shown in Table 1, under the unified MLExpert Harness,
+MLExpert raises the medal rate of its Qwen3.6-35B-A3B base model from 37.9% to 72.7%, achieving
+the highest rate among the same-scale models evaluated and performance comparable to GLM-5.3
+and Kimi-K3. These results show that long-horizon agentic post-training substantially improves the
+7
+Table 2| Results on NatureBench Lite.M denotes Match-SOTA (𝑔≥ 0), while S denotes Surpass-
+SOTA (𝑔 &gt;0.1), which serves as a key metric for directly assessing agents&#x27; ability to surpass published
+scientific results.
+Model Harness M (%)↑ S (%)↑
+Same-scale baselines
+Qwen3.6-35B-A3B Claude Code 40.0 (4/10) 0.0 (0/10)
+Nex-N2.5-mini Claude Code 80.0 (8/10) 20.0 (2/10)
+Ornith-1.5-35B-A3B Claude Code 60.0 (6/10) 30.0 (3/10)
+Larger </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frontier models
+DeepSeek-V4-Pro Preview Claude Code 60.0 (6/10) 20.0 (2/10)
+MiniMax M3 Claude Code 70.0 (7/10) 30.0 (3/10)
+GPT-5.5 Codex100.0(10/10) 40.0 (4/10)
+GLM-5.3 Claude Code 90.0 (9/10) 50.0 (5/10)
+Kimi-K3 Claude Code 90.0 (9/10) 70.0(7/10)
+MLExpert (Ours) Claude Code 70.0 (7/10) 50.0 (5/10)
+base model&#x27;s MLE capability, bringing a 35B model to a performance level comparable to larger
+frontier models.
+MLExpert retains its advantage over the base model under a general-purpose coding harness.
+With Claude Code, MLExpert achieves a 69.7% medal rate, compared with 42.4% for its base model,
+and exceeds the strongest evaluated same-scale baseline by 22.7 percentage points. The consistent
+advantage over the base model across both harnesses suggests that the improvement from post-
+training is not specific to the MLExpert-Harness and remains effective in a general-purpose agentic
+coding </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment.
+OnNatureBenchLite,MLExpertimprovesscientifictaskperformanceoverthebasemodel.Table2
+shows that, with Claude Code, MLExpert raises the Surpass-SOTA rate from 0.0% to 50.0%, exceeding
+Nex-N2.5-mini at 20.0% and matching GLM-5.3 at 50.0%. Its Match-SOTA rate also improves from
+40.0% to 70.0%. These results show that post-training improves scientific task optimization, enabling
+MLExpert to match or exceed published reference results on more tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3| Effect of post-training stages on
+MLE-BenchLitewiththeMLExpertHarness.
+Training stage Any Medal (%)↑
+Base 37.9
++ General Agent SFT 47.0
++ MLE SFT 62.1
++ WIRL 72.7
+Table 4| RL comparisons on MLE-Bench Lite. Methods
+are initialized from the same MLE-SFT model.
+Method Any Medal (%)↑
+GRPO 56.1
+PPO-style 60.6
+WIRL w/o trend reward 66.7
+WIRL w/o policy correction 65.2
+WIRL 72.7
+Effect of post-training stages.Table 3 compares successive training stages under the MLExpert
+Harness. General Agent SFT raises the average medal rate from 37.9% to 47.0%, MLE-domain SFT
+8
+further increases it to 62.1%, and WIRL reaches 72.7%. Each stage provides an additional gain. In
+particular, hierarchical SFT substantially improves MLE performance over the base model, while WIRL
+further improves performance beyond teacher-supervised training through online execution feedback.
+RL baselines and key WIRL </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>design choices.We compare WIRL with trajectory-level GRPO and PPO-
+style optimization under the same MLE environment and MLE-SFT initialization. GRPO uses group-
+relative advantages, whereas PPO-style optimization uses a clipped objective weighted by terminal
+trajectory rewards without an additional critic. We also evaluate WIRL variants that remove the trend
+reward or policy correction separately. As shown in Table 4, GRPO and PPO-style optimization achieve
+56.1% and 60.6%, respectively, both below the 62.1% achieved by MLE-SFT, supporting WIRL&#x27;s
+overall design of learning from execution-window feedback. In contrast, the two WIRL variants reach
+66.7% and 65.2%, respectively, while full WIRL further improves the medal rate to 72.7%, indicating
+that both the local trend reward and policy correction contribute to the final improvement. Further
+analysis in Appendix D.1 shows that </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent scaffold optimization.Following ShinkaEvolve [24], we optimize a Python scaffold for a
+fixed GPT-4.1-nano solver on AIME 2025 [25] and evaluate it on AIME problems from years not used
+for optimization. Table 5 shows that the scaffold optimized by MLExpert achieves 43.7% held-out
+accuracy, compared with 23.3% for the scaffold optimized by the base model. These results show
+that post-training improves the ability to design effective agent workflows, with optimization gains
+extending to unseen problems. Full results and evaluation protocols are provided in Appendix D.3.
+9
+Table 5| AIME scaffold optimization with GPT-4.1-nano. Higher accuracy (%) and fewer calls are
+better. Bold/underline: best/second-best.
+Method Dev.↑Held-out↑Calls↓
+Initial 21.1 20.01.00
+Majority@5 24.4 24.8 5.00
+Base 28.9 23.3 5.74
+Kimi-K3 45.6 40.0 8.65
+GLM-5.347.8 48.19.39
+MLExpert-SFT (Ours) 37.8 38.1 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.51
+MLExpert (Ours) 46.7 43.7 8.40
+Algorithm-component optimization on MLS-Bench-Lite.On MLS-Bench-Lite [26], we optimize
+algorithmic components within fixed research pipelines on 12 selected tasks spanning 12 domains,
+under the same five-hour budget. Figure 4 shows that MLExpert improves the mean verifier reward
+from 0.322 to 0.425, outperforming Base on ten tasks, tying on one, and scoring lower on one. The
+gains span language-model demasking, multi-objective optimization, and causal discovery, demon-
+strating transfer beyond end-to-end MLE to component optimization across scientific domains. Full
+protocols and task-level results are provided in Appendix D.4.
+LM Classical RL Opt. Robotics Vision DL Systems AI4Sci TS Causal Trust.
+0
+0.25
+0.50
+0.75
+1.00
+Normalized reward 0 / 0
+Base MLExpert
+0
+Figure 4| Algorithm-component optimization on 12 selected MLS-Bench-Lite tasks. Bars </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>show
+normalized verifier rewards for Base and MLExpert.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training-time preprocessing and sequence packing, the training log records 1,173 sequences
+with a mean length of approximately 257,843 tokens, corresponding to approximately 302.45 million
+tokens in the packed dataset. This token count includes conditioning context and generated outputs
+and describes the dataset before repetition across the eight training epochs. The loss is computed on
+the output positions specified below.
+Outcome-guided supervision selection.For MLE trajectories with a valid leaderboard reference, let
+(𝑏1,...,𝑏 𝐾) denote the valid scores obtained in submission order. Here,𝑏𝑗∈[ 0, 1] is the submission&#x27;s
+relative standing on the task&#x27;s private leaderboard, accounting for the direction of the evaluation
+metric so that larger values indicate better performance. We use the same quality threshold𝜂= 0.4
+for trajectory filtering and initial-solution extraction. Trajectories </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withmax𝑗𝑏𝑗 &lt; 𝜂are discarded
+entirely; those withmax𝑗𝑏𝑗≥𝜂 pass the quality filter. For retained trajectories, we define the first
+occurrence of the best score as
+𝑗★ =min arg max
+𝑗
+𝑏𝑗,
+16
+and measure the average relative degradation after this point as
+𝑑(𝜏)=
+ 
+
+𝑏𝑗★− 1𝐾−𝑗 ★ ˝𝐾𝑗=𝑗★+1𝑏𝑗
+𝑏𝑗★
+, 𝑗 ★ &lt; 𝐾,
+0, 𝑗 ★ =𝐾.
+(5)
+Given a degradation threshold𝛿≥ 0, we use the first best-performing submission as the truncation
+anchor when𝑑(𝜏)&gt; 𝛿 ; otherwise, we use the last submission. The retained prefix includes the
+anchor&#x27;s update_answer call and its tool response, followed by a randomly selected extension of up
+to ten complete tool interactions. The extension stops before the next submission and ends after a
+tool response. This filtering removes degraded trajectory tails according to their overall post-peak
+behavior.
+The default degradation threshold is𝛿=0.05, as reported in Table 8.
+Supervision </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 9 reports MLE-Bench Lite results with the MLExpert Harness, including average rates and SEM
+over three evaluations for MLExpert and same-scale baselines, and one result for each larger frontier
+model. All rates are computed over 22 tasks; tasks without a valid scored submission count as no
+medal. For the general-purpose harness results in Table 1, MLExpert and the same-scale baselines are
+each evaluated three times with Claude Code. Any Medal rates (mean± SEM) are42.42%± 4.01%
+for Qwen3.6-35B-A3B,46.97%± 3.03%for Ornith-1.5-35B-A3B,36 .36%± 6.94%for Nex-N2.5-mini,
+and69.70%± 1.52%for MLExpert. Each larger frontier model has one reported evaluation result. The
+Kimi-K3 result with Claude Code2 and the GPT-5.6 Sol result with Codex3 are from Frontis-MA1 [7];
+the remaining results are from our evaluations.
+Medal composition and harness compatibility.Table 9 shows that post-training </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improves both
+medal coverage and the frequency of higher-tier outcomes: the Gold rate rises from 22.73% for the
+base model to 50.00% for MLExpert, while Any Medal rises from 37.88% to 72.73%. Under Claude
+Code, MLExpert retains a substantial advantage over the base model, with 69.7% versus 42.4% Any
+Medal. Together, these results support improvements in solution quality that remain effective across
+both task-specific and general-purpose interaction harnesses.
+The post-training stage results in Table 3 are averaged over three evaluations. Any Medal rates (mean
+± SEM) are37.88%± 5.46%for Base,46 .97%± 1.52%for General Agent SFT,62.12%± 1.52%for
+MLE SFT, and72.73%± 2.62%for WIRL. Table 10 expands the RL comparisons in Table 4, reporting
+average±SEM over three evaluations.
+2https://code.claude.com/docs/en/overview
+3https://learn.chatgpt.com/docs/codex/cli
+18</blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same-scale baselines; one result is reported for each
+larger frontier model.
+Model Med+ (%) Gold (%) Silver (%) Bronze (%) Any Medal (%)
+Qwen3.6-35B-A3B62.12±4.01 22.73±2.62 7.58±4.01 7.58 ±1.52 37.88±5.46
+Ornith-1.5-35B-A3B57.58±1.52 22.73±6.94 12.12±1.52 4.55±2.62 39.39±4.01
+Nex-N2.5-mini66.67±1.52 24.24±6.06 13.64±2.629.09±4.55 46.97±1.52
+DeepSeek-V4-Pro
+Preview 86.36 40.91 13.649.0963.64
+MiniMax M3 81.82 54.55 13.64 0.00 68.18
+GLM-5.3 90.91 59.09 13.64 0.00 72.73
+Kimi-K395.45 63.649.09 0.00 72.73
+GPT-5.5 xhigh 81.82 45.4522.734.55 72.73
+GPT-5.6 Sol 90.91 59.09 13.64 4.5577.27
+MLExpert84.85±3.03 50.00±2.62 16.67 ±1.52 6.06±1.52 72.73 ±2.62
+19
+Table 10| RL baselines and WIRL ablations on MLE-Bench Lite. Any Medal rates are reported as
+average±SEM over three evaluations.
+Method Any Medal (%)
+GRPO56.06±5.46
+PPO-style60.61±4.01
+WIRL w/o trend reward66.67 ±3.03
+WIRL w/o policy </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the ten-task NatureBench Lite subset listed by Frontis-MA1 [7], with the S and M definitions
+from NatureBench [12]. We follow the official NatureBench evaluation protocol, with a four-hour
+runtime budget per task that excludes time spent scoring submissions. Following NatureBench, we
+compute the normalized relative gap for each evaluation instance by subtracting the paper-reported
+SOTA value from the agent&#x27;s primary metric value, adjusting the sign so that improvements are
+positive, and dividing by the absolute SOTA value. Instances without a valid submission receive a
+gap of−1. The task-level score𝑔 is the mean gap across instances. Match-SOTA and Surpass-SOTA
+report the percentages of tasks with𝑔≥ 0and 𝑔 &gt;0.1, respectively. We report a single evaluation
+of MLExpert over the ten tasks, with Surpass-SOTA on five tasks and Match-SOTA on seven tasks,
+corresponding to 50.0% and </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>70.0%, respectively. DeepSeek-V4-Pro Preview and MiniMax M3 [17]
+20
+results are taken from Table 2 of Frontis-MA1. Our NatureBench evaluations use NVIDIA H200 GPUs;
+external reference results retain their original evaluation conditions.
+Matching and surpassing scientific reference results.Under Claude Code, MLExpert improves
+Surpass-SOTA from 0.0% to 50.0% and Match-SOTA from 40.0% to 70.0% relative to the base model.
+Compared with Nex-N2.5-mini, MLExpert has a higher Surpass-SOTA rate, 50.0% versus 20.0%, but a
+lower Match-SOTA rate, 70.0% versus 80.0%. MLExpert more frequently exceeds the reference by the
+Surpass-SOTA margin, while Nex matches the reference on a larger fraction of evaluations. MLExpert
+matches the 50.0% Surpass-SOTA rate of GLM-5.3, whose Match-SOTA rate is higher at 90.0%.</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate 12 selected tasks spanning 12 domains in MLS-Bench-Lite. Table 12 lists the complete
+task set and the normalized rewards for Base and MLExpert. Both models use the same Agentic MLE
+harness, task descriptions, interaction tools, and official Harbor task environments. Each task has a
+21
+Table 11| Complete AIME scaffold optimization results. Accuracy (%) is higher-is-better; calls are
+lower-is-better. Held-out accuracy and calls are averaged over AIME 2023, 2024, and 2026; each
+year&#x27;s accuracy averages three evaluations of 30 problems. Bold and underline mark the best and
+second-best distinct values in each column, including ties.
+Method Development Held-out accuracy (%) Calls perproblem
+2025 2023 2024 2026 Average
+Initial 21.1 20.0 23.3 16.7 20.01.00
+Majority@5 24.4 18.9 32.2 23.3 24.8 5.00
+Base 28.9 18.9 28.9 22.2 23.3 5.74
+Ornith-1.5-35B-A3B 24.4 20.0 18.9 16.7 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>18.51.00
+Nex-N2.5-mini 32.2 17.8 27.8 33.3 26.3 5.93
+Kimi-K3 45.6 37.8 41.1 41.1 40.0 8.65
+GLM-5.347.8 48.9 51.1 44.4 48.19.39
+MLExpert-SFT (Ours) 37.8 35.6 42.2 36.7 38.1 3.51
+MLExpert (Ours) 46.7 43.3 43.3 44.443.7 8.40
+five-hour search budget and a maximum of 2,000 interaction steps, with a context limit of 200,000
+tokens and an output limit of 65,536 tokens per step. CPU, GPU, memory, and verifier time limits
+follow each official task&#x27;s resource specification.
+The model edits the permitted algorithmic component, runs public experiments, and selects its final
+candidate throughupdate_answer. Final performance is measured by the official hidden Harbor
+verifier, which aggregates task-specific metrics into a normalized reward. We report rewards on the
+zero-to-one scale, with higher values indicating better performance, and compute the mean reward
+as the arithmetic average over all 12 </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks. The mean rewards are 0.321543 for Base and 0.425198
+for MLExpert. MLExpert scores higher on ten tasks, ties on one, and scores lower on one.
+Variation across optimization tasks.Table 12 shows that the largest absolute reward gains occur
+in causal discovery, language-model demasking, and multi-objective optimization. Other tasks show
+smaller improvements, including behavioral cloning, activation-function design, and protein mutation
+effectprediction. BothmodelsreceivezerorewardonGaussiansplattingdensification, whileMLExpert
+scores lower on time-series forecasting. The aggregate improvement thus reflects gains across several
+algorithmic components, with task-dependent benefits under the shared search budget.
+22
+Table 12| Results on 12 tasks selected from MLS-Bench-Lite, one per domain. Scores are normalized
+rewards from the official Harbor verifier; the final row is the arithmetic </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean over the 12 tasks. Bold
+and underline mark the best and second-best values within each row, including ties.
+Domain Official task title Base MLExpert
+Language Models Masked Diffusion Demasking Policy 0.148150 0.386696
+Classical &amp; Adaptive
+Learning
+Geometry-Robust Clustering Algorithm 0.439982 0.525322
+Reinforcement Learning Value-Based Discrete Control 0.141849 0.425318
+Optimization &amp; Theory Multi-Objective Evolutionary Survival and Variation 0.160624 0.350473
+Robotics Behavioral Cloning Loss for Manipulation 0.435532 0.444879
+Vision &amp; Generation 3D Scene Densification Strategy0.000000 0.000000
+Deep Learning Convolutional Activation Nonlinearity 0.773039 0.804121
+ML Systems &amp; Efficient ML Post-Training Weight Quantization 0.443933 0.456671
+AI for Science Mutation Fitness Predictor 0.509953 0.518636
+Time Series &amp; Forecasting Exogenous-Variable Target Forecasting </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +433,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

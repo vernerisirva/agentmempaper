@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Reelvolve: Recursively Self-Evolving Code-Video Agents</h1>
           <p class="hero-copy">Merrick Lei, Yujia Zhang, Longbin Ji, Kaifei Wang, Xiaodi Li, Le Wang, Quande Liu, Xi Chen</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.45391">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,326 @@
             <p>Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The framework presents a well-structured engineering design for recursive agent evolution. Nevertheless, both inner program revision feedback and final headline benchmark outcomes are evaluated using the same multimodal LLM judge metric space, with no external ground-truth validation, human perceptual corroboration, or judge calibration reported.</p>
+      <p>The authors acknowledge that automated multimodal metrics can have blind spots or biases and that design of aligned judges remains an open challenge, but do not provide human perceptual evaluation or rater agreement studies.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:06:37.218435+00:00.</p>
+        <p>Coverage: 67710 of 67710 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks and con-
+tinually evolve. Specifically, to discover how individual
+production decisions affect the final video, the improver ex-
+amines past production traces and video feedback. Through
+trace replay, it can reuse intermediate states or selectively
+modify individual conditioning inputs to isolate the effect
+of a single change from other factors. To coordinate the
+division of control between code and the video model, Reel-
+volve constructs a hierarchical program evolution space.
+The agent autonomously chooses the granularity of its revi-
+sions based on the nature of the problems it identifies. It can
+refine individual behavioral instructions, develop reusable
+tools and code libraries, or even restructure the entire pro-
+duction workflow and the coordination between stages. To
+accumulate production capabilities that can be reused across
+tasks and continually refined, Reelvolve </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reelvolve enables code-video agents to progressively refine
+the division of control between code and the video model
+through autonomous experimentation. As illustrated in Fig-
+ure 2, Reelvolve embodies the three roles of code within a
+unified loop: per-scene programs s express creative intent,
+executable traces enable controlled experiments on video
+generation, and a shared production program F encodes
+cross-task strategies that an improver M recursively revises
+based on experimental evidence.
+We represent a video creation task asx= (p,I, T, ρ), where
+p denotes the text prompt, I a sequence of reference images,
+T the video duration, and ρ the aspect ratio. Given x, the
+production program F= (F code, Fvideo) performs scene
+construction and video conditioning in sequence. Denoting
+the renderer by R and the video foundation model by G, we
+formulate the video production process as
+(s, h) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reelvolve: Recursively Self-Evolving Code-Video Agents
+fixed, our objective is to maximize the expected overall
+score across tasks,
+max
+F∈F
+Ex∼P
+[︁
+w⊤qx(F) ]︁ ,(2)
+where F denotes the space of production programs satisfy-
+ing the interface and resource constraints, andP denotes the
+distribution of video creation tasks. The vector qx(F) con-
+tains the expected scores of F on task x across evaluation
+dimensions, andwspecifies their predefined weights.
+To achieve this objective, Reelvolve starts from an initial
+production program F0 and employs a fixed multimodal
+agent capable of visual analysis, code editing, and tool use as
+the improver M. At each round t, M draws on accumulated
+knowledge Kt and feedback on the generated videos from
+a judge J to autonomously design and conduct controlled
+experiments. Within a hierarchical program evolution space,
+M uses the resulting evidence to choose </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>By replaying production traces, the improver M can com-
+pare how different production decisions affect the final video
+for the same task.
+In each round t, we use the incumbent program Ft as the
+parent program Pt by default. Alternatively, we may select
+a previously retained program that excels in a particular
+evaluation dimension. We sample a set of tasks from the
+development set Sdev and execute Pt on each task, record-
+ing the production trace τ= (x, s, h, v, r, y), tool calls, and
+feedback from the judge J. The improver M compares tem-
+porally aligned frames of the proxy video and the generated
+video, and examines the scene code and generation request
+to formulate hypotheses.
+To test these hypotheses, Reelvolve leverages the executabil-
+ity of the production program and the reusability of inter-
+mediate results to enable M to autonomously conduct con-
+trolled experiments at different </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Drawing on evidence from its own experiments, the im-
+prover M autonomously revises the production program F
+at different levels of granularity to jointly improve scene
+construction and video conditioning. This allows the divi-
+sion of control between code and the video model to evolve
+with experience.
+Hierarchical Program Evolution Space.The same exper-
+imental finding can be translated into reusable production
+strategies through different forms of program revision. To
+this end, Reelvolve constructs a hierarchical program evo-
+lution space in which each level corresponds to a distinct
+granularity of revision. Guided by experimental evidence,
+the improver M autonomously chooses the granularity of its
+revisions, ranging from refining the agent&#x27;s decision-making
+strategies and extending its capabilities to restructuring its
+production workflow.
+Specifically, at the level ofbehavioral </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reelvolve evaluates the final videos to assess the agent&#x27;s
+production capabilities and test whether program revisions
+improve performance across tasks.
+Multidimensional Video Judge.Code-video agents must
+preserve creative intent while drawing on the video model&#x27;s
+generative capabilities. Stronger proxy guidance can im-
+prove adherence to spatiotemporal constraints but may also
+transfer stiff motion and crude appearance from simplified
+models to the final video. To capture these effects, we use
+a multimodal model as the judge J to assess four comple-
+mentary dimensions.
+Task and Control Compliance (TC)measures physical plau-
+sibility and adherence to individual requirements for subject
+motion, spatial relations, interaction timing, and camera
+trajectories.Motion Fidelity (MF)assesses how natural
+subject motion, physical contact, and camera movement
+appear.Appearance Realization </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(AR)captures the visual
+finish of subjects and scenes, fidelity to reference images,
+and consistency of subject identity.Visual Quality (VQ)
+measures clarity, temporal stability, and structural integrity.
+Beyond these scores, J provides feedback on individual
+task requirements. When a proxy is available, J compares it
+with the final video to help M identify motion, appearance,
+or physical artifacts that may originate in the proxy.
+Evaluation and Selection.We freeze the submitted can-
+didate Ct and run it on a fixed evaluation set Seval disjoint
+from Sdev. Paired comparisons during development use the
+parent Pt as the baseline, whereas selection always com-
+pares Ct with the incumbent Ft. The improver M receives
+only the selection decision and a summary of relative per-
+formance, with no access to the evaluation tasks, generated
+videos, or per-task scores.
+Let D={TC,MF,AR,VQ} denote the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>four evaluation
+dimensions. For any evaluation metric d, let Qd(F) denote
+the mean score of F on metric d over the evaluation set
+Seval. The overall score is:
+D(F) =
+∑︂
+d∈D
+wdQd(F), w d ≥0,
+∑︂
+d∈D
+wd = 1.(4)
+Since overall gains can mask declines in individual dimen-
+sions, we limit the drop in each score to ϵd. TC combines
+compliance with individual requirements and physical plau-
+sibility, so we separately constrain its compliance compo-
+nent TCitems, giving D+ =D ∪ {TCitems}. Beyond aver-
+age scores, we also guard against severe failures on individ-
+ual tasks. Specifically, we bound increases in the number of
+tasks involving video generation failures, severely corrupted
+videos, or substantial reference mismatches relative to the
+incumbent.
+Let V(C t, Ft) = 1 if all three count constraints hold and 0
+otherwise. We acceptC t if and only if
+D(Ct)&gt; D(Ft), V(C t, Ft) = 1,
+Qd(Ct)−Q d(Ft)≥ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−ϵd,∀d∈ D +. (5)
+Upon acceptance, Ct replaces Ft as the incumbent program.
+A candidate that does not replace the incumbent may still ex-
+cel in one dimension while keeping losses elsewhere within
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reelvolve introduces dual inheritance of programs and
+knowledge, enabling the agent to continually evolve based
+on prior exploration. The incumbent program selected
+through cross-task evaluation serves as the starting point for
+the next round of evolution. Meanwhile, Reelvolve retains
+the knowledge accumulated during exploration, allowing
+even rejected revisions to provide valuable insights for sub-
+sequent experiments.
+Program Inheritance.Let at = 1 if the candidate satisfies
+the selection criteria in Equation (5), and at = 0 otherwise,
+including rounds in which no candidate is submitted. The
+incumbent program is updated as Ft+1 =
+{︄
+Ct, a t = 1,
+Ft, a t = 0.
+The next round starts from Ft+1 by default. Through new
+production traces, the improver examines how the inherited
+instructions, tools, and workflows perform on other tasks.
+Knowledge Inheritance.Each round begins with a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state
+changes, as well as camera movement and framing. To as-
+sess how faithfully the generated videos realize the creative
+intent, we decompose the requirements of each task into
+fine-grained spatiotemporal constraints that can be individ-
+ually verified in the final video. The benchmark contains
+1,653 control requirements in total, with an average of 13.5
+per task.
+Evaluation Protocol.To evaluate the production capabili-
+ties acquired through recursive self-improvement, we parti-
+tion CVRSI-Bench into two disjoint sets, a development set
+Sdev and an evaluation set Seval, containing 92 and 30 tasks,
+respectively. The development set supports autonomous
+experimentation and production program revision, while the
+evaluation set is used for cross-task program selection and
+final performance assessment. Throughout evolution, the
+improver M has no access to the evaluation tasks or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation Details.We consider two video back-
+bones, MiniMax H3 (MiniMax, 2026) and Seedance
+2.5 (ByteDance Seed Team, 2026), and independently con-
+duct seven rounds of program evolution for each. The pro-
+duction agents in the two settings are powered by GPT-6.2
+Sol (OpenAI, 2026a) and GPT-6 Astra (OpenAI, 2026b),
+respectively. We use Claude Opus 5.5 (Anthropic, 2026)
+as the default model for the improver M. The production
+agents use Three.js to construct 3D scenes and render proxy
+videos. The final videos are generated at a resolution of
+720p. In our experiments, we adopt aminimal initializa-
+tionwith limited hand-designed production priors. The
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reelvolve: Recursively Self-Evolving Code-Video Agents
+Table 1.Comparison of video generation methods on CVRSI-Bench with different video backbones.
+Category Method Agent LLM TC↑MF↑AR↑VQ↑Overall↑LLM Cost ($) #Video Gens
+MiniMax H3 as Video Backbone
+Proxy-free MiniMax H3 – 70.6 61.8 65.0 64.7 67.1 0.0 1.0
+VideoCoCo GPT-6.2 Sol 84.4 61.1 58.6 65.3 72.7 0.6 1.0
+Code Video Model GPT-6 Astra 84.7 56.7 42.1 65.6 68.6 4.9 1.0Code-Video Agent
+Coda-DaVinci GPT-6.2 Sol 87.3 63.9 65.0 67.8 76.2 34.7 6.0
+Reelvolve-F0 (Ours) GPT-6.2 Sol 87.5 60.1 46.4 65.7 71.7 0.7 1.0Code-Video Agent RSI Reelvolve-F ⋆ (Ours) GPT-6.2 Sol 88.1 62.9 66.4 68.6 76.8 1.4 1.0
+Seedance 2.5 as Video Backbone
+Proxy-free Seedance 2.5 – 76.3 64.2 69.8 68.1 71.7 0.0 1.0
+VideoCoCo GPT-6 Astra 86.4 60.8 65.3 66.7 75.1 2.8 1.0
+Code Video Model GPT-6 Astra 86.6 60.3 50.6 66.7 72.2 4.9 1.0Code-Video Agent
+Coda-DaVinci GPT-6 Astra </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>88.8 66.1 71.9 69.2 78.9 52.6 3.8
+Reelvolve-F0 (Ours) GPT-6 Astra 89.0 63.1 62.9 68.9 76.6 2.1 1.0Code-Video Agent RSI Reelvolve-F ⋆ (Ours) GPT-6 Astra 93.3 66.4 70.8 70.8 81.2 5.9 1.0
+initial production program F0 provides only the essential
+tools and brief, general instructions outlining the basic re-
+sponsibilities of scene construction and video conditioning.
+The agent autonomously decides how much detail to model,
+how to represent dynamic relationships, and how to use the
+available conditioning inputs. In each round, we sample
+eight tasks from the development set and allow the improver
+M to make up to 24 calls to the video model during au-
+tonomous experimentation. For program selection, we set
+the maximum allowable drop to 3 points for each evaluation
+dimension and TCitems. All foundation model parameters
+remain fixed throughout evolution.
+Baselines.We compare Reelvolve with two </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>categories
+of methods. The first consists of direct generation meth-
+ods (Proxy-free), where video foundation models generate
+videos directly from the original textual descriptions and
+reference images. The second comprises code-video agents
+that use proxy videos to guide video generation, including
+VideoCoCo (Li et al., 2026), Code Video Model (Liang
+et al., 2026), and Coda-DaVinci (Ji et al., 2026b). To quan-
+tify the gains from recursive self-improvement, we compare
+the initial production program F0 with the final incumbent
+program F ⋆ on the same evaluation tasks, keeping both
+the production agent&#x27;s LLM and the video backbone fixed
+within each setting.
+Evaluation Metrics.We adopt the multidimensional eval-
+uation framework described in Section 3.4, with Gemini</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>J. We assign equal weight to adherence to creative intent
+and video generation quality in the overall score. Task and
+Control Compliance (TC) accounts for 50% of the overall
+score and combines adherence to individual task require-
+ments (70%) with physical plausibility (30%). Since the
+stiff motion and crude appearance introduced by simplified
+modeling can carry over to the final video, we assign 20%
+each to Motion Fidelity (MF) and Appearance Realization
+(AR). The remaining 10% is allocated to Visual Quality
+(VQ), which captures visual clarity, structural integrity, and
+temporal stability. To assess inference efficiency, we re-
+port the average cost of LLM calls per task (LLM Cost, in
+USD), estimated using publicly listed API prices, and the
+average number of videos generated per task (#Video Gens).
+Both metrics exclude the overhead of offline evolution and
+external evaluation.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vegetation in the proxy. R1
+adopts a grayscale proxy, leaving appearance details to the
+video model. Subsequent revisions introduce keyframe and
+contact checks, enabling the agent to refine camera fram-
+ing, subject motion, and physical interactions. In the F ⋆
+example, the courier and dog pass through a single rose
+arch and perform the requested actions at the pavilion while
+maintaining a realistic appearance.
+Cross-Stage Co-Evolution.To examine how scene con-
+struction and video conditioning interact, we evaluate all
+four combinations of Fcode and Fvideo drawn from F0 and
+F ⋆. As shown in Table 3, replacing only the scene con-
+struction module raises AR by 19.2 points but lowers TC by
+0.6 points. With the initial Fcode, switching to the evolved
+Fvideo lowers the overall score by 1.5 points. With the
+evolved Fcode, the same change raises the overall score by
+1.4 points and yields the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>highest scores across all four di-
+mensions. This reversal suggests that the effectiveness of
+an evolved production strategy depends on its compatibility
+with other stages of the workflow. These results highlight
+the importance of jointly evolving scene construction and
+video conditioning in code-video agents.
+Transferability across LLMs.To investigate whether the
+evolved production strategies generalize across LLMs, we
+replace the production agent&#x27;s LLM, GPT-6.2 Sol, with
+Claude Opus 5.5 or DeepSeek V4.1 Flash (1214) (DeepSeek,
+2026), keeping MiniMax H3 fixed and performing no fur-
+ther evolution. As shown in Table 4, F ⋆ consistently out-
+performs F0 in overall score, with gains of 3.1 points for
+Opus and 7.0 points for DeepSeek. Although the changes in
+spatiotemporal control vary across LLMs, both models ex-
+hibit consistent improvements across all three video quality
+metrics. In </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reelvolve: Recursively Self-Evolving Code-Video Agents
+Table 2.Program revisions over seven rounds with MiniMax H3. Checkmarks indicate revised stages. Each ∆ compares the candidate
+with the incumbent on the same tasks. The last row sums the displayed changes for accepted revisions.
+Round Main revisionF code Fvideo ∆TC ∆MF ∆AR ∆VQ ∆OverallDecision
+R1 Select gray or color proxies by style✓ ✓ −1.27 +1.81 +14.43 −0.42 +2.57Accepted
+R2 Smooth surfaces and soften shadows✓ −0.17 +0.14 +5.66 +1.11 +1.19Accepted
+R3 Constrain limb lengths during motion✓— — — — —Not submitted
+R4 Check keyframes and revise the scene✓ ✓ +1.77 −1.39 +0.03 −0.28 +0.58Accepted
+R5 Speed up proxy playback by 12%✓ −1.82 +1.11 −3.65 +1.39 −1.27Rejected
+R6 Inspect frames around brief contacts✓ −0.07 +1.39 −1.15 +1.39 +0.15Accepted
+R7 Retain color only for flat 2D styles✓ +0.29 +0.83 +1.01 +1.11 +0.63Accepted
+Cumulative </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change across accepted revisions +0.55 +2.78 +19.98 +2.91 +5.12
+Table 3.Cross-stage co-evolution with MiniMax H3. Within each
+group, ∆video is the change in overall score when switching from
+the initial to the evolvedF video.
+Fcode Fvideo TC MF AR VQ Overall∆ video
+Initial Initial 87.5 60.1 46.4 65.7 71.7 —Evolved 85.9 59.2 44.5 65.8 70.2 −1.5
+Evolved Initial 86.9 60.8 65.6 67.2 75.4 —Evolved88.1 62.9 66.4 68.6 76.8 +1.4
+Table 4.Transferability across LLMs with MiniMax H3. F ⋆ was
+evolved using GPT-6.2 Sol as the production agent&#x27;s LLM. For
+each LLM, ∆ measures the change from F0 to F ⋆ on the CVRSI-
+Bench evaluation set.
+Agent LLM Program TC MF AR VQ Overall
+GPT-6.2 Sol
+F0 87.5 60.1 46.4 65.7 71.7
+F ⋆ 88.1 62.9 66.4 68.676.8
+∆+0.6 +2.8 +20.0 +2.9 +5.1
+Claude Opus 5.5
+F0 84.4 60.3 49.1 65.6 70.6
+F ⋆ 81.2 63.2 68.5 67.873.7
+∆−3.2 +2.9 +19.4 +2.2 +3.1
+DeepSeek V4.1
+Flash (1214)
+F0 82.8 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +392,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +408,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-28</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 12:20:16</li><li>Last seen by Paper Scout: 2026-12-30 12:20:16</li></ul>
-            <ul><li>arXiv: 2612.45391</li><li>arXiv IDs: 2612.45391</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-28</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 12:20:16</li><li>Last seen by Paper Scout: 2026-12-31 05:43:59</li></ul>
+            <ul><li>arXiv: 2612.45391</li><li>arXiv IDs: 2612.45391</li><li>Hugging Face Daily Papers IDs: 2612.45391</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

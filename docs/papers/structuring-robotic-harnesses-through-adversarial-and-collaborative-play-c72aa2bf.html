@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Structuring Robotic Harnesses Through Adversarial and Collaborative Play</h1>
           <p class="hero-copy">Hanjun Yoo, Kelvin Li, Kian Hosseinkhani, Kaito Suzuki, Youngwoon Lee, Ke Li, Trevor Darrell, Roei Herzig</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,499 @@
             <p>Robotic harnesses let foundation models solve physical tasks through generated code policies. However, these policies still struggle to remain robust to variations in objects and their locations, camera views, or backgrounds, and to generalize across tasks. In this paper, we argue that refining a code policy only on...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a clearly motivated, novel conceptual approach to robotic code harness refinement by leveraging code interpretability within a two-player self-play/curriculum framing. The experimental execution is comprehensive, with extensive ablations, multi-harness validation, and physical robot experiments.</p>
+      <p>The authors explicitly discuss key limitations: Alice relies on structured prompt guidelines to propose variations, the simulator&#x27;s assets and physics bound what can be generated, and refinement cannot correct errors inherent to the underlying perception and control primitive tools.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T00:37:11.363378+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:17:21.252229+00:00.</p>
+        <p>Coverage: 213231 of 213231 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robotic harnesses let foundation models solve physical
+tasks through generated code policies. However, these poli-
+cies still struggle to remain robust to variations in objects
+and their locations, camera views, or backgrounds, and
+to generalize across tasks. In this paper, we argue that
+refining a code policy only on the given task and scenes
+leaves failures in new scenes or tasks undetected until de-
+ployment. Inspired by how coaches rally with players to ex-
+pose weaknesses and teach new skills, we introduce RALLY,
+a harness-agnostic framework that structures policy refine-
+ment as a two-player game. Alice is an additional agent
+that reads the policy of an existing harness (Bob) and pro-
+poses environment variations or related tasks on which Bob
+refines it. We consider two settings. To improve policy
+*Equal contribution.
+robustness, Alice acts as an adversary and proposes </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task-
+preserving variations (e.g., camera views or object posi-
+tions) meant to break the current policy. To help the pol-
+icy generalize across tasks, Alice acts as a collaborator
+and proposes related tasks (e.g., manipulating a different
+object), and Bob extends the same policy to solve each
+new task. We refine all policies on LIBERO. With Alice
+as an adversary, RALLY raises zero-shot success for AS-
+PIRE (+19.9%), RHO (+15.0%), and GaP (+13.7%) on
+LIBERO-Pro, LIBERO-Plus, and LIBERO-MAX. With Al-
+ice as a collaborator, policies refined on one task of a suite
+reach 62.8% average success on the suite&#x27;s other tasks,
+compared with 11.7% without Alice. Notably, RALLY en-
+ables Sonnet 5.5 to outperform Fable 5.2 at a third of its
+cost, and our simulation-refined policies succeed in 92.5%
+of real-robot trials on new tasks.
+1
+arXiv:2611.37676v1  [cs.RO]  27 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the background); and (3) a success conditionGthat
+returns 1 if the scene satisfies the instruction after execution
+(e.g., the bowl is on the plate), and 0 otherwise. Within a
+task, only the sceneevaries, while the success conditionG
+stays the same [38, 84, 90]. When the policyπis run in
+a scene, each run produces an execution tracezthat stores
+calls to the perception and control tools and their outputs.
+The Alice–Bob Cycle. RALLY involves two players: Bob,
+an existing harness (e.g., ASPIRE [39]), and Alice, a foun-
+dation model that specifies a scene, an instruction, and a
+success condition. These three components form a proposal
+on which Bob refines the policy. Once Bob has generated
+the policy and refined it on the original task scenes, the two
+players interact in cycles (Algorithm 1). Each cycletstarts
+by running the current policyπon the original task scenes
+Eand the scenes </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>previously proposed by AliceE ′, which
+produces the execution tracesZ. Alice then uses the policy
+πand these traces to build a set of candidate proposalsC t.
+Alice selects one of these proposals,p t = (lt, et, Gt), for
+Bob&#x27;s next refinement. Bob first runs the current policy on
+this proposal, then refines it and returns the candidate policy
+3
+Algorithm 1The cycle of RALLY
+Require:Bob; instructionl; original task scenesE;Ncycles
+Ensure:frozen policyπ
+1:π←REFINE(GENERATE(l),E)▷Bob&#x27;s policy
+2:E ′ ← ∅▷no stored proposal yet
+3:fort= 1. . . Ndo
+4:Z ←RUN(π,E ∪ E ′)▷execution traces
+5:C t ←BUILD(π,Z)▷Step 1:candidate proposals
+6:p t ←SELECT(π,C t)▷Step 2:p t = (lt, et, Gt)
+7:π ′ ←REFINE(π, p t)▷Step 3:candidate policy
+8:ifπ ′ passes the two checksthen
+9:π←π ′ ▷Step 4:π ′ is kept
+10:end if
+11:E ′ ← E′ ∪ {pt}
+12:end for
+13:returnπ ▷frozen, with no further refinement
+π′.
+After refinement,π ′ is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluated on the same scenes asπ.
+Each scene is evaluated with its associated instruction and
+success condition. Finally, the candidate policyπ ′ replaces
+πonly if it satisfies two conditions: (i)π ′ must have a higher
+success rate thanπon the proposal, and (ii)π ′ must not have
+a lower success rate thanπon any original task scene or
+Alice-proposed scene. At the end of the cycle, the selected
+proposalp t, including its instruction and success condition,
+is added toE ′. Success rate is the fraction of runs in which
+the success condition returns 1 (Appendix A.2). AfterN
+cycles, the final policy is frozen and run on unseen scenes
+with no further refinement.
+Alice&#x27;s Roles and RALLY-Bob. Adversarial Alice pro-
+poses scene variations that preserve the original task&#x27;s suc-
+cess condition, while cooperative Alice proposes related
+tasks that share many sub-goals with the original task. How
+a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adversarial proposals, Alice and Bob have different
+scores, but both gain when the policy&#x27;s success rate im-
+proves, so the game is general-sum. Bob&#x27;s score is the suc-
+cess rate of the policy on the new variation. Alice&#x27;s score re-
+wards variations on which the policy initially fails and sub-
+sequently improves:
+U= (1−s 0)·max(0, s end −s 0),(1)
+wheres 0 is the success rate of the policy on the variation
+before Bob refines on it, ands end is its success rate on the
+same variation two cycles later. Alice earns a positive score
+only if the success rate improves. If two refined variations
+of the same change type earn almost no score, Alice can no
+longer propose that type (Appendix A.4).
+For cooperative proposals, Alice and Bob share one
+score, so the game is common-payoff. The score sums the
+success-rate gains across the proposed tasks:
+U + = X
+k
+max(0, sk −s 0,k),(2)
+wheres 0,k is the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks. All code policies are refined in LIBERO sim-
+ulation [38], where a robot arm follows a language instruc-
+tion in a tabletop scene and succeeds when every predicate
+of its goal holds. We use four of its suites, each with ten
+tasks: Spatial, Object, Goal, and LIBERO-10. Robustness
+is measured on LIBERO-Pro, LIBERO-Plus, and LIBERO-
+MAX [17, 84, 90], which perturb the scenes of the same
+LIBERO tasks. For more info, see Appendix C.2. Adver-
+sarial Alice builds scene variations and cooperative Alice
+builds new related tasks with the scene functions of Sec. 3.2,
+without access to the perturbed test scenes or the held-out
+tasks.
+Harnesses. The three existing harnesses, which we use as-
+is, differ in how they organize a policy. ASPIRE and RHO
+write free-form code: ASPIRE keeps validated repairs as
+reusable skills and RHO searches over multi-file reposito-
+ries. GaP builds a graph of </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the physical world, a frozen policy should remain robust
+to unseen perturbations without further optimization. We
+5
+Table 1.Main results.Success rates (%) with Sonnet 5.5, before (shaded) and after training with Alice.Adversarial: refined in LIBERO
+over the 40 tasks of the four suites and evaluated on LIBERO-Pro, Plus, and MAX, whose scenes are unseen during refinement. ASPIRE
+reports LIBERO-Pro results after refining on the perturbed tasks themselves, and no harness reports Plus or MAX, so we run all baselines
+ourselves. Results are macro-averaged over tasks; Overall averages Pro, Plus, and MAX, where MAX averages Base and Dynamic.
+Cooperative: one policy per suite, refined on task 0 (shaded) and then extended with Alice, evaluated on the other nine tasks.
+Adversarial Alice(robustness)Cooperative Alice(other nine tasks)
+Harness PolicyPRO PLUS MAX Base MAX Dyn. Overall Spatial Object </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Goal LIBERO-10
+ASPIRE Bob only 52.0 72.9 66.2 48.2 60.7 40.0 10.4 0.0 0.0
++ Alice72.6 90.5 84.6 72.6 80.6 91.9 68.9 60.7 57.0
+RHO Bob only 39.7 57.7 53.4 37.5 47.6 23.0 0.0 0.0 0.0
++ Alice55.7 71.5 68.4 52.8 62.6 80.0 62.2 54.8 47.4
+GaP Bob only 40.1 56.1 50.0 39.6 47.0 50.4 11.9 0.0 0.0
++ Alice52.6 69.8 64.7 54.3 60.7 80.0 67.4 10.4 17.8
+RALLY-Bob Bob only 55.3 77.2 71.1 57.1 65.5 40.7 11.1 0.0 0.0
++ Alice76.9 90.5 86.9 77.8 83.2 91.1 84.4 71.1 60.0
+Table 2.Ablation for Adversarial Alice.Success rates (%) with
+ASPIRE and Sonnet 5.5, macro-averaged over 12 tasks (tasks 0–
+2 from each of the four LIBERO suites). All rows start from the
+same policies of Bob.
+Table 3.Ablation for Cooperative Alice.Success rates (%) with
+ASPIRE and Sonnet 5.5 on the other nine tasks of each LIBERO
+suite. All rows start from the policy of task 0 and differ only in
+what proposes the next task.
+Training </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conditionPRO PLUS
+MAX
+Base
+MAX
+Dyn.
+Bob only 55.0 78.0 77.2 59.3
+Bob + uniform random 55.7 77.8 72.5 61.2
+Bob + SFL [57] 53.7 77.2 74.8 58.0
+Bob + Eurekaverse [37] 55.8 74.7 77.9 61.0
+Bob + trajectory-only Alice 56.7 78.9 79.3 66.8
+Bob + full Alice (ours) 72.8 91.1 86.6 76.4
+Next task proposed bySpatial Object Goal LIBERO-10
+None (policy of task 0) 40.0 10.4 0.0 0.0
+Random 53.3 37.8 14.1 5.9
+TSCL [41] 65.9 48.9 8.1 0.0
+OMNI-EPIC [16] 60.0 37.8 27.4 22.2
+Trajectory-only Alice 56.3 41.5 24.4 8.1
+Cooperative Alice (ours) 91.9 68.9 60.7 57.0
+test whether the scenes Alice proposes during refinement
+improve the policy&#x27;s performance on held-out test scenes.
+ASPIRE reports results on LIBERO-Pro after refining each
+policy on the perturbed tasks themselves [39], which does
+not test unseen perturbations, and no harness reports results
+on LIBERO-Plus or LIBERO-MAX. We therefore run every
+baseline </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ourselves with refinement on the original LIBERO
+scenes only, so every variation is unseen.
+Experimental protocol. For each LIBERO task, Bob first
+refines a policy on 15 development scenes of the original
+task in up to eight iterations, which gives the Bob-only base-
+line. Bob then plays eight cycles with Alice (Sec. 3.2) and
+refines on each proposed scene in at most two attempts. Al-
+ice constructs these scenes using generic scene functions
+(Table 7). We evaluate the frozen policies on held-out
+test cases from LIBERO-Pro, LIBERO-Plus, and LIBERO-
+MAX (Appendix C.2).
+Robustness across harnesses. Alice raises overall success
+by 19.9 percentage points with ASPIRE, 15.0 with RHO,
+13.7 with GaP, and 17.7 with RALLY-Bob (Table 1). On
+LIBERO-MAX Dynamic, where scenes change during ex-
+ecution, success improves by 14.7–24.4 percentage points
+across the four harnesses. Alice therefore makes the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider a deployment setting in which the task fam-
+ily is known but the future requests are not. For example, a
+robot may be expected to place objects into containers, with
+the specific object and container chosen only when a request
+arrives. A reusable code policy should handle these related
+requests without a separate refinement for each one. Start-
+ing from a policy refined on an initial task, we test whether
+Alice can propose practice tasks that improve Bob&#x27;s perfor-
+mance on related tasks excluded from refinement.
+Experimental protocol. We call the ten tasks in each
+LIBERO suite a task family. They share sub-goals, such
+as grasping or placing objects, but differ in the objects or
+targets (Appendix C.1). For each suite, Bob refines a policy
+on 15 development scenes of task 0, which gives the Bob-
+only baseline. Then Bob plays up to eight cycles with Alice
+for Spatial and Object </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike
+these prior methods, Cooperative Alice refers to Bob&#x27;s code
+policy to choose related tasks that build on what it already
+handles, so Bob can extend the same policy across tasks.
+7
+Table 5.Simulation-to-real transfer.Successes out of 20 trials
+on a Franka arm, for the policy of Bob alone and the policy after
+the cycles with Alice. Every policy is refined in simulation only
+and runs frozen on the robot.Adversarial: the task on its original
+scene and under two changes of the scene.Cooperative: tasks that
+differ from the first task, picking the can and placing it in the box,
+in the object, in the target, or in both.
+Task Condition Bob only + Alice
+Adversarial Alice
+Can in box Original task 8/2020/20
+Occluded 0/2014/20
+Moving target 0/2020/20
+Cooperative Alice
+Different object Strawberry in box 0/2019/20
+Different target Can in a bowl 0/2020/20
+Different target/object Cup in a bowl </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0/2020/20
+Different target/object Cup in another cup 0/2015/20
+Figure 2.From simulation to the real world.Every policy starts
+from task 0 of LIBERO-Object in simulation (first image) and runs
+on the Franka arm under the conditions of Table 5. The red dot
+marks the object, and the dashed red arrow points to its target. The
+blue arrow shows the box moving during execution. Red frames:
+adversarial Alice. Teal frames: cooperative Alice.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Refining policies in simulation can reduce the need for
+physical trials, but this benefit depends on sim-to-real trans-
+fer. The frozen policy must handle new tasks and varia-
+tions in object appearance and location, camera views, and
+backgrounds. In this paper, we show that policies refined
+with RALLY can remain robust to variations and general-
+ize across tasks in the real world. In our scenario, Bob re-
+fines every policy only in simulation, starting from task 0
+of LIBERO-Object, and the frozen policy then runs on a
+Franka arm with a scene camera and a wrist camera (Fig-
+ure 2). For more info, see Appendix E. Each experiment
+has 20 trials, and a trial succeeds when the object rests in its
+target at the end (Table 5).
+Adversarial Alice in the real world. We test whether
+RALLY produces code policies that are more robust to per-
+turbations in the real world. Bob refines the policy, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone
+or with Alice, only in simulation on LIBERO-Object task
+0 (Appendix A.5). At test time, we introduce a static per-
+turbation, occluding the manipulated object from the scene
+camera, and a dynamic perturbation, moving the target ob-
+ject mid-execution. Compared with Bob alone, refining
+with Alice raises success from 40% to 100% on the orig-
+inal task and from 0% to 85% under the two perturbations.
+These results show that the robustness Alice adds in simu-
+lation also holds in the real world.
+Cooperative Alice in the real world. We test whether a
+single code policy refined with RALLY in simulation gen-
+eralizes to related tasks on a real robot. As in the previ-
+ous experiment, Bob starts from the policy of LIBERO-
+Object task 0, and cooperative Alice proposes related tasks
+that change the manipulated object, the target, or their po-
+sitions, so that Bob extends the same policy to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>all of them
+(Appendix A.5). On the robot, we test four new tasks: a
+strawberry placed in a box (new object), a can placed in a
+bowl (new target), and a cup placed in a bowl or stacked
+in another cup (both). Compared with Bob alone, refining
+with Alice raises average success across the four tasks from
+0% to 92.5%. These results show that the generalization
+Alice adds in simulation also holds in the real world.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>practical way to decide what a robot should prac-
+tice.
+Limitations. RALLY has three limitations. First, Alice
+needs guidelines to propose scene variations and related
+tasks. Second, the simulator&#x27;s objects and dynamics further
+limit which proposals Alice can build. Finally, the policy
+and Alice both rely on the harness&#x27;s perception and control
+tools. Refinement does not modify these tools, and unde-
+tected tool errors can mislead Alice.
+8</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompt lists every accepted task withs 0,k and its cur-
+rents k, so Alice sees which earlier gains the policy keeps
+(Table 11).
+Candidate acceptance checks. Each cycle has two checks:
+one on Alice&#x27;s proposal before Bob refines on it, and one
+on Bob&#x27;s candidate policy after the refinement. For the
+first, Alice ranks at most three candidate proposals and tests
+each on three instances with the current policy; the highest-
+ranked candidate that passes is accepted, and Bob receives
+it with five instances. An adversarial variation passes if the
+policy succeeds on at most 60% of the test instances; a dy-
+namic variation must also succeed on every instance when
+it is run without its change, so that the failure comes from
+the change. A cooperative task passes if its objects, suc-
+cess condition, or sub-tasks, or in Spatial its layout, differ
+from those of each of the other nine tasks of its </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suite (Ap-
+pendix A.5), at least 10 of its 12 start states build into valid
+scenes, and the policy fails on at least one of its five in-
+stances. For the second check, Bob&#x27;s candidate policy is
+kept only if it succeeds on at least four of the five instances
+of the proposal and on more of them than the current policy
+(condition (i) of Sec. 3.1), and if it loses none of the scenes
+of the original task and of earlier proposals on which it is
+checked (condition (ii)). Otherwise the current policy stays,
+and Bob can make a second attempt in the same cycle.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This subsection gives every budget and threshold of the ex-
+periments (Sec. 4.1). Table 9 lists what both settings share,
+and Tables 10 and 11 list what is specific to each cycle. Ta-
+ble 12 gives the cooperative setting per suite, Table 13 the
+curricula that it is compared with, and Table 14 the evalua-
+tion sets.
+Unseen at test time: adversarial setting in simulation.
+Using the scene functions of Table 7 and a generic guide-
+line (Appendix D.2) that names general categories of per-
+turbations, Alice constructs variations based on the weak-
+nesses of Bob&#x27;s current policy. Alice builds these varia-
+tions only on the development scenes of a task, and has
+no access to the test cases of LIBERO-Pro, LIBERO-Plus,
+or LIBERO-MAX (Table 14), their perturbation configura-
+tions, or benchmark-specific assets. Only the general cate-
+gories of perturbations, such as a change of the camera view
+or </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to test whether the
+policy would also work when a new task arrives that was
+unknown during refinement. In each LIBERO suite, the ten
+tasks are related, as they share most of their sub-goals (Ap-
+pendix C.1). Within a suite, Bob starts from the policy re-
+fined on task 0 and extends it to solve each proposed task of
+Alice (Sec. 3.2). We evaluate the frozen policy on the nine
+unseen tasks of the suite, called the test tasks (Table 14), and
+report success rates on these tasks only, since Bob refines
+on task 0. Using a separate checker (Appendix A.4), we en-
+sure that each proposed task differs from every test task in
+at least one of the following: the objects involved, the suc-
+cess condition, and the sub-tasks. In Spatial, where these
+three are the same for all ten tasks, each proposed task dif-
+fers from every test task in the layout. Tables 38 to 40 show
+examples of the proposed tasks </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>next to the test tasks, and
+Figure 8 shows where the target bowl starts in Spatial. Each
+suite isolates one of the ways in which related tasks differ:
+its ten tasks differ mainly along one axis, and the suite tests
+whether the policy generalizes along this axis. Even along
+a single axis, far more tasks are possible than the ten of a
+suite. For stronger generalization, we also give Alice assets
+from outside the suite to vary this axis, such as other objects
+in Object. Here we show the axis of each suite:
+•Object.The manipulated object.
+•Spatial.Where the two bowls start in the scene.
+•Goal.The success conditionG, one of the predicates
+On,In,Open, orTurnOnapplied to objects [38, 90],
+as inOn(bowl, plate)orTurnOn(stove)(Ap-
+pendix A.2).
+•LIBERO-10.The combination of sub-tasks that a task
+chains.
+Unseen at test time: real robot. Bob refines every pol-
+icy only in simulation, so no real </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scene or trial is used in a
+cycle (Sec. 4.5). The frozen policy therefore meets the real
+objects, camera views, and backgrounds for the first time at
+test time.
+19
+Table 9.Settings shared by both settings.
+Setting Value
+Model of Alice and of
+Bob
+Sonnet 5.5 (GPT-6.1 Sol in Tables 16
+and 17; Fable 5.2 as Bob alone in Table 4
+and as Alice and Bob in Table 18)
+Harness of Bob ASPIRE, RHO, GaP, or RALLY-Bob, each
+with its own generation and refinement steps
+Training tasks LIBERO: Spatial, Object, Goal,
+LIBERO-10, ten tasks each
+Alice, per cycle at most 12 tool turns, 48 test executions, 8
+perception queries
+Proposals per cycle at most 3, ranked by Alice; one is accepted
+Test of a proposal 3 instances
+Accepted scene 5 instances for Bob
+Bob, per cycle at most 2 refinement attempts
+Refinement target at least 4 of the 5 instances of the new scene,
+and more of them than the current policy
+Original </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task in every
+refinement
+5 scenes that the policy must keep
+Length of an execution 1000 simulator steps (4000 in LIBERO-10)
+Reported number success of the frozen final policy on start
+states that neither player saw
+Table 10.Settings of the adversarial cycle.One policy per task.
+Setting Value
+Start the policy that Bob refined on the original
+scenes of the task
+Cycles at most 8 per task
+Early stop 2 cycles in a row with no improvement and
+no new variation that scores above 0.1
+Test of a dynamic
+variation
+the same 3 instances are also run without the
+change
+Acceptance the policy succeeds on at most 60% of the
+test instances, and on every instance without
+the change
+Success at acceptance measured on the instances that the test did
+not run
+Refinement attempt 20 minutes; at most 16 attempts per run
+Score of a variation measured 2 cycles after its acceptance
+Retired perturbation type 2 scored </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variations whose score and best
+attempt are both below 0.1</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether the gains of the adversarial Alice carry over
+to another simulator, robot, and set of tasks, on 14 tasks of
+RoboTwin 2.0 (Appendix C.3).
+Experimental protocol. The protocol follows Sec. 4.2,
+with ASPIRE as the harness and Sonnet 5.5 as Alice and
+Bob. For each task, Bob first refines a policy on 15 clean
+development scenes, which gives the Bob-only baseline.
+Starting from this policy, Bob then plays two cycles with
+Alice, instead of eight on LIBERO, under the same accep-
+tance checks. We port Alice&#x27;s scene functions to RoboTwin
+2.0; they draw only from the seen textures and instruction
+Table 11.Settings of the cooperative cycle.One policy per suite.
+Setting Value
+Start the policy that Bob refined on task 0 of the
+suite, with the harness unchanged
+Cycles 8 in Spatial and Object, 16 in Goal and
+LIBERO-10; no early stop
+New task 12 start states drawn by the simulator&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own
+placement sampler; at least 10 must build
+Acceptance the task differs from every test task (objects,
+success condition, or sub-tasks; in Spatial,
+the layout), it is a valid scene, and the policy
+fails on at least 1 of its 5 instances
+Refinement attempt 20 minutes in Spatial and Object, 40 minutes
+in Goal and LIBERO-10
+Attempts per run at most 16 with 8 cycles, 32 with 16 cycles
+Lost scene run twice more before it counts as lost
+Score every accepted task is measured again on its
+5 instances after each kept refinement
+Evaluation the other 9 tasks of the suite, start states 25
+to 39 (135 executions per suite)
+RHO as Bob one search of two mutations per cycle in
+place of the two attempts
+templates of RoboTwin 2.0, never from the unseen ones re-
+served for testing, and Alice never sees a test scene. We
+evaluate the frozen policies on the randomized test scenes
+of Appendix C.3.
+Results. </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Alice raises the average success from 69.4% to
+80.5%, an increase of 11.1 percentage points (Table 15).
+Over the same test scenes, the policies after Alice succeed
+on 194 scenes where the policies of Bob alone fail, and
+fail on 39 where they succeed. The largest gains are on
+Place Container Plate (+47), Beat Block Hammer (+29),
+Place Mouse Pad (+26), and Place Object Scale (+22).
+For example, on Place Container Plate, the policy of Bob
+alone targets a distractor instead of the container in every
+test scene that only the policy after Alice solves. No task
+loses more than two points, and the tasks that Bob alone
+already solves in at least 93% of the scenes stay near that
+level. Under the step limits of RoboTwin 2.0, success rises
+from 68.7% to 79.0%. The two cycles cost $1.16 per task
+on average. The adversarial Alice therefore also makes code
+policies more robust on another benchmark </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with its own do-
+main randomization, after only two cycles.</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Adversarial Alice. Table 16 repeats the adversarial game
+with GPT-6.1 Sol as both Alice and Bob, with ASPIRE as
+the harness and the test sets of Table 4; Table 17 gives the
+results per suite. Bob alone with GPT-6.1 Sol produced no
+policy for Goal task 5, so we average over the other 29 tasks
+of Spatial, Object, and Goal. The cycles with Alice raise
+the policy of Bob from 66.0% to 87.0% overall (+21.0). As
+with Sonnet 5.5, the largest gains are under PRO (+26.3)
+and under the dynamic perturbations of MAX (+27.3). Ev-
+20
+Table 12.The cooperative setting per suite.The first task is task 0 of the suite, the only LIBERO task that Bob refines on. The last
+column gives what Alice may vary when building a task (Table 7).
+Suite First task Cycles Minutes per attempt What a task of Alice varies
+Spatial Pick up the black bowl between the plate
+and the ramekin and place it on the plate
+8 20 Where the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target bowl and a second bowl start (table,
+landmark, drawer), the landmarks, and how the instruction
+refers to the target
+Object Pick up the alphabet soup and place it in
+the basket
+8 20 The target object, the five other objects of the scene, and all
+positions
+Goal Open the middle drawer of the cabinet 16 40 The fixtures and objects of the scene, the start state of the
+fixtures, and one goal
+LIBERO-10 Put both the alphabet soup and the tomato
+sauce in the basket
+16 40 The room, the fixtures and objects, the start state of the
+fixtures, and one or two goals in order
+Table 13.Curricula compared with the cooperative Alice(Table 3). All run in the same cycle with the same Bob, the same acceptance
+and the same number of cycles; only the choice of the next task differs.
+Curriculum How the next task is chosen What it reads
+Random A task is drawn at random from the scene functions of the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +565,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

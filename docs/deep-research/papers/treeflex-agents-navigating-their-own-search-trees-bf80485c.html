@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/treeflex-agents-navigating-their-own-search-trees-961bac2e.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>TreeFlex: Agents Navigating Their Own Search Trees</h1>
           <p class="hero-copy">Dongzhuo Li, Fangzhou Cheng, Weiwei Li, Kevin Han, Haixu Ma, Zhongchang Sun, Ruiyi Li, Serena Li, Xiangjun Fan, Lizhu Zhang, Yuandong Tian</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,346 @@
             <p>A ReAct-style agent accumulates observations, intermediate results, and failed attempts in a single context. As this context grows, stale and off-path information consumes its limited capacity and obscures relevant evidence, making focused reasoning increasingly difficult. We introduce TreeFlex, a framework in which...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper presents a clearly formulated architectural contribution that solves an important agentic context-degradation problem, accompanied by thorough empirical validation on standard benchmarks, strong controls, and thorough ablations.</p>
+      <p>The authors transparently report that TreeFlex consumes increased inference latency and generated tokens due to sequential execution segments, and note that single training runs were conducted for the RL configurations due to compute constraints.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:08:58.306379+00:00.</p>
+        <p>Coverage: 124397 of 124397 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TreeFlex:
+Agents Navigating Their Own Search Trees
+Dongzhuo Li,Fangzhou Cheng,Weiwei Li,Kevin Han,Haixu Ma,Zhongchang Sun,Ruiyi Li,Serena Li,
+Xiangjun Fan,Lizhu Zhang,Yuandong Tian †
+Meta AI
+†Work done while at Meta
+A ReAct-style agent accumulates observations, intermediate results, and failed attempts in a single
+context. As this context grows, stale and off-path information consumes its limited capacity and
+obscures relevant evidence, making focused reasoning increasingly difficult. We introduceTreeFlex,
+a framework in which the agent&#x27;s own policy decides where to search. The agent records each
+intermediate state, with a short summary, as a node in a search tree maintained by the harness. The
+policy is a single language model that acts in two roles. In the Reflection role, it has a global view of
+the tree through these summaries and picks a node to resume, together with an </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instruction. In the
+Execution role, the harness restores the path that led to that node, and the model carries out the
+instruction with the usual task tools until it saves a new node or proposes a solution, which Reflection
+then approves or sends back to another node. Through these choices, the policy decides whether to
+deepen the current line, branch from or revisit an earlier state, verify a proposal, or stop, without
+a fixed traversal order or a score for each node. We train navigation, task actions, checkpointing,
+and proposal review jointly with a tree-aware adaptation of GRPO, using task-level outcome rewards
+augmented by process rewards. After small-scale RL of a 4B model, with the same active-context
+limit for all methods,TreeFlexreaches 48.8% accuracy on a challenging deep-research benchmark,
+versus 41.5% for flatReActand 42.8% forFoldAgent, and its Pass@8 is about ten points </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>higher
+than either. On SWE-bench Verified, with all three systems trained with RL from the same 9B model,
+TreeFlexresolves 54.9% of tasks, versus 43.3% forFoldAgentand 45.2% for its step-wise variant.
+Correspondence:Dongzhuo Li atlidongzh@meta.com</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>states as nodes of a search tree,
+each summarized by the model itself. The model works in two roles, Reflection and Execution (we later use
+each role&#x27;s name for the model acting in that role). In Reflection, it receives the original task and a short
+summary of every node, which we call its card, and selects one node together with a focused instruction. The
+harness then restores the path to that node for Execution, where the model uses the usual task tools to carry
+out the instruction and either saves a new checkpoint or proposes a final solution. Reflection then either
+approves the proposal, which ends the search, or rejects it by selecting one node to continue from. Continuing
+from the current node deepens a line, while returning to an earlier node or the root starts a new branch from
+that state. In classical search terms, Reflection manages the frontier, which is the set of states </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>happen one after another. We use this property to adapt
+GRPO (Shao et al., 2024). Each complete search counts as one rollout with one task reward, and each model
+output is trained on the exact context it was generated from, so no tree-shaped attention mask is needed.
+2
+We studyTreeFlexon deep research with BrowseComp-Plus (Chen et al., 2026) and on SWE with
+SWE-bench Verified (Jimenez et al., 2024; OpenAI, 2024). On the BrowseComp-Plus test split used by
+FoldAgent(Sun et al., 2026), we compare it with flatReAct, which keeps the whole history in one
+context, andFoldAgentunder the same model and resource limits. Before RL,TreeFlexhas the highest
+accuracy at both 4B and 30B. After RL training of Qwen3-4B-Instruct-2507 (Qwen Team, 2025) with a
+32k active-context limit,TreeFlexreaches 48.8% accuracy, versus 41.5% for flatReActand 42.8% for
+FoldAgent, and 66.0% Pass@8, versus 56.0% and 55.3%. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On SWE, we trainTreeFlexandFoldAgent
+from Qwen3.5-9B with RL on SWE-Gym tasks (Pan et al., 2025) and select each run&#x27;s training step on
+separate SWE-Gym validation tasks.TreeFlexresolves 54.9% of tasks, versus 43.3% forFoldAgentand
+45.2% for aFoldAgentvariant with a step-wise delegation prompt that we wrote.
+Our contributions are:
+• Policy-directed tree search.One model decides when to continue, branch, backtrack, verify, or stop, while
+the harness only saves and restores contexts and environment states.
+• Tree-aware policy optimization.We adapt GRPO to treat a complete tree search as one sampled rollout,
+train each model output on the exact context it was generated from, and combine the task reward with
+process penalties on the actions that caused them.
+• Evaluation across two agent domains.On deep research, we compare three ways of organizing an agent&#x27;s
+history, a single linear </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>newly generated.
+Causal blocks and loss mask.Acausal blockis a maximal sequence over which context grows only by
+appending tokens. It therefore preserves the exact prefix from which each generated token was sampled.
+Reflection&#x27;s context grows throughout the search, so Reflection forms a single block. An Execution segment
+ends withcheckpoint or commit, and the next segment starts from a restored context, so each segment forms
+its own block. A segment&#x27;s tokens are therefore trained only in its own block, even when several branches
+build on it (Figure 2). For rollouti, block b, and token positiont, let zi,b,t be the token,hi,b,t the context that
+it was generated from, andmi,b,t ∈ {0, 1} its loss mask. The mask is one for tokens that the model generated
+in block b, and zero for everything else, namely the task prompt, restored context, harness messages, and tool
+observations. Instructions </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>searchi, and a process penaltyQ applies only to the
+turn it concerns. The objective uses a token, block, or rollout mean and can mix in a role mean with weightλ.
+Rewards and advantages.For task x, the old policy samplesK complete searches. Searchi ends with a
+final output yi, the submitted answer in deep research or the graded repository state in SWE, and receives a
+binary terminal scoreRi = R(x, yi). We use only non-positive process rewards, which we call process penalties.
+In successful searches, some generated turns receive a process penaltyQi,b,t, which applies only to the tokens
+of that turn. The training signal has three components, and the ablations study a fourth.
+• Terminal task reward.In deep research, a search scores one if the precision-first judge accepts its submitted
+answer. In SWE, it scores one if the official tests mark the task as resolved. Every other outcome </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores
+zero.
+• Failure penalty.FollowingFoldAgent(Sun et al., 2026), a turn that issues a malformed or rejected tool
+call receivesQ=−1.
+• Out-of-scope (OOS) penalty.In deep research, we also penalize work outside the assigned instruction. A
+judge sees the original task, the selected node&#x27;s card, the instruction, and brief metadata for each retrieval
+action. If the judge labels an action out of scope, the turn containing it receivesQ = −0.2. Checkpoint and
+proposal turns are never penalized, and uncertain, malformed, or missing judge outputs give no penalty.
+• Reflection finalization penalty (ablations only).In our design, it is Execution that decides when to propose a
+solution, so Reflection should not use its instruction to request one. An instruction that directs Execution
+to produce the solution rather than new evidence, such as &quot;Propose Candidate A as the answer&quot;, receives
+Q=−1. A </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ratio of a generated tokenu = (i, b, t)under the context
+hi,b,t it was generated from. The objective is a weighted sum of PPO&#x27;s clipped surrogate (Schulman et al.,
+2017) over the generated tokensUof one PPO minibatch:
+JTreeFlex(θ) =E
+h X
+u∈U
+wu min
 
-        <ul></ul>
+ρu(θ) bAu,clip(ρ u(θ),1−ϵ low,1 +ϵ high) bAui,(3)
+where wu ≥ 0and Pu∈U wu = 1, and the clipping range is decoupled as in DAPO (Yu et al., 2025). For negative
+advantages, the per-token term is also bounded below byc bAu (dual clipping withc = 3; Appendix C.5). A
+rollout spans several blocks, and both blocks and rollouts vary widely in length. The choice ofwu decides how
+much each part of a rollout counts. Writek(u), i(u), and r(u)for the block, rollout, and role of tokenu, and
+Uk, Ui, and Ur for the generated tokens of blockk, rollout i, and roler. We consider three averages, which
+differ in the unit that receives equal weight.
+• Token </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deep Research.We evaluate deep research with BrowseComp-Plus, whose compositional questions require
+finding and synthesizing evidence across multiple documents in a frozen corpus (Chen et al., 2026). We use
+the train/test split of Sun et al. (2026), with 680 training and 150 test questions, and further hold out 64 of
+the training questions as a fixed validation split, leaving 616 for training.
+Agentic SWE.We draw 600 executable Python repository tasks from SWE-Gym (Pan et al., 2025),
+spanning ten repositories, and split them into 500 training tasks and 100 validation tasks. Each task pairs a
+natural-language issue with a repository snapshot and hidden executable tests. We train each method on
+tasks on which earlier training rollouts had mixed outcomes.FoldAgenttrains on the 217 tasks on which
+6
+its own rollouts had mixed outcomes, andTreeFlexon the 250 tasks on which the rollouts of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>either method
+had mixed outcomes. Evaluation uses all 500 SWE-bench Verified tasks and the official grader (Jimenez et al.,
+2024; OpenAI, 2024). Appendix D.1 describes how the training tasks were selected.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across both domains, comparisons betweenFoldAgent(Sun et al., 2026) andTreeFlexuse a 32,768-token
+active-context limit.FoldAgentmay launch at most ten branches, andTreeFlexmay make at most ten
+navigations. Within these limits, each method keeps its own context layout, prompts, state management, and
+tool interfaces.
+BrowseComp-Plus comparison.On BrowseComp-Plus, we compare flatReAct,FoldAgent, and
+TreeFlexwith the same base model, retriever, and retrieval limits. We evaluate the released Qwen3-4B-
+Instruct-2507 and Qwen3-30B-A3B-Instruct-2507 models (Qwen Team, 2025) without task-specific RL, and
+train all three methods from the 4B model.
+FlatReActuses the same 32,768-token limit, except in one diagnostic run with a 254k-token limit. Ap-
+pendix C.2 gives the exact accounting.
+Following Sun et al. (2026), we train all three methods on the same data for 50 steps, using 32 questions </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per
+step, eight rollouts per question, and a learning rate of10−6. The methods differ in their training objectives:
+TreeFlexuses tree-aware GRPO,FoldAgentuses FoldGRPO, and flatReActuses GRPO. We make four
+changes to the original setup. We use a 4B rather than a 36B model, select each run&#x27;s training checkpoint on
+the validation split, and sample eight rollouts per test question rather than one greedy rollout. We also apply
+the 32k active-context limit to the context after the initial prompt and use a larger model window so that the
+next call still fits. The answer judge of Appendix C.3 scores every rollout, and Appendix C.5 gives the full
+configuration.
+SWE-bench Verified comparison.On SWE-bench Verified, we compare the completeFoldAgent
+andTreeFlexsystems. Both start from the same Qwen3.5-9B model with thinking enabled (Qwen Team,
+2026). On their respective task subsets drawn from the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pool described above, we trainTreeFlexwith
+tree-aware GRPO andFoldAgentwith FoldGRPO. Both use 32 tasks per step, eight rollouts per task,
+and a learning rate of10−6. Each run trains for 25 steps, about three to four epochs over its tasks, and we
+select the checkpoint with the highest validation Mean@3 among steps 5, 10, 15, 20, and 25. For a controlled
+comparison, we also match the repository images, evaluation turn and time limits, sampling parameters, and
+official grader. On SWE,TreeFlexalso allows at most two children per node. We sample three rollouts per
+test task and grade each on one repository state, whether or not the agent calledfinish. ForFoldAgent,
+this is its final workspace. ForTreeFlex, it is the approved proposal if there is one, otherwise the latest
+proposal, and otherwise the final workspace. Appendix D.3 gives the full alignment, including the remaining
+differences </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main results.TreeFlexgives the highest mean accuracy for every model under the same context limit
+(Table 2).
+After RL,TreeFlexreaches 48.8% Mean@8 and 66.0% Pass@8, significantly outperforming flatReAct
+by 7.3 and 10.0 points andFoldAgentby 6.0 and 10.7 points, respectively. An RL-trained flatReAct
+diagnostic with a 254k-token limit reaches only 42.7% Mean@8 and 54.7% Pass@8. The run does use the
+extra room, with 12% of its late-training rollouts exceeding 64k context tokens and a 90th percentile of 87.1k,
+7
+Table 2 TreeFlex gives the highest mean accuracy under matched context limits.Each cell aggregates eight samples for each
+of 150 questions. Mean@8 is the accuracy averaged over the eight samples, and Pass@8 counts a question as solved if
+any sample is correct. Usage values are means per rollout. Generated tokens exclude retrieved observations, and reads
+count get_document and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 compares the two systems before and after RL. It also includes aFoldAgentvariant with a step-wise
+delegation prompt, described below. Without task-specific RL,TreeFlexreaches 51.1% Mean@3 and 64.4%
+Pass@3, versus 31.7% and 44.0% forFoldAgent. RL raisesFoldAgentby 11.7 points, mostly by teaching
+it to finish within the context limit. The share of its rollouts that end withfinish rises from 4% to 17%, and
+rollouts that finish and resolve the task account for 9.7 of the 11.7 points. RL adds a smaller 3.8 points for
+TreeFlex, whose base policy already ends 86% of rollouts with an approved proposal, so training has less to
+fix in how a search ends. After RL,TreeFlexresolves 54.9% of tasks, significantly more thanFoldAgent
+(11.6 points) and its step-wise variant (9.7 points).
+With the releasedFoldAgentprompt, the base Qwen3.5-9B model almost never launches a branch. Only 2
+of its </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,500 rollouts on SWE-bench Verified do, so nearly every rollout keeps all its work in the main context,
+and 96% of rollouts end at the context limit. We therefore wrote a step-wise delegation prompt that asks the
+main agent to split the repair into a sequence of small branches, each returning one checkable result such as
+one edit or one focused test run, and to choose each next branch from the report the previous one returns
+(Appendix F.7). This raisesFoldAgentto 49.5% Mean@3, close toTreeFlex&#x27;s 51.1%, although only 42%
+of its rollouts end withfinish (Appendix E.2). RL on top of this prompt lowers its resolve rate to 45.2%.
+During training, this variant receives a positive task reward only if the main agent callsfinish, whereas test
+grading evaluates the final workspace whether or notfinish is called. RL increases the share of rollouts that
+both finish and resolve the task from 31.5% </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to 40.8%, but reduces the share that resolve withoutfinish from
+18.1% to 4.4%.
+TreeFlexuses more turns and time per rollout. After RL, it takes 113 turns and 29.3 minutes, versus 49
+and 6.4 forFoldAgent. Before RL, the step-wise variant takes more turns thanTreeFlex(132 versus 98)
+and a similar time (21.9 versus 24.8 minutes), and it is still less accurate.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollouts for each of 500 tasks.
+Mean@3 is the resolve rate averaged over the three rollouts, and Pass@3 counts a task as resolved if any rollout resolves
+it. RL models are selected among steps 5, 10, 15, 20, and 25 by Mean@3 on 100 SWE-Gym validation tasks. Turns
+and minutes are means per rollout.
+Resolved (%) Usage per rollout
+System RL Mean@3 Pass@3 Turns Minutes
+FoldAgent none 31.7 44.0 34 5.0FoldGRPO 43.3 57.8 49 6.4
+FoldAgent, step-wise
+delegation prompt
+none 49.5 63.0 132 21.9
+FoldGRPO 45.2 58.2 96 10.0
+TreeFlex none 51.1 64.4 98 24.8tree-aware GRPO54.9 68.0113 29.3
+finish. Table 4 lists seven variants. All other settings match the main configuration (Appendix C.5), including
+step selection on validation.
+None of these settings is essential. All seven variants outperform flatReAct(41.5%) andFoldAgent
+(42.8%). The most accurate variant is the main configuration, which uses the </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token mean at both values ofλ.
+Agentic SWE.On SWE, RL improves the resolve rate over the base model only with the rollout mean
+(Table 5). With the same data,λ = 0, and checkpoint-selection procedure, the token mean reaches 52.1%,
+close to the base model&#x27;s 51.1%, whereas the rollout mean reaches 54.9%, significantly above both.
+10
+Table 4 Branching varies widely across variants while test accuracy stays within a few points.Loss is the aggregation of
+Equation (3), λ the role weight, and Pen. the finalization penalty. Val. is Mean@3 on the 64 validation questions at
+the step selected for each run, and Mean@8 and Pass@8 are test results at that step. Tree behavior compares the first
+and last ten training steps, using 160 inspected rollouts from each. Branched is the share of rollouts in which some
+node has more than one child. Root and Ancestor nav. are the shares of navigations that target </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks;∆is the change from the base model. Returns is
+the share of test rollouts that return to the root or an earlier node.
+Run Step Val. Mean@3 Pass@3∆Returns
+base model – 22.3 51.1 64.4 – 43.0
+token mean 20 26.7 52.1 67.4+1.024.7
+rollout mean 2528.7 54.9 68.0+3.812.2</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our experiments are small in scale. We train a 4B model on 616 deep-research questions and a 9B model on
+at most 250 SWE tasks. Each training configuration is run once, so our significance tests capture question
+sampling but not variation across training runs. The comparisons are between complete systems that also
+differ in prompts and tool interfaces.TreeFlexuses more inference-time computation than the baselines,
+and its segments run sequentially, which adds latency.
+Training at a larger scale would show whether these results hold for stronger models, more training data, and
+longer training. On SWE, validation accuracy was still rising at the last saved step, so longer training may
+help there directly. SFT on successful searches that save, compare, and revisit nodes could give RL a better
+starting point in both domains. Future work could also reward efficiency directly by penalizing </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the notation of Section 2.2. Rollouti receives a terminal rewardRi, and tokent in causal blockb of
+that rollout receives a process penaltyQi,b,t. Here1[·]is1if its condition holds and0otherwise.
+Terminal reward.For BrowseComp-Plus, Ri is 1 if the submitted answer is judged correct and 0 otherwise.
+FlatReActsubmits its answer by callingcommit,TreeFlexsubmits the proposal that Reflection approves,
+andFoldAgentsubmits when its main agent callsfinish.
+Ri =1
+
+rolloutisubmits a valid answer∧the judge marks it correct
+
+.(4)
+For SWE, the terminal reward comes from the official grading of one candidate state of the repository.
+Ri =1
+
+the candidate&#x27;s grade is valid∧all fail-to-pass and pass-to-pass tests pass
+
+.(5)
+A candidate receivesRi = 0if its grade is invalid or if it does not pass all the tests. During training, the
+candidate forTreeFlexis the proposal that Reflection approved. A </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollout with no approved proposal
+receives Ri = 0. ForFoldAgentwith its released prompt, we grade the final workspace whether or not
+the main agent calledfinish. The step-wise variant follows the same rule asTreeFlex. A rollout receives
+Ri = 0unless the main agent callsfinish (Section 4). At evaluation,TreeFlexandFoldAgentchoose the
+candidate by the rule of Section 3.2.
+Process penalties.On BrowseComp-Plus,TreeFlexuses two of the three process penalties ofFoldA-
+gent(Sun et al., 2026), the failure penalty and the out-of-scope penalty. The ablations of Section 4.3 add
+a Reflection finalization penalty. On SWE, we use only the failure penalty. Every penalty applies only to
+successful rollouts, those withRi = 1.
+Qi,b,t =
+
+
+
+−1,ifR i = 1andtbelongs to a turn whose tool call failed,
+−0.2,ifR i = 1andtbelongs to an out-of-scope retrieval action,
+−1,ifR i = 1andtbelongs to an </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Precision-first outcome judge.All BrowseComp-Plus methods are scored by the same fixed judge.
+The releasedFoldAgentimplementation normalizes parenthetical qualifiers, years, function words, token
+order, title prefixes, and some first names before invoking its language-model judge (Sun et al., 2026). This
+normalization can let a partial answer count as correct, so we add a second check that tends to reject wrong
+answers.
+18
+An answer is accepted without the language-model judge only if it exactly matches the gold answer, a recorded
+alias for that question, or the same number written plainly. Our normalization rules are conservative. They
+can flag two answers as possibly equivalent, but they cannot mark an answer correct on their own. Fixed
+rules reject an answer if its numbers conflict with the gold answer, if it changes a sign or a percentage, if it
+adds a qualifier to a title, or if it </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adds a bibliographic suffix that the gold answer does not support.
+Every other answer is judged once by Qwen3-32B under a fixed prompt. If Qwen3-32B&#x27;s verdict disagrees
+with the fixed rules, or if the answer looks suspiciously close to the gold answer, we sample three more verdicts.
+We use these verdicts only if all three agree. If the three verdicts disagree, the answer is ambiguous, and we
+leave the rollout out of the policy loss and the GRPO group statistics. With this check, the judge accepts
+fewer wrong answers but also rejects some correct ones.
+Per-action out-of-scope judge.FoldAgentdecides whether a branch stayed in scope by comparing
+the branch&#x27;s assignment with the report it returns (Sun et al., 2026). ForTreeFlex&#x27;s Execution segments,
+we judge each retrieval action instead, since a report can leave out work or credit work to the wrong step.
+The judge sees only the original </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TheFoldAgentauthors released an open-source reimplementation of their method, which may differ from
+the code behind their paper. We run it in the same training and evaluation code as the other methods, with
+its prompts and tool definitions unchanged, so all methods share the retriever, the answer judge, and the
+trainer. All reportedFoldAgentresults use this implementation.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use a 600-task SWE-Gym subset stratified by repository and by the difficulty of the reference solution,
+and split it into 500 training and 100 validation tasks. For taskj, let Lj be the number of changed lines in
+the reference solution,Fj the number of changed files, andTj the number of fail-to-pass tests. We compute
+dj = log(1 +L j) + 0.5 log(1 +Fj) + 0.25 log(1 +Tj),(7)
+and sort the tasks of each repository bydj into easy, medium, and hard thirds. We then pick the 100 validation
+tasks so that each group of repository and difficulty third contributes in proportion to its size, rounding the
+shares with the largest-remainder method. We use the validation tasks only to choose which saved training
+step to report, and we run three rollouts per task. The difficulty score is used only to choose the validation
+tasks and is hidden from the agent.
+Training subsets.GRPO learns nothing from the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task reward when all rollouts of a task fail or all succeed.
+We therefore keep the training tasks on which a method&#x27;s earlier training rollouts both succeeded and failed.
+ForTreeFlex, a rollout counts as successful only if it resolves the task with an approved proposal. The
+filter keeps 217 tasks forFoldAgentand 191 forTreeFlex. Of these, 158 are in both sets and 250 are in
+at least one.TreeFlexand the step-wiseFoldAgentvariant train on the union, andFoldAgenttrains
+on its own 217 tasks, because the other 33 never gave it mixed outcomes. We pick these subsets using only
+training tasks and their training rollouts.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method-specific settings.FoldAgentuses its released SWE prompt and protocol, and the sampling
+settings given below. On SWE,TreeFlexuses two additional settings. After a checkpoint forced by the
+context limit, the next Execution segment on that path starts from the compacted context of Appendix A.2.
+Each time a role takes over, the harness tells it how many turns remain. Reflection is also told how many
+navigations remain.
+Matched model, environment, and limits.The reported rows use the post-trainedQwen/Qwen3.5-9B
+model with thinking enabled.
+Both methods run the model with a context window of 57,344 tokens. The initial prompt may take up to
+16,384 tokens, and the context may then grow by at most 32,768 tokens before the method must compact it
+or stop. The rest of the window leaves room for the next call. A rollout may use at most 200 model turns and
+900 seconds per generation. At </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and min-p 0.
+TreeFlexandFoldAgentwith its released prompt keep the failure penalty and turn off the out-of-scope
+and unfolded-context penalties. The out-of-scope and unfolded-context penalties assume that the agent
+branches. For a successful rollout that never branches, the releasedFoldAgentcode penalizes every turn
+and by default sets the reward to zero.FoldAgentbranches in under 1% of SWE rollouts, so keeping the
+two penalties would remove almost all of its learning signal.
+Besides their training tasks, the runs differ in three respects.TreeFlexuses the rollout mean of Equation(3)
+with λ = 0, whereasFoldAgentuses the token mean of FoldGRPO (Sun et al., 2026). Their training rewards
+differ as described in Appendix B.3.TreeFlexcaps each training rollout at 45 minutes andFoldAgentat
+90. Evaluation uses the same 90-minute limit and grading rule for both.
+The step-wise delegation variant </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ofFoldAgent(Table 3) also adds FoldGRPO&#x27;s unfolded-context penalty.
+Mechanism-specific differences.FoldAgentkeeps one main context that only grows, and may launch
+up to ten short-lived branches that all edit the same workspace. Each branch returns a report, or its last
+message if it writes no report. A branch cannot restore an earlier repository state.
+InTreeFlex, Execution may call onlyfinish in the last three turns of the rollout, counting the turns of
+both roles.FoldAgenthas no rule that limits its last turns tofinish, and its rollout stops when it reaches
+the turn or context limit.
+The tool interfaces also differ. InTreeFlex, eachexecute_bash(command) call runs in a fresh shell, editor
+arguments are checked strictly, andfinish requires a message.FoldAgentkeeps one shell open across calls,
+and its shell tool takesis_input and timeout arguments. It also keeps its original editor, and </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 lists the BrowseComp-Plus paired comparisons discussed in Section 4. Each difference isTreeFlex&#x27;s
+score minus the compared system&#x27;s score on the same 150 test questions, in percentage points. The 95%
+intervals come from a paired bootstrap that resamples the questions 10,000 times. These intervals capture
+variation from the choice of questions, but not variation across training seeds. For the voting rows, we compute
+majority-vote accuracy averaged exactly over every subset ofkof the eight samples.
+Table 8 lists paired differences in Mean@3 on the same 500 SWE-bench Verified tasks. The intervals use the
+same paired bootstrap, resampling tasks instead of questions.
+22
+Table 7 Paired differences on BrowseComp-Plus.Bold marks intervals that exclude zero.
+Metric Comparison Difference 95% interval
+Mean@8 vs. flatReAct+7.33[3.50, 11.25]
+vs.FoldAgent+6.00[1.67, 10.42]
+Pass@8 vs. </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+0.00[−4.00, 4.00]
+Mean@8 vs. token mean,λ= 0 +2.17[−0.33, 4.75]
+Pass@8 vs. token mean,λ= 0 +0.67[−3.33, 5.33]
+Mean@8 vs. token mean,λ= 0, finalization penalty+2.42[−0.17, 5.08]
+Pass@8 vs. token mean,λ= 0, finalization penalty+0.00[−4.67, 4.67]
+Mean@8 vs. token mean,λ= 0.3, finalization penalty+4.67[2.42, 7.00]
+Pass@8 vs. token mean,λ= 0.3, finalization penalty+4.00[0.00, 8.00]
+Table 8 Paired differences on SWE-bench Verified (Mean@3).Bold marks intervals that exclude zero.
+Comparison Difference 95% interval
+TreeFlexvs.FoldAgent, base models+19.47[16.20, 22.73]
+TreeFlexvs.FoldAgentstep-wise, base models+1.60[−0.73, 4.00]
+TreeFlexRL vs.FoldAgentRL+11.60[9.00, 14.27]
+TreeFlexRL vs.FoldAgentstep-wise RL+9.73[7.07, 12.40]
+TreeFlexRL vs. its base model+3.80[1.40, 6.27]
+FoldAgentRL vs. its base model+11.67[9.00, 14.40]
+FoldAgentstep-wise RL vs. its base model−4.33[−6.67,−2.07]
+Rollout mean </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +412,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

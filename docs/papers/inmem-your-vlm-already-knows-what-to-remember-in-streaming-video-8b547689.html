@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>InMem: Your VLM Already Knows What to Remember in Streaming Video</h1>
           <p class="hero-copy">Jingyang Chen, Chao Huang, Xianming Hu, Shaojie Zhang, Ruoceng Zhang, Jie Zhang, Kai Zhang, Pei Fu, Jian Luan</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.28931">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,537 @@
             <p>Streaming video understanding requires retaining visual history before future queries are known and identifying relevant evidence once they arrive. We present InMem, a framework that uses a frozen answering model&#x27;s forward representations to organize history and backward prediction signals to guide evidence selectio...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an elegant, rigorously evaluated method that solves evidence retention and retrieval in streaming video using internal model signals. The experiments and ablations are thorough, the theoretical motivation is clear, and limitations are properly discussed.</p>
+      <p>The authors document the runtime overhead of integrated gradient backward passes, memory tradeoffs with quadrature batching, dependence on storing original source frames for reinspection, and task-dependent variability on OVO-Bench.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:08:40.560617+00:00.</p>
+        <p>Coverage: 92151 of 92151 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Streaming video understanding requires retaining visual his-
+tory before future queries are known and identifying relevant
+evidence once they arrive. We presentInMem, a framework
+that uses a frozen answering model&#x27;s forward representa-
+tions to organize history and backward prediction signals to
+guide evidence selection. During streaming, InMem detects
+event transitions in decoder hidden states and groups frames
+into event blocks with compact low-resolution caches. At
+query time, integrated gradients estimate each block&#x27;s con-
+tribution to answer predictions and guide selection under a
+fixed visual token budget. For multiple-choice queries, at-
+tribution differences across candidate answers favor blocks
+that distinguish competing hypotheses. The same model
+then revisits selected source frames at higher spatial reso-
+lution with denser temporal sampling to confirm or revise
+its </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preliminary prediction. InMem thus couples compact
+memory with detailed evidence processing, requiring nei-
+ther auxiliary representation or retrieval models nor back-
+bone updates. Across three streaming video benchmarks
+and two backbones, InMem achieves the highest overall
+accuracy among the evaluated training-free memory base-
+lines on StreamArena historical retrospection and S-EMBER.
+Ablations support the use of decoder representations and
+prediction attribution for memory organization and evidence
+selection.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the answering model&#x27;s pre-
+diction. Meanwhile, the answering model already produces
+contextual hidden states while observing video and predic-
+tion signals when processing a query. Can these internal
+signals also guide the organization and access of stream-
+ing memory? We investigate this question by bringing both
+tasks within the frozen answering model, without auxiliary
+representation or retrieval models.
+In this paper, we introduceInMem, which uses two built-
+in signals: forward hidden states to organize history and
+backward gradients to guide evidence selection. During
+streaming, InMem reuses decoder hidden states to identify
+1
+arXiv:2612.28931v2  [cs.CV]  19 Dec 2026
+event transitions. However, we observe that raw visual-token
+states are dominated by a backbone-specific component
+shared across observations, which can obscure the changes
+that signal these transitions. This motivates </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>centering the
+states to remove the shared component and normalizing them
+to account for unequal channel scales. InMem groups frames
+into event blocks based on persistent changes in the resulting
+representations and stores each block in a compact, low-
+resolution cache for query-time assessment. This design fol-
+lows a resource allocation hypothesis:locating evidence may
+require less representational fidelity than answering from it.
+A coarse representation may identify when an object was
+handled, while reading its label requires closer inspection.
+Compact memory must therefore preserve localization cues,
+while query-time selection concentrates detailed processing
+on relevant blocks. We consider a setting in which selected
+source observations remain available for reinspection.
+At query time, InMem uses integrated gradients (IG) [32]
+to estimate how historical blocks influence preliminary </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an-
+swer predictions. Attributing a single low-resolution an-
+swer can favor evidence that reinforces an initial mistake.
+For multiple-choice queries, we instead compare attribution
+across candidate answers and prioritize blocks that distin-
+guish competing hypotheses, rather than only those support-
+ing the initial preferred answer. For open-ended queries,
+we attribute preliminary answer elements generated by the
+model. The resulting scores define an additive surrogate
+objective for selecting an evidence mask under a fixed visual
+token budget. The same frozen model then revisits selected
+blocks at higher spatial resolution with denser temporal sam-
+pling, allowing detailed evidence to confirm or correct its
+preliminary prediction. Here, attribution measures model
+sensitivity and guides evidence access; selection requires
+no ground-truth answer and leaves backbone weights </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The streaming stage produces temporal event blocks with
+low-resolution KV caches and source-frame intervals for
+later reinspection. We organize these blocks using decoder
+hidden states already produced by fθ, so history construc-
+tion shares the answering model&#x27;s representation space. We
+make an interesting observation: raw visual-token hidden
+states in an MLLM carry a strong backbone-specific com-
+mon offset whose removal before RMSNorm immediately
+Table 1.Streaming memory designs.We compare stored rep-
+resentations and query-time evidence selection. Extra model: a
+separate representation or retrieval model (✓: required; –: none).
+Direct cache reuse involves no explicit retrieval.
+Method Memoryrepresentation Evidence selection Extramodel
+HERMES [45] Layer-wise KV Direct cache reuse –
+OASIS [21] Event summaries Intent-guided retrieval ✓
+D-HSM [18] Entity text graph Embedding + </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>graph
+retrieval
+✓
+InMemEvent KV caches Prediction attribution –
+surfaces readable visual semantics under logit-lens projec-
+tion (Sec. A.3), whereas retaining this offset alongside un-
+equal channel scales obscures event transitions. At stept, we
+average-pool the Mt visual token states from an intermediate-
+to-deep decoder layer lrepr and process the resulting frame
+representation:
+ht = 1Mt
+Mt∑︂
+j=1
+H(lrepr)t,j ,
+zt =σ −1ch ⊙RMSNorm(h t −µ bg).
+(1)
+Here, µbg and σch are estimated once offline per backbone
+on an unlabeled multi-domain, multi-scene video corpus and
+kept frozen; subtracting µbg removes this common offset
+to isolate clean semantic variations for event segmentation,
+while RMS normalization and σch reduce channel scale
+imbalance.
+3
+a. Boundary separability
+b. Case Study
+ Blend cocoa
+Add peanut butter
+A1  |  14.02 s
+A2  |  38.02 s
+B  |  52.02 s
+0
+1
+2
+39.88 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state
+with a centroid ct of the latest Wc accepted steps in the active
+segment:
+dt =∥z t −c t∥2 &gt; τt, τ t =µ d +κσ d,(2)
+where µd and σd are running statistics of accepted in-
+segment distances.Persistence confirmationfreezes the
+centroid and threshold at a candidate boundary and con-
+firms a split only when the next Mconf steps also exceed that
+threshold; otherwise, the candidate is revoked without updat-
+ing the distance statistics.Adjacent merge-backconsoli-
+dates neighboring segments to reduce fragmentation. Each
+resulting block Ei retains a source-frame interval [si, ei] and
+a compact cache KV(Ei). These blocks provide common
+units for query-time scoring and subsequent resampling.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At query time, we assess how access to each cached event
+affects the frozen model&#x27;s answer predictions. The low-
+resolution scoring context determines which retained events
+can be assessed directly. This supplies a model-specific selec-
+tion signal beyond query–segment similarity. For multiple-
+choice questions, attributing only the initially preferred an-
+swer may reinforce a low-resolution perceptual mistake. We
+instead score each candidate hypothesis h∈ Hand priori-
+tize events whose attributions differ across candidates. For
+open-ended questions, we use preliminary answer elements
+generated from the low-resolution context.
+Gated access and integrated gradients.Let E=
+{E1, . . . , EN } denote the events available in the active
+scoring context. We attach a continuous reading gate
+gi ∈[0,1] to each event&#x27;s cached visual tokens, forming
+g= (g 1, . . . , gN )⊤ ∈[0,1] N . For a text token </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>u attending
+to a visual token v∈E i, the attention weight is propor-
+tional to gi exp(q⊤u kv/√dk). This is implemented with
+a log-attention bias βv = logg i: full access corresponds
+to gi = 1 , and access vanishes as gi →0 . For each hy-
+pothesis, the attribution target is the gated log-likelihood
+Fh(g) = logp θ(h|q,KV(E);g) . We integrate gate gradi-
+ents (IG) along the shared pathg=α1[32]:
+Ahi =
+∫︂ 1
+0
+∂Fh
+∂gi
+⃓⃓⃓⃓
+g=α1
+dα
+≈ 1KIG
+KIG∑︂
+k=1
+1
+αk
+∑︂
+v∈Ei
+∂Fh
+∂βv
+⃓⃓⃓⃓
+g=αk1
+.
+(3)
+The quadrature points use αk &gt;0 to avoid evaluating log 0.
+The exact path integral decomposes the score change be-
+tween full access and the zero-access limit; finite quadrature
+approximates this decomposition. The resulting Ahi mea-
+sures sensitivity of the model&#x27;s prediction to event access.
+Discriminative event scores.For multiple-choice queries,
+we measure attribution variation across candidate answers:
+Di </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=
+√︄
+1
+|H|
+∑︂
+h∈H
+(Ahi − ¯Ai)2, ¯Ai = 1|H| ∑︂h∈H Ahi.
+(4)
+Events that shift all candidate scores equally receive lit-
+tle weight, while events that distinguish candidates receive
+larger scores, including those favoring alternatives to the
+initial prediction. Under an additive attribution surrogate,
+the sum of omitted event scores upper-bounds the pertur-
+bation of mean-centered candidate scores; the derivation
+is given in the supplementary material. A binary mask
+m= (m 1, . . . , mN )⊤ ∈ {0,1}N indicates whether each
+event Ei is selected for reinspection ( mi = 1 ). With no
+4
+ground-truth answer available at test time, we use these
+scores to define a budget-constrained surrogate objective:
+maximize
+m∈MB
+N∑︂
+i=1
+miDi,(5)
+where MB contains binary masks feasible under the answer
+budget and allocation rules below. The objective preserves
+candidate distinctions in the surrogate; it does not </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and metrics.Because StreamingBench [ 22]
+and the real-time suites of OVO-Bench [ 26] are largely
+solvable from a short recent window [29], we evaluate gen-
+uine historical memory on OVO-Bench backward tracing
+(BT), StreamArena historical retrospection (HR) [47], and
+S-EMBER [34] (Tab. 2). OVO-Bench BT covers episodic
+memory (EPM), action sequence identification (ASI), and
+hallucination detection (HLD), reported by per-task accu-
+racy and macro-average (Avg.). StreamArena HR comprises
+877 open-ended English video-only questions across four
+evidence-to-query horizons L1–L4 (≤5, 5–15, 15–30, and
+&gt;30 min), judged by Gemini 3.1 Pro [ 12] with overall ac-
+curacy (All). S-EMBER contains 9,448 five-way multiple-
+choice questions across eight egocentric memory categories,
+reported by per-category and question-weighted overall accu-
+racy (All). For intermediate stages, we report </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>event-boundary
+F1@3s and Recall on Ego4D Goal-Step [ 13, 31], and ev-
+idence precision (Evid. Prec.) on S-EMBER, defined as
+the ratio of selected frames within benchmark-annotated
+evidence intervals to the answering frame budget.
+Backbones and baselines.On frozen Qwen2.5-VL-7B [ 3]
+and Qwen3-VL-8B [2], we compare InMem under causal
+streaming inputs (Tab. 2) against SimpleStream [29], online
+cache-compression methods (FluxMem [38], HERMES [45],
+and CoRDS [25]), and summary- or graph-retrieval methods
+(OASIS [21] and D-HSM [ 18]). Crucially, SimpleStream
+views only the four latest frames without historical mem-
+ory, serving as a memory-free reference to separate short-
+window shortcuts from long-term retention. For reference,
+Tab. 2 also lists four training-based online MLLMs under
+their native settings (Flash-VStream [44], StreamForest [42],
+VST [14], and ThinkStream [23]). All </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall performance across benchmarks.As shown in
+Tab. 2, InMem delivers strong overall performance across
+all three benchmarks, with particularly clear advantages on
+strongly memory-dependent tasks such as StreamArena HR
+and S-EMBER, where the memory-free SimpleStream drops
+to ≤5.2% and near-random ≤19.8%. Within each training-
+free backbone group, InMem achieves the highest overall
+accuracy on both StreamArena HR at 14.1% and 20.5% and
+S-EMBER at 31.7% and 38.0%, outperforming the strongest
+online compression baselines FluxMem and CoRDS by up
+to +6.0% on StreamArena HR and +1.8% on S-EMBER,
+while also reaching 60.1% overall on OVO-Bench BT with
+Qwen3-VL-8B. Despite requiring no training, InMem with
+Qwen3-VL-8B matches or outperforms the listed training-
+based online MLLMs on most tasks, surpassing the strongest
+training-based baselines VST (56.7%) on OVO-Bench BT
+and StreamForest </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(35.0%) on S-EMBER, while closely ap-
+proaching the 2 fps VST (21.2%) on StreamArena HR.
+Analysis on long-term memory subtasks.Across all three
+benchmarks, InMem&#x27;s gains are concentrated on subtasks
+demanding long-term retention and fine-grained visual re-
+call, where pre-query token compression discards details
+and text summaries lose visual specificity. On the historical
+retrieval and temporal ordering subtasks of OVO-Bench BT,
+5
+Table 2.Main results on OVO-Bench (BT), StreamArena (HR), and S-EMBER.All scores are accuracies (%, ↑). Blocks marked † are
+evaluated by us under causal video-only inputs; training-based entries cite published native-setting scores where available and are evaluated
+from official checkpoints otherwise (Sec. A.2).Bold/ underline : 1st / 2nd within each † group.
+Method Size Frames OVO-Bench: BT StreamArena: HR S-EMBER: MCQ
+EPM ASI HLD Avg.L1 L2 L3 L4 AllLT SA COE </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>35.4 41.6 18.558.0 36.5 37.5 36.2 13.8 36.2
+HERMES [45] [ACL 2026] 8B 0.5 fps 58.6 65.5 22.6 48.9 19.9 12.7 8.7 9.3 12.7 26.6 31.5 14.4 52.6 32.6 35.0 37.3 12.4 31.7
+D-HSM [18] [EMNLP Findings 2026] 8B 4 + text 53.9 60.870.4 61.78.3 6.1 3.3 2.7 5.2 15.0 16.5 6.6 27.6 21.0 19.1 34.7 11.7 18.4
+CoRDS [25] [NeurIPS 2026] 8B 2 fps 59.9 69.619.9 49.8 21.0 17.3 8.2 9.3 14.5 37.7 37.6 17.6 50.5 32.840.837.0 16.1 35.1
+Ours 8B ≤1 fps 60.3 68.9 51.1 60.1 23.2 24.5 16.3 14.8 20.5 41.7 43.0 16.7 62.4 38.4 39.5 34.6 14.7 38.0
+InMem leads on Qwen2.5-VL-7B in ASI (66.2%) and ranks
+first among memory-based methods in EPM (51.9%), and on
+Qwen3-VL-8B achieves the highest EPM in Tab. 2 (60.3%)
+and second-highest ASI (68.9%), outperforming OASIS, D-
+HSM, and all training-based models on both subtasks. On
+StreamArena HR, InMem ranks first among training-free
+methods on L2–L4 with Qwen2.5-VL-7B and across </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Streaming event representation.In Tab. 3, our processed
+decoder states achieve the highest training-free boundary
+F1 (37.7%) and Recall (35.5%) on Ego4D Goal-Step and
+the best downstream S-EMBER accuracy (38.0%) without
+extra parameters, outperforming standalone vision encoders
+DINOv3 ViT [30] and PE Core [4] that require 304M–317M
+parameters yet reach at most 36.9% F1 and 37.6% S-EMBER
+accuracy. Within the frozen MLLM, moving from built-in
+Table 3.Streaming event representationson Qwen3-VL-8B
+under a fixed memory budget and IG selector, reporting boundary
+F1@3s and Recall on Ego4D Goal-Step and QA accuracy on S-
+EMBER.
+Representation Source ExtraParams Event Boundary S-EMBERF1 (↑) Rec. (↑) All (↑)
+Supervised Reference (Trained on Step Annotations)
+Linear Probe – 37.6 40.7 37.3
+External Vision / Video Encoders (Zero-Shot)
+DINOv3 [30] [TMLR 2026] 304M 36.5 32.8 37.6
+PE Core [4] [NeurIPS </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025] 317M 36.9 31.7 37.4
+Internal VLM Representations (Qwen3-VL-8B)
+ViT Representation 0M 35.4 32.6 37.5
+ViT + Merge-Back 0M 30.2 23.1 37.3
+Ours 0M 37.7 35.5 38.0
+ViT features to processed decoder states improves bound-
+ary F1 (+2.3%), Recall (+2.9%), and S-EMBER accuracy
+(+0.5%), whereas applying adjacent merge-back directly
+to raw ViT features degrades F1 to 30.2%, indicating that
+segment consolidation relies on the semantic decoder space
+rather than low-level visual features. Furthermore, on Goal-
+Step, our training-free representation slightly surpasses the
+supervised Linear Probe [7] directly fitted to ground-truth
+step annotations in boundary F1 (37.7%vs. 37.6%), while
+outperforming it by +0.7% when transferred to S-EMBER
+(37.3%), where the data-fitted probe suffers from cross-
+6
+Table 4.Query-time frame selectionon S-EMBER with Qwen3-
+VL-8B using identical streaming event memory </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and high-resolution
+answering budget (up to 64 frames).
+Frame Selection Method SelectionCost (s) Evid. Prec. S-EMBER% (↑) All (↑)
+Heuristic &amp; Associative Selection
+Uniform Sampling – 27.7 31.2
+Q-frame [46] [ICCV 2025] 6.26 37.3 35.7
+DINOv3 [30] [TMLR 2026] 6.12 37.6 35.8
+Attention Score 0.75 33.2 35.4
+MLLM Direct Interval Prediction (Qwen3-VL-8B)
+Non-thinking 1.87 35.9 33.9
+Thinking (4096 token) 95.07 9.6 11.4
+Test-Time Gradient Attribution
+Direct Gradient 11.4239.737.5
+Ours 1.50 38.8 38.0
+domain generalization drop.
+Query-time frame selection.In Tab. 4, under an identical
+event memory and 64-frame answering budget, both gradient
+attribution methods surpass all heuristic, similarity-matching,
+and prompting selectors on S-EMBER, with our method
+reaching 38.0% and improving over query-agnostic Uniform
+Sampling by +6.8%. Among associative baselines, ranking
+cached tokens by internal </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forward Attention Score is fast
+(0.75 s) but reaches only 35.4% accuracy, while matching
+queries and frames with standalone encoders in Q-frame [46]
+and DINOv3 [30] Vision-Text Similarity caps at 35.8% and
+requires over 4× our selection latency ( &gt;6.1 s). We also
+evaluate prompting Qwen3-VL-8B on the low-resolution
+cache to directly output relevant time intervals: Non-thinking
+mode reaches only 33.9%, whereas Thinking mode under a
+4096-token output limit often over-reasons without reaching
+a valid prediction before truncation, collapsing to 11.4%
+while incurring a 95.07 s latency that is prohibitive for online
+streaming. In contrast, test-time gradient attribution achieves
+both the highest evidence precision (38.8%–39.7%) and the
+best QA accuracy (37.5%–38.0%); while Direct Gradient
+backpropagates to intermediate visual hidden states at a high
+latency cost (11.42 s), our gated KV </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Early exiting for compute and cache efficiency.Prior stud-
+ies show that visual tokens in VLMs become largely redun-
+dant in upper layers once their cues are aggregated [6, 39],
+while answer-discriminative signals already emerge sev-
+eral layers before the final head [ 9, 28]. Motivated by
+these findings, we explore layer-wise early exiting to reduce
+computation and memory usage during streaming memory
+construction and query-time attribution on Qwen3-VL-8B
+(Tab. 5). For streaming event segmentation (Sec. 3.2), ex-
+Table 5.Early readout and layer exitingon Qwen3-VL-8B
+(36 layers), reporting boundary F1 (%) on Ego4D Goal-Step, S-
+EMBER accuracy (%), and historical KV-cache storage.
+Variant Layer Config Bound. S-EMBER Storage
+lrepr lvis ldraft F1 (↑) All (↑) KV (MB)
+(a) Streaming Phase: Early Readout &amp; Visual Token Exit (lrepr, lvis)
+Baseline (Deep Readout) 31 36 36 37.5 37.9 1830.9
++ </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Early Readout 17 36 36 37.7 38.1 1830.9
++ Visual Exit (L24) 17 24 36 – 38.0 1279.3
++ Visual Exit (L28) 17 28 36 – 38.2 1463.2
+(b) Query Phase: Draft Decoding Early Exit (ldraft)
++ Draft Early Exit 17 24 30 – 38.0 1250.0
+Table 6.IG quadrature budget and node executionwith Qwen3-
+VL-8B on a single GPU (Bexec = 1 sequentialvs. Bexec =K IG
+parallel), reporting S-EMBER accuracy, selection latency, and peak
+GPU memory.
+Setting Config S-EMBER Efficiency
+KIG All (↑) Select. (s) Mem. (GB)
+Sequential IG Node Execution (Bexec = 1)
+4-Point IG 4 38.0 1.77 59.27
+Parallel IG Node Execution (Bexec =K IG)
+1-Point IG 1 37.5 0.62 59.27
+2-Point IG 2 37.8 0.86 62.14
+4-Point IG 4 38.0 1.50 65.58
+8-Point IG 838.12.67 72.48
+tracting frame representations at an earlier layer ( lrepr =
+31→17 ) slightly improves both boundary F1 and QA ac-
+curacy (+0.2%) while avoiding deep-layer forward passes.
+Meanwhile, since </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>low-resolution KV caches serve solely
+to support query-time attribution (Sec. 3.3), we early-exit
+visual tokens at lvis = 24 so only the first 24 visual layers
+are computed and cached, after which text tokens continue
+alone to an early decoder exit at ldraft = 30 during forward
+and backward attribution. Together, these exits cut histori-
+cal KV storage by 31.7% without accuracy loss (+0.1% on
+S-EMBER), reserving full 36-layer computation for final
+high-resolution answering.
+Attribution latency, memory, and budget trade-offs.In
+Tab. 6, using fewer quadrature points KIG accelerates frame
+selection (from 2.67 s at KIG = 8 to 0.62 s at KIG = 1),
+whereas overly sparse sampling lowers QA accuracy (37.5%
+at KIG = 1); halving KIG from 8 to 4 cuts latency to 1.50 s
+with a negligible 0.1% accuracy drop (38.1% to 38.0%),
+motivatingK IG = 4as our default. Moreover, batching the
+KIG = 4 points in </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gated attention varies fastest, via the quartic change
+of variables α=s 4 (dα= 4s 3 ds) on midpoint nodes
+sk = (k− 12 )/KIG (k= 1, . . . , KIG, αk =s 4k). Replacing
+the uniform step 1/KIG with the resulting Jacobian weight
+Table S1.Pipeline hyperparameters and backbone layer map-
+pingfor Qwen3-VL-8B and Qwen2.5-VL-7B. Layer indices are
+1-indexed; p denotes the native spatial patch stride. Visual memory
+caps across all three stages (streaming writer, query-time scoring,
+and high-resolution answering) remain within FluxMem&#x27;s cap [38].
+Hyperparameter Qwen3-VL-8B Qwen2.5-VL-7B
+Backbone Architecture &amp; Early-Exit Layers
+Total decoder layers (L) 36 28
+Spatial patch stride (p) 32 28
+Repr. readout layer (lrepr) 17 22
+Visual KV exit depth (lvis) 24 23
+Scoring early-exit layer (ldraft) 30 27
+Streaming Writer &amp; Event Segmentation
+Sampling rate / unit size 1 fps / 2 frames 1 fps / 2 frames
+Streaming </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Causal benchmark and prompt protocol.All methods
+marked with † in Tab. 2 run on identical frozen Qwen2.5-
+VL-7B [3] and Qwen3-VL-8B [2] checkpoints under strictly
+causal, video-only inputs. Every prediction at query times-
+tamp Tq accesses only frames with t≤T q, with no audio or
+subtitles. Reproduced baselines and InMem share identical
+official task prompts and evaluation scripts on OVO-Bench
+backward tracing, StreamArena historical retrospection (us-
+ing the official Gemini 3.1 Pro [ 12] judge prompt), and
+S-EMBER. For the four training-based online MLLMs in
+Tab. 2 (Flash-VStream [44], StreamForest [42], VST [14],
+and ThinkStream [ 23]), we cite published native-setting
+scores for OVO-Bench BT and for the StreamArena HR en-
+12
+Logit-Lens vs. Centered Logit-Lens (Top-4 Readout) Parameter-Free RMSNorm + LM Head · Qwen3-VL-8B · Full Vocab (151,669) Logit-Lens Centered Logit-Lens
+(a) </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>151,669-token
+vocabulary): standard logit-lens on raw states ht (top) produces flat, noisy tokens dominated by the shared offset, whereas centered logit-lens
+onh t −µ bg (bottom) immediately surfaces high-confidence semantic tokens aligned with the objects, actions, and scenes in each frame.
+tries of StreamForest, VST, and ThinkStream. Because prior
+work does not report S-EMBER scores for any of these four
+models or StreamArena HR scores for Flash-VStream, we
+evaluate those missing entries ourselves from each model&#x27;s
+official checkpoint and codebase.
+Compared methods.We reproduce all six training-
+free baselines in Tab. 2 (SimpleStream [ 29], OASIS [21],
+FluxMem [ 38], HERMES [ 45], D-HSM [ 18], and
+CoRDS [25]) from their official codebases without ad-hoc
+tuning. Each baseline keeps its published default settings,
+including its frame rate, pixel and memory budgets, and any
+built-in </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-domain corpus and offline estimation.To estimate
+the normalization statistics in Eq. (1) without boundary or
+QA annotations, we assemble an unlabeled multi-domain,
+multi-scene calibration corpus disjoint from all evaluation
+splits, spanning diverse scenarios such as egocentric video
+(Ego4D), daily activities (ActivityNet), web videos (Video-
+MME), lectures (VideoMMMU), driving (BDD100K), and
+synthetic physics (CLEVRER). For each frozen MLLM
+backbone, we extract pooled visual-token hidden states ht at
+layer lrepr over this corpus in a single offline pass, compute
+the corpus mean µbg and variance-shrunk channel standard
+deviation σch (shrinkage 0.5), and keep both statistics frozen
+across all downstream evaluations.
+Centered logit-lens semantic readout.Given a pooled
+visual-token hidden state ht ∈R d from a middle-to-late
+decoder layer and the frozen language-modeling head Wlm,
+we </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24.1
+HERMES [45] [ACL 2026] 8B 0.5 fps 53.266.98.6 42.9 10.5 8.8 8.2 6.0 8.4 23.3 27.5 11.0 43.7 30.3 24.7 32.5 12.4 26.0
+D-HSM [18] [EMNLP Findings 2026] 8B 4 + text 51.5 54.159.1 54.9 10.5 8.5 8.2 5.5 8.2 13.9 16.6 12.4 26.9 21.4 19.1 34.9 11.1 19.2
+CoRDS [25] [NeurIPS 2026] 8B 2 fps 61.3 64.2 21.0 48.8 9.4 10.9 9.2 5.5 9.1 29.9 29.3 12.9 44.5 33.0 33.0 35.3 9.5 29.1
+Ours 8B ≤1 fps 62.0 66.9 44.6 57.8 17.1 17.9 18.5 11.0 16.4 44.5 46.6 17.3 64.5 38.4 40.6 35.0 14.2 39.5</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>squared attribution differences over all candidate pairs
+a &lt; b:
+D2i = 1H 2 ∑︂a&lt;b(Aai −A bi)2.(S11)
+3. Perturbation from unselected units.Let ˜︂M(m) =(︁ ˜︁Fa(m)− ˜︁Fb(m))︁a&lt;b ∈R (H2 ) collect the pairwise sur-rogate score differences across all pairs a &lt; b. For
+any mask m∈ {0,1}N , dropping the unselected units
+(mi = 0) perturbs these pairwise surrogate differences
+according to
+1
+H
+⃦⃦˜︂M(1)− ˜︂M(m)⃦⃦2 = 1√H
+⃦⃦⃦⃦⃦ ∑︂i:m i=0 vi⃦⃦⃦⃦⃦2
+≤
+∑︂
+i:m i=0
+Di.
+(S12)
+Proof.First, since the h-th entry of vi =Pa i is Ahi − ¯Ai,
+we have ∥vi∥22 = ∑︁Hh=1(Ahi − ¯Ai)2 =HD 2i , so Di =
+∥vi∥2/
+√
+H; stacking Eq. (S7) over h gives F(1) =F(0) +∑︁N
+i=1 ai, and left-multiplying by P yields Eq. (S10). Sec-
+ond, for any x∈R H with y=Px (so ∑︁Ha=1 ya = 0 ),
+writingx a −x b =y a −y b gives
+∑︂
+a&lt;b
+(xa −x b)2 = 12
+H∑︂
+a,b=1
+(ya −y b)2
+=H
+H∑︂
+a=1
+y2a =H∥Px∥ 22.
+Setting x=a i and dividing by H 2 yields Eq. (S11). </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether low-resolution attribution guides useful rein-
+spection after an initial mistake, we isolate the S-EMBER
+five-way multiple-choice questions (out of 9,448) answered
+incorrectly in InMem&#x27;s low-resolution pass. On this error
+subset, we compare InMem against two controls: uniform 64-
+frame sampling (Uniform-64), an unguided high-resolution
+baseline separating guided selection from higher resolution
+alone, andDraft-Option IG, a single-option multiple-choice
+attribution ablation. All three methods share the same frozen
+backbone, final prompt, greedy decoding, and per-question
+visual token cap (matching the cap does not imply identical
+actual token usage). The error subset is defined by the option
+letter ˆh generated in the low-resolution pass, distinct from
+the candidate-score argmax analyzed in Sec. D.2.
+Figure S6 confirms that low-resolution attribution remains
+effective for </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +615,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,8 +631,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:08</li><li>Last seen by Paper Scout: 2026-12-27 12:10:51</li></ul>
-            <ul><li>arXiv: 2612.28931</li><li>arXiv IDs: 2612.28931</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-19</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-18 10:28:08</li><li>Last seen by Paper Scout: 2026-12-31 05:43:59</li></ul>
+            <ul><li>arXiv: 2612.28931</li><li>arXiv IDs: 2612.28931</li><li>Hugging Face Daily Papers IDs: 2612.28931</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

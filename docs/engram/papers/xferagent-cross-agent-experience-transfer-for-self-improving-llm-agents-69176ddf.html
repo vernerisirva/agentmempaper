@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/xferagent-cross-agent-experience-transfer-for-self-improving-llm-agents-69176ddf.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>XferAgent: Cross-Agent Experience Transfer for Self-Improving LLM Agents</h1>
           <p class="hero-copy">Weihao Li, Jun Bai, Shijie Chen, Qincheng Lu, Xinyu Wang, Ziyang Song</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,508 @@
             <p>Large language model (LLM) agents can reuse experience from prior task executions to improve performance on subsequent tasks. Although existing methods enable cross-agent experience sharing, differences in agents&#x27; execution histories and task requirements make shared experiences difficult to reuse effectively. We pr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work addresses a clear technical challenge in multi-agent experience sharing with a well-formulated, reproducible graph reconciliation and routing algorithm. The empirical evaluation spans multiple backbones and standard benchmarks with appropriate controls and ablation studies.</p>
+      <p>The authors identify limitations regarding the lack of formal privacy guarantees despite information scrubbing, the current focus on text-based rather than multimodal environments, and potential semantic overlap or pretraining exposure.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:10:15.947873+00:00.</p>
+        <p>Coverage: 56317 of 56317 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent&#x27;s local experience to
+select task-relevant guidance. Following task eval-
+uation,Experience Updatessupport subsequent
+experience reuse. Our main contributions are:
+• We formulate cross-agent experience trans-
+fer in experience-driven self-improving LLM
+agents and introduce XferAgent to support ex-
+perience reuse across heterogeneous agents.
+• We develop Cross-Agent Experience Recon-
+ciliation to align compatible contributions
+from heterogeneous agents while avoiding un-
+reliable merges.
+• We combine Task-Conditioned Experience
+Routing and Local-Shared Experience Integra-
+tion to select task-relevant experiences using
+both local and cross-agent outcome evidence.
+• Experiments across diverse tasks and LLM
+backbones demonstrate improvements over
+representative memory-based methods, with
+additional evidence of cross-framework expe-
+rience reuse and increasing cumulative task
+success </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>related experiences. For each node,
+it retains its Kedge most similar experiences whose
+cosine similarity exceeds θedge. A semantic edge is
+retained if either node selects the other, with cosine
+similarity used as its weight.
+XferAgent reconciles each contributed experi-
+ence before incorporating it into the shared experi-
+ence graph. This is necessary because experience
+contributions from heterogeneous agents are not
+naturally aligned and may contain overlapping or
+semantically similar content. If a stable identifier
+matches an existing node in the shared experience
+graph, XferAgent merges the contributed experi-
+ence with that node directly. Otherwise, XferAgent
+searches the shared experience graph for poten-
+tial matches with the same experience type and
+sufficient semantic similarity. For a contributed
+experiencev, the candidate set is
+C(v) ={u∈ VS :k u =k v,cos(h u, hv)≥θ </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rec},
+(1)
+where θrec is the minimum cosine similarity for a
+candidate match. The reconciliation rule considers
+three cases: (1) If no candidate exists, XferAgent
+creates a new node. (2) If exactly one candidate
+exists, XferAgent merges the contributed experi-
+ence with that node. (3) If multiple candidates
+exist, XferAgent merges the contributed experi-
+ence with the most similar candidate only when its
+cosine similarity exceeds that of the second-most
+similar candidate by at least a similarity margin
+δrec; otherwise, it creates a new node to avoid an
+unreliable merge. When experiences are merged,
+their provenance is combined, while outcome statis-
+tics remain separate by agent. After reconciliation,
+XferAgent constructs semantic edges among the
+resulting nodes in the shared experience graph.
+Beyond the undirected semantic edges, XferA-
+gent also preserves typed relations between </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sexp-outcome−i,v . XferAgent combines the graph rel-
+evance score, the exploration-enhanced outcome
+score, and the contributor support score to compute
+the final routing score:
+sroutei,v =β g Norm(sgraphi,v ) +β o Norm(sexp-outcome−i,v )
++β s Norm(ssupport−i,v ),(4)
+where Norm applies min-max normalization sep-
+arately to each term over the available shared ex-
+perience nodes. The fixed weights βg, βo, and βs
+control graph relevance, exploration-enhanced out-
+come, and contributor support, respectively. Com-
+putational details appear in Appendix A.
+XferAgent uses the routing scores to construct
+a connected routed experience subgraph. It starts
+from the anchor with the highest task similarity and
+repeatedly selects the highest-scoring unselected
+neighbor of the selected nodes. Each candidate is
+scored using its routing score plus a fixed-weight
+bonus for its strongest edge to a selected </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the highest positive
+graph relevance scores for final ranking. The fused
+graph does not modify the structure of either orig-
+inal graph. Appendix A provides details on edge
+construction, seed selection, and tie-breaking.
+When the target agent has limited outcome his-
+tory for an experience, outcomes from other agents
+provide an initial estimate. As local observations
+accumulate, they receive greater weight. Before
+executing taskx t, agentireads how often each lo-
+cal experience was included in its prompt, nL,t−1iv ,
+and the sum of the corresponding task outcome
+scores, zL,t−1iv . For a candidate matched across
+both graphs, agent i uses the cross-agent outcome
+score soutcome,t−1−i,v as a shared prior and combines
+it with these local statistics:
+sfusedi,v = zL,t−1iv +κs outcome−i,v
+nL,t−1iv +κ ,(5)
+Here, sfusedi,v denotes the fused outcome score for
+xt, and κ controls the weight of the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared prior
+relative to local observations. A local-only candi-
+date uses the default prior u0 while retaining its
+local usage count and cumulative outcome score.
+A shared-only candidate uses the cross-agent out-
+come score directly. All statistics are taken from
+the pre-task statet−1.
+XferAgent ranks the remaining candidates us-
+ing direct task similarity and the fused outcome
+score. To favor less-used experiences, it adds the
+exploration bonus from Section 3.3 to the fused out-
+come score. The resulting exploration-enhanced
+fused outcome score is capped at one and denoted
+by sexp-fused,ti,v . For matched candidates, the ex-
+ploration count combines local usage with other
+agents&#x27; shared usage. Otherwise, only the available
+count is used. The final selection score is defined
+as follows:
+sselecti,v =(1−λ u) Norm(a(xt, v))
++λ u Norm(sexp-fusedi,v ).(6)
+Here, a(xt, v)denotes task </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before executing task xt, XferAgent records the
+local and shared experiences included in agent i&#x27;s
+prompt. After task evaluation produces an outcome
+score rt, XferAgent updates each recorded experi-
+ence&#x27;s usage count as ntv =n t−1v + 1 and cumula-
+tive outcome score as ztv =z t−1v +r t. XferAgent
+updates only experiences included in the prompt,
+modifying agent i&#x27;s local statistics and its corre-
+sponding records in the shared experience graph.
+XferAgent then converts the completed execution
+into reusable experience as described in Section 3.2.
+The richer experience is added to the local expe-
+rience graph, while its shareable representation is
+reconciled before entering the shared experience
+graph. XferAgent also links the new shared expe-
+rience to each shared experience included in the
+task prompt through a DERIVED-FROM relation.
+These relations have a fixed weight of 1.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action
+interface. MBPP employs three logical agents with
+fixed task assignments and a shared LLM back-
+bone. Across ALFWorld and MBPP, we use a
+remote-memory budget of B= 8 , at most 10 final
+experience items, and a nominal 2,400-token mem-
+ory allowance. Memory construction and retrieval
+settings for these two benchmarks are detailed in
+Appendix C.
+Baselines.We compare XferAgent with No
+Memory and five representative memory-based
+methods. No Memory evaluates the same base
+agent without experience retrieval, providing a ref-
+erence for assessing the benefits of memory aug-
+mentation. The memory-based baselines include
+AgentKB (Tang et al., 2025) for cross-agent experi-
+ence sharing, ReasoningBank (Ouyang et al., 2026)
+for reusable reasoning memories, ExpGraph (Feng
+et al., 2026) for graph-structured experience re-
+trieval, Mem0 (Chhikara et al., 2025) for persistent
+memory management, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and LightMem (Fang et al.,
+2026) for efficient memory consolidation. For
+cross-agent evaluation, we use benchmark-specific
+AgentKB configurations and adapt the other mem-
+ory systems to support bounded retrieval across
+agent-owned memories. Implementation details
+for the supplementary-benchmark adapters are pro-
+vided in Appendix C.
+Evaluation Protocols and Metrics.For the main
+benchmark comparisons, we evaluate the reuse
+of pre-constructed experience memories, keeping
+memory content and historical outcome statistics
+fixed during testing. Within each benchmark, meth-
+ods use the same reasoning backbone and eval-
+uation cohort, with benchmark-specific memory
+construction and retrieval settings. We separately
+examine Experience Updates over three task passes
+on 165 GAIA validation tasks, reporting cumula-
+tive task recovery as memories are updated after
+task evaluation. Performance is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main experiments assess cross-agent experi-
+ence transfer across diverse tasks and LLM back-
+bones, covering question answering (GAIA), in-
+teractive task execution (ALFWorld), and code
+generation (MBPP). Table 1 presents the overall
+performance of XferAgent against representative
+memory-based methods.
+GAIA Results.On GAIA (301 test tasks), Xfer-
+Agent achieves the highest overall accuracy across
+both backbones. With GPT-5.6 Luna, it reaches
+52.16%, exceeding No Memory by 3.99 percent-
+age points and the strongest memory-based base-
+line, ExpGraph, by 4.65 points. With Qwen3-Next-
+80B-A3B-Instruct, XferAgent achieves 29.57%,
+compared with 28.90% for AgentKB and 27.57%
+for No Memory. Notably, all competing memory-
+based methods underperform No Memory with
+Luna, indicating that experience reuse does not
+necessarily improve task performance. Difficulty-
+level results are provided in </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>varying improvements over
+6
+Table 1: Overall performance across GAIA, ALFWorld, and MBPP (%). Metrics are accuracy, task success
+rate, and program pass rate, respectively. ALFWorld and MBPP follow benchmark-specific single-run protocols
+(Appendix C). Bold indicates the best result in each column.
+GAIA ALFWorld MBPP</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-Next-80B
+A3B-Instruct GPT-5.6 Luna Qwen3.8-27B
+Llama-3.1-8B
+Instruct
+No Memory 27.57 48.17 84.7 50.0
+AgentKB 28.90 46.51 88.3 50.0
+ReasoningBank 26.91 46.18 85.0 46.7
+ExpGraph 27.24 47.51 88.3 48.3
+Mem0 25.91 44.85 84.7 45.0
+LightMem 21.59 41.86 81.8 40.0
+XferAgent 29.57 52.16 88.7 53.3
+Level 1
+Level 2
+Level 3
+Overall
+30
+50
+70
+90
+Accuracy (%)
+No Memory
+Pass 1
+Pass 2
+Pass 3
+52.12
+56.36
+67.88
+81.13
+74.55
+72.09
+69.23
+Figure 2: Cumulative task performance through experi-
+ence evolution on GAIA validation (165 tasks). Passes
+1–3 report cumulative task success across repeated exe-
+cutions. The independent No Memory baseline is con-
+nected to Pass 1 by dashed segments for visual compari-
+son. Overall accuracy is computed over all 165 tasks.
+existing memory-based approaches.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experience Evolution
+To examine progressive self-improvement through
+experience evolution, we conduct three task passes
+over 165 GAIA validation tasks. After each exe-
+cution, agents update their experience memories
+based on evaluation feedback for subsequent reuse.
+An independently evaluated No Memory baseline
+serves as a reference.
+Across three task passes, cumulative overall
+accuracy increases from 56.36% to 67.88% and
+74.55%, compared with 52.12% for No Mem-
+ory (Figure 2). Gains occur across all difficulty
+levels, with Level 3 improving from 42.31% to
+69.23%. These results reflect cumulative success
+on repeated tasks rather than generalization to un-
+seen tasks, and the independent No Memory base-
+line does not control for repeated attempts.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine cross-framework experience transfer
+between SmolAgents and OWL with 2, 4, and 8
+agents on GAIA validation. The initial two agents
+use different frameworks, while additional agents
+are randomly assigned to either framework as the
+group expands. Each agent builds experiences from
+20 questions sampled from a shared pool of 105,
+yielding 40, 80, and 160 agent–question learning
+instances with possible overlap. All configurations
+are evaluated on the same 60 held-out questions
+(18, 29, and 13 at Levels 1–3).
+The macro-average accuracy increases from
+40.4% with 2 agents to 47.2% with 4 agents and
+55.0% with 8 agents (Figure 3). Gains occur across
+all difficulty levels, with Level 3 improving from
+15.4% to 30.8%. Since agent count and total learn-
+ing exposure increase together, their individual ef-
+fects cannot be isolated, nor can the effect of frame-
+work heterogeneity. Sampling </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablation studies on XferAgent using
+GAIA with GPT-5.6 Luna to assess the contribu-
+tions of different experience sources and selection
+mechanisms. As shown in Table 2,Local Experi-
+ence Onlydisables retrieval from the Shared Ex-
+perience Graph, reducing overall accuracy from
+52.16% to 46.84%, whileShared Experience Only
+excludes local experience retrieval and achieves
+50.83%. This difference indicates that local and
+shared experiences provide complementary infor-
+mation, with local experience contributing more
+7
+0 20 40 60 80
+Level 1
+Level 2
+Level 3
+Average
+61.1 72.2
++5.6 +5.6
+44.8 62.1
++6.9 +10.3
+15.4 30.8
++7.7 +7.7
+40.4 55.0
++6.7 +7.9
+2 agents 4 agents 8 agents
+Figure 3: Cross-framework experience transfer with 2, 4, and 8 agents on 60 held-out GAIA validation questions.
+Gray bars represent the 2-agent baseline, while light and dark red segments indicate accuracy gains from </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2 to 4 and
+4 to 8 agents, respectively. Average denotes the unweighted mean of accuracy across the three difficulty levels.
+Table 2: Ablation study of XferAgent on GAIA (301 test
+tasks) using GPT-5.6 Luna. Overall accuracy is reported
+in percentages, and ∆ denotes the change relative to the
+full system in percentage points.
+Variant Overall (%)∆(pp)
+XferAgent (Full) 52.16–
+Local Experience Only 46.84 -5.32
+Shared Experience Only 50.83 -1.33
+w/o Outcome-Based Ranking 48.17 -3.99
+w/o Connectivity Constraint 46.84 -5.32
+strongly in this setting. Furthermore,w/o Outcome-
+Based Rankingremoves outcome-based scoring
+from experience ranking, decreasing accuracy to
+48.17%.w/o Connectivity Constraintrelaxes the
+connectivity requirement during shared experience
+selection, yielding 46.84%. These findings high-
+light the contributions of outcome-informed selec-
+tion and connected subgraph routing to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the remaining 120 tasks. The default settings are
+B= 24 (subgraph budget), K= 3 (final expe-
+rience limit), λu = 0.40 (ranking weight), and
+δrec = 0.03 (reconciliation margin). Each param-
+eter is varied independently, with the others fixed.
+Reconciliation variants replay the recorded graph
+construction trajectory, while other configurations
+reuse the same constructed memories. Further pro-
+tocol details are provided in Appendix D.
+Increasing the final experience limit to K= 5
+yields the highest observed accuracy of 62.22% (Ta-
+Table 3: Parameter sensitivity of XferAgent on 45 held-
+out GAIA validation tasks using GPT-5.6 Luna. One
+parameter is varied at a time, with others fixed at their
+default values. ∆ denotes the accuracy change relative
+to the default in percentage points.
+Parameter Value Overall (%)∆(pp)
+B
+8 51.11 -6.67
+24 (default) 57.78 –
+40 46.67 -11.11
+K
+1 51.11 -6.67
+3 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(default) 57.78 –
+562.22+4.44
+λu
+0 53.33 -4.44
+0.40 (default) 57.78 –
+1 55.56 -2.22
+δrec
+0 51.11 -6.67
+0.03 (default) 57.78 –
+0.08 48.89 -8.89
+ble 3), while the default ranking weight λu = 0.40
+outperforms both tested extremes. Changes to B
+and δrec do not alter the logged routing decisions
+or final experience selections, so their accuracy
+differences do not establish retrieval-related im-
+provements. These comparisons characterize the
+observed parameter sensitivity rather than identify-
+ing optimal settings.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For cross-agent experience sharing, XferAgent re-
+moves task-specific and execution-sensitive infor-
+mation from contributed experiences while keeping
+raw tasks and task embeddings on the agent side.
+These measures limit the information shared but do
+not provide formal privacy guarantees. XferAgent
+currently focuses on text-based reusable experi-
+ences, and future work may extend the framework
+to more complex multimodal agent settings. Sep-
+arating source and evaluation tasks does not rule
+out semantic overlap or exposure during model
+pretraining.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 49
+at Level 3. Correct-answer counts come from the
+official hidden-label evaluation. Memories remain
+frozen during GAIA Test evaluation.
+Memory construction and execution.The val-
+idation source pool contains 165 tasks: 53 at
+Level 1, 86 at Level 2, and 26 at Level 3. The
+three-client GAIA adapters assign each level to a
+logical client with its own local memory. Shared
+retrieval accesses experiences published by other
+clients. Test tasks do not supply construction feed-
+back, and no model weights are fine-tuned.
+Construction is method-specific. Qwen Reason-
+ingBank extracts strategy memories from cached
+AgentKB validation trajectories generated with the
+same backbone. Luna ReasoningBank and Mem0
+collect fresh validation trajectories. Memory size
+varies with the construction method and completed
+source records.
+Qwen3-Next-80B-A3B-Instruct is served
+through Vertex MaaS; GPT-5.6 Luna </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses the
+OpenAI API. The GAIA execution interface uses
+SmolAgents with search, browser, document, and
+Python tools. Overall accuracy uses all 301 tasks;
+level-wise accuracy uses 93, 159, and 49 tasks for
+Levels 1–3, respectively. Failed tasks remain in
+their corresponding denominators. Blank answers
+count as incorrect; nonempty submitted answers
+are scored by the official evaluator, including
+answers retained after execution errors.
+Table 4 provides the difficulty-level breakdown
+of the GAIA Test results in Table 1.
+Progressive evaluation.Section 4.3 evaluates cu-
+mulative recovery over three passes on the same
+165 validation tasks (53/86/26 at Levels 1–3). The
+first pass starts with empty experience memories.
+Each subsequent pass re-evaluates all 165 tasks,
+including those solved previously. Experience up-
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4: GAIA Test accuracy (%) by difficulty. Bold
+marks the best score in each column within each model
+block, including ties.
+Qwen3-Next-80B-A3B-Instruct
+Method Overall L1 L2 L3
+No Memory 27.57 41.9426.424.08
+AgentKB 28.9049.4622.64 10.20
+ReasoningBank 26.91 43.01 23.27 8.16
+ExpGraph 27.24 44.09 24.53 4.08
+Mem0 25.91 41.94 23.27 4.08
+LightMem 21.59 35.48 16.98 10.20
+XferAgent29.5747.31 24.5312.24
+GPT-5.6 Luna
+Method Overall L1 L2 L3
+No Memory 48.17 66.67 45.91 20.41
+AgentKB 46.51 60.22 46.54 20.41
+ReasoningBank 46.18 59.14 45.91 22.45
+ExpGraph 47.51 68.82 41.5126.53
+Mem0 44.85 65.59 40.88 18.37
+LightMem 41.86 52.69 42.77 18.37
+XferAgent52.16 72.04 48.43 26.53
+dates follow task grading, and memories are car-
+ried forward between passes. Later attempts may
+therefore retrieve experiences derived from earlier
+attempts on the same task. A task is counted as
+correct if it has been solved </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at least once by the
+end of the current pass; each task contributes at
+most once, and the denominator remains 165. This
+protocol combines repeated attempts with experi-
+ence updates. No Memory provides an independent
+reference rather than a matched three-pass control.</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data and agent groups.The 165 GAIA valida-
+tion questions are split into the source and evalua-
+tion cohorts in Table 5. Table 8 gives the contribu-
+tor groups. Larger groups retain the smaller groups&#x27;
+agents and constructed memories. Each agent sam-
+ples its source questions uniformly without replace-
+ment; samples may overlap across agents.
+Table 8: Nested contributor groups for cross-framework
+transfer. Each contributor builds memory from 20
+source questions. Totals count agent–question instances;
+questions may overlap across agents.
+Agents SmolAgents OWL Total instances
+2 1 1 40
+4 2 2 80
+8 4 4 160
+Construction and evaluation.Each agent con-
+structs local memory from its selected source tasks;
+13
+contributions are imported in a fixed agent order
+to construct the Shared Experience Graph. The re-
+ceiver is the first SmolAgents contributor, using the
+same local memory in every condition. </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It answers
+all 60 evaluation questions, producing one final
+answer per question without multi-agent voting.
+Model calls allow up to three API attempts with
+a 120-second request timeout and no additional
+SDK retries; the task time limit is 2,700 seconds.
+The figure&#x27;s Average is the unweighted mean of the
+three level accuracies, not pooled accuracy over the
+60 questions. Agent count and aggregate learning
+exposure increase together.
+D Sensitivity Protocol
+The sensitivity study in Section 4.6 uses GPT-5.6
+Luna with 120 GAIA validation tasks for mem-
+ory construction and 45 disjoint held-out tasks for
+evaluation. Construction contains 38, 63, and 19
+questions at Levels 1–3; evaluation contains 15, 23,
+and 7, respectively. One logical agent is assigned
+to each level.
+Each variant changes one factor from the default:
+B= 24 , K= 3 , λu = 0.40 , and reconciliation
+margin0.03.Klimits the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experiences included in
+the prompt; λu weights the outcome term in final
+ranking, not shared graph routing.
+Table 3 reports nine configurations: one default
+and eight variants. The default rows repeat the
+same 45-task result, not separate evaluations.
+Margin variants reconstruct the shared graph by
+replaying the original construction and feedback
+events without new solver calls. Feedback is as-
+signed to corresponding reconstructed nodes avail-
+able at each replay step, counting each mapped
+node at most once per historical exposure. Local
+graphs and their identifiers remain unchanged; in-
+tegration follows Appendix A. Other variants reuse
+the original graphs. Memories and outcome statis-
+tics are frozen during evaluation; all remaining
+settings are held fixed.
+Each task contributes one outcome per config-
+uration; failures count as incorrect in the 45-task
+denominator.
+14</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +574,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

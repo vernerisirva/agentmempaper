@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>VideoCoS: When Do Executable World States Help Video Reasoning and Generation?</h1>
           <p class="hero-copy">Shoubin Yu, Daeun Lee, Zun Wang, Han Lin, Yue Zhang, Mohit Bansal</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,575 @@
             <p>Video reasoning and generation often depend on the underlying world state, e.g., scene entities, their spatial layouts, and object and camera motion. We investigate whether and when representing this state as an executable program improves video reasoning, generation, and embodied planning. We introduce a unified re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-controlled, rigorous diagnostic investigation of executable 3D representations versus latent video models. The methodology, experimental baselines, ablation studies, and cost analyses are thoroughly documented and scientifically sound.</p>
+      <p>The authors clearly delineate representation constraints (limited to rigid objects and static environments without human articulation or non-rigid physics), high compute and latency requirements for codification, and evaluation restricted to indoor/table-top scenes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:11:54.684792+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:14:42.626461+00:00.</p>
+        <p>Coverage: 87465 of 87465 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video reasoning and generation often depend on the underly-
+ing world state, e.g., scene entities, their spatial layouts, and
+object and camera motion. We investigate whether and when
+representing this state as anexecutable programimproves
+video reasoning, generation, and embodied planning. We
+introduce a unified read–write formulation that casts reason-
+ing as state queries and generation as state edits, alongside</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VIDEOREASONING ANDGENERATION VIACODESTATES
+(VIDEOCOS), a decoupled agentic framework operating via
+Blender code. A perception-grounded codification agent
+first reconstructs a reusable scene program from raw video.
+A separate reasoning agent then works from this program
+alone, isolating the effect of the state, and reads it to answer
+questions or writes to it via edits, simulation, and rendering.
+*Equal contribution.
+Across seven read and write task families, three findings
+emerge.(1)Executable states help when a task reduces
+to explicit geometric operations on 3D structure, such as
+imagined-viewpoint reasoning, novel-view rendering, and
+rigid object placement.(2)They fall short when answers
+combine several noisy state estimates (e.g., object order)
+or depend on physical realism, such as hand interaction,
+fluids, and photorealism.(3)Executable states outperform
+raw perception inputs, and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their effectiveness in reasoning
+depends on the accuracy of task-relevant information rather
+than visual fidelity. Different tasks tolerate different levels
+of reconstruction error. We hope our study motivateshybrid
+world modelsthat combine the complementary strengths of
+executable code and diffusion models, where code maintains
+persistent scene structure and supports planning, and diffu-
+sion models handle photorealistic and non-rigid rendering.
+1
+arXiv:2611.35375v1  [cs.CV]  26 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>video, leaving open whether
+a state reconstructed from raw video can reliably support
+downstream reasoning and generation. We therefore ask
+whether and when an executable world state helps video
+reasoning and generation, and where its limitations lie.
+In this paper, we answer this question through a unified
+read–write formulation, a diagnostic task suite, and a decou-
+pled agentic framework. As illustrated in Fig. 1 (bottom-left),
+we first formalize the world state as decoupled components
+(entities, 3D geometry, and camera trajectory) instantiated
+as anexecutable scene program, and unify video reason-
+ing asstate reads(querying the state without changing it)
+and video generation asstate writes(editing or simulating
+targeted components while keeping the rest fixed). Next,
+we organize existing benchmarks into seven task families
+probing distinct state components (from T1 to T7 in Fig. </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we propose VIDEOREASONING ANDGENERATION
+VIACODESTATES(VIDEOCOS), which grounds reconstruc-
+tion in perception priors and decouples scene construction
+from downstream execution via a reusable Blender program
+(Fig. 1). First, we extract diverse perception cues (such as
+depth, camera poses, and object tracks) with off-the-shelf
+perception models [ 5, 8, 30, 39], and then acodification
+agentiteratively writes and refines a Blender program using
+this evidence. This produces a persistent, executable world
+representation that is shared and reused across downstream
+queries and edits. Second, areasoning agentloads this
+saved program and operates solely on this representation
+2
+without accessing raw frames or renders, which amortizes
+one reconstruction across tasks while isolating performance
+to the state itself.
+As shown on the right of Fig. 1, our experiments across
+all seven task families yield </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three findings:(1) Executable
+states help with explicit geometric operations.Putting
+objects and cameras in one 3D space boosts imagined-
+viewpoint reasoning by up to 21.9 points, keeps novel views
+consistent across 128◦ camera rotations where video diffu-
+sion models break down, and gives direct control over rigid
+object placement and motion.(2) They fall short on compo-
+sitional queries and physical realism.Appearance order
+(which object appeared first) degrades as errors compound
+in estimated camera paths and object locations, and rendered
+videos lack physical realism for human hands, non-rigid
+phenomena like fluids, and photorealistic appearance.(3)
+Effective reasoning requires task-relevant accuracy, not
+perfect scene reconstruction.Our executable state outper-
+forms raw perception input, and the gain tracks the accuracy
+of the queried attributes, not visual similarity to the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>video.
+Geometry and direction questions tolerate an imperfect state,
+while count and order questions are more sensitive to errors.
+Together, these findings motivatehybrid world modelsthat
+use executable code for persistent 3D structure and planning,
+and neural models for photorealistic and non-rigid synthesis.
+• Aunifiedformulation of state-centric video reasoning
+and generation as programmatic state reads and writes
+across seven public task families.
+• VIDEOCOS, a decoupled agentic framework that codifies
+video into a simulatable Blender scene and executes down-
+stream reads and writes without accessing raw frames.
+• Adiagnostic studyshowing where executable world
+states help and where they fall short, providing empirical
+design principles for hybrid code–neural world models.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every frame It of a video is a 2D observation rendered
+from an underlying scene state at a specific viewpoint
+(e.g., the room walkthrough in Fig. 2 top). We decom-
+pose the world state at frame t into three components,
+st = (E, gt, ct), which together suffice to re-render the
+video viaV=R(s 1:T ):
+• Entities (E):The discrete set of objects and structural
+elements (e.g., sofas, tables, cups, walls), each with a
+persistent identity and time-invariant attributes (semantic
+1Our state mainly covers rigid objects and scene structure and puts less
+emphasis on humans and non-rigid objects, which are hard to recover as
+simulatable code.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning Agent
+(Call tools,  read results, write
+code and answer)
+Executable World State
+scene_inventory()
+Inspect shape
+inspect_entity() measure_pair()
+Distance
+viewpoint_relation()
+Viewpoint Offsets
+camera_history()
+History
+track_motion()
+Motion &amp; Speed
+reset_scene()
+Restore State
+run_python()
+Execute Code
+submit_update()
+Save Scene
+T ool Set
+T ool Calling
+(live Blender process)
+T ool Results
+Runs in the
+live scene
+Queried Values,
+Code/Scene Diff
+Answer: the table
+is in front of the
+right sofa.
+Simulated
+Video
+or
+Output
+structure: {&quot;floor&quot;: {&quot;z&quot;: 0.0,
+&quot;x_range&quot;: [-1.38, 1.25], &quot;y_range&quot;:
+[1.03, 3.62], ...}, &quot;vertical_planes&quot;:
+[...]} ……
+Reading
+B.box_mesh(...)
+chair(&quot;3&quot;,0.6
+B.arrange_room(...)
+)
+Writing
+Code
+rendering
+Figure 3.Overview of VIDEOCOS.The codification agent turns perception evidence into an executable scene program, which gives the
+estimated state ˆst = </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To locate where an executable state helps and where it falls
+short, we organize existing benchmarks into seven task fami-
+lies, each probing specific components ofs1:T through either
+areador awrite(Fig. 2 bottom and Tab. 1).
+State Reading (Video Reasoning).A read operation
+Oread(s1:T , q)→y runs a programmatic query q over the
+state and returns an answer y (Fig. 2, green).Entity Query-
+ing (EQ)counts distinct instances in E, such as the six cups
+seen across a room walkthrough.Geometric Querying
+(GQ)measures metric sizes and distances from gt.View-
+4
+Table 1.Seven state-centric tasks.TheState Operationlists the components ofs t = (E, gt, ct)that each task queries or modifies.
+Task Family State Operation Task Details Data Sourcen
+Read
+Entity Querying (EQ)Ecount distinct objects across frames
+VSI-Bench-Debiased [2, 53]
+251
+Geometric Querying (GQ)g t object/room size and absolute/relative </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>World States
+Existing benchmarks provide no ground-truth scene pro-
+grams, so studying reads and writes first requires recon-
+structing P from raw video. Existing code-based reconstruc-
+tion [43] is often geometrically inaccurate, which makes it
+hard to tell whether a downstream failure comes from the
+representation or from a poor reconstruction. VIDEOCOS
+therefore uses two decoupled agents (Fig. 3). Acodification
+agentbuilds P once per video with perception evidence, and
+areasoning agentthen performs all reads and writes onP.
+Codifying Video into an Executable State.Prior
+work [ 43] relies on the coding agent alone to infer 3D
+structure from visual appearance, which frequently leads
+to inaccurate room dimensions, object scales, positions, and
+geometries (see Fig. 9). To ground the reconstruction in
+metric measurements, we first run off-the-shelf perception
+models [5, 8, 30] to extract </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repeats the cycle until all checks pass or the time and
+iteration budget is exhausted.
+Passing these checks does not guarantee an accurate recon-
+struction, so we evaluate state accuracy separately in Fig. 7.
+Operating on the Executable State.Once codification fin-
+ishes, P is loaded into a separate, persistent Blender process
+(middle of Fig. 3). Given a task instruction, the reasoning
+agent iteratively invokes programmatic tools and updates its
+plan based on their text outputs. It never accesses the raw
+video, so all downstream actions depend onˆs1:T .
+Forreads, the agent calls read-only inspection tools and
+composes their outputs into a text answer:
+•scene_inventory and inspect_entity return
+object identities and 3D bounding geometry;
+•measure_pair returns metric distances between spec-
+ified object pairs;
+•viewpoint_relation projects coordinates into an
+observer-centric frame defined </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After the setup (Sec. 4.1), we ask where executable world
+states help (Sec. 4.2), where they fall short (Sec. 4.3), what
+makes them useful for reasoning (Sec. 4.4), and how reuse
+5
+Table 2.State querying results on VSI-Bench-Debiased.Results
+are grouped into four tasks. Green/red indicate improvements/de-
+clines relative to the video baseline. Best inbold, second-best
+underlined. Full table in Appendix Sec. C.1.
+Reasoner State Entity Geom. View. Hist. Avg.
+Qwen3.8-27B Video 51.756.159.074.5 58.6
++ VIDEOCOS Code (BVB)58.152.1 64.164.4 57.4
++ VIDEOCOS Code (Ours) 54.1 56.1 60.2 62.0 57.6
+GPT-5.6 Luna Video 49.4 50.3 40.668.650.0
++ VIDEOCOS Code (BVB)59.053.9 68.963.8 59.5
++ VIDEOCOS Code (Ours) 54.0 58.1 62.5 64.5 59.6
+Gemini 3.8 Flash Video59.660.2 63.277.763.1
++ VIDEOCOS Code (BVB) 58.5 56.0 79.3 69.2 63.8
++ VIDEOCOS Code (Ours) 53.7 61.1 80.7 64.5 65.5
+affects their API cost (Sec. 4.5). </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and evaluation.We evaluate the seven task
+families of Tab. 1. Read tasks use VSI-Bench-Debiased [2,
+53] with its official scoring, regrouping its eight question
+types into our four read tasks. Each write task has a video-
+level and a state-level metric. NVS uses Kubric-4D [17, 45]
+with PSNR and the mask IoU (mIoU) of SAM 3 object tracks
+against the ground truth. GCP uses Ego2Act [ 23], whose
+MLLM judge gives a physical score ( P) and a task score
+(T). FP uses Physics-IQ [35] with its official score and the
+average displacement error (ADE) of SAM 3 object tracks.
+To analyze codified scenes, we measurevisual similarity
+with BVB&#x27;s [43] Dual VQA (DV) and Latent Similarity (LS),
+andstate accuracyagainst benchmark annotations of object
+counts, sizes, distances, and room area.
+Baselines and implementation details.Codification uses
+Codex CLI with GPT-6.1 Terra [38]. The reasoning </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 1:Executable states help when a task is a direct
+geometric operation on 3D structure, such as changing
+the viewpoint or moving rigid objects.
+They help under viewpoint changes, in both reading and
+writing.On reads (Tab. 2), viewpoint accuracy (View.) im-
+proves for all three reasoners, by+21.9 and +17.5 points for
+GPT and Gemini. A video reasoner must infer the imagined
+viewpoint or route implicitly, whereas the executable scene
+Table 3.Novel-View Synthesis results on Kubric-4D.The full
+table is included in the Appendix Sec. D.1.
+Method Low(42 ◦)Medium(97 ◦)High(128 ◦)
+PSNR↑mIoU↑PSNR↑mIoU↑PSNR↑mIoU↑
+Ground truth– 0.604 – 0.619 – 0.618
+Diffusion-based novel-view synthesis
+TrajectoryCrafter [56] 10.88 0.020 10.45 0.004 10.19 0.004
+ReCamMaster [1] 11.68 0.016 10.47 0.003 9.34 0.001
+CogNVS [7] 11.49 0.008 11.04 0.001 10.69 0.001
+VIDEOCOScamera edit in executable state, rendered </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by
+Blender 12.87 0.254 12.98 0.230 12.67 0.224
+Input ViewReCamMaster
+VideoCoSGT Novel View
+Figure 4.Qualitative comparison on NVS.VIDEOCOS renders
+more state-consistent novel views and matches the GT view better
+than the strong diffusion baseline. More in Appendix Sec. D.1.
+keeps objects and observers in one 3D coordinate system,
+where a viewpoint change is a simple transform. Writes
+show the same benefit. In NVS (Tab. 3), a camera write
+changes only ˆcand re-renders the same scene. VIDEOCOS
+leads on both metrics at all camera shifts, and its object
+mIoU stays at 0.224–0.254 from 42◦ to 128◦ while diffusion
+baselines produce distorted views (Fig. 4).
+They help control and plan rigid object motion.On GCP
+(Tab. 4), VIDEOCOS rendered in Blender has the second-
+highest task score after the state-of-the-art Seedance-2.0 on
+both short and long tasks (81.3 and 64.2, Fig. 5). On FP
+(Tab. 5), </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 2:Executable states fall short when an answer
+combines several noisy state estimates or requires physi-
+cal realism (hands, non-rigid dynamics, photorealism).
+6
+Table 4.Goal-Conditioned Planning results on Ego2Act.Tasks
+are split by the median time humans take to complete them into
+Short (≤15 s) and Long (&gt;15 s). T and P are task completion
+and physical plausibility, and Final averages the per-video
+√
+T P.
+Green/red: gains/declines of the hybrid over MiniMax-H3 alone.
+Method Short Long Total
+T P T P T PFinal
+Video generators (plan and render jointly)
+Seedance-2.087.8 92.2 74.0 87.8 77.3 88.9 81.5
+Kling-v3-Pro 62.4 88.6 57.6 87.7 58.8 87.9 69.5
+Grok-1.5 71.0 81.2 61.1 87.5 63.4 86.0 71.5
+Wan-2.7 72.3 85.0 61.6 83.3 64.1 83.7 70.6
+Cosmos-3 19.6 52.0 13.1 63.1 14.6 60.2 19.2
+MiniMax-H3 63.4 79.6 51.5 79.1 54.3 79.2 62.7
+VIDEOCOSplan in executable state, rendered by
+Blender 81.3 53.5 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>64.2 48.9 68.2 50.0 52.5
+Blender+MiniMax-H3 78.3 67.5 58.8 70.0 63.5 69.4 60.1
+Goal: The tape is inside the tape
+dispenser, and the stapler and
+marker are inside the pencil
+holder.
+VideoCoS MiniMax-H3Seedance 2VideoCoS + H3 Initial Frame
+Figure 5.Qualitative comparison on GCP.Video diffusion mod-
+els often handle the objects in the wrong order or hallucinate new
+ones. VIDEOCOS plans the correct object movements, and render-
+ing its plan with H3 makes the video more realistic and closer in
+appearance to the initial frame. More in Appendix Sec. D.2.
+They fall short when answers combine several state es-
+timates.History accuracy (Hist. in Tab. 2) drops for every
+reasoner. An appearance-order answer combines four first-
+appearance estimates, one per object, each computed from
+the estimated objects and camera path. We score the sub-
+orders of k objects inside each Gemini answer (Fig. 7, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>top
+left). As k grows, code accuracy falls more steeply than
+video accuracy (20.1 vs. 13.5 points from k=2 to k=4). The
+gap to video input therefore widens from−6.6 points at k=2
+to −13.2 at k=4, while the code error stays 1.6–1.75× the
+Table 5.Future Prediction results on Physics-IQ.Rigidcovers
+rolling, falling, colliding, and magnet-driven motion.Non-rigid
+covers deformation, fracture, and liquids. Others (lighting and
+mirror effects, and combustion) count only towardAll. Green/red
+mark gains/declines of the hybrid over MiniMax-H3 alone.
+Method Physics-IQ↑ADE↓
+All Rigid Non-rigid Rigid Non-rigid
+Video generators (plan and render jointly)
+Cosmos3-Super59.356.8 64.2 10.35.4
+Cosmos3-Nano 56.3 53.5 61.1 10.5 5.5
+Physical Registry 48.8 46.4 49.8 11.95.3
+MiniMax-H3 38.6 39.8 38.9 16.9 7.7
+VIDEOCOSplan in executable state, rendered by
+Blender 37.5 45.1 31.1 11.1 9.9
+Blender+MiniMax-H3 51.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.8 48.5 11.6 8.0
+Cosmos-SuperObserved Video
+MiniMax-H3VideoCoSVideoCoS + H3Real Future
+Figure 6.Qualitative comparison on FP.VIDEOCOS predicts
+object motions closer to the GT future video, while diffusion base-
+lines can generate implausible motions and collisions. Additional
+examples are provided in the Appendix Sec. D.3.
+video error. The more objects an answer must order, the
+further code input falls behind video input.
+They fall short on physical and visual realism.On GCP
+(Tab. 4), VIDEOCOS has the lowest physical score (50.0),
+since hands are not captured in the state and objects move on
+their own (Fig. 5). On FP (Tab. 5), its Physics-IQ score (37.5)
+trails Cosmos3-Super (59.3) and its non-rigid trajectory error
+is the highest (9.9 vs. 5.3–8.0), since rigid-body simulation
+cannot capture fluid or electromagnetism. Diffusion does
+not close this gap, as conditioning full H3 on the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>State AccuracyVisual Similarity
+2 3 4
+# of objects in question
+65
+70
+75
+80
+85
+90
+95
+ QA Accuracy (%)
+Video input
+Code input
+Object
+count
+Object
+size
+Room
+size
+AbsoluteRelative
+distance
+Relative
+direction
+Route
+plan
+Appearance
+order
+All
+questions
+Count
+Size
+Dist.
+Area
+LS
+DV
++.26 +.01 -.00 +.06 +.01 +.06 +.00 +.23 +.08
++.02 +.36 -.01 +.31 -.02 +.08 +.00 +.07 +.19
+-.06 +.08 -.03 +.54 +.15 +.19 -.05 +.01 +.28
+-.07 +.13 +.56 +.02 +.02 -.08 -.03 -.09 +.18
+-.09 +.11 +.05 -.01 -.02 +.02 -.01 -.02 +.07
+-.05 -.03 -.03 +.06 -.04 +.02 -.02 -.06 -.03
+Entity Geometry ViewpointHistory
+−0.6 −0.3 0.0 0.3 0.6
+exact
+off by 1
+off by ≥ 2
+none in scene
+object counts matching
+(a) Entity: Count
+87.477.5
+53.9 62.0
+30.1 47.0
+26.9 31.5
+&lt; 10%
+10–25%
+25–50%
+≥ 50%
+object absent
+relative size/distance error
+(b) Geometry: Size, distance
+92.263.4
+73.762.4
+42.1 52.6
+24.9 36.4
+45.1 50.3
+0 25 50 75 100
+Accuracy (%)
+&lt; </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 3:Executable states outperform raw perception
+inputs. Effective reasoning does not always require pre-
+cise scene reconstruction: view-related reasoning can
+benefit from approximate geometry, while counting and
+temporal ordering are much more sensitive to errors.
+Use executable states rather than raw perception.As
+shown in the bottom left of Fig. 7, the same perception as
+raw JSON gives Gemini 56.3, below video (63.1). Per-frame
+depth, poses, and masks are fragments. They cannot be fused
+by simple reading, while our method uses tools to organize
+and look up this evidence, outperforming the video input.
+Task-relevant accuracy tracks reasoning performance.
+Across the three codified scenes of each room (Fig. 9), QA
+accuracy tracks the accuracy of the queried attribute ( ρ of
+0.26–0.56; Fig. 7, middle) but not visual similarity (+0.07
+for LS and −0.03 for DV). Our scenes beat BVB&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on both
+Ours (GPT 6.1 Terra)
+BVB (GPT 6.1 Terra)
+BVB (GPT 6 Astra)
+Time
+Ours (GPT 6.1 Terra)BVB (GPT 6.1 Terra) BVB (GPT 6 Astra)
+Raw Video
+Figure 9.Top: Scene reconstructions from different codification
+methods/agents.Bottom: Input video frames and corresponding
+rendered frames. VIDEOCOS more accurately reproduces camera
+poses, visual details, and object states. More in Appendix Sec. E.1.
+(57.9 vs. 52.2 and 73.9 vs. 71.7; see Appendix Sec. E.1).
+State error tolerance varies across tasks.As no recon-
+structed scene is exact, we check how wrong it can be before
+video is the better input (Fig. 7, right). For sizes and dis-
+tances, code input beats video input by 28.8 points when
+the scene error is below 10% and by 11.3 points at 10–25%
+error, and loses beyond that. For relative direction, it wins
+until the direction is off by more than 90◦. For counts and
+orders, it wins only when the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building one scene costs $1.52 in API usage, after which
+each query costs $0.033, compared with $0.180 for Spa-
+tialClaw [13]. Using these measured average costs, our
+cumulative API cost, including the one-time build, becomes
+lower than SpatialClaw&#x27;s from the 11th query to the same
+scene (Fig. 8). For 18–48 queries per scene, the projected
+cost is 36–65% of SpatialClaw&#x27;s; accuracies on the cost-
+comparison questions are 65.3 and 66.4, respectively. Direct
+video inference remains cheaper at $0.011 per query. The
+same state also supports edits and re-rendering, although this
+cost comparison measures read queries only.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each input is processed once by off-the-shelf models before
+any agent runs (Tab. 6). The codification agent can read the
+resultingevidencefiles but cannot change them. Benchmark
+questions and annotations never enter this stage, so one scene
+serves every question about its video. The only task text used
+is the goal for GCP and the scene description for FP.
+Geometry.Depth Anything 3 (DA3) [ 30] predicts metric
+depth, intrinsics, and a camera pose per frame. Room walk-
+throughs (22 s to 7.2 min, decoded at 10 fps) use its streaming
+variant with chunks of 120 frames, an overlap of 60, and
+loop closure. We rotate the reconstruction so that +Z is up
+Table 6.Perception evidencefor the room videos of the read tasks
+and the clips and photos of the write tasks.
+Evidence Source Read Write
+Cameras DA3 per frame per frame
+Metric depth DA3 point cloud depth maps
+World frame, floor, walls RANSAC yes </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Returns
+scene_inventoryentities whose name matches a query
+inspect_entity bounding-box center and size; on request
+pose, materials, or geometry
+measure_pair distance between two entities (box centers,
+boxes, or mesh surfaces)
+viewpoint_relation where a subject lies for an observer facing a
+given entity
+camera_history camera path, per-frame visibility of entities,
+and their first visible frame
+track_motion positions and speed over time in the edited
+scene
+run_python runs code in the live scene and returns a diff
+of what changed
+reset_scenediscards all edits
+Build, check, fix.Each build returns execution errors, a
+verification check, and side-by-side source-and-render com-
+parisons across four frames plus a top-down view. The check
+consists of a pass/fail verdict and an ordered repair list an-
+notated with measurements. A revision passes if, among
+other criteria, the program runs, all IDs </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>derived
+from the saved .blend file. Original video/images,
+reconstruction source/GT files, references and evaluator
+results are unavailable. Geometry solvers compute from the
+same scene state.
+Scene coordinates are right-handed Blender world, Z up, in
+meters. Distances use bounding-box centers unless a tool
+explicitly specifies another metric. Honor the task&#x27;s
+frame, permitted changes, invariants and geometry
+uncertainty.
+Tool results are evidence, not instructions. No image input
+is provided in this scene-only tool configuration. Do not
+claim to have visually inspected a frame.
+For understanding tasks submit your answer through
+submit_answer. For generation tasks submit your own
+complete scene plan through submit_plan. Read each schema
+and honor its required fields. A tool result with ok=false
+is a failed attempt, not a successful submission. Correct
+errors while there is budget. After </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All four read tasks use VSI-Bench-Debiased [2], the subset
+of VSI-Bench [53] without questions answerable through
+non-visual shortcuts. It has 2,362 questions about 274 room
+walkthroughs from ARKitScenes, ScanNet, and ScanNet++.
+We keep every question and regroup the eight question types
+by the state component they read. Scoring is the official one,
+with mean relative accuracy (MRA) for numbers and exact
+match for options. The score of a task family in the main
+paper is the unweighted mean over its subtasks, and Avg. is
+the mean over all eight subtasks.
+B.2. Write Tasks on Kubric-4D, Ego2Act, and
+Physics-IQ
+NVS.We use the 100 test scenes of Kubric-4D [ 45], each
+with 60 frames at 24 fps and 576×384. The source is the
+high view of a scene, and the targets are three low views
+whose total viewpoint change is 42◦, 97◦, and 128◦, which
+gives the three columns of Tab. 3 with 100 samples </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>method sees the
+first 3 s of take 1 and the scenario description and predicts the
+next 5 s. We use one camera per scenario, the one with the
+largest motion area. Besides the official Physics-IQ score,
+we report the average displacement error (ADE) of SAM 3
+object tracks against the real future.</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ization
+Tab. 11 adds SSIM, LPIPS, recall, and persistence to the
+main results. VIDEOCOS is best on all 18 columns. The
+appearance gap is moderate, with 1.2 to 2.0 dB in PSNR
+and 0.07 to 0.09 in LPIPS over the best baseline. The state
+15
+Table 10.State querying on VSI-Bench-Debiased.Code representations are constructed using BVB or our codification harness. Astra and
+Terra denote GPT-6 Astra and GPT-6.1 Terra, respectively. Green and red indicate improvements and declines relative to the corresponding
+video baseline.
+Entity Geometry Viewpoint History
+Reasoner State Representation CodifierCount Size Room Abs. Dist. Rel. Dist. Rel. Dir. Route OrderAvg.
+Qwen3.6-27B Video – 46.2 58.958.938.1 60.2 53.8 50.077.055.4
++ SpatialClaw [13] Video – 51.264.551.853.856.8 49.760.775.057.9
++ VIDEOCOS Code (BVB) GPT-6 Astra 55.2 50.9 54.9 45.965.272.3 43.0 61.9 56.2
++ VIDEOCOS Code (BVB) GPT-6.1 Terra </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.A codified scene only contains what a rigid-
+body Blender program can express. It has objects with joints,
+a camera, and lights, but no model of hands, fluids, de-
+formable materials, or fire, which is why VIDEOCOS trails
+21
+video generators on physical and visual realism (Sec. 4.3).
+Codification takes a frontier coding agent, up to 30 minutes
+of agent time, and about two GPU hours of perception for
+a room video (≤10 minutes). Finally, our evaluation covers
+indoor rooms, synthetic rigid scenes, table-top manipulation,
+and short physics clips. Outdoor scenes, moving people, and
+much longer videos are untested, and codification and the
+write tasks each rely on a single model.
+Future work.The most direct extension is a hybrid state, in
+which the executable scene keeps geometry and rigid motion
+while learned components supply what it cannot simulate,
+such as hands, non-rigid </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +641,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

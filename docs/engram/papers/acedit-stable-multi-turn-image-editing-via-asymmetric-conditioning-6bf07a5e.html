@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/acedit-stable-multi-turn-image-editing-via-asymmetric-conditioning-6bf07a5e.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ACEdit: Stable Multi-Turn Image Editing via Asymmetric Conditioning</h1>
           <p class="hero-copy">Sara Dorfman, Nir Goren, Gal Barak, Daniel Cohen-Or, Or Patashnik</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,442 @@
             <p>Image editing models produce impressive results for individual edits, but their quality often deteriorates over multiple editing turns. Each editing turn introduces small distribution shifts that accumulate over successive edits, creating a gap between the input distributions encountered during the editor&#x27;s original...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an inventive and sound technical framework with clear formulation, extensive comparative evaluations, appropriate ablations, and candid discussion of failure modes.</p>
+      <p>The authors clearly acknowledge limitations, including susceptibility of previously edited objects to erasure when encountering difficult instructions (Figure 6) and performance bounds tied to the underlying base model.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:18:09.264789+00:00.</p>
+        <p>Coverage: 72266 of 72266 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Image editing models produce impressive results for indi-
+vidual edits, but their quality often deteriorates over multi-
+ple editing turns. Each editing turn introduces small distri-
+bution shifts that accumulate over successive edits, creating
+a gap between the input distributions encountered during
+the editor&#x27;s original training and multi-turn inference. We
+introduce a training scheme that makes multi-turn image
+editing stable under this accumulating distribution shift. A
+key is to force the editor to operate on its own outputs from
+previous editing turns during training, bringing the princi-
+ple of Self-F orcing to image editing. The main challenge is
+that self-generated editing trajectories deviate from ground-
+truth trajectories, making direct supervision unreliable. We
+address this challenge through a distillation objective that
+leverages a teacher image editor to provide a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reliable train-
+ing signal when the model operates on its own previous
+outputs. We introduce an asymmetric conditioning scheme:
+while the student performs edits sequentially on its own out-
+*Equal contribution.
+puts, the teacher remains anchored to the original clean
+image and receives a compound editing instruction. Exper-
+iments show substantially reduced degradation over long
+multi-turn sequences while maintaining editing quality and
+instruction adherence.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under accumulating distribution
+shifts. Our scheme is inspired by autoregressive video gen-
+eration, where models similarly operate on their own out-
+puts and face accumulating distribution shifts. Following
+the principle of Self-Forcing [17], we train the editor on its
+own outputs from previous editing turns, allowing it to learn
+from the distribution shifts encountered during multi-turn
+inference. However, self-generated editing trajectories in-
+evitably deviate from ground-truth trajectories, making di-
+rect supervision with ground-truth images unreliable.
+To address this challenge, we employ score distillation in
+a teacher-student framework to train the editor on its self-
+generated trajectories without requiring ground-truth tar-
+gets for its intermediate outputs [37, 48, 57]. We intro-
+duce an asymmetric conditioning scheme for the student
+and teacher. The student&#x27;s input may </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>already deviate sig-
+nificantly from the teacher&#x27;s training distribution, making it
+unsuitable for reliable teacher guidance. We therefore con-
+dition the teacher on the original image and a compound
+instruction combining all edits up to the current turn, while
+the student performs edits sequentially on its own outputs.
+This provides a training signal that reflects the intended ed-
+its without inheriting the errors accumulated along the stu-
+dent&#x27;s trajectory.
+We evaluate our method against existing multi-turn im-
+age editing approaches and demonstrate significant quali-
+tative and quantitative improvements in preserving editing
+capabilities while mitigating accumulated distribution drift.
+Our training is efficient and introduces no inference-time
+overhead, while making no assumptions about the nature
+of distribution shifts or restrictions on editing sequences.
+Through ablation studies, </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>output distribution, modeled by a learned
+auxiliary editor, with the target distribution defined by a
+teacher conditioned on the original image and cumulative
+instructions, without paired intermediate targets.
+2
+&quot;Change the
+boat color&quot;
+&quot;Place apples
+ in the basket&quot;
+I! I&quot;#!
+Self-generated rollout
+&quot;Add a rope&quot; &quot;Add a basket&quot;
+&quot;Change the boat color,
+add a rope … add a basket
+with apples inside&quot;
+Student
+noise
+to 𝝉 Auxiliary
+Teacher
+∇%ℒ&amp;&#x27;()&#x27;**
+𝑣!&quot;(𝑧#$x$%)
+Compound
+Instruction
+Loss
+I+I+
+ $x,(
+×𝑠
+∇ℒ-.(𝜓)
+𝑣&amp;(𝑧#$x$%)
+Figure 2.Method overview.Left:The student performs edits along a self-generated rollout, where each output becomes the input to the
+next turn. Given the previous outputI e−1 and the current instruction, the few-step student produces a clean estimateˆx se.Right:Score
+distillation supervision withasymmetric conditioning. The student&#x27;s estimateˆxse is noised to levelτand fed to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both a frozen teacher and a
+trainable auxiliary editor. Unlike the student, both are conditioned identically on the original clean imageI 0 and a compound instruction
+aggregating all edits up to turne; however, the teacher represents the desired clean-conditioned distribution, while the auxiliary editor is
+trained to model the distribution actually produced by the student at edite. The difference between their predictions yields the distillation
+gradient, which pushes the student&#x27;s multi-turn output distribution toward the teacher&#x27;s clean, non-degraded distribution.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollout are applied to images that
+differ from those in the ground-truth sequence. Therefore,
+the ground-truth images cannot serve as paired targets for
+supervising these edits.
+Inspired by Self-Forcing [17], which addresses a sim-
+ilar challenge in autoregressive video generation, we use
+score distillation to supervise our student modelG θ, which
+becomes our stable editor after training. We compute the
+score-distillation signal using a pretrained flow-matching
+editorv ϕ that serves as the teacher.
+A key challenge is that the student&#x27;s intermediate out-
+puts may contain accumulated errors, making them unreli-
+able inputs for the teacher. To address this, we introduce
+asymmetric conditioning of the student and teacher through
+compound-edit supervision. While the student applies edits
+sequentially to its own outputs, the teacher is always con-
+ditioned on the original image and a compound </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instruction
+combining all edits up to the current turn. This allows the
+teacher to provide a training signal that does not inherit the
+errors accumulated along the student&#x27;s trajectory.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asymmetric Conditioning.Having obtained the clean-
+output estimateˆxse at turne, we now define the training
+signal. This signal should encourage adherence to the edit-
+ing instructions, preservation of relevant image details, and
+generation of realistic, artifact-free images. We obtain this
+signal from a pretrained flow-matching image editorv ϕ,
+which serves as our teacher. Specifically, we evaluate its
+score on a noisy version ofˆxse at noise levelτ, denoted by
+zτ (ˆxse). Unlike conventional text-to-image score distilla-
+tion, our editing teacher is conditioned on both an image
+and an instruction. It can therefore guide the output toward
+results that satisfy the requested edit while preserving rele-
+vant details of the conditioning image.
+The remaining question is how to condition the pre-
+trained editing teacherv ϕ. Its conditioning image should
+serve as the source of the edit, while </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its text input should
+describe the intended change from that image toˆxse. A nat-
+ural choice is the previous outputI e−1 and the current in-
+structionc e, which are also the inputs to the studentG θ at
+turne. However, beyond the first turn,I e−1 is generated by
+the student and may already contain artifacts. This creates a
+distribution shift for the teacher, which was trained on clean
+images. Moreover, since the teacher is expected to preserve
+details of its conditioning image that are not affected by the
+instruction, it may also preserve these artifacts rather than
+correct them. We examine this conditioning choice in the
+ablation study in Section 5.4.
+Instead, we condition the teacher on the original
+clean imageI 0 and the accumulated instructionsh e =
+(c1, . . . , ce). This allows the teacher to score the result of
+multiple edits as a single compound edit, without relying
+on </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>potentially corrupted intermediate images. For example,
+a sequence of four editing instructions can be treated as a
+single compound edit:
+Student:
+&quot;add
+handbag&quot;
+− − − − →
+&quot;make it
+red&quot;− − − − →
+&quot;make it
+leather&quot;− − − − →
+&quot;add a gold
+buckle&quot;− − − − − →
+Teacher:
+&quot;add a red leather handbag with a gold buckle&quot;
+− − − − − − − − − − − − − − − − − − − − − − →
+To implement this supervision, the teacherv ϕ evaluates
+a noisy version of the student&#x27;s clean-output estimateˆx se,
+denoted byz τ (ˆxse), and produces the velocity prediction
+vϕ(zτ (ˆxse);I 0, he, τ)used for score distillation.
+4
+This creates an asymmetry between the student and
+teacher. While the student applies each instruction to its
+own previous output, the teacher evaluates the result rel-
+ative to the original image and the accumulated instruc-
+tions. Consequently, the supervision remains anchored to
+the clean source image, even when </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>errors accumulate across
+the student&#x27;s editing turns. At the first turn, the teacher&#x27;s
+conditioning(I 0, h1)coincides with the student&#x27;s input
+(I0, c1), so every rollout also supervises an ordinary single
+edit; we evaluate single edits separately in Section 5.3.
+Loss.Following VSD [48] and its adaptation to genera-
+tive models in DMD [56, 57], we update the studentG θ
+using the difference between predictions of the pretrained
+teacherv ϕ and an auxiliary flow-matching editorv ψ trained
+alongside the student on its generated outputs. For the stu-
+dent&#x27;s clean-output estimateˆxse, both models evaluate the
+same noisy versionz τ (ˆxse)under the conditioning(I 0, he).
+We denote their velocity predictions by:
+ˆvγϕ =v γϕ(zτ (ˆxse);I 0, he, τ),ˆv ψ =v ψ(zτ (ˆxse);I 0, he, τ),
+whereγis the teacher&#x27;s classifier-free guidance scale. The
+resulting distillation gradient is:
+∇θLdistill =w e(τ)(ˆvγϕ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−ˆvψ) ∂ˆxse∂θ ,(2)
+where the weightw e(τ)accounts for the conversion from
+velocities to clean-output estimates and normalizes the up-
+date. For classifier-free guidance, the teacher&#x27;s uncondi-
+tional branch drops the instructions but retainsI 0. Follow-
+ing common practice [57], the auxiliary editor does not use
+classifier-free guidance.
+Training Procedure.We alternate between updating the
+auxiliary editorv ψ and the studentG θ. For efficiency, at
+each training iteration, we uniformly sample a denoising
+exit stepsand average each training loss across all editing
+turnse= 1, . . . , E. Specifically, we generate a new rollout
+ofEturns for each update of either the student or the auxil-
+iary editor. When updating the student, we retain gradients
+through the clean-output estimateˆxse at stepsof each turn.
+The completed imagesI 1, . . . , IE are passed between turns
+in latent space, without </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation details.Our student is FLUX.2-klein-
+9B [25], a 4-step distilled model, which we fine-tune with
+a LoRA [15] of rank 16 (27.8M trainable parameters, 0.3%
+of the model). The teacher and the auxiliary editor are both
+FLUX.2-klein-base-9B, the undistilled model of the same
+family. The teacher is frozen and uses classifier-free guid-
+ance with scale 2. The auxiliary editor trains its own LoRA
+of the same size as the student and is not guided. The stu-
+dent, being distilled, runs without classifier-free guidance,
+with 4 sampling steps in training rollouts as at inference.
+Each training rollout is a chain of 10 edits, and the student&#x27;s
+output latent is passed directly to the next edit, without go-
+ing through the V AE. The noise levelτis drawn uniformly
+over[0,1), independently for every turn, both for the stu-
+dent&#x27;s loss and for training the auxiliary editor.
+The student and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use the same 4-step unguided sampler.
+Training data.The inputs for the training rollouts are
+96 synthetic1024×1024images generated with FLUX.2-
+klein-9B from short scene descriptions. Each image comes
+with one cumulative chain of 10 edit instructions (960 in
+total). All edits are local: each adds, removes, replaces or
+resizes an object, or changes one of its attributes, such as
+its color. Our evaluation benchmark, EdiVal-10 (Sec. 5.3),
+consists of real photographs, so no image is shared between
+training and evaluation.
+Baselines.We compare our stable editor with its pre-
+trained backbone model, training-free strategies for reduc-
+ing multi-turn drift, and a trained multi-turn editor. Our
+backbone model baseline is FLUX.2-klein-9B without our
+fine-tuning, using the same 4-step sampler as our student.
+We evaluate Emu Edit&#x27;s pixel-thresholding strategy [42],
+V AE-LFA [47], and FreqEdit </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation benchmark.Released multi-turn editing
+benchmarks are short: EdiVal [8] chains three edits, Mag-
+icBrush [59] at most three, and MSE-Bench [39] five, too
+few for drift to build up. Omni IIE Bench [53] advertises
+editing sequences of up to 16 turns, but they average 4.35
+turns, and only 9 of its 260 reach ten. The one benchmark
+we know of that is built around ten turns, LME-Bench [61],
+contains 100 sessions on synthetic images, and each ses-
+sion opens with a global edit (an art style, a black-and-
+white or sepia grade, or a change of weather or time of
+day) and includes three more later. After such a turn, noth-
+7
+Table 1.Quantitative comparison on EdiVal-10.All metrics are computed after 10 cumulative edits and averaged over the 252 chains,
+except the anchor distance, which is averaged over the 148 chains whose anchor object lies mostly outside the edited objects (Appendix </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B).
+Quality is measured by the KRIS-Bench image-quality score of the final image, assigned by a VLM judge (1–5), and by the change in
+HPSv3 from turn 1 to turn 10. Preservation is measured by the KRIS-Bench consistency score assigned by the same judge on the whole
+image (1–5; higher means fewer unrequested changes), the DINOv2 distance between the source and the final image on unedited anchor
+objects, and the LPIPS distance on the background outside all edited objects. Editing is measured by the KRIS-Bench instruction-following
+score at turn 10 (1–5); it checks that stability does not come from skipping edits. Methods are grouped by backbone; the best result in each
+column is shown in bold and the second best is underlined.∗: significantly different from our model (more than two standard errors, paired
+over chains).
+Quality Preservation Editing</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dist. (LPIPS)↓
+Instruction
+following
+(KRIS, 1–5)↑
+FLUX.2-klein-base-9B (undistilled)
+Base model 1.42 ∗ −3.17∗ 1.08∗ 0.660∗ 0.531∗ 3.10∗
+MT-OPSD [61] 1.95 ∗ −2.54∗ 1.29∗ 0.505∗ 0.455∗ 3.16∗
+FLUX.2-klein-9B (4-step distilled)
+Base model 2.73 ∗ −0.78∗ 3.03∗ 0.314∗ 0.351∗ 3.31
++ Emu Edit [42] 2.90 ∗ −0.153.32 ∗ 0.1960.264 ∗ 3.29
++ V AE-LFA [47] 2.80 ∗ −0.89∗ 3.04∗ 0.289∗ 0.313∗ 3.32
++ FreqEdit [27] 2.83 ∗ −0.82∗ 3.18∗ 0.283∗ 0.331∗ 3.39
+Ours3.19−0.17 3.850.203 0.2543.38
+ing in the image is meant to stay as it was, so unintended
+changes can no longer be distinguished from those required
+by the edit through comparison with the source. We there-
+fore introduce EdiVal-10, in which we extend EdiVal to ten
+turns of local edits, and report results on LME-Bench in
+Appendix D. It contains 252 chains of 10 cumulative edits
+on real photographs from GEdit-Bench [29], center-cropped
+and resized </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to1024×1024. Following EdiVal, a language
+model lists the objects in each photo using EdiVal&#x27;s object-
+listing prompt, and GroundingDINO [28] grounds them.
+Every edit targets a grounded object and belongs to one
+of eight local types: add, remove, replace, color, material,
+text, count, and position. Each chain also reserves one or
+twoanchorobjects that no instruction may edit or mention.
+The language model then writes the instructions from a per-
+chain plan of objects and edit types. They are checked by
+rule-based validators and by the language model acting as a
+critic, and rejected turns are sent back for rewriting. Every
+language-model step of its construction uses Claude Sonnet
+5.5 [2].
+Metrics.We score the final image of each chain (turn 10)
+on three aspects and average over chains.Quality: a VLM
+judge (Gemma-4-31B [12]) rates the image with the image-
+quality prompt of KRIS-Bench </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[51], and∆HPSv3 [31]
+measures how much a learned quality estimate changes
+from turn 1 to turn 10.Preservation: the same judge rates,
+with the KRIS-Bench consistency prompt, how well every-
+thing the instructions do not ask to change is kept; locally,
+we measure the DINOv2 [35] distance to the source on the
+unedited anchor objects and the LPIPS [60] distance on the
+background outside all edited objects.Editing: the judge&#x27;s
+KRIS-Bench instruction-following score checks that the re-
+quested edits are carried out, so that preservation cannot
+come from skipping them. Prompts, masks and the judge&#x27;s
+controls are detailed in Appendix B.
+Table 1 reports quality, preservation and editing after ten
+cumulative edits. To compare a method with ours, we take
+the difference between the two on each chain and report the
+mean difference±its standard error over the chains; we
+call a difference significant </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when it is more than twice its
+standard error.
+Quality.Our method produces the highest-quality final
+images: its KRIS quality score is significantly higher than
+that of every other method, the smallest margin being over
+Emu Edit (0.30±0.08). This result is aligned with the quali-
+tative results in Figure 4. Emu Edit&#x27;s∆HPSv3 does not dif-
+fer significantly from ours (−0.15vs.−0.17), and its visual
+artifacts are demonstrated in Figure 4.
+Preservation of unedited content.Judged on the whole
+image, our method makes the fewest unintended changes:
+its KRIS consistency score is 3.85, compared with 3.04 to
+3.32 for the training-free methods, 3.03 for the base model
+and 1.29 for MT-OPSD. On the background, our method
+attains the lowest LPIPS distance (0.254), a massive im-
+8
+Original Edit 3 Edit 6 Edit 8 Edit 9
+Base
+Ours
+Teacher sees
+previous image
+Student sees
+source image
+&quot;Change the color of </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>significantly from the highest-scoring
+method, FreqEdit (3.39), and scores significantly higher
+than MT-OPSD (3.16) and its base model (3.10).
+Single edits.Stability over many turns should not come
+at the cost of single edits. We therefore also apply each
+9
+Table 2.Ablations on EdiVal-10.Each row changes one aspect of our model; all variants are trained for 100 student updates and evaluated
+after 10 cumulative edits on all 252 chains (the anchor distance on the 148 chains whose anchor object lies mostly outside the edited objects;
+Appendix B). ∗: significantly different from our model (more than two standard errors, paired over chains).
+Quality Preservation Editing
+Variant
+Quality
+(KRIS, 1–5)↑
+∆HPSv3
+(turn 1→10)↑
+Consistency
+(KRIS, 1–5)↑
+Anchor dist.
+(DINOv2)↓
 
-        <ul></ul>
+dist. (LPIPS)↓
+Instruction
+following
+(KRIS, 1–5)↑
+Ours3.19−0.173.85 0.203 0.254 3.38
+Teacher sees
+previous image 2.75∗ −0.86∗ </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the role of asymmetric conditioning on EdiVal-
+10 by varying the inputs provided to the teacher, auxiliary
+editor, and student, and the length of the training rollouts.
+The teacher and auxiliary editor receive identical condition-
+ing in all variants. All variants are trained for 100 student
+updates. Table 2 reports the quantitative results, and Fig-
+ure 5 illustrates the conditioning variants qualitatively.
+Teacher and auxiliary conditioning.Our teacher and
+auxiliary editor are conditioned on the original image and
+the compound instruction, anchoring score distillation to the
+clean source. We compare this design with two alternatives:
+additionally providing the previous student output to both
+models, and replacing the original image and compound in-
+struction with the previous output and current instruction.
+Both alternatives substantially reduce preservation: consis-
+tency </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drops from 3.85 to 2.81 and 2.28, respectively, com-
+pared with 3.03 for the pretrained base model. Figure 5
+illustrates the former variant: as with the base model, the
+image degrades over the turns, and blotchy noise spreads
+over the walls and the rug. These results suggest that con-
+ditioning the score models on intermediate student outputs
+can reinforce accumulated artifacts rather than correct them.
+Student conditioning.Our student receives only the pre-
+vious output and current instruction. Providing the origi-
+nal image as an additional reference improves consistency
+from 3.85 to 4.08, but reduces instruction following from
+3.38 to 2.80. As shown in Figure 5, earlier edits are undone
+as later ones are applied: the recoloured stool and ball re-
+turn to their original colours. Thus, stronger preservation
+of the source does not necessarily imply successful multi-
+turn editing. Our </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>asymmetric design maintains both scene
+consistency and the changes introduced across successive
+turns.
+Rollout length.We train on rollouts of 10 edits, the same
+length as the evaluated sequences. A student trained on 5-
+edit rollouts still improves over the base model after ten
+turns (consistency 3.29 vs. 3.03), but recovers only about
+a third of our gain (3.85) and is significantly worse than our
+model on every preservation measure. Training on its own
+outputs over the full length of the sequences it edits at in-
+ference is therefore important.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced a training approach for stable multi-turn im-
+age editing. Our central idea is that stability should be
+learned over the entire recursive process, rather than at in-
+dividual editing steps. We achieve this throughasymmet-
+ric conditioning: the student learns from its own generated
+editing trajectories, while the teacher remains anchored to
+the original clean image and the accumulated editing in-
+structions. This allows us to supervise a long, imperfect
+sequence of edits through a shorter, clean alternative path,
+without exposing the teacher to the errors accumulated by
+the student.
+Interestingly, multi-turn editing does not always lead to
+degradation. When edits repeatedly replace the subject and
+background, existing models can maintain visual quality
+10
+Original Edit 5 Edit 8 Edit 9
+FLUX.2 Klein
++Ours
+&quot;Add sunglasses&quot; &quot;Add a red
+beanie&quot;
+&quot;Make the hiker
+smile&quot;
+Figure </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6.Limitations.We show selected steps from a nine-edit
+sequence. Both the base model and ours follow the final instruc-
+tion &quot;Make the hiker smile,&quot; but also remove the sunglasses added
+in a previous edit. While our method reduces accumulated drift, it
+inherits the editing capabilities and limitations of the base model.
+even over long sequences (Fig. 7). We attribute this to the
+fact that such edits generate new content rather than pre-
+serving existing details. In contrast, edits that require con-
+tent to persist across many turns are more susceptible to ac-
+cumulated errors. Our work therefore focuses on sequences
+in which unaffected content must remain consistent.
+Our approach substantially reduces accumulated drift,
+but some challenges remain. Particularly difficult edit-
+ing instructions may still affect previously edited content
+(Fig. 6), suggesting that stability and instruction </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +508,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/training-reasoning-models-to-generate-diverse-scientific-ideas-0f2ddcd0.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Training Reasoning Models to Generate Diverse Scientific Ideas</h1>
           <p class="hero-copy">Manya Wadhwa, Pranav Narayanan Venkit, Hiroaki Hayashi, Yu Li, Tuhin Chakrabarty, Chien-Sheng Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,243 @@
             <p>One of the first steps of a research pipeline is generating ideas. Large Language Models (LLMs) are increasingly used to automate this step, but most of this work optimizes the quality of individual ideas, while overlooking diversity. In our work, we study document-grounded ideation, focusing on increasing the diver...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers a rigorous contribution to open-ended LLM ideation, supported by comprehensive ablations, multi-judge calibration, human expert evaluation, and agentic code execution tests.</p>
+      <p>The authors clearly outline key limitations, including a drop in grounding after RL optimization, focus on parametric scientific ideation over dynamic retrieval, and English/NLP domain restrictions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:15:22.431487+00:00.</p>
+        <p>Coverage: 167283 of 167283 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One of the first steps of a research pipeline is generating ideas. Large Language
+Models (LLMs) are increasingly used to automate this step, but most of this work
+optimizes the quality of individual ideas, while overlooking diversity. In our work,
+we study document-grounded ideation, focusing on increasing the diversity of
+LLM generated ideas and ensuring they are high quality. Given prior papers, a
+model must propose a set of ideas that are each high-quality and clearly distinct
+from one another, while also being grounded in the input documents. To opti-
+mize for this, we propose training with a set-level reinforcement learning objec-
+tive. In our setup, in a single generation, the model writesKstructured idea cards
+grounded in the source papers, and the set is scoredjointly, where each idea&#x27;s qual-
+ity is weighted by its distance from the ideas written before it. This teaches </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+model to steer each new idea away from its predecessors. We show that our trained
+8B model achieves higher creative utility (a measure combining quality and diver-
+sity) than Claude Opus 4.8 and GPT-6 Astra on our contamination-free bench-
+mark. In a pilot human study with four experts, our sets are judged as promising
+as Claude Opus 4.8&#x27;s and contain marginally more unique ideas. When a coding
+agent runs proof-of-concept experiments on the ideas, our model&#x27;s success@kis
+comparable to Claude Opus 4.8&#x27;s, so we see that the added diversity does not cost
+any executability1.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Shao
+et al., 2024) against a set-level objective (adapted from the creative utility formulation). We then
+report this utility measure on a contamination-free test set that we put together. We also look at
+two existing benchmarks, GiantsBench (He-Yueya et al., 2026) and IdeaSeed (Chen et al., 2026).
+Our tested baselines include the untrained base model and its SFT checkpoint, strong closed-source
+agents, GIANTS (He-Yueya et al., 2026), and DARLING (Li et al., 2025), an alternative quality-
+diversity objective that we retrain in our setting.
+We show that our 8B trained model achieves the highest creative utility on our test set, outperform-
+ing strong closed-source agents and competing quality-diversity objectives such as DARLING. A
+small pilot human study with four expert annotators finds that our sets are comparable to Claude
+Opus 4.8&#x27;s in the number of promising ideas, while </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In our setting, each promptxis answered by a set ofKoutputsU={u 1, . . . , uK}written in a
+single generation, after a shared reasoning prefix. This set is the rolloutyin Eq. 1, so GRPO scores
+it with one scalar and computes one advantage per set. AllKoutputs therefore share that single
+credit signal. Our goal is a set that is high-quality and whose outputs are mutually distinct. Then we
+train the model using aset-levelobjective using the definition below:
+Rset(x, U) =
+KX
+i=1
+q(ui)·minj&lt;i d(ui, uj),min j&lt;i d(ui, uj) := 1ifi= 1(2)
+For each item in the generation, we multiply its quality by how far it is from its nearest predecessor
+and aggregate over the set to get the reward. A redundant but high quality item earns almost nothing
+(Fig 1).
+The objective has two components: a quality functionq(u i)∈[0,1]that scores an output for the
+prompt, and a distanced(·,·)∈[0,1]between two outputs. </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We instantiate quality (q) and distance(d) in Equation 2 for document-grounded ideation as follows:
+3
+Preprint. Under Review.
+Quality:A part of ideation is to come up with directions that are worth pursuing next, so we define
+quality as long-term scientific impact (Tong et al., 2026). While there are other properties ofgood
+ideas such as fluency or soundness, these are not sufficient to decide if the idea is worth pursuing
+next. We therefore treat soundness as a separate axis, which we only probe with a small execution
+check (Section 6.2), rather than the training target. We anchor long-term impact to the gold ideag,
+a reference idea whose value is already established, so the judgment reflects what the field found
+worth doing. Section 3.2 describes how we obtaing. We model impact as a pairwise judgment
+between the generated ideauand the gold ideag:
+q(u) =I(u, g) </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=
+
+
+
+1ifu≻g,
+0.5ifu∼g,
+0ifg≻u.
+(3)
+whereI(u, g)is the pairwise impact judgment, andu≻gmeans the judge deemsuhigher-impact
+thang, andu∼gmeans it cannot separate them.
+Distance.Distance captures whether two ideas represent different directions. Two ideas can share
+a problem while having completely different methods. We operationalize this metric by scoring
+semantic distance field-wise over theproblem gap,claim, andmethodfields, using an LLM-judged
+similarity rubric, and averaging with equal weight across the three fields.
+d(ui, uj) = 13 dproblem(ui, uj) +dclaim(ui, uj) +dmethod(ui, uj),(4)
+where eachd field ∈[0,1]is a per-field distance derived from a 1–5 LLM-judged similarity rubric
+and normalized to be in the[0,1]range.
+For impact reward we use an off-the-shelf reward model,SciJudge-30B(Tong et al., 2026) and
+for distance we usegpt-oss-120b(OpenAI, 2025). Details around the prompts </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is disjoint from the training
+split we use for our data (Section 3.2). We compare our model against GIANTS-4B, which
+was trained on the GiantsBench train split (Appendix D).
+3.IdeaSeed(Chen et al., 2026). A dataset of 11k pairs of published papers, each with a
+human-written proposal and its related-work context, which acts as input. We use this
+benchmark to test whether a trained model keeps the breadth of idea types that the research
+community pursues. We report this on a sample of 500 instances (Appendix D).
+Metrics.Our primary metric isCreative Utility (CU)(Wadhwa et al., 2026):
+CU(U) = max
+τ
+P|U|
+i=1 γ i−1 quτ(i)  minj&lt;i duτ(i) , uτ(j) P|U|
+i=1 γ i−1
+,(5)
+Hereτranges over orderings of the setU,qis quality,dis distance (withmin j&lt;1 d:= 1), and
+γ∈(0,1]is a patience discount on later ideas. The denominator normalizes CU to[0,1]. The
+maximum over orderings is combinatorial, so, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>following Wadhwa et al. (2026), we evaluate it with
+the greedy order. We useγ= 0.9andK= 3.
+We also report two components of the reward separately.Quality (q)is the average length-controlled
+win rate (Dubois et al., 2024) of an idea against the gold idea (Eq. 3) as a strict win-rate, judged with
+GPT-5.4-mini(Appendix C.1).Distance (d)is the mean pairwise distanced(u i, uj)within the
+set (Eq. 4), judged withgemini-3.5-flash. We also reportgrounding(g), an LLM judge&#x27;s
+assessment of how crucial and faithful each idea&#x27;s declared source support is to what the documents
+actually claim. Grounding is judged withgemini-3.5-flash.
+5
+Preprint. Under Review.
+Table 1: Results on our test set. We report Creative Utility (CU) withγ= 0.9. Win Rate is the per-
+idea impact against the gold idea, corrected for length. Avg. Distance is the mean pairwise distance
+between the ideas in a set. Values in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parentheses are standard deviations across instances. Proposed
+(no think) has the highest creative utility; Proposed (think) is on par with DARLING and the no-SFT
+ablation.
+Model Creative Utility (CU)↑ LC Win Rate (q)↑Avg. Distance (d)↑
+General models
+Claude Opus 4.8 0.38(0.22) 0.210.80 (0.07)
+GPT-6 Astra 0.28(0.24) 0.15 0.86(0.06)
+Nemotron 120B 0.14(0.18) 0.050.79 (0.10)
+Competing objectives
+DARLING 0.52(0.17) 0.380.67 (0.13)
+Impact-only RL 0.38(0.18) 0.43 0.38(0.17)
+Impact+diversity, no SFT 0.51(0.26) 0.300.92 (0.07)
+Base and SFT
+Qwen3-8B 0.03(0.10) 0.010.80 (0.11)
+SFT (no think) 0.21(0.19) 0.07 0.77(0.09)
+SFT (think) 0.16(0.18) 0.060.76 (0.10)
+Proposed (SFT + RL)
+Proposed (no think) 0.64(0.23) 0.50 0.88(0.07)
+Proposed (think) 0.51(0.23) 0.34 0.83(0.08)
+ForIdeaSeed, we compare the model&#x27;s population-level idea-type distribution against the human
+idea-type distribution, per axis. We </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposed (no think) achieves the highest Creative UtilityTable 1, shows that the proposed model
+trained with the set-level reward and no thinking,Proposed (no think), achieves the highest creative
+utility and win-rate, with high distance between ideas. This utility increases from 0.03 (base model),
+to 0.21 (SFT no think) to 0.64 post our proposed training (no think). We also beat state of the art
+closed source models, where Claude Opus 4.8 achieves a CU of only 0.38 and GPT-6 Astra achieves
+0.28. The thinking variant of our proposed training,Proposed (think)achieves a utility of 0.51,
+which still beats both closed-source models but is lower than the no-think variant and on par with
+DARLING (0.52) and the no-SFT ablation (0.51). We discuss this trade-off at the end of this section.
+The high creative utility is becausebothimpact against gold (win-rate) and idea diversity are high
+for our </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct a pilot user study to evaluate if the ideas are usable, promising and unique to humans.
+To recruit users, we set a minimum criterion that they have a PhD in the field of NLP and at least
+four published academic papers in top-tier conferences. We onboard four participants for the task,
+that meet our established criteria. Each user gives us a preference for the topics within NLP/ML they
+are comfortable with (self-declared expertise), and we match them with a subset of queries from our
+test set that fall under those topics. Each user gets assigned 15 instances and they blind evaluate
+sets of ideas from three systems: Claude Opus 4.8, Qwen3-8B and our Proposed (no think) model.
+Overall, each user gives judgments on 45 sets of ideas.
+For each set of ideas, our experts make three judgments: (1) which ideas are worth pursuing as early-
+stage research directions (promising); (2) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ignoring quality, the largest subset of ideas that pursue
+substantively different directions (unique); and (3) the same subset, restricted to ideas marked worth
+pursuing (Unique Promising). Two ideas count as the same direction when carrying out one would
+largely address the other. Generally, a higher score is better for all these metrics.
+Table 4: Human study results with 4 annotators, 15 papers
+each. We see our proposed model generates ideas that are
+as promising and diverse as Claude-Opus-4.8. Proposed is
+significantly better than Qwen3-8B on all three metrics.
+System Promising Unique Unique Promising
+Qwen3-8B1.52 0.83 2.520.62 1.420.81
+Claude Opus 4.82.20 0.73 2.720.52 2.030.76
+Proposed2.17 0.72 2.830.38 2.050.75
+ResultsTable 4 reports aggregate
+judgments across 4 annotators and
+60 instances. Our model&#x27;s portfo-
+lios contain 2.17 promising ideas and
+2.83 unique ideas on average, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having established the quality and diversity of ideas in the previous sections, we check if the gen-
+erated ideas hold up when carried towards execution. This is like a held-out quality check for the
+model trained on the impact signal. To test this, we take 15 instances and execute sets of 3 ideas from
+Claude Opus 4.8 and our no-think and think models. Every idea frozen into a card independently
+with the source hidden and handed to a Claude Code agent (Claude Opus 5) in a fixed sandbox
+with a 90-minute, $30 budget and no GPU, identical for every idea. The agent designs and runs a
+proof-of-concept test for early signal on the claim, then self-reports one verdict:supports,refutes
+or,inconclusive.Supportsrequires a positive result covering most or all of the claim.
+Table 5: Execution results of 132 ideas
+by a coding agent.
+Armk= 1k= 2k= 3
+Claude Opus-4.8 13% 20% 27%
+Proposed (no think) 11% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22% 33%
+Proposed (think) 10% 19% 29%
+Table 5 reports success@k. Fork= 3it is the fraction
+of instances (15; 14 for think) for which at least one of
+the 3 ideas from a system gets asupportsverdict from the
+agent. Fork &lt;3we average that indicator over all size-k
+subsets of the instance&#x27;s 3 ideas, then over instances. Our
+models are comparable to Claude Opus 4.8 at everyk. We
+find no evidence of a quality loss relative to Claude Opus</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more useful than a single one.
+What a run looks like.Given a frozen card, the agent
+first turns the claim&#x27;s properties into concrete measurements: it picks datasets, controls and thresh-
+8
+Preprint. Under Review.
+olds. It then runs a first proof of concept, and revises the plan after seeing its own results. In the
+example in Appendix F, we show a memory-benchmark idea from the think model. The first run
+showed that one planned probe could not support the claim&#x27;s &quot;shared failure&quot; conjunct. The agent
+replaced the probe with three pre-registered ones and fixed its decision rules before running them.
+The final verdict issupports. A qualitative read of this run suggests the verdict is somewhat stronger
+than the evidence in places (Appendix F), so we treat verdicts as early signals for a researcher to
+follow up rather than as findings. Table 18 shows additional examples of claims, verdicts </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We score the quality of an ideaq(u)via a pairwise reward model that compares a generated idea
+against the gold idea (g) for the same source set and returns which one is likely to have higher
+scientific impact. The resulting win/loss is the impact termI(u)of Section 3.1. The judge is called
+with both orderings of the pair to cancel position bias (Zheng et al., 2023), andI(u)is the fraction
+of orderings won (∈ {0,0.5,1}). Where ifuwins in both orderings, we reward it 1, ifuloses in
+both orderings we reward 0, and ifuwins in one and loses in the other, we call it a tie and reward
+0.5.
+Table 8: Impact-judge win-rate. † evaluation judge; ‡
+training-reward judge.
+Impact judge win-rate
+SciJudge-30B‡ 0.65
+gpt-5.4-mini† 0.74
+claude-sonnet-50.74
+Length-controlled win rate.To
+avoid any length biases in the
+preferences, we report a length-
+controlled win rate, following
+Length-Controlled </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>counts&gt;0,
+winner above loser by a margin≥5, we get this from Semantic Scholar). We rewrite each instance
+in the pair into idea-only summaries that reveal no results, metrics, or titles; the judge then compares
+ideas, and the higher-uptake paper is the gold winner. This yields122labeled pairs (244papers).
+We ask the judge which idea is higher impact. For validation we only prompt the model once and
+report the strict win rate (no ties). On the idea-card format used throughout the paper, the evaluation
+judgeGPT-5.4-minipicks the higher-impact idea74%of the time. The training-reward judge
+SciJudge-30B, scores65%(Table 8). Between Claude and GPT, we went ahead with the latter
+for cost reasons.
+Because the reward is evaluated on every rollout during RL, its judge is queried orders of magnitude
+more often than the evaluation judge, which is applied once per test instance. We therefore </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>see. Each pair is presented with the same
+idea format and every rater scores all three fields with the identical scoring rubric. Two annotators
+(also authors on the paper), independently score 100 pairs. We then run the LLM judges on the
+same pairs through the same prompt. In Table 10, we report the human annotator agreement as
+well as agreement with the LLM as a judge. Humans achieve a moderate agreement of around 0.36
+(Spearman). The training-reward judge i.e.gpt-oss-120bmatches the human-human ceiling on
+the aggregated distance (ρ=0.37vs. a human–humanρ=0.36), so the reward reproduces the human
+ordering of idea pairs about as well as a second annotator does. The stronger reference judge which
+is used for the final evaluation i.e.gemini-3.5-flash, agrees more closely (ρ=0.50ond).
+Table 10: Distance-metric validation onn=100within-set
+idea pairs rated by both human annotators, over the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because
+the greedy order is one particular ordering, its value is a lower bound onCU(U), so it can only
+understate a set&#x27;s CU. It also depends only on the set and not on the order in which a model happened
+to write its ideas, which is what we want when comparing models, especially since we have baselines
+where wesamplefrom a model instead of generating a set.
+CU differs from the training rewardR set in three ways: (i)R set takes the generation order instead
+of the best ordering; (ii) it applies no patience discount (γ= 1) and is unnormalized; and (iii) CU is
+computed with the evaluation judges rather than the training judges.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +309,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

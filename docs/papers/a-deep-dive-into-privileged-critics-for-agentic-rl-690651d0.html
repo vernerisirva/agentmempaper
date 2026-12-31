@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>A Deep Dive into Privileged Critics for Agentic RL</h1>
           <p class="hero-copy">Xintong Zhang, Yingqi Peng, Zicheng Liu, Wenhui Chen, Shuyi Ouyang, Zijian Zou, Guannan Zhang, Yuwei Wu, Zhi Gao, Hongwei Xue</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,303 @@
             <p>Large language model (LLM) agents need accurate value estimates for effective and sample-efficient reinforcement learning (RL) on long-horizon tasks. Proximal Policy Optimization (PPO) relies on a critic to estimate expected returns and guide policy updates. With only a terminal reward, the critic must assess progre...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a rigorous, controlled empirical and theoretical investigation into privileged critic architectures for agentic RL, validating the mechanism across diverse domains and multiple independent benchmarks without data leakage to the actor.</p>
+      <p>The authors transparently report testing on a single base model scale (9B) and one training run per configuration, noting the need for wider exploration of model scales and evaluation formats.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:18:24.224931+00:00.</p>
+        <p>Coverage: 63219 of 63219 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scripts used to compute terminal rewards. Reference
+answers can improve policy learning when used as privileged critic inputs, but the benefits of evaluation
+criteria are less clear. We systematically investigate whether giving critics these criteria improves
+policy performance and sample efficiency. Across Work General, Code, and Terminal, Privileged
+PPO simply adds each task&#x27;s existing evaluation criteria to the critic&#x27;s input. The actor sees only its
+interaction history, and no additional annotations, rollouts, or inference costs are required. Privileged
+PPO outperforms Standard PPO by 0.76–3.37 points across five benchmarks and reaches the same
+training reward targets with 10.4%–18.7% fewer rollouts. The privileged critic more accurately ranks
+trajectories from the same task by final reward. Controlled replay shows that shifts in each trajectory&#x27;s
+mean advantage explain most of the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>systematically analyze the use of task evaluation criteria as privileged
+information for the critic. These criteria are the grading rubric in Work General, the test command
+and test patch in Code, and the test command and verification script in Terminal. Standard PPO and
+Privileged PPOuse the same criteria to compute terminal rewards (Figure 1a). Only the privileged
+critic also uses them alongside the interaction history to estimate returns. Each token&#x27;s raw advantage
+equals the terminal reward minus the value predicted just before that token. Even with the reward
+fixed, these criteria can thus change the actor&#x27;s feedback throughout a trajectory. The actor sees
+only its interaction history during training and deployment. Privileged PPO requires no additional
+annotations or rollouts and leaves actor inference unchanged.
+Under matched rollout budgets, Privileged PPO improves mean training </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task more accurately in all three domains. Privileged PPO gains 0.76–3.37 points on five
+held-out benchmarks and reaches the same training reward targets with 10.4%–18.7% fewer
+rollouts.
+2</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The evaluator assigns a terminal reward to each complete trajectoryτ based on task-specific evaluation
+criteria. Let Z denote these criteria across tasks and z their realization for a particular task, such
+that R=R(τ, z) . Following prior work on asymmetric actor–critic methods [Pinto et al., 2017,
+Venkatraman et al., 2026, Qi et al., 2026], we use z as privileged information for the critic during
+training. The actor observes only the interaction history ht, while the privileged critic uses both ht
+andz(Figure 2) to estimate
+V π(ht, z) =Eπ[R|h t, Z=z].
+5
+Interaction historyh t Actorπ old(· |ht) Environmentht at
+Update historyh t+1 = (ht, at, ot+1)
+Privileged critic
+vt =V ϕold (ht, z)
+Advantage estimation
+ˆAt =R−v t
+Reward evaluator
+R=R(τ, z)
+ht Trajectoryτ
+vt R
+PPO actor updateθ
+Critic updateϕ
+Lvalue = 12 ⟨(Vϕ(ht, z)−R)2⟩B
+yt =R
+γ=λ GAE =λ target = 1
+Evaluation criteriaz
+Work </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>General
+Grading rubric
+Code
+Test command + test patch
+T erminal
+Test command + verification script
+Privileged PPO only Both PPO variants
+Figure 2:Standard PPO and Privileged PPO.Both use the same evaluation criteria to compute the
+terminal reward. Only the privileged critic receives these criteria as input.
+In our PPO setup, the actor and critic are separate models. The critic influences policy learning
+through advantage estimation, so the actor does not need z at inference time. We obtain z directly
+from the task definition, requiring neither additional rollouts nor changes to the scoring procedure.
+Privileged advantage estimation.Privileged PPO changes the information available to the baseline
+while preserving the timing of each value estimate. For each token at ∼π old(· |ht), the frozen
+baseline vt =V ϕold (ht, z)uses the same pre-token history ht as the actor, together with z. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and baselines.We use Dressage [Huang et al., 2026] for multi-turn agent rollouts and PPO
+training. Within each domain, Standard PPO and Privileged PPO start from MiMo-V2.6-Distill-
+Qwen-9B [Qiao et al., 2026] and use the same evaluation criteria to compute rewards. Only the
+privileged critic uses these criteria as inputs. We report the base model&#x27;s scores for reference and
+include GRPO as a training reward baseline for Work General (Appendix A).
+Training data and settings.We train separate agents on three task collections with different forms of
+feedback. We use the General and Code subsets of MiMo-V2.6-RL-oss for rubric-graded knowledge
+work and software engineering tasks scored by executable tests, respectively. For Terminal, we
+use TMax [Ivison et al., 2026], where scripts verify the environment after the agent finishes. Both
+PPO variants use a 10-step critic warm-up (Table 2) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and a single terminal rewardR∈[0,1] . With
+γ=λ GAE =λ target = 1, the value target is R throughout each complete episode. Following BPCO
+[Qi et al., 2026], we use a bounded critic in both PPO variants to constrain value predictions to (0,1) .
+Appendix B compares early critic learning with and without this constraint in a pilot experiment.
+Table 2:Hyperparameters shared by Standard PPO and Privileged PPO across all three domains.
+Hyperparameter Value
+Rollout batch size 128
+Rollouts per prompt 1
+Actor learning rate1e-6
+Critic learning rate1e-5
+Discount factorγ1
+GAEλ GAE 1
+Value targetλ target 1
+Critic output range(0,1)
+Critic warm-up steps 10
+Evaluation benchmarks and metrics.We use EV = 1−Var(R−v t)/Var(R), where R is the
+terminal reward and vt is the critic&#x27;s prediction before token t. We average reward and EV over the
+common training interval (Table 4). For Work General, JobBench </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare Standard PPO and Privileged PPO on benchmarks (Table 3) and track training reward
+and critic EV within each domain (Figures 3–5). For benchmark evaluation, we use the step 160
+checkpoints for Work General and the step 150 checkpoints for Code and Terminal. Appendix C
+compares the two policies on one task from each domain and examines how both critics score the
+same attempts.
+Table 3:Benchmark scores by domain. Base denotes MiMo-V2.6-Distill-Qwen-9B.
+Benchmark Base Standard PPO Privileged PPO Gain
+Work General
+JobBench[Li et al., 2026c]17.1 19.222.2+3.0
+OfficeQA Pro v1[Opsahl-Ong et al., 2026]21.1 25.626.3+0.8
+Code
+SWE-bench Verified[Jimenez et al., 2024]64.2 65.666.6+1.0
+SWE-bench Pro[Deng et al., 2025]45.0 46.247.6+1.4
+Terminal
+Terminal-Bench 2.1[Merrill et al., 2026]36.0 49.452.8+3.4
+8</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does privileged information improve both value estimation and policy learning across domains?
+Privileged PPO achieves higher mean critic EV and training reward in all three domains (Figures 3–5,
+Table 4). Across all five benchmarks, the gains range from 0.76 to 3.37 points (Table 3). These gains
+require only a simple modification to the critic&#x27;s input, with no additional training rollouts or changes
+to the actor&#x27;s inference procedure. The evaluation criteria are provided exclusively to the critic.
+As Table 4 shows, the gain in mean EV is nearly three times as large in Work General as in Code, yet
+the gain in mean training reward is smaller.
+Table 4:Mean training reward and critic EV . Gains are computed before rounding.
+Training reward Critic EV
+DomainStandard Privileged Gain Standard Privileged Gain
+Work General 0.72060.7400+0.01950.25680.2916+0.0348
+Code </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.36430.3908+0.02640.17820.1912+0.0129
+Terminal 0.39370.4506+0.05690.16680.2145+0.0477
+Does privileged information improve training sample efficiency?
+Privileged PPO reached the training reward target with fewer rollouts in all three domains (Figure 6).
+The reduction was 13.25% in Work General, 18.71% in Code, and 10.37% in Terminal. The largest
+saving was in Code, where Privileged PPO needed 16,128 rollouts compared with 19,840 for Standard
+PPO.
+For each domain, we set the target to Standard PPO&#x27;s trailing 20-step mean reward at step 160 for
+Work General and step 150 for Code and Terminal. We record the first of five consecutive steps at
+which this moving average meets or exceeds the unrounded target. Each curve extends through the
+reference checkpoint or the first qualifying step, whichever comes later. We count all rollouts before
+filtering, including critic warm-up. Appendix D </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>examines sensitivity to the averaging window and
+reports mean rewards over the next 20 steps after Privileged PPO first qualifies.
+Does privileged information improve within-task trajectory ranking?
+The privileged critic achieves higher within-task ranking accuracy than the standard critic in all
+three domains under all three comparisons (Table 5). When we average critic values over all agent-
+generated tokens, ranking accuracy rises from 63.5% with the standard critic to 78.4% with the
+privileged critic across all 384 pairs. These results show that the privileged critic better distinguishes
+successful from failed attempts at the same task in Code and Terminal, and higher-scoring from
+lower-scoring attempts in Work General.
+10
+Standard PPO Privileged PPO Reward target
+Training reward (20-step mean)
+Cumulative training rollouts
+W ork General
+0.55
+0.65
+0.75
+0.85
+4k 8k 12k 16k </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20k
+0.8033
+2,560 saved
+(13.25%)
+Code
+0.20
+0.30
+0.40
+0.50
+4k 8k 12k 16k 20k
+0.4993
+3,712 saved
+(18.71%)
+T erminal
+0.20
+0.30
+0.40
+0.50
+0.60
+4k 8k 12k 16k 20k
+0.5506
+1,792 saved
+(10.37%)
+Figure 6:Training sample efficiency across domains.Circles mark when each method first meets the reward
+target. Arrows show the number and percentage of rollouts saved.
+To study within-task differences (Section 4.3), we compare two attempts at the same task. A ranking
+is correct if the critic assigns a higher score to the attempt with the higher terminal reward. At step
+150, we evaluate all three strategies on the same 128 trajectory pairs per domain (Appendix E).
+We distinguish token-level actions from agent turns. An agent turn is a contiguous sequence of tokens
+generated by the agent. We number turns from one and denote the number of turns in trajectory i by
+Ni.Finaluses the critic value immediately </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>before the first token of the final turn in each trajectory.
+Matcheduses the critic value immediately before the first token of turn k in both trajectories, where
+k= min(N 1, N2).Meanaverages the critic values over all agent-generated tokens in each trajectory.
+Table 5:Within-task ranking accuracy at step 150. Gains are absolute differences in percentage points (pp)
+computed before rounding.
+Before final turn (%) Mean value (%) Gain over standard (pp)
+Domain Std. Priv. Std. Priv. Final Matched Mean
+Work General 69.9 76.6 68.8 80.5+6.6 +5.5 +11.7
+Code 60.5 78.1 55.5 77.3+17.6 +16.0 +21.9
+Terminal 65.2 82.0 66.4 77.3+16.8 +3.9 +10.9
+0.01 0.02 0.03 0.04 0.05
+Gain in mean critic EV
+10
+15
+20
+25Gain in ranking accuracy (pp)
+Work General
+Code
+Terminal
+0 5 10 15 20 25
+Gain in ranking accuracy (pp)
+Work General
+6.6
+5.5
+11.7
+Code
+17.6
+16.0
+21.9
+Terminal
+16.8
+3.9
+10.9
+Final Matched MeanRanking by </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory mean value
+(a) Value estimation and ranking (b) Within-task ranking at step 150
+Figure 7:Within-task ranking gains over Standard PPO at step 150.(a) Mean critic EV gain over training
+versus ranking accuracy gain underMean. (b) Ranking accuracy gains under all three strategies.
+Code shows the smallest gain in mean critic EV (+0.0129) but the largest gain in ranking accuracy
+underMean( +21.9 percentage points, Figure 7a). Code also leads underFinalandMatched
+(Figure 7b). These results highlight the complementary roles of EV and within-task ranking accuracy
+in evaluating critic quality.
+How does privileged information reshape the actor&#x27;s learning signals?
+Most of the change in raw advantages comes from shifts in the mean advantage of each trajectory. At
+step 150, we evaluated both critics on the same trajectories sampled by the standard actor in each
+domain, without filtering by </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward (Appendix F). With equal weight assigned to each trajectory,
+shifts in trajectory means account for 76.2% of the mean squared change in raw advantages in Work
+General, 83.5% in Code, and 76.5% in Terminal.
+11
+In a separate gradient replay experiment, zero-reward attempts account for a larger share of the batch
+gradient projection under the privileged critic in all three domains (Figure 8). The mean share rises
+from 61.51% to 83.54% in Work General, from 58.44% to 85.27% in Code, and from 72.73% to
+95.93% in Terminal.
+In Code and Terminal, the share increases in every replay batch. At step 150, switching critics on the
+same trajectories also increases the mean gradient norm of failed attempts by 28.5% in Code and
+35.1% in Terminal, while gradients on successful attempts weaken.
+On failed attempts (R= 0 ), higher value estimates give tokens more negative weights in the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What can a critic learn from evaluation criteria?A reference solution shows one way to complete
+a task. A rubric, test, or verification script specifies what the evaluator checks. In our experiments,
+both PPO variants used the same checks for scoring. The privileged critic ranked attempts at the
+same task more accurately, showing that evaluation criteria help distinguish the relative quality of
+attempts even when task difficulty is held fixed.
+From value estimation to policy learning.Larger gains in critic EV did not consistently translate
+into larger gains in training reward. Code showed the smallest improvement in EV but the largest
+gain in within-task trajectory ranking. With the actor and trajectories fixed, switching critics changed
+raw advantages mainly through shifts in trajectory means. Zero-reward attempts accounted for a
+larger share of the batch gradient projection in all </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three domains. In Code and Terminal, changes
+in gradient magnitude explained nearly all of this increase. Together, these results show that the
+privileged critic gives greater relative weight to negative feedback from zero-reward attempts in the
+actor&#x27;s policy gradient.
+Limitations.Our experiments cover three agent domains with a single model size and PPO config-
+uration and one training run per method per domain. Future work could examine how well these
+findings generalize across model sizes and training configurations. It could also isolate the effects
+of different evaluation formats and quantify the trade-off between additional critic computation and
+rollout savings at matched held-out performance.
+Conclusion.Across Work General, Code, and Terminal, we varied only whether the critic used the
+criteria that determined the terminal reward. Privileged PPO improved scores on all five </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Work General with GRPO as an additional baseline
+To assess whether Privileged PPO&#x27;s reward advantage over Standard PPO also holds against a
+critic-free baseline, we compare both PPO variants with GRPO on Work General through step 160
+(Figure 9). GRPO uses a group-relative baseline without a learned critic, so we compare the mean
+and variability of training rewards.
+1 40 80 120 160
+Training step
+0.5
+0.6
+0.7
+0.8
+0.9
+Training reward
+Standard PPO Privileged PPO GRPO
+Figure 9:GRPO vs. Standard PPO and Privileged PPO.Training reward on Work General.
+Over the final 30 steps (131–160), Privileged PPO achieves the highest mean reward (0.824), followed
+by Standard PPO (0.807) and GRPO (0.799). Privileged PPO exceeds Standard PPO on 24 of these
+30 steps, and the two runs show similar variation in reward across steps (standard deviations of
+0.020 and 0.021, respectively). GRPO fluctuates more </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the same histories, the privileged critic ranked the passing
+patch higher (0.7096 versus 0.5004). The value of the passing patch minus that of the failing patch
+changed from−0.0117to+0.2092. Neither actor saw the regression tests during generation.
+D Robustness of training sample efficiency
+Counting rollouts.We use the full training logs to identify the first qualifying step for each method
+and count 128 rollouts per completed step, including critic warm-up. Figure 6 reports the first step of
+each qualifying five-step sequence. If we instead count through the fifth step for both methods, the
+estimated savings are 12.90% in Work General, 18.24% in Code, and 10.07% in Terminal.
+19
+Sensitivity to the averaging window.For each window length, we recompute the target at the
+same reference checkpoint and retain the five-step criterion. Privileged PPO qualified earlier in all
+nine comparisons </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 6).
+Table 6:Training steps saved by Privileged PPO under different averaging windows. The last two
+columns give the first qualifying steps for the 20-step window used in Figure 6.
+Steps saved by window length First qualifying step
+Domain 10 steps 20 steps 30 steps Standard PPO Privileged PPO
+Work General 25 20 24 151 131
+Code 11 29 21 155 126
+Terminal 5 14 36 135 121
+Reward over the next 20 steps.We also average training rewards over the 20 steps immediately
+after the first qualifying step of Privileged PPO. This window does not overlap with the 20-step
+window used to identify that step. The mean reward exceeded the target in each domain, reaching
+0.8188 in Work General, 0.5135 in Code, and 0.5896 in Terminal.
+E Within-task ranking and code edits
+Paired trajectories.For each of 128 tasks per domain (384 in total), we paired two trajectories
+with the same task ID and different </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +369,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

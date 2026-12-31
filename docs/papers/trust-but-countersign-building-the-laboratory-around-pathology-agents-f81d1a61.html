@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Trust, but Countersign: Building the Laboratory Around Pathology Agents</h1>
           <p class="hero-copy">Wenhao Zhang, Zhongliang Zhou, Yi Ping, Shiyuan Zhang, Pinqiao Wang, Lehan Yang, Tianlong Wang, Yiqing Yang, Daiqing Qi, John Kang, Sheng Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,234 @@
             <p>When a pathology agent finds a metastasis on a gigapixel slide, it can point to the lesion. But when it reports no metastasis, the evidence lies in how thoroughly it searched. How can we verify that search independently of the agent&#x27;s own account? With the search record fixed, 12 of 15 evaluable LLM judges gave inco...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work addresses a major structural weakness in autonomous gigapixel slide reasoning (unsupported negative claims) with rigorous audit theory and clear empirical validation. It presents formal bounds, transparently reports when bounds fail (micrometastases), and shows clear performance and reliability gains across extensive baselines without prompt gaming.</p>
+      <p>The authors explicitly state limitations: statistical bounds were tested primarily on breast sentinel lymph node metastasis, failed to meet the threshold on micrometastases, did not work out-of-the-box on prostate biopsies without an organ-specific detector, and require prior calibration on exchangeable slide distributions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:10:53.790819+00:00.</p>
+        <p>Coverage: 58181 of 58181 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When a pathology agent finds a metastasis on a gigapixel slide, it can point to the lesion. But when it reports no
+metastasis, the evidence lies in how thoroughly it searched. How can we verify that search independently of the
+agent&#x27;s own account? With the search record fixed, 12 of 15 evaluable LLM judges gave higher mean protocol
+adherence scores to incorrect calls after we added an unsupported claim of complete screening. We draw on
+the division of labor in a pathology laboratory, where the reader signs the report and the laboratory oversees the
+examination. Our environment,SlideTwin, records every view an agent receives. Across 19 systems, correct
+negative answers rested on a median 1.6% of the tissue. Our agent-agnostic harness,Countersign, controls
+the survey order, examines flagged fields at high magnification, and returns disagreements to the agent for
+review. The agent signs </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the laboratory countersigns. Under exchangeability, the 95% upper confidence
+bound on patient-averaged false certification for slides with macrometastases is 3.8% for any agent policy. On
+CAMELYON17, Countersign raised mean balanced accuracy across 12 agents from 49.3% to 63.7%. Across 8
+slide VQA test sets, Countersign improved balanced accuracy in 49 of 56 paired comparisons.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resolution so a pathologist can replay the
+search. Countersign is an agent-agnostic harness that fixes a random survey order before the first view. After
+the agent&#x27;s initial call, the harness completes the survey and opens every flagged field at 20×. A review head
+reads the completed record. If its prediction (the record&#x27;s answer) differs from the initial call, the same agent
+reviews that prediction and four fields. The agent signs the final call. The laboratory countersigns it if the
+record supports the claim.
+In a risk-limiting audit, the auditor draws the sample (Lindeman and Stark, 2012). Similarly, Countersign
+controls which fields count toward the survey. This lets us bound false certification by lesion class for every
+reading policy. We fix the detector and review head once per site or benchmark without retraining the agent.
+In this paper, we make three contributions:
+• </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SlideTwin, an environment that records every readingso that a pathologist can replay it. In its records,
+the correct negatives of 19 systems rested on a median 1.6% of the tissue.
+• Countersign, an agent-agnostic sign-out harnesswhose false passes are bounded for every agent. On
+the test, it certified no slide with a macrometastasis, so its bound of 3.8% for this class held, and after its
+second review the 12 registered agents turned 938 wrong lymph-node calls right and 151 right ones wrong,
+at under a minute per slide.
+• Countersigned calls that stay accurate across agents.Of the calls that Countersign countersigned, 95.1%
+were right, against 26.4% of the others. Across the 16 agents placed in it, whose balanced accuracy with
+Countersign ranged from 28.5% to 86.8%, and at a site on which nothing was tuned, countersigned calls
+retained consistently high accuracy.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checking an answer needs a record of what the model received. However, neither the agent&#x27;s report, which
+the agent writes, nor a viewer built for people, which does not log what a model receives at what resolution,
+provides one. SlideTwin serves an agentviews vt = (Bt, ρt) of a whole-slide image, each a region Bt at
+aneffective resolution ρt, the micrometers per pixel of the image that the model receives in a 1280×1024
+viewport, and the agent&#x27;s JSON actions choose the next view or end with a report. SlideTwin logs every view
+that it serves, and therecordof a reading is O={(B t, ρt)}. The agent chooses its views but cannot write the
+record, and since every pixel that the model reads passes through SlideTwin, a pathologist can replay exactly
+what the agent saw. As a result, any agent&#x27;s search can be measured in these common units. For example, the
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Figure 2, Countersign runs any agent in SlideTwin and takes the laboratory&#x27;s roles around the
+reader asH= (σ, D, h, V), four roles that act on one record.
+•σ , thesurvey order, is the screening protocol. It is a uniformly random order of the N survey fields at 5×,
+whereρ lo = 2µm/px, drawn once per slide and held by the harness.
+•D , thedetector, is the second look. It flags suspicious survey fields and the most suspicious point in each
+of them atρ lo, and it calls views at 20×, whereρ hi = 0.5µm/px, positive or negative.
+•h , thereview head, is the second review. It reads the record and the question and gives therecord&#x27;s answer.
+It is trained on labeled slides of other patients, or fixed, once per site or benchmark, and it is the same for
+every agent. On lymph nodes it consists of attention-MIL models on the logged tiles, and on the other
+benchmarks it is a probe, a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>classifier or a reader.
+•V , theverifier, is the countersignature. It maps an answer and a record to one of four verdicts, witnessed,
+certified, refuted or none, using a survey stop and a witness threshold θ= (t ∗, θw) that are set on
+development slides.
+An agent π is any reading policy, adaptive or randomized, open- or closed-weight, trained on any data. It is
+shown the fields that D flags but never D&#x27;s calls on them, so that it reads those fields itself instead of copying
+D&#x27;s calls.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Apresenceclaim is existential, and anabsenceclaim is universal. Therefore, an absence claim needscover,
+which means the tissue was surveyed at a resolution that reveals candidates, andclosure, which means every
+candidate was resolved at a resolution that decides it. The verifier reads only the record and D&#x27;s calls on it,
+and it sets one requirement for each claim.
+• Apresenceclaim requires two disjoint views at ρ≤ρ hi that D scores at least θw, so that one false call
+cannot witness it.
+• Anabsenceclaim requires at leastt ∗ survey fields served inσ&#x27;s order, requires every view thatDflags to
+be opened atρ≤ρ hi at its most suspicious point, and requires that no view atρ≤ρ hi is called positive.
+An absent call that meets its requirement earns acertificate, a present call that meets its own iswitnessed, and
+a call isrefutedwhen the record meets the requirement of the opposite claim. Afalse </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent.
+Proposition 1(False certificates are bounded for every agent).Assume that σ is drawn once, uniformly and
+independently of the tissue content and the agent. Only its prefix counts toward t∗. The detector is fixed, and
+Countersign checks every flagged field in this prefix at its most suspicious point as specified in Section 3.3. If
+a slide&#x27;s largest lesion meets f≥1 of the N survey fields and D misses it on a share ¯mof them, then for
+every policyπ,
+P(cert)≤a+ (1−a) ¯m, a=
+(︁N−t ∗
+f
+)︁/︁(︁N
+f
+)︁
+.(2)
+Proposition 2(False witnesses are bounded for every agent).Let Z be the second-highest detector score
+over a slide&#x27;s grid of ρhi fields, and let θw satisfy P(Z≥θ w |no lesion)≤α w. Then for every policy π,
+with views snapped to the grid,
+P(wit|no lesion)≤α w.(3)
+Proof of both propositions. For Prop. 1, the probability that none of the f lesion fields occurs in the first
+t∗ positions is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a. Otherwise the first lesion field is uniform over those f fields, and certification requires
+the detector to miss it. This happens with conditional probability ¯m. Additional views can only rule out a
+certificate. For Prop. 2, a witness requires two grid fields with scores of at least θw. Thus the second-highest
+scoreZon the full grid must satisfyZ≥θ w, regardless of which fields the agent views.
+Neither bound involves the agent or its independence fromD, so a site estimates them once for its detector,
+not once per agent. For eachkeptlesion classk,
+sup
+π
+P(cert|k)≤B k,sup
+π
+P(wit|∅)≤α w,(4)
+on slides exchangeable with the development slides, where k is the class of a slide&#x27;s largest lesion and ∅ a
+slide without one. We estimate Bk with D on development patients whose largest lesion is a macrometastasis,
+larger than 2 mm, a micrometastasis, larger than 0.2 mm and at most 2 mm, or </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>isolated tumor cells, ITC, up
+to 0.2 mm (College of American Pathologists, 2026), as a one-sided 95% upper confidence bound on the
+worst-case pass probability averaged over patients (Bates et al., 2021). We set θw so that αw = 5% holds
+with 95% confidence. With the stop t∗ =N− ⌊N/20⌋, the shortest lesion-blind stop that skips a single-field
+lesion with probability at most 5%, the bound Bk is 3.8% for macrometastases, 17.9% for micrometastases
+and 72.3% for ITC, and a site withholds every class above a fixed line, here 20%. Thus, a certificate states
+that the detector found no metastasis in at least 95% of the survey fields, with a 20× look at each flagged
+field, and that, on slides exchangeable with the development slides, a slide with a macrometastasis passes at
+most 3.8% of the time, whatever the agent.
+Running an agent with Countersign.Alone, an agent is judged on what it read </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For breast sentinel lymph nodes, where the question is whether a slide holds any tumor cells, we use
+CAMELYON17 (Bándi et al., 2019; Litjens et al., 2018) with Camelyon+ labels (Ling et al., 2025) and
+SLN-Breast (Campanella et al., 2019a,b). For prostate biopsies we use PANDA&#x27;s Radboud and Karolinska
+test sites (Bulten et al., 2022), and for slide VQA MultiPathQA, SlideBench-VQA and WSI-VQA (Buckley
+et al., 2025; Chen et al., 2025, 2024b). CAMELYON17 is our main test, because it classes each positive slide
+by its largest lesion, and SLN-Breast is a second site on which nothing was tuned. We compare 19 systems,
+namely 6 released or re-implemented agents and 13 VLM agents in SlideTwin. With Countersign, we ran 16
+agents on CAMELYON17, 12 of themregisteredbefore the test labels were opened.
+As in MultiPathQA (Buckley et al., 2025), we report balanced accuracy. But a cursory search can </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measured what agents saw before answering on CAMELYON17. Figure 3 illustrates 8 of the 19 systems.
+First, correct negatives rest on little search. Across systems, the median tissue coverage on correct negatives
+was 1.6%. In a follow-up with 6 agents, fewer than 1 in 20 correct negatives reached 90% coverage even when
+the prompt explicitly required it and the budget allowed it on almost every slide. Second, correct positives
+seldom rest on a witness. Among the 18 systems with a correct positive, the median fraction of correct
+positives with a witness was 1.5%. 7 systems had no witnessed positives. Third, standard benchmarks reward
+priors over search. On them, 42.1% of the correct answers of the 13 VLM agents except Qwen3.8-Flash-Next
+rested on no 20× field. Moreover, the agents were no more accurate than the same models answering from
+the thumbnail alone.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>used to train the review head
+from the 7 agents&#x27; evaluations. The best value is in bold and the second best underlined.
+MultiPathQA SlideBench-VQA Lymph node Prostate Countersignedaccuracy
+System TCGA GTEx PANDA SB Expert TCGA CPTAC WSI-VQA C17 SLN Rad. Kar. C17 SLN
+GIANT (GPT-5) 29.3 60.5 25.6 58.5 62.5 – – – – – – – – –
+BEACON (GPT-5) 22.9 65.3 17.5 58.9 53.1 – – – – – – – – –
+PathAgent 9.3 38.9 19.2 49.5 44.5 58.6 26.6 49.7 53.9 48.3 51.9 54.4 – –
+BEACON (Patho-R1-7B) 15.3 48.9 22.3 55.8 46.1 48.1 36.7 50.0 47.6 48.7 50.0 48.8 – –
+SlideChat 3.3 4.7 17.070.537.5 70.5 50.6 58.3 – – – – – –
+HistoSelect 5.9 5.2 16.7 68.0 41.4 67.5 44.3 60.4 50.0 50.0 50.0 50.0 – –
+PathNavigate 9.6 32.9 18.2 56.9 45.3 56.0 43.0 47.3 51.9 50.3 49.4 51.7 – –
+WSI-LLaV A 14.3 17.9 17.3 66.0 40.6 63.1 49.4 54.3 – – – – – –
+Patho-R1-7B 5.0 29.2 12.2 52.3 41.4 56.3 44.3 34.8 47.8 47.8 44.3 39.5 – –
++Countersign </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>43.5↑3861.3↑3223.5↑1156.3↑4.052.3↑1161.2↑4.951.9↑7.641.7↑6.949.2↑1.449.7↑1.949.8↑5.544.7↑5.290.8 90.6
+MedGemma-1.5-4B 4.9 9.3 15.1 32.5 32.0 40.7 31.6 33.4 37.0 41.2 48.7 46.2 – –
++Countersign74.1↑69 81.2↑7219.4↑4.354.8↑2253.9↑2262.3↑2245.6↑1454.3↑2150.1↑1365.0↑2472.5↑2452.6↑6.494.6 95.5
+Lingshu-I-8B 2.1 7.2 10.4 45.2 39.1 48.9 29.1 47.9 21.8 22.8 37.5 26.4 – –
++Countersign 13.3↑1116.2↑9.013.1↑2.749.7↑4.541.4↑2.352.2↑3.329.1±053.5↑5.628.5↑6.730.0↑7.237.7↑0.226.4±093.3 88.0
+Lingshu-32B 25.4 50.0 22.3 52.3 54.7 54.9 44.3 48.7 53.2 58.8 51.7 51.8 – –
++Countersign 46.1↑2166.5↑1634.8↑1255.8↑3.554.7±056.7↑1.844.3±054.5↑5.886.8↑3489.7↑3154.5↑2.851.8±096.795.2
+Qwen3.8-27B 21.9 49.6 21.7 55.8 59.4 59.7 44.3 45.5 67.5 67.7 53.3 52.9 – –
++Countersign 65.4↑4483.0↑33 33.7↑1264.0↑8.256.2↓3.265.7↑6.054.4↑10 61.2↑1684.6↑1782.6↑1566.7↑1353.5↑0.6 95.9 94.7
+MiniCPM-V-4.7 20.0 44.1 22.6 52.8 61.7 58.6 46.8 </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To answer this question, we ran every agent twice, once alone and once with Countersign, and we ran the 7
+agents released in 2026 on every benchmark, as shown in Table 1. First, the countersignature told right calls
+8
+Table 2:Claude Opus 5.5, a closed agent, and the mean of the 12 registered agents, on the same 88 CAMELYON17
+test slides. Arrows show the change from reading alone, where countersigned accuracy is not given, as almost no call
+was countersigned.
+Claude Opus 5.5 Mean of 12 registered agents
+Alone+Countersign Alone+Countersign
+Balanced accuracy 81.8 88.6↑6.849.8 65.4↑16
+Countersigned share 1.1 64.8↑640.9 47.5↑47
+Countersigned accuracy – 100.0 – 98.2
+Table 3:Ablation study on CAMELYON17 and averaged over the 12 registered agents. The columns give the share
+of correct absent calls certified, of correct present calls witnessed and of wrong calls refuted, then balanced </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy,
+rand. uses random fields in place of the detector&#x27;s, and own gives the review head the agent&#x27;s own record in place of the
+record thatσandDbuild. Dashes indicate that the corresponding metrics are undefined without the verifierV.
+σ D h V Certified Witnessed Refuted Bal. acc.
+✓ 0.0 6.9 1.4 49.3
+✓ ✓ 16.4 0.0 11.9 49.7
+✓rand.✓ 19.3 32.8 16.4 50.9
+✓ ✓ 0.089.014.1 52.8
+✓ ✓ ✓ 73.2 77.863.254.1
+✓ ✓own – – – 56.9
+✓ ✓ ✓ – – –63.7
+✓ ✓ ✓ ✓ 79.576.1 63.063.7
+from wrong ones, whatever the agent. On CAMELYON17, the agents&#x27; own records supported almost none of
+their calls when they read alone. However, with Countersign, nearly half of their calls were countersigned,
+which the survey of Countersign makes possible by design. Countersigned accuracy measures the reliability
+of these calls (95.1% pooled across the 12 registered agents). Countersigned calls were 68.7 percentage
+points more accurate </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>However, its own records supported only 1
+of its calls. With Countersign, most of its calls were countersigned, and every one of these was right.
+Second, the agents made more calls right after the second review. On CAMELYON17, the mean balanced
+accuracy of the 12 registered agents rose from close to chance to 63.7%, with a similar gain on small lesions,
+and the second review turned about 6 wrong calls right for every right call that it turned wrong. The 7 agents
+released in 2026 also gained at SLN-Breast, which suggests that the gain is not confined to the sites we
+developed on. Because the agent keeps the last word, the second review is a check in both directions. On
+CAMELYON17, Qwen3.8-Flash-Next and MiniCPM-V-4.7 kept their correct initial calls on most slides
+where the record&#x27;s answer was wrong, and where it was right, they signed the right call on about 9 in 10.
+When an agent </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Slides Development Test Endpoint
+False certificates
+Macrometastasis 106≤3.8 0.0 met
+Micrometastasis 41≤17.9 12.2 not met
+Negative slides
+False witnesses 315≤4.8 3.8 met
+Certified 315 75.0 74.3 met
+Table 4:CAMELYON17 test results for the bounds in Section 3.4, in % of the slides in each row. The worst-case
+policy applies to false certification. Development gives the bounds frozen before the test and the share of negatives
+certified there. A plan written before the test kept a class only if the one-sided 95% upper end of its test rate was at
+most 20%, and the false witness endpoint failed only if the test rejected a rate at or below 5%.
+comparison. Likewise, on the standard benchmarks, where the second review needs no detector, accuracy
+rose in most pairs of agent and benchmark, though it fell in a few, and an agent with Countersign was the
+most accurate system on most benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reached 63.7% balanced accuracy. By contrast, when the same
+head read only the fields that the agent had opened, with the same prompt and the same fields shown, they
+reached 56.9%. The verifier V leaves the final call unchanged and indicates whether the record supports it.
+Of the certified absent calls, 99.0% were right, and of the witnessed present calls, 91.3% were right, against
+17.2% of the present calls without a witness. As for cost, Countersign added under a minute per slide on one
+NVIDIA H200 GPU. Almost all of this time goes to the record and the review head, which every agent on a
+slide shares, so each further agent adds only a few seconds.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 3.4 bounds how often Countersign can certify a slide that holds a lesion, and how often it can witness
+a lesion on a negative slide, whatever the agent does. However, these bounds were estimated on development
+slides. Do they hold on slides that played no part in setting them? To answer this question, we froze D
+and the thresholds of V on development slides, fixed an endpoint for each bound in a plan and read the
+CAMELYON17 test slides once. For false certification, we used the worst-case agent, which answers absent
+as soon as Countersign has served t∗ survey fields. Every certificate requires at least these fields, and further
+views can only remove one, so a bound that holds for this agent holds for every agent. As shown in Table 4,
+the false witness rate on negative slides was 3.8% under the screening protocol and 6.3% in a separate full-grid
+analysis. For micrometastases, 5 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of 41 slides were certified. The one-sided 95% upper confidence limit of
+23.9% exceeded the prespecified 20% threshold. We retained the certificate bound for macrometastases, for
+which no test slide was certified. Therefore, on this test no agent in Countersign, the 12 registered agents
+included, could have received a certificate on any of the 106 test slides with a macrometastasis.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On slides, the bounds of Countersign have so far been tested on one task, breast sentinel-node metastasis. They
+cover missed macrometastases only and hold only on slides like the development slides. Micrometastases
+need a stronger detector, and other organs need a detector that works well enough on them, which ours did
+not on prostate biopsies. Apart from the registered readings on CAMELYON17, our analyses were run after
+the test labels were known.
+Ethical considerations
+A certificate attests an examination relative to its detector, not the absence of disease, and it could be over-
+trusted. Therefore, Countersign is meant to support the pathologist, who reviews every case before sign-out,
+and a laboratory should validate it on its own slides before any use (U.S. Food and Drug Administration,
+2025). All slides are public and de-identified, UNI2-h and CONCH are licensed for non-commercial </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +300,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +316,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 05:42:31</li><li>Last seen by Paper Scout: 2026-12-30 05:42:31</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-30 05:42:31</li><li>Last seen by Paper Scout: 2026-12-31 05:44:06</li></ul>
             <ul><li>arXiv: 2612.37636</li><li>Hugging Face Daily Papers IDs: 2612.37636</li><li>arXiv IDs: 2612.37636</li></ul>
           </section>
           <section class="detail-panel">

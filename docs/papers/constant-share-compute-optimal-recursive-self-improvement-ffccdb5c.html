@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Constant Share: Compute-Optimal Recursive Self-Improvement</h1>
           <p class="hero-copy">Erfan Darzi, Aliasghar Pourghani, Shahab Rahimirad, Sheng He</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,522 @@
             <p>Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment. Both draw on one total budget of model calls. Across hundreds of logged runs of prompt optimizers, GEPA and HyperAgents, running self-improvement to completion (the...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses an important and under-explored trade-off in recursive self-improvement pipelines with solid theoretical foundations and extensive empirical corroboration across hundreds of runs and multiple model families. Uncertainty and edge cases are clearly evaluated and bounded.</p>
+      <p>The manuscript explicitly addresses its core limitations: the 4% share is not universally optimal across extreme elasticity domains, best shares shrink at extreme scale budgets, past logs that predict future gains could favor adaptive stopping, and varying token lengths per call degrade performance against no-improvement baselines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:06:19.221154+00:00.</p>
+        <p>Coverage: 165473 of 165473 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>constant share in the worst
+case, even if it sees the exact accuracy at every
+step. Ourconstant-share rulestops improving
+once 4% of all calls are spent, without observ-
+ing scores. With its share set on separate runs
+and all calls priced alike, its average number of
+correct answers stays within 1% of that of the
+best single share in hindsight at all six total bud-
+gets tested, and it beats the no-improvement and
+full-run baselines and stall-based rules, and both
+baselines again on new models with longer runs.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Constant Share: Compute-Optimal Recursive Self-Improvement
+0% 0.25% 1% 4% 16% run&#x27;s end
+improvement share (% of the total budget) at which improving stops
+correct answers
+per 1,000 calls
+rewrites itself
+376
+no improvement
+425 correct answersper 1,000 calls
+325
+the full-run baseline
+too little
+AI still weak
+too much
+strong AI, fewer calls left
+calls
+0% improve
+100% deploy
+4.6% improve
+95.4% deploy
+ improve27%
+ deploy73%
+the 4% rule
+Figure 1.When to stop improving.Under a fixed total budget of 16,384 model calls shared between testing candidates and answering new
+questions, the curve shows correct answers per 1,000 calls against the share of calls after which improvement stops (log scale; the vertical
+axis does not start at zero), averaged with equal weight over the four test sets (466 runs). The full-run baseline trails the no-improvement
+baseline (dashed line), whereas the 4% rule (set </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>were
+accepted, so no rule observing this timing beats the best
+fixed number of candidates on average (Theorem 1). Even
+an oracle rule that sees exact accuracies gains little if returns
+diminish (Theorem 2). Second, the best share is set by the
+elasticityof accuracy, the percentage accuracy gain from
+1% more checks (Theorem 3). The elasticity ranks the best
+shares of 17 task–model pairs (runs of one set that share the
+task and the model that answers) with rank correlation 0.91
+(Figure 6). How fast gains diminish predicts how the best
+number of checks scales with the total budget, forecasting
+4.7-fold growth for eight times the total budget (Theorem 4).
+Third, when only a range of elasticities is known, no rule
+that sees only its own run beats one constant share in the
+worst case, even if it observes the exact accuracy at every
+step (Theorem 5).
+Rule.The theory motivates using a constant </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>share, and the
+design runs set its value. The resultingconstant-share rule
+(Section 5) is a default for when nothing is known about a
+loop: stop improving once 4% of the total budget is spent,
+regardless of selection scores. Set solely on 317 design runs
+and tested on 466 test runs, with all calls priced alike, the
+4% rule delivers on average 18% more correct answers than
+the no-improvement baseline, 3% more than the full-run
+baseline and 4% more than stopping after five stalled rounds
+across 32,768 to 262,144 calls. Across 8,192 to 262,144
+calls, its average number of correct answers stays within 1%
+of that of the hindsight-optimal share at each of the six total
+budgets, whereas every rule in Table 2 that ignores the total
+budget falls at least 3.5% behind somewhere, even under its
+safest design-run setting. With task–model pairs weighted
+equally, the rule loses 3.9% on average against </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompt tokens; there, the 4% rule loses its lead
+over the no-improvement baseline. Theno-improvement
+baselinenever improves and earns B q0. Thefull-run base-
+lineruns to the last logged round. Finally, Ct/B is the
+improvement share.
+Logged runs and replay.Arunis one logged execution of
+a loop. Stopping a run early only cuts its log short, so we
+canreplaydifferent stopping rules on the same logged runs.
+We use five sets of real runs (823 runs in total), organized
+into three experimental roles:
+Design runs (317):We use 650public runsof Hu &amp; Tang
+(2026). Each starts from a one-sentence prompt for TREC
+(50 classes) (Li &amp; Roth, 2002), Banking77 (Casanueva et al.,
+2020) or GSM8K (Cobbe et al., 2021) and improves it, with
+a Qwen task model of 1.5B to 7B parameters (Qwen Team,
+2024; 2026a) and one of seven acceptance criteria. A hash
+of the run names splits them into 317design runs, used to
+set </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 4% rule and tune the competing rules, and 333public
+test runs.
+Test runs (466):Four test sets span 15,545 rounds and
+2.6 million checks: the 333 public test runs; 32 prompt-
+improvement runs that we generated with greedy acceptance,
+accepting any higher-scoring candidate (our greedy runs);
+37GEPAruns of reflective prompt evolution (Agrawal et al.,
+2026) from the same release as the public runs; and 64
+HyperAgentsruns of code agents that rewrite themselves
+(Zhang et al., 2026b), on grading olympiad proofs (Luong
+et al., 2025) and reviewing papers (Zhao et al., 2026). Sec-
+tion B describes how we reconstruct the runs and measure
+accuracy for each set of runs.
+New-model long runs (40):To evaluate the finished rule on
+new models and longer runs, we generated 40long runsof
+160 rounds each, using Ministral 3 14B (Liu et al., 2026) and
+SmolLM2 1.7B (Allal et al., 2025) on TREC and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MMLU-
+Pro (Wang et al., 2024).
+Evaluation protocol.Main averages cover total budgets
+of 32,768, 65,536, 131,072 and 262,144 calls and weight
+the four test sets equally. Long runs are reported separately.
+A rule&#x27;slossis its shortfall in correct answers, in per cent.
+Unless stated otherwise, the comparator is thehindsight-
+optimal share: the one share that, applied to all runs, gives
+the most correct answers on average at the same total budget.
+Intervals are 95% bootstrap intervals over groups of runs
+that share a selection set.
+Before any test run was evaluated, we fixed the four main
+total budgets, the design–test split and an initial rule that
+observes the run. Initial analyses of the test runs motivated
+the constant-share rule, but the choice ofthe 4% sharewas
+based on design runs alone. To evaluate the finished rule on
+new models, we fixed its primary comparison and total bud-
+gets </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>before generating the long runs. The elasticity-based
+share (Section 5) was evaluated last. Section B records the
+full order of analysis.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Constant Share: Compute-Optimal Recursive Self-Improvement
+0 1 2–3 4–7 8–15 16+
+Stall time (rounds)
+0
+0.1
+0.2
+0.3
+Next-round gain
+(accuracy points)
+mean 0.14
+−4 −2 0 2 4
+Difference (correct
+answers per 1,000 calls)
+Five stalled rounds
+Patience in rounds
+Patience in checks
+Growing patience
+Adaptive patience
+Secretary rule
+128 256 512 1,024
+Total budget B (× L)
+1
+4
+16
+64
+Best number of
+checks (× L)
+exponent 1.0
+CI 0.6 to 1.5
+4% of B
+√ B
+log B
+Gain after stalled rounds Observed minus replicate runs Scaling with total budget
+Figure 2.Progress and total budget.Left:accuracy gain in the next round against the stall time (rounds since the last accepted candidate),
+comparing rounds with the same round number and selection-set size L. Stalled runs gain no less.Middle:each of six rules that wait for
+improvements picks a stopping round on one observed run. Shown are the correct answers on that run </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy on average, and this gain hardly
+depends on thestall time(rounds since the last accepted
+candidate): doubling it changes the gain by 0.00 points (CI
+−0.02 to 0.02). Rounds right after an accepted candidate
+add 0.13 points, and rounds after sixteen or more stalled
+rounds add 0.16 (Figure 2, left). The gain is as flat for
+HyperAgents (0.01, CI −0.02 to 0.04) and the long runs
+(0.00, CI −0.01 to 0.02; Section D.5). This matches Zheng
+et al. (2026), who find that at a fixed score the time since
+the last improvement does not change the expected gain.
+Waiting for improvements adds no run-specific signal.
+By observing a run, a stopping rule can learn how runs of
+its configuration behave in general and how this particular
+run is going.Replicate runs(same configuration, different
+seeds) share only the first. So we pick a stopping round
+on an observed run and apply it both to that run </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and to its
+replicate runs: if observing helps, the observed run gives
+more correct answers. Stopping after five stalled rounds
+gives 412.2 correct answers per 1,000 calls on observed runs
+and 413.4 on replicate runs, a difference of−1.1 (CI −2.7 to
+0.7). None of the six rules that wait for improvements gains
+from observing, either on public runs (differences −2.3 to
+1.2; Figure 2, middle) or on the other three test sets. On
+long runs they gain 0.5 on average (CI−1.3 to 2.7), and one
+of them gains 3.4 (CI 0.8 to 6.5). Rules that read the score
+values gain up to 7.2 on public runs, but still trail the 4%
+rule (Section D.6).
+5%
+20%
+50%
+ 8k
+262k
+No improvement
+0 of 6
+4% rule
+6 of 6
+Full run
+2 of 6
+total budgets within 1% of the hindsight-optimal share
+Figure 3.One share stays close to the best at all six total budgets.
+Dots mark total budgets clockwise from 8,192 (8k) to 262,144 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Five results explain the findings of Section 3; all proofs are
+in Section A. They show why observing a run fails, how
+little even an oracle rule gains, what sets the best share, how
+this share scales with the total budget, and why one constant
+share has the best worst-case guarantee. Let q(n) be the
+average held-out accuracy after n checks. Stopping after
+n checks leaves B−n calls for deployment, so V(n) =
+(B−n)q(n) is the average number of correct answers. The
+elasticityis the percentage gain in accuracy from 1% more
+checks. It is defined as ε(n) =n q′(n)/q(n), where n is
+treated as continuous andq ′ is the derivative ofq.
+Why observing improvements does not help.The loop
+tests a sequence of versions, starting with the initial one.
+Each version has a selection score, which the loop sees,
+and a held-out accuracy, which it does not. The loop keeps
+the version with the highest score so </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>far. Versions arrive in
+random orderif no two scores tie and the (score, accuracy)
+pairs of all versions, the initial one included, are exchange-
+able, so that every order is equally likely. A replicate run
+is a second run, independent of the first, whose versions
+follow the same distribution.
+Theorem 1(Observing improvements adds nothing).Sup-
+pose versions arrive in random order and the cost of every
+candidate is fixed in advance. Take any stopping rule, deter-
+ministic or randomized, that sees only the relative order of
+the scores so far, not their values. Then, on average:
+(a) The rule gives exactly as many correct answers as a
+replicate run stopped after the same number of candi-
+dates.
+(b) The rule never beats the best fixed number of candi-
+dates.
+Rules that count stalled rounds, such as patience rules, see
+only the relative order of the scores. So does the classical
+secretary </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rule, which stops at the first accepted candidate
+after a fixed fraction of the improvement limit. In the secre-
+tary problem, a rejected candidate is lost for good (Gkatzelis
+et al., 2026), but a loop can still deploy the version held.
+Because the loop keeps its best version, the accuracy of that
+version depends on which versions were tested, not on the
+order in which they arrived. So the order, which is all that
+such a rule sees, says nothing about that accuracy. Real
+loops depart from random order by construction: the initial
+version is fixed, a candidate with an equal score is rejected,
+and candidates build on the version held. In principle, these
+departures can give a rule an edge (Section A), but in the
+data the edge is tiny or absent (Section 3). Theorem 8 shows
+that, without random order, five stalled rounds and the other
+patience rules of Section C still gain nothing from </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observ-
+ing if all runs of a configuration share the same chances
+of acceptance and if accepted candidates become rarer and
+bring smaller gains in a regular way. Theorem 7 extends the
+analysis to any acceptance criterion and to rules that read
+the full log. If the log does not predict the next gain, a rule
+can gain from observing only by stopping early when the
+version held is better than usual. The proposition gives this
+gain exactly and, under further conditions, bounds it.
+Even an oracle rule adds little.What if a rule looks beyond
+the timing of accepted candidates and reads exact accuracies,
+stopping as soon as it finds an unusually strong version? The
+next theorem bounds what even such anoracle rulegains.
+It compares the rule with stopping after afixed numberof
+candidates, which is set before the run starts. Let V ∗ be
+the expected number of correct answers of the best </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed
+number, and let x be the share of all calls that the loop
+spends if it tests one candidate more than this number.
+Theorem 2(An oracle rule adds little).Let an oracle rule
+know the distribution of the loop&#x27;s runs and see every accu-
+racy.
+(a) Let all runs start from the same accuracy, and let the
+cost of each candidate be fixed in advance; costs may
+differ. Let returns diminish: whatever a run has shown,
+its next candidate raises the accuracy held, Q, by g(Q)
+per check on average, and raises it above any level
+z &gt; Qby at most g(z) per check on average, where g
+does not rise and is convex. If x &lt;1, an oracle rule
+gives on average at most
+1
+2
+(︂
+1 + 1(1−x) 2 )︂ V ∗
+correct answers. The same bound holds if instead the
+loop holds the best of its versions, every candidate
+costs the same number of checks, and the accuracies of
+all versions, the initial one included, are independent
+draws </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+2.9%, and the best stop in hindsight 3.7% to 5.0%.
+What sets the best share.Since observing gains so little,
+the choice that matters is how many checks to allocate in
+advance. Theorem 3 shows that one dimensionless quantity
+determines this number: the elasticityε.
+Theorem 3(The elasticity sets the share).Let q:
+[0, Bmax]→(0,1] be concave with a continuous derivative,
+and let all total budgets be at mostB max.
+(a)V has exactly one maximizer n∗ on [0, B]. If B q′(0)≤
+q(0), it is0. Otherwise
+n∗
+B = ε(n∗)1 +ε(n ∗) .
+(b) Let 0&lt; x1 ≤x 2 &lt;1 . The best share lies in [x1, x2] at
+all total budgets fromB 1 toB 2 if and only if
+ε(n)≥ x1
+1−x 1
+for allnfromx 1B1 tox 1B2,
+ε(n)≤ x2
+1−x 2
+for allnfromx 2B1 tox 2B2.
+In particular, it is one number x if and only if the elas-
+ticity is constant, ε(n) =x/(1−x) , for all n from xB1
+toxB 2.
+(c) If the elasticity has one value ε at all amounts between
+n∗ =x </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loops if on each of
+them it gives on average at least this fraction of supn V(n)
+correct answers.
+Theorem 5(A constant share has the best guarantee).Let
+0≤ε 1 &lt; ε2 ≤1 and n1 =ε 1(1+ε1)−1−1/ε1 B, with n1 =
+0 if ε1 = 0. Let Q be the set of all nondecreasing functions
+q: (0, B]→(0,∞) whose elasticity stays between ε1 and
+ε2 from n1 on, that is, (m/n)ε1 ≤q(m)/q(n)≤(m/n) ε2
+for n1 ≤n≤m≤B . If the elasticity is always ε, a share
+x gives the fraction φε(x) = (1−x)x ε(1 +ε) 1+εε−ε
+of the best number of correct answers (Theorem 3c, with
+00 = 1). Let x0 be the geometric mean of the best shares
+ε/(1 +ε) , taken over a uniformly distributed ε∈[ε 1, ε2],
+andG=φ ε1 (x0) =φ ε2 (x0).
+(a) For every q∈ Qand every share x∈(0,1) with x≥
+n1/B, V(xB)≥min{φ ε1 (x), φε2 (x)}sup n V(n) .
+This guarantee is largest at x0, where it is G≥1−x 0.
+(b) Let a rule see only its own run so far and know only B
+and the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>range. Then it guarantees no more than G on
+loops whose average accuracy is in Q. This holds even
+if it sees the exact accuracy at every step and draws at
+random, and even if every q is concave and accuracy
+never falls within a run.
+By parts (a) and (b), the sharex0 is exactly minimax optimal.
+Until a run breaks through, a loop that is almost finished
+looks the same as one in which some runs still break through,
+so even exact accuracies do not tell a rule in time whether
+waiting will pay. On a given loop, such a rule can still gain
+on average (Theorem 2). If a loop stops only after whole
+rounds, the guarantee falls by at most about the share of
+calls that one round costs (Section A). A deterministic rule
+that sees the average curve q itself guarantees no more than
+Geither, ifqmay become steeper (Section A).
+The minimax share depends on the range. Across our four
+test sets, elasticity </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 4 reduces the question of when to stop during a run
+to one simple default. When nothing is known about a loop,
+stop improving after the first roundtwith
+Ct ≥0.04B(2)
+and spend the rest of the total budget B on deployment
+with the version held. A round is never cut short. We set
+4% on the design runs alone, where it is the best of eleven
+improvement shares from 0.5% to 20% (Table 7). The rule
+reads no selection scores, so it fits any loop that counts its
+calls. We call it the4% rule.
+The total budget B counts the checks and every deployment
+call that reuses the result, summed across jobs if several
+share it. A rough estimate of B is enough. On the test
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Constant Share: Compute-Optimal Recursive Self-Improvement
+Table 1.The 4% rule beats both baselines on the four test
+sets and the long runs.Correct answers per 1,000 calls of the
+total budget, 1000V t/B (Equation (1)), for the no-improvement
+baseline, the full-run baseline and the 4% rule, averaged over the
+four main total budgets (and at 262,144 calls for the long runs).
+Last column: 95% intervals.
+No Full Lead over
+Set of runs Runs improv. run 4% full run
+Public test 333 369.7 405.3428.4+23.1 [17.0, 30.3]
+Our greedy 32 260.8 322.2327.1+4.9 [−0.4, 9.5]
+GEPA 37 614.0 650.7664.3+13.7 [11.6, 15.6]
+HyperAgents 64 260.0 343.0357.4+14.4 [4.8, 24.9]
+Long 40 280.3 287.8316.2+28.4 [21.5, 34.6]
+runs, every share from 1.0% to 7.1% loses at most 1%
+against the hindsight-optimal share. If B is off by a factor
+of two, the realized share is 2% or 8%, which gives 445.3
+or 440.6 correct answers per </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether the 4% rule, without observing scores, beats
+the two baselines and 14 competing rules, whether it holds in
+the evaluation on new models with longer runs, and whether
+elasticity predicts the exceptions.
+Beating today&#x27;s standard practice.On the four test
+sets and the long runs, the 4% rule beats both the no-
+improvement and the full-run baseline (Table 1). Only for
+the small set of our greedy runs does the interval of the lead
+over the full-run baseline include zero. Across the four test
+sets (Table 2) and with all calls priced alike, the 4% rule
+leads the no-improvement baseline by 68.2 per 1,000 calls,
+or 18% (CI 45.2 to 90.5), and the full-run baseline by 14.0
+or 3% (CI 10.8 to 17.4). It also leads the common rule of
+stopping after five stalled rounds by 16.9 or 4% (CI 8.9 to
+26.2), mostly because of HyperAgents (Table 5). The lead
+over the full-run baseline peaks when </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calls are scarce (40.5
+at 32,768 calls, CI 33.2 to 48.6, Table 4). It holds on 13 of
+17 task–model pairs with more than one run, while four are
+level (interval includes zero).
+Beating the two baselines and 14 competing rules.Table 2
+0 0.25 0.5 1 2 4 8 16
+Improvement share (% of total budget B)
+280
+300
+320
+Correct answers
+per 1,000 callsNo improvement: 280 (−36)
+Full run: 288 (−28)
+4% rule: 316
+Figure 5.Evaluation on new models and longer runs.The 40
+long runs at 262,144 calls each, stopped at different improvement
+shares (log scale; the vertical axis does not start at zero). The 4%
+rule beats the full-run baseline, which runs all 160 rounds and
+spends 16% of the calls. Band and error bars: 95% interval of the
+difference from the 4% rule; parentheses give this difference for
+the two baselines.
+compares the 4% rule with both baselines and with every
+competing rule at a single setting. All </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore also weight all pairs equally and
+measure each rule&#x27;s loss against the best share of each pair.
+On average, the 4% rule loses 3.9%, while the 16 baselines
+and competing rules lose 5.4% to 19.7% (Table 2). For 15
+of them, the interval of this gap lies above zero (Table 8).
+Evaluation on new models.The logged runs are short. At
+262,144 calls, only 56 of the 466 test runs last long enough
+to spend 4% of the calls, which favors the full-run baseline.
+Our 40 long runs with two new models remove this limit.
+At 262,144 calls, the 4% rule beats the full-run baseline of
+160 rounds by 28.4 correct answers per 1,000 calls (CI 21.5
+to 34.6), a 10% gain (Table 1 and Figure 5). It is ahead on
+three of the four task–model pairs and level on the fourth.
+Against the hindsight-optimal share, the 4% rule loses only
+0.4% at 262,144 calls and at most 1.9% at the two smaller
+total budgets of this </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation. It is ahead of ten of the 16
+baselines and competing rules in Table 2 and level with the
+other six.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tuned perB
+Rule After Average Our lead, 95% CI Worst Per pair Average Worst
+No improvement 376.1+68.2 [45.2, 90.5] 17.6 19.7
+Full run 430.3+14.0 [10.8, 17.4] 45.0 16.5
+Ignores the total budget
+Five stalled rounds 427.4+16.9 [8.9, 26.2] 16.2 8.2
+Top three scores the same for five rounds Zhang et al. (2025) 429.6+14.7 [8.7, 22.2] 24.2 7.9
+Adaptive patience AutoGluon Team (2022) 427.0+17.3 [10.2, 25.8] 27.5 8.0
+Sequential test on the gain Yin et al. (2026) 438.1+6.2 [2.7, 10.2] 17.1 6.2
+Secretary rule Bruss (2000) 437.9+6.4 [2.9, 10.2] 30.2 11.8
+Number of rounds Hu et al. (2025) 427.3+17.0 [8.3, 27.0] 10.4 8.0 431.0 4.5
+Number of checks Agrawal et al. (2026) 442.1+2.2 [0.5, 3.9] 20.0 5.4 444.8 0.6
+Patience in rounds Goodfellow et al. (2016) 426.2+18.1 [9.0, 28.4] 9.9 8.3 430.4 6.1
+Patience in checks 439.5+4.8 [2.0, 7.8] 17.1 6.1 443.3 2.7
+Growing patience Bengio (2012) 422.1+22.1 [11.7, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the no-improvement baseline leads the 4% rule
+by 35.8 correct answers per 1,000 calls at 262,144 calls (CI
+25.3 to 47.5). The 4% rule also trails the no-improvement
+baseline by 14.6% on our greedy Banking77 runs, 3.8%
+on GSM8K and up to 6.9% across 216 short runs (Sec-
+tion D.14).
+When longer prompts cost more.Improved prompts are
+longer, and providers may charge per token rather than per
+call. On the 382 runs with saved prompts, we therefore price
+each call by its prompt tokens, charging the part shared by
+all calls of a version in full or at a tenth (Section D.11).
+At both prices, the 4% rule still beats the full-run baseline
+on every set, but it loses its lead over the no-improvement
+baseline. The two are level on the public test runs and our
+greedy runs. On the long runs, they are level at a tenth, but
+at the full price the no-improvement baseline is ahead. On
+GEPA, whose prompts </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study how to maximize total correct answers when one
+fixed total budget of model calls covers both checks (testing
+candidates on labelled questions) and deployment (answer-
+ing new questions). Our analysis of 823 logged runs shows
+that stopping when progress stalls misses this tradeoff. On
+average, rules that wait for improvements also work no bet-
+ter on observed runs than on replicate runs. We show that
+the elasticity of accuracy sets the best share. When only a
+range of elasticities is known, one constant share has the
+best worst-case guarantee among rules that observe only
+their own run, including its exact accuracy. We recommend
+a simple default: stop improving once 4% of the total budget
+is spent. The 4% rule observes no scores, and its average
+number of correct answers stays within 1% of that of the
+hindsight-optimal share across 466 test runs from 8,192 to
+262,144 calls. By </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scaling improvement with the total budget
+rather than using fixed improvement limits or noisy progress
+signals, the rule beats the two baselines and 14 competing
+rules without tuning for each total budget. It also transfers
+to new models, where its lead over the full-run baseline
+widens on longer runs.
+Limitations.Because elasticity does not transfer across
+task models, the 4% rule is not globally optimal and can stop
+too early on high-elasticity loops. Furthermore, because
+accuracy is bounded by 1, the best share shrinks toward
+zero as the total budget B grows, so 4% will eventually
+overspend at much larger total budgets. If accuracy never
+falls during the loop, a share of 4% still loses at most 4% of
+the correct answers at such total budgets (Theorem 4c). The
+rule can also overspend when B is unknown or far off. Our
+theorems assume random order of versions (the initial one
+included), </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loop uses to choose its versions. This
+includes the attempts that score the initial version, every candidate and, where the acceptance criterion asks for them, the
+questions that confirm a change. The questions on which we measure the accuracy qt are not counted. The calls that write
+the candidates are counted separately in Section D.10.
+Public runs.The 650 public runs are all runs released by Hu &amp; Tang (2026) that select on a fixed set of labelled questions,
+apart from runs that select on the test questions themselves and 14 runs without outcomes for their final version. The tasks
+are TREC (Li &amp; Roth, 2002), Banking77 (Casanueva et al., 2020) and GSM8K (Cobbe et al., 2021), and the task models are
+Qwen2.5 1.5B and 7B (Qwen Team, 2024) and Qwen3.5 4B (Qwen Team, 2026a). A run is a design run if the first byte of
+the SHA-256 hash of its name is even, which gives 317 design runs and 333 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two tuned rules on the public test runs, our greedy runs and HyperAgents. Everything else came later. The
+first comparison in Section 3 showed that the time since the last accepted candidate, on which the first rule relies, does not
+predict the next gain, and this led to the constant-share rule. Its 4% was set on the design runs alone, but the form of the rule
+was chosen after the test runs had been evaluated with other rules. GEPA, the remaining rules and the replicate comparison
+were also added at that stage. The first rule is one of the seven rules that are level with the 4% rule and not in Table 2, and it
+is the one that is ahead on the long runs (Section 6). In the first plan, HyperAgents also paid for its held-out questions. We
+now count checks in the same way for all runs, which halves the cost of a HyperAgents round. Table 17 gives the main
+results under the first count as </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>well.
+The long runs were made to test the finished rule. Before any of them ran, we fixed the comparison of the 4% rule with the
+full-run baseline at 262,144 calls, and a grid of seven shares from zero to 15% at 65,536, 131,072 and 262,144 calls. The
+evaluation on new models first had four tasks, and we cut it to TREC and MMLU-Pro when one run was complete and
+nothing had been measured on test questions. The comparison with the other rules, at the settings that serve all total budgets,
+was fixed after the runs had ended and before any version was measured on the test questions. The replicate runs, stalled
+rounds, elasticities and best shares of the long runs were looked at afterwards. The formula of the elasticity-based share was
+part of this paper before the long runs were evaluated. We tested it on all sets of runs last, when all other results were known.
+Intervals.All intervals are </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +588,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

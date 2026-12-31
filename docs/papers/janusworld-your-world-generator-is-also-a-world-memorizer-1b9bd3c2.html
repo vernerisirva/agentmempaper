@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>JanusWorld: Your World Generator is Also a World Memorizer</h1>
           <p class="hero-copy">Zhengxuan Wei, Hanzhuo Huang, Xinghui Li, Xu Guo, Xunzhi Xiang, Shengbin Guo, Shaofeng Zhang, Qi Fan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,317 @@
             <p>Video world models must preserve scene content throughout camera exploration and revisits. Existing methods retain selected historical frames or compress history with a separate encoder. Frame selection relies on predefined rules that may omit information needed for subsequent generation, while separate encoders req...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work presents a clear, well-scoped architectural innovation that eliminates the need for separate memory encoders in interactive video world models by reusing the generator itself. Its claims are well corroborated by rigorous comparisons on established third-party benchmarks and clear ablation studies.</p>
+      <p>The manuscript bounds long-horizon generation by evicting older chunks with a fixed sliding window memory bank cap, meaning extremely long histories beyond the capacity limit are discarded. More discussion on dynamic non-rigid interactions or scene dynamics could further enhance understanding of its operational boundaries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T00:38:05.791162+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:17:46.930498+00:00.</p>
+        <p>Coverage: 48982 of 48982 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+generation. Its generative priors from large-scale video pre-
+training help compress history into representations suited to
+generation, while sharing reuses the generator&#x27;s full capac-
+ity without additional memory encoder parameters. We in-
+troduce JanusWorld with a two-pass training strategy that
+encodes historical chunks independently in parallel, then
+uses their accumulated memory for joint prediction and re-
+construction to learn both the retention and use of historical
+information. At inference, the final denoising call integrates
+memory compression into generation by producing both
+video and compact memory without a separate encoding
+pass. On MBench, JanusWorld outperforms the strongest
+baseline by 7.56 points. On MIND, it reduces LPIPS by
+16.7% over the strongest LPIPS baseline. Our project page
+is available at nagara214.github.io/JanusWorld.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feed them to the generator as
+conditioning, as shown in Figure 2(b) [5, 35, 54, 55, 71]. In
+this design, the memory encoder reduces reliance on these
+fixed rules but introduces the challenge of aligning its out-
+puts with the video DiT&#x27;s visual feature space. A mismatch
+can limit the generator&#x27;s ability to use the historical cues re-
+tained in memory during denoising. The encoder must also
+balance the capacity needed to represent complex scenes
+against the parameters of a larger network.
+In contrast to these approaches, our core idea is to make
+the world generator its own memorizer. As shown in Fig-
+ure 2(c), a single pretrained video DiT writes compact
+memory from past observations and reads it to generate sub-
+sequent chunks. Writing and reading share the same pre-
+trained DiT parameters, so memory is formed within the
+feature space of the model that later uses it for </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prediction and historical recon-
+struction. These complementary objectives train memory
+to preserve observed content and support subsequent gener-
+ation. At inference, the final denoising call produces both
+video and compact memory, folding memory compression
+into generation without a separate encoding pass.
+Our contributions are summarized as follows:
+• We introduce JanusWorld, a unified video diffusion
+model that learns memory encoding and memory-
+conditioned generation within the same DiT, producing
+persistent memory for subsequent generation.
+• We introduce a two-pass training strategy for parallel
+chunk-wise memory writing and long-history memory
+readout, and integrate inference-time memory writing
+into the final denoising step of each chunk.
+• Experiments show that JanusWorld outperforms evalu-
+ated baselines on memory tasks across benchmarks, par-
+ticularly for scene consistency </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+retains the memory bankM H = [M1, . . . , MH ]in place of
+video tokens, where brackets denote token concatenation.
+The same DiT learns to form memory from observed
+chunks and use it to generate future chunks, without a sep-
+arate history encoder or retrieval module. Writing and gen-
+eration share the DiT parametersθ, with input sequences
+and attention masks tailored to each operation. For com-
+pact notation,f θ includes the corresponding output map-
+ping: memory outputs are mapped into reusable input to-
+kens, while video outputs pass through the backbone&#x27;s ve-
+locity head. We jointly train both operations and integrate
+memory writing into the final denoising call, so each gen-
+erated chunk supplies memory for subsequent generation.
+Conditioning inputs are omitted for clarity.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Chunk compression.For a historical chunk with latent
+tokensX i, we concatenateX i with a shared set of learnable
+tokensQ∈R K×d and use the outputs atQas memory.
+Mi =f θ([Q, Xi], tw)
+
+Q,(1)
+whereX i denotes the latent tokens of chunki, and
+
+Q se-
+lects the outputs at the positions ofQ. The writing timestep
+tw is fixed to the final denoising timestep used at inference.
+The video tokens andQuse bidirectional attention, allow-
+ing each memory token to aggregate information from the
+entire chunk. The outputs atQare mapped into the genera-
+tor&#x27;s input token space, so the shared DiT can directly read
+the resulting memory during generation. Each chunk is en-
+coded independently, allowing historical memory blocks to
+be constructed in parallel.
+Positional encoding.Memory tokens retain positions in
+their source chunk&#x27;s spatiotemporal coordinate system for
+rotary positional encoding, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inference.As shown in Fig. 3, we generate chunks se-
+quentially, starting each new chunkX H+1 from noise and
+4
+Pass 1 · Write All-Gather Pass 2 · Read
+Noisy video tokens Learnable tokens Q Memory tokens 🔥  TrainableClean video / GT tokens
+X1gt
++
+Q
+Video DiT
+M1
+M1
+Memory bank
+X1 Video DiT
+X2
+🔥 🔥
+X1pred
+X2pred
+X1gt
+X2gt
+FM loss
+ℒrec
+ℒpred</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the current video tokens, while the video to-
+kens attend to historical memory, one another, andQ. Re-
+strictingQto the current chunk matches the independent
+chunk encoding described below. This call simultaneously
+produces the final velocity prediction at the video positions
+and the new memory blockM H+1 at the positions ofQ.
+We append this block to the bank for subsequent genera-
+tion, incorporating memory writing into denoising without
+a separate encoding call. We cap the memory bank at a fixed
+capacity to bound computation during long-horizon gener-
+ation. Once the bank reaches this limit, a sliding window
+evicts the oldest memory blocks as new ones are appended,
+retaining memory of the most recent chunks.
+Two-pass training.As shown in Fig. 4, two-pass train-
+ing separates independent memory writing from prefix-
+conditioned readout, allowing multiple history prefixes to
+be </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervised in parallel. At inference, memory is written
+from the final-step latent rather than a clean video. To align
+training with inference, we add the same low noise to each
+ground-truth historical chunk before encoding it in parallel.
+Each GPU writes a different chunk in Pass 1 and gathers
+memory blocks for its own history prefix through all-gather.
+In Pass 2, the same DiT reads this prefix for two comple-
+mentary tasks using Eq. (2). Future prediction generates
+the next chunkX i+1 from memory of chunksX 1, . . . , Xi,
+training memory to support subsequent generation. Histori-
+cal reconstruction recovers the observed chunkX i from the
+same memory bank, training the compact representation to
+preserve its source content. Thus, the bank includes mem-
+ory of the reconstruction targetX i, while the prediction tar-
+getX i+1 lies beyond the observed prefix. To limit the mem-
+ory needed </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for backpropagation, each prefix&#x27;s losses retain
+a writing gradient only through its current block:
+Mi = [sg(M1), . . . ,sg(Mi−1), Mi],(3)
+wheresgdenotes the stop-gradient operation applied to ear-
+lier blocks within this readout branch. Each chunk&#x27;s writing
+path remains trainable through the losses of its own pre-
+fix. Reconstruction and prediction use separate readout se-
+quences to prevent information leakage between targets.
+Training objective.Both tasks use the same flow-
+matching objective with different target chunks. For a
+clean targetX, we sample a noise levelt∈[0,1]fol-
+lowing the backbone&#x27;s training schedule and perturb it as
+Xt = (1−t)X+tϵ, whereϵ∼ N(0, I). The target veloc-
+ity isv ∗t =ϵ−X, and the DiT uses flow-matching loss
+LFM(X| Mi) =Et,ϵ
+
+∥vθ(Xt, t| Mi)−v ∗t ∥22.(4)
+For prefixi, settingX=X i+1 gives the future prediction
+lossL (i)pred, whileX=X i gives the historical </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconstruc-
+tion lossL (i)rec, corresponding to the branches in Fig. 4. The
+5
+Table 1. Quantitative results on MBench. Higher is better for all metrics. Avg score is the arithmetic mean of the seven metrics. Best results
+are bold. Second-best results are underlined. Baseline scores are taken from MBench.†indicates 28B total and 14B active parameters.
+Method Params Object Spatial Rendering Interaction Avg score
+Geometry Texture Epipolar Reprojection Lighting Style Action
+Matrix-Game 2.0 [18] 1.3B 14.62 28.99 14.78 3.08 38.79 73.78 47.86 31.70
+Matrix-Game 3.0 [53] 5B 44.15 58.22 61.99 32.86 62.06 95.17 81.93 62.34
+HY-WorldPlay [43] 8B 47.12 68.54 83.8668.17 82.67 98.23 85.69 76.33
+Yume-1.5 [32] 5B 60.96 49.99 51.86 24.55 51.21 92.05 62.20 56.12
+LingBot-World [45] 28B † 33.20 44.54 22.12 7.57 40.06 85.87 63.32 42.38
+Infinite-World [55] 1.3B 35.70 61.88 74.04 61.51 62.63 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>96.8786.3768.43
+JanusWorld 5B76.43 68.7878.23 80.88 97.97 98.6086.35 83.89
+Table 2. Quantitative results on first-person MIND. Best results
+are bold. Second-best results are underlined. Baseline metrics
+are taken from the results reported in LOCI [59]. We report only
+models evaluated on all MIND samples.
+Method MSE↓PSNR↑SSIM↑LPIPS↓
+Alaya-EVOKE [67] 0.088 11.14 0.347 0.710
+LingBot-World [45] 0.096 11.33 0.331 0.703
+AlayaWorld [44] 0.091 11.33 0.358 0.683
+SSM [73] 0.080 11.96 0.395 0.744
+FramePack [75] 0.076 12.04 0.376 0.706
+Context-as-Memory [68] 0.071 12.50 0.392 0.695
+HY-WorldPlay [43] 0.071 12.54 0.398 0.715
+GIM-World [54] 0.061 13.40 0.414 0.630
+LOCI [59] 0.046 14.36 0.464 0.643
+JanusWorld0.038 15.41 0.504 0.525
+total loss averages their equal-weight sum over all prefixes:
+L= 1H
+HX
+i=1
+h
+LFM(Xi+1 | Mi)| {z }
+L(i)pred
++L FM(Xi | Mi)| {z }
+L(i)rec
+i
+.(5)
+For each prefix, both losses </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation.We implement JanusWorld using
+Wan2.2-TI2V-5B [48] as the pretrained backbone and
+train on data curated by SolarWM [22]. The same DiT
+parameters are shared between memory writing and
+memory-conditioned generation and are jointly optimized
+together with the learnable memory tokens. We fine-tune
+the full backbone for 40k steps on 16 NVIDIA A800 GPUs.
+Training uses AdamW [31] with a backbone learning rate
+of10 −5, a10×learning rate for the camera-attention
+branch, and weight decay0.01. We enable gradient
+checkpointing [6] to accommodate long historical con-
+texts during training. Each chunk containsN= 7,800
+video latent tokens, while its memory block uses only
+K= 500≪Ntokens. We cap the memory bank at a token
+budget equivalent to fewer than 20 latent frames, broadly
+matching prior work [43, 54, 55, 68] for a fair comparison.
+Benchmarks.We evaluate persistent visual memory </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+MBench [77] and MIND [64]. MBench evaluates memory
+consistency across diverse scenes with simple revisit trajec-
+tories. On MBench, we focus on static object and scene
+consistency during exploration and revisits, and report the
+average score over the object, spatial, rendering, and in-
+teraction dimensions. MIND further evaluates how effec-
+tively memory supports accurate future prediction along
+more complex camera trajectories over longer horizons. On
+MIND, we report MSE, PSNR, SSIM [51], and LPIPS [76].</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MBench.Tab. 1 compares JanusWorld with six action-
+conditioned world models on revisit consistency and ac-
+tion control. JanusWorld achieves the highest average score
+of 83.89, exceeding the strongest baseline, HY-WorldPlay,
+by 7.56 points. It ranks first on five of the seven metrics
+and second on the remaining two. The strongest separation
+appears in structural and photometric consistency: its ob-
+ject geometry score of 76.43 is 15.47 points above the best
+baseline, while its lighting score of 97.97 is 15.30 points
+higher. Reprojection reaches 80.88 and leads the table by
+12.71 points. The epipolar score of 78.23 ranks second,
+reinforcing the strong spatial consistency. Geometry and
+reprojection evaluate whether the scene returns to a com-
+patible spatial configuration. Lighting and style measure
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>28B LingBot-World [45] model by 7.56 and
+41.51 points. The result shows the value of the memory
+design beyond parameter scale.
+MIND.Tab. 2 compares JanusWorld with memory-based
+video generators and interactive world models on first-
+person MIND trajectories. JanusWorld achieves the best
+results across all four metrics, with a PSNR of 15.41 and an
+LPIPS of 0.525. Compared with the strongest baseline for
+each metric, it reduces MSE from 0.046 to 0.038, a reduc-
+tion of about 17%. It improves PSNR by 1.05 dB and in-
+creases SSIM from 0.464 to 0.504, an 8.6% improvement.
+It reduces LPIPS from 0.630 to 0.525, a 16.7% reduction.
+The gains in SSIM and LPIPS show that predicted frames
+better preserve scene structure and appearance. MIND re-
+quires predicting subsequent video from an observed prefix,
+so these gains show that memory preserves scene content
+and supports accurate prediction under </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>camera motion.
+7
+Table 3. Effect of weight sharing and pretrained initialization on
+memory writing. Shared indicates that the writer and generator
+use the same DiT weights. Pretrained init indicates that the writer
+is initialized with the pretrained video DiT.
+Shared Pretrainedinit Params MBench MIND
+Avg↑PSNR↑LPIPS↓
+× ×10B 71.66 12.60 0.674
+×✓10B 81.20 14.82 0.553
+✓ ✓5B 83.89 15.41 0.525
+0
+10k 20k 30k 40k Training steps
+0.30
+0.32
+0.34
+0.36
+0.38
+Prediction lossMBench score  79.1
+Prediction loss only
+With reconstruction loss
+MBench score  83.89
+Figure 7. Effect of reconstruction supervision on prediction loss
+and MBench score.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine the memory writer, reconstruction supervision,
+and memory capacity. For the writer and capacity com-
+parisons, we hold the training data, optimization steps, and
+evaluation settings fixed.
+Memory writer .Table 3 compares initialization and
+weight sharing with the writer architecture and memory-
+token budget fixed. For an independent writer, pretrained
+initialization improves MBench by 9.54 points and MIND
+PSNR by 2.22 dB over random initialization, showing that
+generative priors benefit memory construction. With pre-
+trained initialization, sharing further improves these met-
+rics by 2.69 points and 0.59 dB while reducing total param-
+eters from 10B to 5B. These results support jointly learning
+memory formation and use in the generator&#x27;s feature space,
+with stronger performance and fewer parameters.
+Reconstruction supervision.Reconstruction supervision
+improves both </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictive learning and scene consis-
+tency. We compare prediction-only and joint prediction-
+reconstruction training with all other settings held fixed.
+As shown in Fig. 7, adding reconstruction lowers predic-
+tion loss and raises the MBench score from 79.10 to 83.89.
+Preserving observed content therefore reinforces the mem-
+ory used for future prediction, making reconstruction and
+generation complementary learning signals.
+Memory capacity.UsingK= 500tokens per chunk
+captures most of the gains from increasing memory capac-
+ity. We varyKacross 250, 500, and 1,000 while keeping
+the shared writer, joint objective, and historical span fixed.
+In Fig. 8, increasingKfrom 250 to 500 raises the MBench
+score from 78.50 to 83.89 and MIND PSNR from 14.61 to</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.96 points and 0.19 dB. This diminishing return motivates
+our default of 500 tokens, balancing generation quality with
+compact historical context.
+8</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +383,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

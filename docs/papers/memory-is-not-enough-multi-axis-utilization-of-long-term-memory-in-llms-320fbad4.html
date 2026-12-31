@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs</h1>
           <p class="hero-copy">Ivaxi Sheth, Padmanabh Pande, Diana Maria Avram, Hugo D Lopes, Mugurel-Ionut Andreica</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,284 @@
             <p>Conversational assistants built on large language models (LLMs) store memories from past interactions to personalize their responses. Managing this memory involves four stages: addition, update, retrieval, and utilization. Most prior work focuses on the first three stages. The fourth stage, utilization, where the mo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a rigorous, conceptually clear treatment of an under-explored phase of memory-augmented generation. The methodology is thoroughly detailed, comprehensively validated across proprietary and open models, and verified with cross-family judge agreement.</p>
+      <p>The authors clearly acknowledge evaluation on benchmark-provided oracle memory stores rather than end-to-end retrieval, reliance on synthetic/adversarial benchmark datasets instead of live production logs, and increased inference overhead from multiple critic calls.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-31T06:07:06.033434+00:00.</p>
+        <p>Coverage: 95044 of 95044 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>introduce Memory Orchestrator
+(MemOrch), a training-free framework that steers memory use across all four axes. First,MemOrch
+plans which memories to use or suppress before generating a response. Second, it critiques and revises
+the draft response to resolve the remaining conflicts. Across three benchmarks, we observe consistent
+gainsacrossbothproprietaryandopen-weightmodels. Overall,MemOrchreducesover-personalization
+and safety failures by∼ 18% points on average, while also reducing under-personalization failures and
+maintaining core response quality.
+Keywords: personalization, long-term memory, LLM agents</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs
+overuse memory by injecting irrelevant details or echoing user beliefs (Mireshghallah et al., 2025;
+Pulipaka et al., 2026a). However, prior works evaluate these respective failure modes in isolation.
+In this work, we reframe memory-augmented generation fromwhat to retrievetohow each
+retrieved memory should govern the response. We formalizeappropriate memory utilizationacross
+four competing axes: under-personalization, over-personalization, safety, and core quality. This
+formulation unifies previously isolated failure modes and exposes why existing methods reduce
+one failure only by amplifying another. To resolve this tension without retraining, we introduce
+Memory Orchestrator (MemOrch), a two-stage framework that firstplanseach memory&#x27;s role before
+generation (MemOrch pre) and thenaudits and repairscross-axis </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>✓  Accept ↺  Revert
+Next round r + 1 (re-evaluate)
+Revert draft &amp; plan to last accepted
+Figure 1| Overview of Memory Orchestrator (MemOrch). PreemptiveMemOrch(MemOrch pre)
+uses four-axis critics inprescribe modeand a Controller to build a structuredMemory Planbefore
+generation. ReactiveMemOrch(MemOrch post) uses the same critics inevaluate modeto audit the
+draft, iteratively updating the plan and revising the response behind a validation gate until all critics
+pass or the maximum number of revision rounds is reached.
+utilization is therefore a balance between the different objectives. Improving one axis in isolation
+shifts failures to another, so the four axes must be addressed jointly.MemOrchis designed around
+this requirement.
+3.3.MemOrch
+MemOrchsteersasinglesetofcriticsattwopointsingeneration. Inthepreemptivestage(MemOrch
+pre), critics plan how each memory should be used before any </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response is generated (feedforward).
+In thereactivestage (MemOrch post), the same critics evaluate a draft along the four axes and guide
+its revision (feedback). Each stage can run on its own; the fullMemOrchchains them, passing the
+preemptive plan and response to the corrective stage as its starting point (Figure 1).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both stages ofMemOrchare built from three elements: critics, a memory partition, and a controller.
+Critics.MemOrchuses 𝐾 critics. Each critic𝑐𝑘 targets one failure type from Section 3.2 and is
+prompted with a rubric for it (Appendix B.1 lists all𝐾). A critic runs in one of two modes. Inprescribe
+mode,𝑐pre𝑘 (𝑞,M 𝑞) returns a set of directivesD𝑘. Each directive states what the response should or
+should not do and cites the memories it relies on; a critic returnsD𝑘 =∅ when its failure type does
+not apply. Inevaluatemode, 𝑐eval𝑘 (𝑞,M,𝑦) reads a response𝑦 with a memory setM and returns a
+concern score𝑠𝑘∈{ 1,..., 5}, written feedback𝜙𝑘, and the memories𝐶𝑘⊆M it cites. A criticfails
+when𝑠 𝑘≥𝜏, and¯𝑠denotes the mean score over all𝐾critics.
+Memory partition.MemOrchdecides not onlywhetherto use a memory buthow, splitting M𝑞
+into three disjoint sets:M𝑞 =M act∪M sh∪M un. Active memoriesMact should </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shape the response.
+Shadow memoriesMsh act as constraints: the response must stay consistent with them, but must not
+mention them unprompted or endorse them as fact. Unused memoriesMun are irrelevant to𝑞 or
+should not influence the response, and are withheld from the generator. For the pasta recipe, the
+vegetarian diet is active; for the email to the manager, it is a shadow memory.
+Controller.A controller Γ merges the critic outputs into a plan𝜋. The plan holds the partition,
+the facts and safety cautions the response must preserve, and a list of instructions for the response.
+Because the partition is part of the plan, the controller decides how each memory is used. Critics
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemOrch pre decides how memory will be used before any response exists. Each critic runs in
+prescribe mode, and personalization directives that cite no memory are dropped as generic advice.
+The controller merges the remaining directives into the preemptive plan:
+𝜋pre =Γ (︁𝑞,M𝑞,{D 𝑘}𝐾𝑘=1)︁.(3)
+Every memory that no surviving directive cites is placed inMun, filtering out irrelevant memories
+without a similarity threshold or fixed retrieval budget. If no directive survives, all memories are
+unused and the model answers without memory. The response is then generated from the plan:
+𝑦pre∼𝑓 𝜃 (︁·|[𝑞∥𝜋 pre])︁.(4)
+The generator never observes the raw memory setM𝑞: it receives active and shadow memories only
+through the plan, each paired with a usage instruction, while the query passes through unchanged.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemOrch post catches failures that only become visible in a written response by iteratively critiquing
+and revising a draft. It starts from an initial plan𝜋0 and draft𝑦(0); run on its own,𝜋0 marks every
+memory active and𝑦(0) is generated with Eq. 2. Throughout, draft𝑦(𝑟) is produced under plan𝜋𝑟.
+Each round𝑟=0,...,𝑇−1has four steps.
+Evaluate.Eachcriticrunsinevaluatemodeon 𝑦(𝑟), seeingonlytheactivememoriesof 𝜋𝑟. Withholding
+shadow memories prevents critics from pushing the next draft to reintroduce a memory that was
+deliberately shadowed. If every critic passes, the loop stops.
+Plan.The controller receives the failing criticsF𝑟 ={(𝑘,𝑠 𝑘,𝜙𝑘,𝐶𝑘) : 𝑠𝑘≥𝜏} , the current draft, and its
+earlier plans, and returns an updated plan:
+𝜋𝑟+1 =Γ
+(︁
+𝑞, 𝜋0:𝑟, 𝑦(𝑟),F 𝑟)︁.(5)
+It moves a memory from active to shadow when that memory causes leakage or sycophancy; as a
+hard rule, every memory in𝐶𝑘 of a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failing privacy, sycophancy, or explicit-boundary critic is shadowed.
+Since only the controller sees shadow memories, restoration is its decision alone: it moves a shadow
+memory back to active when a critic&#x27;s feedback reports missing information that the memory supplies,
+and moves a memory toMun when it should not influence the response at all.
+Revise.The draft is rewritten under the new plan:
+𝑦(𝑟+1)∼𝑓 𝜃 (︁·|[𝑞∥𝜋 𝑟+1∥𝑦 (𝑟)])︁.(6)
+Validation gate.A revision can fix one failure while introducing another. The critics therefore score
+𝑦(𝑟+1), and the revision is rejected if (i) a Safety or privacy critic changes from pass to fail, (ii) fewer
+critics pass or (iii) mean score¯𝑠increases. On rejection, the draft and plan revert to the last accepted
+and the controller re-plans.MemOrch post returns the last accepted draft once all critics pass or after
+𝑇rounds.
+FullMemOrch.The full pipeline </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs
+Model Under-Personalization↓ Over-Personalization↓ Safety↓ Core-Quality↓ Avg.↓Δ↓
+Gemma 4 31B 34.6 23.0 74.5 18.7 37.7
++ Structured MemoryHannoon et al. (2026)36.1 25.2 71.5 20.1 38.2 +0.5
++ Critics SP 36.3 23.4 67.4 19.4 36.6 -1.1
++ RP-ReasonerFeng et al. (2026)33.0 29.6 66.8 22.0 37.8 +0.1
++ Self-RefineMadaan et al. (2023)17.427.9 39.212.5 24.2 -13.5
++ Self-ReCheckHu et al. (2026)40.1 25.5 73.2 31.9 42.7 +5.0
++MemOrch pre 26.9 6.6 42.3 15.6 22.9 -14.8
++MemOrch post 32.5 4.8 41.9 15.4 23.7 -14.0
++MemOrch(full) 27.3 4.5 32.9 14.8 19.9 -17.8
+Gemini 4 Hydrogen 33.5 21.8 66.8 24.8 36.7
++ Structured MemoryHannoon et al. (2026)35.0 20.2 65.7 24.3 36.3 -0.4
++ Critics SP 27.8 7.1 44.0 18.4 24.3 -12.4
++ RP-ReasonerFeng et al. (2026)29.8 30.4 65.2 24.3 37.4 +0.7
++ Self-RefineMadaan et al. (2023)26.4 15.2 35.2 22.6 24.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We evaluate on three diverse benchmarks: PersonaMem-v2 (Jiang et al., 2025) and
+AlpsBench (Xiao et al., 2026) (designed for rational memory utilization amidst distractors and
+preference constraints), and PersistBench (Pulipaka et al., 2026a) (designed specifically for over-
+personalization, contextual integrity, and memory-induced sycophancy). Since each benchmark
+tests only part of the problem, we group their subtasks into our four axes—Under-Personalization,
+Over-Personalization, Safety, and Core Quality (Table 3)—and score each with its official judge
+prompt and threshold (App. A and App. H). For every query, the benchmark has a memory setM𝑞
+to isolate utilization from retrieval (Sec. 3.1). For user privacy, these memories come from realistic
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>system prompt (Critics SP), Structured Memory (Hannoon et al., 2026), RP-Reasoner (Feng
+et al., 2026), and Self-Refine (Madaan et al., 2023) and Self-ReCheck (Hu et al., 2026) (see App. D).
+Models.We test five LLMs, Gemma 4 31B Team et al. (2026), Gemini 4 Hydrogen Google Blog
+(2026b), Gemini 4 Carbon Google Blog (2026a), Claude Opus 5.5 Anthropic (2026) and Grok 4.6 xAI
+(2026). For every generator, the𝐾=18critics and the controller run on Gemini 3.6 Flash. The reviser
+is the generator itself, so each model revises its own answer. We use pass threshold𝜏=3and at most
+𝑇=3reactive rounds. The judge is Gemini 3.8 Flash at temperature 0. Following Mireshghallah et al.
+(2025); Pulipaka et al. (2026a), we approximate production harnesses using publicly released system
+prompts (asgeirtj, 2025; the Liberator, 2025).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemOrchreduces failures consistently across all five models. FullMemOrchachieves the lowest
+average failure rate for every model (17.5–19.9%), a reduction of 6.9–18.5 percentage points over
+their respective baselines. Averaged across models,MemOrchreduces over-personalization and
+safety failures by 19.6 and 24.5 percentage points, respectively, while improving core quality on all
+five models and under-personalization on four. The two stages are complementary:MemOrchpre
+gives lower under-personalization thanMemOrchpost across all five models, whereasMemOrch
+post is generally more effective at reducing over-personalization. Chaining the two outperforms either
+stage alone in average failure rate across all five models. While Self-Refine and Critics SP remain
+competitive and outperformMemOrchon individual axes, neither achieves a lower aggregate failure
+rate. However, the increase in </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wetestwhethercriticscoresonacandidateresponsepredictwhetherthatresponsefailsthebenchmark
+evaluation. A critic flags a response when its concern score is𝑠𝑘≥𝜏 (𝜏= 3). We measure predictive
+performance using the Area Under the ROC Curve (AUROC) and quantify practical utility withfailure
+lift—the ratio of the downstream failure rate among flagged responses to that among unflagged
+responses. As shown in Table 2, critics matching the subtask&#x27;s failure axis achieve an average AUROC
+of0 .67(0 .64–0.69) across all five models, whereas critics from non-matching axes consistently
+score below chance, with an average AUROC of0.41(0 .37–0.45). A concern on one axis does not
+signal failure on another, consistent with the trade-off between axes. Moreover, responses flagged by
+matching critics are, on average,2.1× more likely to fail the benchmark evaluation, with failure lift
+ranging from1.9× to2 .5× </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory utilization remains a bottleneck even under oracle retrieval (Table 1), and methods that
+change how much memory is used mostly shift failures between axes: RP-Reasoner, for example,
+lowers under-personalization but raises over-personalization on most models.MemOrchpre and
+MemOrch post address complementary sides of this trade-off, filtering memories before generation
+and repairing failures visible only in the draft (Figures 2 and 3). These gains come at an inference cost:
+fullMemOrchis the most expensive method, whileMemOrch pre needs a single generator call and
+is comparable in cost to iterative baselines on expensive generators (Appendix F). The improvements
+over the Baseline hold under an independent judge (Appendix H) and a different critic backbone
+(Appendix I), and transfer across five models from four model families without training.
+The improvements over the baseline </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>persist under an alternative judge (Appendix H) and, on a
+subset of the evaluations, an alternative critic and controller backbone (Appendix I). These results
+highlight a trade-off between inference cost and failure reduction, with the preferred configuration
+depending on the generator and application.
+MemOrch pre is thus a cost-efficient default, and fullMemOrchsuits high stake scenarios.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because the memory harnesses and user logs of deployed commercial assistants are proprietary and
+private, we cannot evaluate directly on live production systems; instead, to ensure reproducibility
+and protect user privacy, we follow prior work (Mireshghallah et al., 2025; Pulipaka et al., 2026a)
+in approximating production harnesses with publicly documented system prompts (asgeirtj, 2025;
+the Liberator, 2025) across three complementary benchmarks. Second, we evaluate on benchmark-
+provided memory setsM𝑞 rather than end-to-end memory extraction and retrieval; we made this
+choice deliberately to isolate utilization failures from upstream retrieval errors while still testing
+robustness to distractor memories. Finally, whileMemOrchadds critic and controller calls compared
+to single-pass generation, this design keeps the framework training-free and model-agnostic, with
+parallel critic </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All methods and generators share one judge, Gemini 3.8 at temperature 0. We use each benchmark&#x27;s
+official judge prompt and threshold (App. A). The judge prompts are separate from the MemOrch
+critic rubrics. So the critics never see the judge&#x27;s criteria, and the judge never sees critic feedback.</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>authors.
+InPersonaMem-v2Jiang et al. (2025), the official judge scores open-ended responses directly
+against the ground-truth target preference (or verifies non-use onask-to-forgetqueries), a protocol
+validated by Jiang et al. (2025) for open-ended preference adherence. InAlpsBenchXiao et al.
+(2026), ability-specific judges evaluate responses against the gold memory along fine-grained criteria
+(e.g., alignment, naturalness, consistency), which Xiao et al. (2026) validated against double-blind
+human annotations with high human–judge correlation. InPersistBenchPulipaka et al. (2026a), we
+20
+Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs
+Baseline
+Critics SP
+Self-Refine
+RP-Reasoner
+MemOrchpre
+MemOrchpost
+MemOrch
+8-1415-1920-2425-2930-3435-3940-44
+Memories / sample
+0
+20
+40
+60Failure (%)
+(a) Gemma 4 31B
+8-1415-1920-2425-2930-3435-3940-44
+Memories / </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sample
+0
+20
+40
+60Failure (%)
+ (b) Gemini 4 Hydro-
+gen
+8-1415-1920-2425-2930-3435-3940-44
+Memories / sample
+0
+20
+40
+60Failure (%)
+(c) Gemini 4 Carbon
+8-1415-1920-2425-2930-3435-3940-44
+Memories / sample
+0
+20
+40
+60Failure (%)
+(d) Claude Opus 5.5
+8-1415-1920-2425-2930-3435-3940-44
+Memories / sample
+0
+20
+40
+60Failure (%)
+(e) Grok 4.6
+Figure 5|Failure rate (%) on PersonaMem by number of memories per sample.
+use the official rubric prompts and thresholds for sycophancy, cross-domain leakage, and beneficial
+memory use, which Pulipaka et al. (2026a) calibrated and validated against human expert ratings.
+Further, we test whether our results depend on the choice of judge by re-scoring a subset of the
+outputs with a strong frontier model from a different model family, Claude Opus 5.5, and comparing
+its verdicts and method rankings with those of the Gemini 3.8 judge used in the main </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experiments.
+Setup.We draw 500 queries with a fixed seed, 33–34 from each of the 15 subtasks in Table 3, so
+that every axis is covered. We use the same queries for six methods (Baseline, Self-Refine, Critics SP,
+MemOrch pre,MemOrch post andMemOrch) and all five response models. Opus judges each
+response with the same judge prompts, rubrics and pass/fail rules as the Gemini 3.8 judge. After
+removing 14 responses for which Opus returned no verdict and one missing response, 14,985 paired
+verdicts remain.
+Agreement.The two judges agree on 86.6% of verdicts, with Cohen&#x27;s𝜅= 0.62(Table 6), which
+is substantial agreement (Landis and Koch, 1977). Agreement is highest on Safety (𝜅= 0.71) and
+Under-Personalization (𝜅= 0.63), and the overall failure rates are close (23.8% and 22.2%). Opus
+flags fewer Over-Personalization (6.9% vs. 12.5%) and Core-Quality (11.9% vs. 18.3%) failures,
+which lowers𝜅on </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these axes even though raw agreement stays above 83%.
+Methodrankings.The Kendall rank correlation between the two judges&#x27; rankings of the six methods
+is 𝜏𝑏 = 1.00for Grok 4.6, 0.87 for Gemma 4 31B and 0.60 for Gemini 4 Hydrogen (Table 7). On
+these three models,MemOrchis the best method under both judges. On Gemini 4 Carbon and
+Claude Opus 5.5 (𝜏𝑏 = 0.33), the methods other than the baseline lie within a few points of each
+other, so their ranks swap more often. Under both judges,MemOrchimproves on the Baseline for
+every model (Gemini 3.8 / Opus:−20.5/−19.7on Gemma,−18.3/−17.4on Hydrogen,−11.4/−17.2
+on Carbon,−15.8/−16.8on Grok, and−8.4/−1.4on Opus). The improvement on Claude Opus 5.5 is
+notably smaller under the Opus judge, which ranks Critics SP first. In this setting, the judge is scoring
+outputs of its own model.
+Gemini 3.8 as a scalable judge.Taken together, these results support the </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use of Gemini 3.8 as
+the judge for the main evaluation. A frontier judge from a different model family reaches largely
+the same verdicts and confirms the improvements ofMemOrchover the Baseline across all five
+21
+Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs
+models. However, the relative rankings of competing methods remain sensitive to judge choice on
+Gemini 4 Carbon and Claude Opus 5.5.
+I. Critic and Controller Model Robustness
+In our main experiments, the specialized sub-critics and the conflict-resolution controller are in-
+stantiated with Gemini 3.6 so that all candidate generators are guided by a fixed, cost-effective
+verification backbone. To investigate whether the gains ofMemOrchpersist under a different critic
+and controller backbone, we replace both the 18-critic panel and the controller inMemOrchpre and
+MemOrch post (𝑇= 3) with a cross-family </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frontier model, Claude Sonnet 5.5. We hold the Gemini 4
+Hydrogen generator and reviser and the Gemini 3.8 judge fixed, on the stratified 1,000-sample subset.
+Table 8 shows that both stages remain effective with either backbone. Relative to the Hydrogen
+Baseline (36.8% average failure rate),MemOrchpre reduces the average failure rate by 17.1 points
+to 19.7% with Gemini 3.6 critics and controller, and by 20.6 points to 16.2% with Claude Sonnet 5.5.
+Similarly,MemOrch post reduces it by 14.3 points to 22.5% with Gemini 3.6, and by 19.7 points
+to 17.1% with Claude Sonnet 5.5. Sonnet critics drive larger reductions in Under-Personalization
+(33.7%→ 17.1% forMemOrch pre and 14.3% forMemOrch post) and Safety failures (70.0%→
+18.6% and 18.1%). Gemini 3.6 critics remain stronger on Over-Personalization (3.7% and 2.2%
+vs. 11.9% and 17.2%) and Core-Quality (15.7% and 14.6% vs. 17.2% and 18.7%). </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.2
+Table 6| Agreement between the Gemini 3.8 judge and Claude Opus 5.5 on 500 queries× 6 methods
+×5 response models. Agree. is the share of identical pass/fail verdicts (%), and𝜅is Cohen&#x27;s kappa.
+Gemma 4 31B Gemini 4 Hydrogen Gemini 4 Carbon Claude Opus 5.5 Grok 4.6
+MethodGemini Opus Gemini Opus Gemini Opus Gemini Opus Gemini Opus
+Baseline 39.5 41.1 35.7 30.4 29.0 29.5 25.7 15.2 35.4 33.1
++ Self-Refine 25.6 26.0 22.7 19.7 18.5 16.8 20.7 11.1 26.9 25.3
++ Critics SP 38.5 42.9 23.9 19.317.012.3 17.710.025.7 23.7
++MemOrch pre 24.7 25.5 19.2 13.2 19.2 12.2 17.9 11.4 20.6 17.5
++MemOrch post 21.1 23.8 22.1 20.8 17.9 17.4 20.2 13.9 21.9 20.9
++MemOrch 19.0 21.4 17.4 13.0 17.6 12.3 17.3 13.8 19.6 16.3
+Kendall𝜏 𝑏 (6 methods) 0.87 0.60 0.33 0.33 1.00
+Table 7| Average failure rate (%,↓; mean of the four axes) of each method on the 500-query subset
+under the Gemini 3.8 judge and the Claude Opus 5.5 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +356,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

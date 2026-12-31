@@ -22,6 +22,10 @@ from paper_scout.promotion_protocol import identity_from_document
 METADATA_BYTES = 1024 * 1024
 MAX_SOURCES = 3
 ARXIV = re.compile(r"https?://arxiv\.org/(?:abs|pdf)/([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?")
+# Metadata only. The direct fetch below always reconstructs the canonical HTTPS URL.
+ARXIV_ALTERNATE = re.compile(
+    r"https://(?:(?:export\.)?arxiv\.org/(?:abs|pdf|html)/|doi\.org/10\.48550/arXiv\.)"
+    r"([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?(?:\.pdf)?", re.ASCII | re.I)
 ZENODO = re.compile(r"10\.5281/zenodo\.([1-9][0-9]{0,12})", re.I)
 
 
@@ -120,9 +124,15 @@ def arxiv_revision(candidate, urls=()):
     ids = set()
     revisions = set()
     locations = [raw.get("primary_location"), raw.get("best_oa_location"), *(raw.get("locations") or [])]
-    landing = [item.get("landing_page_url") for item in locations if isinstance(item, dict)]
+    landing = [item.get(k) for item in locations if isinstance(item, dict)
+               for k in ("landing_page_url", "pdf_url")]
+    alternate = set()
     for value in (candidate.url, raw.get("entry_id"), raw.get("direct_pdf_url"), *urls, *landing):
         m = ARXIV.fullmatch(re.split(r"[?#]", value, maxsplit=1)[0]) if isinstance(value, str) else None
+        if not m and isinstance(value, str):
+            other = ARXIV_ALTERNATE.fullmatch(re.split(r"[?#]", value, maxsplit=1)[0])
+            if other:
+                alternate.add((other[1], (other[2] or "").lower()))
         if m:
             ids.add(m[1])
             if m[2]:
@@ -132,9 +142,19 @@ def arxiv_revision(candidate, urls=()):
         ids.add(key)
         if version:
             revisions.add(candidate.arxiv_id)
-    doi = re.fullmatch(r"10\.48550/arxiv\.(\d{4}\.\d{4,5})", candidate.doi or "", re.I)
+    doi = re.fullmatch(r"10\.48550/arxiv\.([0-9]{4}\.[0-9]{4,5})(v[1-9][0-9]*)?", candidate.doi or "", re.I)
     if doi:
         ids.add(doi[1])
+        if doi[2]:
+            revisions.add(doi[1] + doi[2].lower())
+    elif (candidate.doi or "").lower().startswith("10.48550/arxiv.") and (ids or alternate):
+        raise Refusal("version_mismatch")
+    # Require corroboration by the existing identity. Never infer v1, follow a
+    # redirect, replace a pinned revision or choose among contradictory copies.
+    if alternate:
+        if not ids or any(key not in ids for key, _ in alternate):
+            raise Refusal("version_mismatch")
+        revisions.update(key + version for key, version in alternate if version)
     if len(ids) > 1 or len(revisions) > 1 or (ids and ZENODO.fullmatch(candidate.doi or "")):
         raise Refusal("version_mismatch")
     return next(iter(revisions), None)
@@ -161,7 +181,7 @@ def bound_document(candidate, settings, revision, urls=()):
     if file and (len(payload) != file["size"] or
                  "md5:" + hashlib.md5(payload, usedforsecurity=False).hexdigest() != file["checksum"]):
         raise Refusal("unverified_file")
-    doc = extract_large_pdf(payload, link, settings.max_pages, settings.max_extracted_characters)
+    doc = extract_large_pdf(payload, link, settings.max_pages, settings.max_extracted_characters, True)
     if doc.source_url != link or doc.content_hash != hashlib.sha256(payload).hexdigest():
         raise Refusal("unverified_file")
     if not identity_from_document(candidate, doc)["verified"]:

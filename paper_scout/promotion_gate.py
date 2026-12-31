@@ -399,11 +399,58 @@ def _post(settings, payload, client):
         paid_endpoint.reset(token)
 
 
+class _EnvelopeObject(dict):
+    """Retain duplicate names locally. Never persist provider objects or reasoning."""
+
+    def __init__(self, pairs):
+        super().__init__()
+        self.duplicates = set()
+        self.billing_fields = []
+        for key, value in pairs:
+            if key in {"usage", "cost"}:
+                self.billing_fields.append((key,value))
+            if key in self:
+                self.duplicates.add(key)
+            self[key] = value
+
+
 def _validate_response(role, settings, context, raw, call, run_id, *, payload=None):
-    response = json.loads(raw)
+    try:
+        response = json.loads(raw, object_pairs_hook=_EnvelopeObject)
+    except (ValueError, TypeError, RecursionError):
+        call["invalid_envelope_json"] = True
+        raise
     if not isinstance(response, dict):
+        call["malformed_envelope"] = True
         raise ValueError('invalid response envelope')
-    call['usage'] = _reported_usage(response)
+
+    # Only the envelope, selected choice and message govern the completion.
+    # A duplicate in unrelated provider metadata cannot invalidate the answer.
+    keys = response.duplicates
+    usage = response.get("usage")
+    disputed = "usage" in keys
+    if isinstance(usage, dict):
+        disputed |= bool(usage.duplicates.intersection({
+            "prompt_tokens", "completion_tokens", "total_tokens", "cost",
+            "prompt_tokens_details", "completion_tokens_details",
+        }))
+        for field, part in (("prompt_tokens_details","cached_tokens"),
+                            ("completion_tokens_details","reasoning_tokens")):
+            detail = usage.get(field)
+            disputed |= isinstance(detail, dict) and part in detail.duplicates
+    if "model" in keys:
+        call["model_mismatch"] = True
+    # Leave ambiguous charges to the existing unknown-cost path. Preserve
+    # unique usage even if the answer is malformed. Never retry this error.
+    call['usage'] = _reported_usage({} if disputed else response)
+    if disputed and settings.provider == "google":
+        # Missing token counters retain the existing full commitment. Still pass
+        # through every potential over-quote via the largest numeric charge
+        # actually reported, even if a duplicate later provided a lower cost.
+        amounts = [_reported_usage({"usage": {"cost": value}})["cost_usd"]
+                   for k, item in response.billing_fields if k == "usage" and isinstance(item, dict)
+                   for field, value in item.billing_fields if field == "cost"]
+        call["usage"]["cost_usd"] = max((x for x in amounts if x is not None), default=None)
     call['billing'] = _billing(settings.provider, call['usage'])
     if settings.provider == 'openrouter' and not response.get('error'):
         for field in ('provider', 'id'):
@@ -429,23 +476,34 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
         call["model_mismatch"] = True
     if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
+    if disputed or keys.intersection({"choices", "model", "error", "provider", "id"}):
+        call["malformed_envelope"] = True
+        raise ValueError("ambiguous response envelope")
     choices = response.get('choices')
     if not isinstance(choices, list) or len(choices) != 1:
+        call["malformed_envelope"] = True
         raise ValueError('expected exactly one completion')
     choice = choices[0]
+    if not isinstance(choice, dict) or choice.duplicates.intersection({'finish_reason', 'message'}):
+        call['malformed_envelope'] = True
+        raise ValueError('malformed provider choice')
     finish = choice.get('finish_reason')
     call['finish_reason'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls', 'error') else None
     if finish == 'content_filter':
         raise _ContentRejection('provider withheld completion')
     if call['finish_reason'] != 'stop':
         raise ValueError('missing, truncated or abnormal completion')
-    message = choice['message']
+    message = choice.get('message')
+    if not isinstance(message, dict) or message.duplicates.intersection({"refusal", "tool_calls", "content"}):
+        call['malformed_envelope'] = True
+        raise ValueError('missing completion message')
     if message.get('refusal'):
         raise _ContentRejection('provider withheld completion')
     if message.get('tool_calls'):
         raise ValueError('refusal or unexpected tool call')
-    content = message['content']
+    content = message.get('content')
     if not isinstance(content, str):
+        call['malformed_envelope'] = True
         raise ValueError('non-text completion')
     call['content_sha256'] = digest(content)
     # Preserve the exact final response, never provider hidden-reasoning fields.
@@ -453,6 +511,8 @@ def _validate_response(role, settings, context, raw, call, run_id, *, payload=No
     try:
         value = parse_response(content, role, context)
     except ResponseContractError as exc:
+        # Keep the existing contract and immutable raw content. No repair or
+        # additional retries. A complete JSON object can still fail validation.
         call.update(status='contract_failure', contract_error=exc.reason)
         call['attempt_binding_sha256'] = attempt_binding(call, run_id)
         raise

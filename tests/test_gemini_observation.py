@@ -33,8 +33,8 @@ def reply():
 
 
 class ShippingPolicy(unittest.TestCase):
-    def test_passive_observer_ships_disabled(self):
-        self.assertIs(obs.ENABLED, False)
+    def test_passive_observer_ships_enabled(self):
+        self.assertIs(obs.ENABLED, True)
 
 
 class Observation(unittest.TestCase):
@@ -204,8 +204,14 @@ class Observation(unittest.TestCase):
         self.moment += timedelta(days=1)
         self.assertIsNone(obs.begin(self.ledger, b, "science", "standard"))
         self.ledger.settle(a, {})
-        obs.finish(first, self.ledger, a, None, False)
-        self.assertEqual(self.coverage()["gaps"], 1)
+        # One request remains pending. The other settled after the UTC boundary.
+        # Neither may get a late sample, and the actual debit remains recorded.
+        with patch.object(obs, "_connect") as observer_io:
+            obs.finish(first, self.ledger, a, None, False)
+            observer_io.assert_not_called()
+        self.assertEqual(self.coverage()["gaps"], 2)
+        self.assertEqual(self.sql("SELECT debit,maximum FROM operational_provider_calls WHERE reference=?", a),
+                         [(first.maximum, first.maximum)])
 
     def test_missing_unique_ticket_and_immutable_fields(self):
         sample, ref = self.start()
@@ -353,6 +359,80 @@ class Observation(unittest.TestCase):
             self.assertEqual(len(sent), 1)
             self.assertEqual(client.ledger.close(), 4500000)
         self.assertEqual(self.coverage()["gaps"], 3)
+
+    def test_slow_reply_yields_to_next_interest_call(self):
+        clock, wires = [100.0], []
+
+        def transport(wire):
+            wires.append(wire)
+            clock[0] = 199.995
+            return json.dumps(reply())
+
+        with patch.object(obs.time, "monotonic", side_effect=lambda: clock[0]), patch.object(obs, "extract") as parse:
+            client = run.Client(self.path, ib.open_run(self.path), transport, 0, tier=ib.FLEX, until=200)
+            client.score_lane = "historical"
+            for n in range(2):
+                self.assertTrue(client.call("score", interest.payload("score", f"fake-{n}"), ["fake"]))
+            parse.assert_not_called()
+        self.assertEqual(len(wires), 2)
+        self.assertIsNone(client.stopped)
+        self.assertEqual(client.ledger.close(), 9000000)
+        self.assertEqual(self.coverage()["gaps"], 2)
+
+    def test_slow_primary_yields_to_required_second_read(self):
+        import test_promotion_gate as fixture
+        from paper_scout import operational_preflight as op
+        midnight = NOW.replace(hour=0) + timedelta(days=1)
+        case = self
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, *args, **kwargs):
+                return case.moment
+
+        class Slow(fixture.Models):
+            def post_json(self, *args, **kwargs):
+                case.moment = midnight - timedelta(milliseconds=5)
+                return super().post_json(*args, **kwargs)
+
+        def execute(enabled):
+            self.moment = midnight - timedelta(seconds=10)
+            token = active_run_budget.set(RunBudget(ledger=self.ledger, reservation_day=DAY))
+            try:
+                with patch.object(obs, "ENABLED", enabled), patch.object(op, "datetime", Clock), \
+                        patch.object(obs, "extract") as parse, patch.dict(fixture.ENV, PAPER_SCOUT_WORKLOAD="science"):
+                    result, model = fixture.PromotionTests().run_gate(Slow())
+                    parse.assert_not_called()
+                    return result.execution["outcome"], model.payloads
+            finally:
+                active_run_budget.reset(token)
+
+        before = execute(False)
+        self.assertEqual(len(before[1]), 2)
+        self.assertEqual(before, execute(True))
+        self.assertEqual(self.coverage()["gaps"], 2)
+
+    def test_expiry_during_response_and_clock_rollover_skip_collection(self):
+        def slow(wire):
+            self.moment = client.ledger.expires - timedelta(milliseconds=1)
+            return json.dumps(reply())
+
+        client = run.Client(self.path, ib.open_run(self.path), slow, 0, tier=ib.FLEX)
+        with patch.object(obs, "extract") as parse:
+            self.assertTrue(client.call("score", BODY, ["fake"]))
+            parse.assert_not_called()
+        self.assertEqual(client.ledger.close(), 4500000)
+        self.assertEqual(self.coverage()["gaps"], 1)
+
+    def test_deadline_during_write_rolls_back_observation_only(self):
+        sample, ref = self.start()
+        self.ledger.settle(ref, {})
+        original = self.sql("SELECT * FROM operational_provider_calls")
+        self.sql(obs.SCHEMA)
+        with patch.object(obs, "perf_counter", side_effect=[1.0, 1.1, 2.0]):
+            obs.finish(sample, self.ledger, ref, None, False)
+        self.assertEqual(self.sql("SELECT * FROM operational_provider_calls"), original)
+        self.assertEqual(self.coverage()["gaps"], 1)
 
     def test_scan_timeout_cannot_cancel_a_paid_request(self):
         with closing(sqlite3.connect(self.path)) as db, db:

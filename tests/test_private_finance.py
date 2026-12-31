@@ -325,7 +325,8 @@ class PrivateFinance(unittest.TestCase):
                                           GITHUB_RUN_ATTEMPT=attempt))
             self.assertEqual(run.returncode, int(status))
             self.assertEqual(run.stdout, b"persist\n" + (
-                b"::warning title=Private finance status::FINANCE_AGGREGATE_COMPUTATION\n" if warned else b""))
+                b"::warning title=Private finance status::FINANCE_AGGREGATE_COMPUTATION\n"
+                b"::warning title=Private queue status::QUEUE_AGGREGATE_COMPUTATION\n" if warned else b""))
             self.assertFalse(run.stderr)
 
     def test_manual_job_is_disjoint_and_no_schedule_added(self):

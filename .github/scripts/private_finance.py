@@ -179,7 +179,43 @@ def validate(records, cutoff):
             for key in ("maxima_nano", "booked_nano", "unresolved_maximum_nano"):
                 require(d["ledger"].get(key, 0) == sum(s.get(key, 0) for s in d["lanes"].values()))
         h = d["history"]
-        require(set(h) == {"summary", "matched_report", "by_status"} and type(h["matched_report"]) is bool)
+        require(set(h) in ({"summary", "matched_report", "by_status"},
+                           {"summary", "matched_report", "by_status", "measurement_v1"})
+                and type(h["matched_report"]) is bool)
+        if "measurement_v1" in h:
+            v = h["measurement_v1"]
+            require(h["matched_report"] and set(v) in ({"retries"}, {"retries", "timing", "observed", "two", "four"}))
+            retry = v["retries"]
+            causes = ("budget", "deadline", "expiry", "provider", "accounting", "other")
+            counts(retry, {"sent", "eligible", "second", "first_budget", "first_budget_busy",
+                           "retry_duplicate", "retry_budget_busy", "retry_shared_busy"} |
+                   {"retry_" + side + "_" + reason for side in ("direct", "shared") for reason in causes})
+            skipped = sum(retry.get("retry_" + side + "_" + reason, 0)
+                          for side in ("direct", "shared") for reason in causes)
+            require(retry.get("sent", 0) == h["summary"]["requests"]
+                    and retry.get("eligible", 0) == skipped + retry.get("second", 0) + retry.get("retry_duplicate", 0)
+                    and retry.get("eligible", 0) + retry.get("second", 0) <= retry.get("sent", 0)
+                    and retry.get("first_budget_busy", 0) <= retry.get("first_budget", 0) <= h["summary"]["runs"]
+                    and retry.get("retry_budget_busy", 0) <= retry.get("retry_direct_budget", 0)
+                    and retry.get("retry_shared_busy", 0) <= sum(retry.get("retry_shared_"+x, 0) for x in causes))
+            if "timing" in v:
+                t = v["timing"]
+                keys = set("hold_nano booked_nano unused_nano run_seconds".split())
+                counts(t, keys)
+                require(not c["alternatives_blocked"] and set(t) == keys
+                        and t["hold_nano"] == t["booked_nano"] + t["unused_nano"])
+                keys = set("""requests saved peak busy_peak_nano exposure_peak_nano duration_ms concurrent_starts
+                    alone_fits_after_wait waves budget_barriers eligible retry_room retry_waiting_money other_overlap
+                    starts_at_risk""".split())
+                for label, width in (("observed", 4), ("two", 2), ("four", 4)):
+                    a = v[label]
+                    counts(a, keys)
+                    require(set(a) == keys and 1 <= a["peak"] <= width and a["requests"] == retry["sent"]
+                            and a["saved"] == h["summary"]["scored"] and a["eligible"] == retry.get("eligible", 0)
+                            and a["busy_peak_nano"] <= a["exposure_peak_nano"] <= t["hold_nano"]
+                            and a["retry_room"] + a["retry_waiting_money"] <= a["eligible"]
+                            and a["alone_fits_after_wait"] <= a["retry_waiting_money"]
+                            and a["starts_at_risk"] <= a["requests"] and a["other_overlap"] <= a["requests"])
         counts(h["summary"], set("runs requests failed scored exhausted_runs matched noncomplete saved report_mismatches".split()))
         for key, group in h["by_status"].items():
             require(re.fullmatch(r"complete|invalid_envelope|unnamed_model|truncated|transport|interrupted|"

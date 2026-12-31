@@ -247,6 +247,17 @@ class Client:
     """Dispatches ledgered requests. Each has one reservation, one receipt and one settlement."""
 
     score_lane = "score"
+    history_meter = None
+
+    def _measure(self, action, attempt, reason=None):
+        try:
+            self.history_meter.record(action, attempt, reason)
+        except Exception:
+            try:
+                self.history_meter.valid = False
+            except Exception:
+                pass
+            self.history_meter = None
 
     def __init__(self, path, owner, transport=send, pause=20, *, tier=None, until=None):
         self.path, self.owner, self.transport, self.pause = path, owner, transport, pause
@@ -260,9 +271,12 @@ class Client:
         wire = json.dumps(body | dict(service_tier=tier) if tier else body).encode()
         reference = f"{interest.VERSION}-{self.owner}-{attempt}-{sha256(wire).hexdigest()}"
         with self.lock:
+            prior_stop = self.stopped
             if self.until and time.monotonic() >= self.until:
                 self.stopped = self.stopped or "time_is_up"
             if self.stopped:
+                if self.history_meter is not None and attempt == 2:
+                    self._measure("shared" if prior_stop else "direct", attempt, self.stopped)
                 return None
             try:
                 self.ledger.reserve(reference, json.loads(wire), keep=keep)
@@ -270,8 +284,12 @@ class Client:
                 # Running out of the scoring share must not end the steps it was kept for.
                 if not (keep and str(exc) == "interest_share_exhausted"):
                     self.stopped = str(exc)
+                if self.history_meter is not None:
+                    self._measure("direct", attempt, self.stopped)
                 return None
             except sqlite3.IntegrityError:
+                if self.history_meter is not None:
+                    self._measure("duplicate", attempt)
                 return None  # The same request was already paid for in this run.
             with connect(self.path) as db, db:
                 db.execute("INSERT INTO interest_calls_v1 VALUES(?,?,?,?,?,'dispatching',NULL,NULL,NULL)",
@@ -280,6 +298,8 @@ class Client:
             if observer.ENABLED:
                 sample = observer.begin(self.ledger, reference, self.score_lane if step == "score" else step,
                                         tier or "standard", len(papers), keep, until=self.until)
+            if self.history_meter is not None:
+                self._measure("sent", attempt)
         raw = None
         started, usage, text, wrong, status = time.monotonic(), {}, None, False, "invalid"
         try:
@@ -324,6 +344,8 @@ class Client:
                 self.failures += 1
             if self.failures >= STOP_AFTER or status in REFUSED and not again:
                 self.stopped = self.stopped or "provider_unavailable"
+            if self.history_meter is not None:
+                self._measure("finished", attempt, again)
         if status == "complete" and not wrong:
             return reference, text
         if again:

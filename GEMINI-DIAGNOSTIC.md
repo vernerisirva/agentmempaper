@@ -32,6 +32,25 @@ Each report covers at most sixteen UTC dates through the source snapshot date, s
 
 `observed_support` counts admitted primary contracts or work slots. It separates booked estimates from unresolved maximums. Slots include retries. Counts of saved scores use matching ordinary scoring receipts only. They are neither unique candidate counts across days nor estimates of interest quality. Use existing aggregate public and private reliability evidence for completed science, actual publication, timeliness, explanations and validation. No scientific outcomes or reading quality are attributed to unobserved alternative work.
 
+## Safe failure categories
+
+The reporting step discards both program streams. It exposes only a fixed `FINANCE_` label selected from a numeric exit status. These labels identify where evidence failed. They cannot establish a provider error, an invoice, an empty database or success of an interrupted upload.
+
+| Label suffix | Evidence required |
+| --- | --- |
+| `AUTH_CONTEXT`, `AUTH_DESTINATION`, `AUTH_REPOSITORY`, `AUTH_AUDIENCE`, `AUTH_RELEASE` | Correct trigger, configured private destination, owner, audience and private release |
+| `INVENTORY` | Agreement on all uploaded objects and the current checkpoint, within capacity |
+| `CHECKPOINT_RESTORE` | Successful isolated restore using the existing transport without initialization |
+| `MANIFEST_VERIFICATION` | Consistent provenance, manifest, marker, rows and verified generation |
+| `DATABASE_INTEGRITY` | Valid, stationary database bytes without journals or sidecars |
+| `AGGREGATE_COMPUTATION`, `VALIDATION` | Completed isolated calculation and a bounded report that matches its schema |
+| `UPLOAD`, `READBACK_VERIFICATION`, `RETENTION` | Unique publication, exact readback and safe rotation |
+| `WORKSPACE`, `TIMEOUT`, `INTERNAL` | Trusted scratch space, time bounds and expected runtime status |
+
+The tag view and list endpoint must agree on every uploaded object's identity, name, state, size and digest. An incomplete `starter` may declare a nonzero size. Only up to two digestless placeholders last updated before December 31, 2026 UTC outside both canonical namespaces may appear solely in the list. They count against capacity and remain bound across checks. Never fetch, rename, delete or treat them as checkpoints. Any other difference stops reporting.
+
+A scheduled failure produces a warning after a successful persist. Persistence failures still stop the workflow. The optional command shares the runner and lock for up to 80 seconds plus the two-second termination grace under normal timeout handling. Manual verification fails closed. Check for an authoritative report before using any figures. Do not retry or remove anything on the basis of a label.
+
 ## Failure and rollback
 
 Reporting never releases a hold, edits a database or enters a provider path. A reporting failure withholds the result. A scheduled diagnostic warning cannot invalidate the completed state upload. The manual path fails closed. Stop on any missing or ambiguous channel, unverified copy, unexpected recipient, malformed asset, clock conflict or diagnostic privacy issue. Have the owner review any incomplete financial asset privately before further publication. Do not rerun paid work. Roll back the reporting integration by reverting this change while leaving the passive observer, private state, earlier reports and ledger intact.

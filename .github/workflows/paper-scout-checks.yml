@@ -37,3 +37,42 @@ jobs:
           python .github/scripts/check_paper_scout_site.py
           python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
           git diff --check
+
+  # PR jobs normally see a pull_request on a merge ref. Replay the two ordinary
+  # workflow identities in isolated test processes, never on a restored snapshot.
+  ordinary-validation:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        trigger: [clock, schedule]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install declared dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run offline tests with synthetic ordinary workflow identities
+        env:
+          FIXTURE_TRIGGER: ${{ matrix.trigger }}
+        run: |
+          set -euo pipefail
+          case "$FIXTURE_TRIGGER" in
+            clock) event=workflow_dispatch; trigger=clock ;;
+            schedule) event=schedule; trigger='' ;;
+            *) exit 1 ;;
+          esac
+          scratch=$(mktemp -d)
+          mkdir -p "$scratch/home" "$scratch/tmp"
+          env -i PATH="$PATH" HOME="$scratch/home" TMPDIR="$scratch/tmp" \
+            RUNNER_TEMP="$scratch/tmp" LANG=C.UTF-8 HF_HUB_OFFLINE=1 \
+            PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 \
+            GITHUB_ACTIONS=true GITHUB_REPOSITORY=vernerisirva/agentmempaper \
+            GITHUB_REF=refs/heads/main GITHUB_EVENT_NAME="$event" \
+            GITHUB_WORKFLOW="Paper Scout" GITHUB_RUN_ID=101 GITHUB_RUN_ATTEMPT=1 \
+            PAPER_SCOUT_TRIGGER="$trigger" NORMAL_DAILY=true \
+            PAPER_SCOUT_WORKLOAD=science RUN_ASSESSMENT=true \
+            python -m unittest discover -s tests -p '*.py'

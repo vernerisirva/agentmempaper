@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>PAGE: Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon GUI Agents</h1>
           <p class="hero-copy">Qingliang Zhang, Yongqian Sun, Yuanhong Cai, Xiaohui Nie, Jiaju Wang, Yu Luo, Jiamin Jiang, Zhekang Chen, Yaozheng Fang, Meng Wang, Chaobo Xian, Peng Li, Dan Pei</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,341 @@
             <p>Large vision-language models (LVLMs) perform well on long-horizon GUI tasks, but their high inference costs make small VLMs (SVLMs) attractive for cost-effective local deployment despite a substantial capability gap. Group Relative Policy Optimization (GRPO) is a widely used RL algorithm for improving SVLMs, yet its...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a sound technical formulation, clear experimental controls against relevant baseline training methods, and extensive validation including human calibration of both final outcome judgment and progress scoring.</p>
+      <p>The authors explicitly discuss dependence on LVLM reliability for trajectory extraction and reward evaluation, as well as the limited scope of testing across three enterprise desktop scenarios rather than wide public benchmarks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:26:14.569206+00:00.</p>
+        <p>Coverage: 69370 of 69370 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large vision-language models (LVLMs) per-
+form well on long-horizon GUI tasks, but
+their high inference costs make small VLMs
+(SVLMs) attractive for cost-effective local de-
+ployment despite a substantial capability gap.
+Group Relative Policy Optimization (GRPO)
+is a widely used RL algorithm for improving
+SVLMs, yet its binary outcome rewards pro-
+vide no intermediate progress signal across
+trajectories and its uniform advantages lead
+to semantically-blind credit assignment within
+each trajectory. We proposePAGE, an RL
+training method built on automatic progress
+reward construction and hierarchical advantage
+computation. The former derives structured
+evaluation criteria from successful trajectories
+through iterative extraction and produces sta-
+ble continuous progress rewards through multi-
+round aggregation, while the latter combines
+progress-based inter-rollout advantages </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+intra-rollout subtask-level advantages obtained
+through LVLM-driven segmentation and com-
+pletion verification. Across three long-horizon
+GUI scenarios,PAGEachieves a 79.3% aver-
+age success rate with an 8B SVLM, a 16.0
+pp gain over the GRPO baseline, and competi-
+tive performance against the evaluated closed-
+source LVLMs.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To address the two limitations of GRPO on long-
+horizon GUI tasks identified in Section 1, we
+proposePAGE(Figure 2), which introduces two
+components:progress reward construction(Sec-
+tion 3.1) that addresses the absent progress sig-
+nal by automatically deriving structured evalu-
+ation criteria and producing continuous reward
+1https://github.com/ZQlQZ/PAGE
+R(τ) that differentiates rollouts beyond binary suc-
+cess/failure, andhierarchical advantage compu-
+tation(Section 3.2) that addresses semantically-
+blind credit assignment by computing advantages at
+two levels, with inter-rollout advantages differenti-
+ating rollouts by progress and intra-rollout subtask-
+level advantages further differentiating steps within
+the same rollout based on completion verification.
+In each RL iteration (Section 3.3), the policy πθ
+produces N rollouts that are evaluated by an LVLM
+to obtain progress rewards </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To quantify trajectory progress, we automatically
+extract structured evaluation criteria, which we
+term achecklist, from a small set of successful
+trajectories. The checklist decomposes a GUI task
+into a sequence of orderedcheckpoints, each de-
+scribing an observable intermediate result state in
+the task progression.
+Data preparation.For each task, we collect
+a small number of trajectories by rolling out an
+LVLM in the environment. These trajectories are
+split by outcome into two disjoint sets: an extrac-
+tion set containing only successful trajectories for
+checklist generation, and a validation set contain-
+ing both successful and failed trajectories for con-
+vergence determination. Including both outcome
+types in the validation set ensures the checklist can
+identify successes while correctly distinguishing
+failures.
+Iterative extraction and convergence.In each
+round, the LVLM reads a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checklist-based evaluation.Given a trajectory
+τ, the LVLM follows predefined evaluation rules
+to sequentially examine the screenshots and action
+records, judging whether each of theC checkpoints
+has been completed. The resulting binary comple-
+tion vector has length C, with raw progress score
+s=n/Cforncheckpoints marked as satisfied.
+Since LVLM judgments exhibit non-negligible
+variance across calls, we adopt a multi-round aggre-
+gation strategy to produce a stable progress reward
+Rprog(τ) from multiple raw scores. Specifically, L
+independent evaluation rounds are executed, yield-
+ing L raw scores {s(1), . . . , s(L)}, which are ag-
+gregated into Rprog(τ) via a method inspired by
+James-Stein shrinkage estimation (James and Stein,
+1961):
+η=β s + (1−β s)· cL (2)
+Rprog(τ) =η·s base + (1−η)·¯s(3)
+where c is the mode count among the L scores,
+sbase is the mode (if c &gt; L/2) or the median, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>binary outcome returned by the environment.
+R(τ) =α·R prog(τ) + (1−α)·R bin(τ)(4)
+where Rbin ∈ {0,1}is the binary signal indicating
+task success or failure returned by the environment
+at the trajectory&#x27;s end, and α controls the combina-
+tion weight. This ensures that successful rollouts
+always receive higher reward than failed ones re-
+gardless of progress, while failed rollouts are still
+differentiated by the degree of completion.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Subtask segmentation.As discussed in Sec-
+tion 1, the correctness of a GUI action depends
+on its surrounding context, and consecutive ac-
+tions that together accomplish one logical opera-
+tion are sequentially dependent. We therefore adopt
+subtasksas the granularity for credit assignment,
+where each subtask is a semantically complete seg-
+ment of the trajectory (e.g., &quot;set filter conditions,&quot;
+&quot;review the first record&quot;) whose completion can
+be independently verified. An LVLM segments
+each trajectory into a sequence of contiguous, non-
+overlapping subtasks {S1, . . . , SM }, following pre-
+defined guidelines that ensure independent verifia-
+bility, operational completeness, and full trajectory
+coverage (Appendix D.5). The LVLM simultane-
+ously generates asubtask instructionfor each
+segment, consisting of the GUI state when the
+subtask begins (context), the operational objec-
+tive (goal), </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the observable outcome that sig-
+nals completion (success state). Unlike the check-
+list in Section 3.1.1, which evaluates global task
+progress across the entire trajectory, subtask in-
+structions serve as local evaluation criteria for veri-
+fying whether individual segments have been com-
+pleted.
+Intra-rollout advantage computation.For each
+subtask Sm, the LVLM verifies whether the success
+state described in its instruction has been achieved
+by examining the screenshots and action records
+within that segment, producing a binary verification
+result vm ∈ {0,1}. The intra-rollout subtask ad-
+vantage is then computed by subtracting the rollout
+mean:
+ˆAintram =v m −¯vj,¯v j = 1M M∑︂m=1 vm (6)
+where ¯vj is the mean verification result within roll-
+out τj. The subtask advantage ˆAintram is broadcast to
+every step inside Sm, assigning positive advantage
+to completed subtasks and negative </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The final advantage for each step combines the two
+levels:
+Ai = ˆAinterj +β· ˆAintram (7)
+where β controls the strength of intra-rollout credit
+assignment. The inter-rollout term ˆAinterj deter-
+mines whether a rollout as a whole should be re-
+inforced or suppressed relative to other rollouts,
+while the intra-rollout term ˆAintram further differenti-
+ates steps within the same rollout based on subtask
+completion.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We construct three long-horizon GUI
+scenarios (≥20 steps, well above the 15-step thresh-
+old established by Kang et al. (2026)) from real
+enterprise workflows (Appendix B).Asset Au-
+dit( ∼20 steps): operate a Web asset manage-
+ment system to complete inventory audits involving
+form interaction and visual barcode comparison.
+Browser Search( ∼31 steps): retrieve information
+via browser and save to a local document, coordi-
+nating across multiple applications.File Organi-
+zation( ∼28 steps): classify and reorganize files
+based on specified rules by first observing directory
+contents. The dataset contains 264 training tasks
+and 150 evaluation tasks.
+Metrics.(1)Success Rate (SR): the propor-
+tion of tasks fully completed. (2)Weighted Ef-
+ficiency Score (WES+)(Abhyankar et al., 2026):
+SR×(t human/tagent), where t denotes the number
+of steps taken to complete the task, jointly </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reflect-
+ing success rate and step efficiency. Task success is
+determined by an LVLM-as-judge (Bai et al., 2024)
+against predefined evaluation rules, with Doubao-
+Seed-2.0-Pro (ByteDance Seed Team, 2026) serv-
+ing as the judge for all methods, and the result-
+ing evaluation protocol achieves 93.3% accuracy
+against human annotations (Appendix B.3).
+Baselines.We compare against two categories.
+(1)Closed-source LVLMs: Claude Sonnet 4.6 (An-
+thropic, 2026), Doubao-Seed-2.0-Pro, and GPT-
+5.4 (OpenAI, 2026), evaluated in zero-shot infer-
+ence mode. (2)Training methods:Qwen3-VL-
+8B-Instruct(Bai et al., 2025), the base model
+without any fine-tuning, representing the inherent
+SVLM capability;SFT, after imitation learning
+warmup without further RL training, serving as
+the RL lower bound;GRPO(Shao et al., 2024),
+GiGPO(Feng et al., 2025), andSEA(Cheng et al.,
+2026), all trained from the same SFT </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>checkpoint
+with identical rollout and optimization configura-
+tions. GiGPO groups steps by anchor state match-
+ing for two-level credit assignment (we use step in-
+dex as proxy since GUI screenshots preclude exact
+state matching). SEA adopts step-wise GRPO with
+per-step binary rewards, sharing the same LVLM
+scoring infrastructure as ours for fair comparison.
+Implementation.The imitation learning warmup
+uses approximately 400 trajectories per scenario
+(1.2K total), generated by Doubao-Seed-2.0-Pro,
+which also serves as the LVLM for checklist ex-
+traction, progress evaluation, subtask segmentation,
+and subtask verification during RL training. All
+RL methods, including ours and the baselines, are
+trained for 2 epochs on 8 GPUs using the same
+configurations: rollout group size N=4, learning
+rate 1×10−6, batch size 8, and a maximum step
+limit of 45 per rollout. Each </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PAGEoutperforms all training baselines.As
+shown in Table 1,PAGEachieves the highest Avg
+SR (79.3%) and Avg WES+ (75.3%) among all
+training methods, surpassing GiGPO by +5.0 pp
+in SR and GRPO by +16.0 pp in SR, with consis-
+tent gains across all three scenarios. The largest
+21080
+Table 1: Main results on three long-horizon GUI scenarios. SR (%) is the primary metric; WES+ (%) jointly reflects
+success rate and step efficiency. &quot;+&quot; denotes RL training from the SFT checkpoint. Best results among training
+methods inbold, second-best underlined. Results are averaged over 3 runs, with standard deviations shown as
+subscripts.
+Method Asset Audit Browser Search File Org. Average</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SR WES+ SR WES+ SR WES+ SR WES+
+Closed-Source LVLMs
+Claude Sonnet 4.6 81.3 ±5.0 57.4 82.0 ±1.6 67.2 96.7 ±1.9 84.2 86.7 ±1.4 69.6
+Doubao-Seed-2.0-Pro 92.7 ±2.5 83.1 54.0 ±5.9 48.6 91.3 ±0.9 92.9 79.3 ±2.4 74.9
+GPT-5.4 55.3 ±9.8 49.6 71.3 ±1.9 64.3 82.0 ±7.1 81.2 69.6 ±1.3 65.0
+Qwen3-VL-8B-Instruct
+Base 38.7 ±2.5 29.5 0.0 ±0.0 0.0 4.7 ±2.5 3.5 14.4 ±1.6 11.0
+SFT 60.7 ±2.5 55.7 33.3 ±5.0 27.0 56.7 ±1.9 45.5 50.2 ±0.3 42.7
++ GRPO 69.3 ±3.4 67.1 48.7 ±3.4 41.7 72.0 ±3.3 66.4 63.3 ±0.9 58.4
++ GiGPO 79.3 ±0.9 75.2 65.0±2.5 55.9 78.7±1.9 74.1 74.3 ±1.7 68.4
++ SEA 76.0 ±3.3 66.4 31.3 ±5.2 25.6 78.7 ±6.2 74.2 62.0±3.3 55.4
++PAGE(Ours) 91.3±3.4 86.1 64.7±0.9 61.9 82.0±3.3 78.0 79.3±1.1 75.3
+∆vs GRPO +22.0 +19.0 +16.0 +20.2 +10.0 +11.6 +16.0 +16.9
+improvement appears on Asset Audit (+22.0 pp
+over GRPO), where each subtask produces a visu-
+ally distinct result state (e.g., filter applied, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provide
+an advantage over zero-shot general-purpose mod-
+els within the same workflow distribution.PAGE
+also achieves the highest WES+ (75.3%) across
+all methods including closed-source LVLMs, in-
+dicating that hierarchical advantage computation
+encourages more step-efficient execution. By sup-
+pressing actions in failed subtasks, the model learns
+to avoid redundant exploration and take more direct
+paths to task completion.
+Table 2: Ablation study on Asset Audit (SR and WES+
+in %). C1 = progress reward (Section 3.1). C2 = intra-
+rollout subtask advantage (Section 3.2.2).
+Configuration C1 C2 SR WES+
+PAGE(Full)✓ ✓91.3 ±3.4 86.1
+w/o C2✓79.3 ±0.9 71.4
+w/o C1✓77.3 ±1.9 68.7
+w/o C1 &amp; C2 (GRPO) 69.3 ±3.4 67.1</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To validate the independent contributions of each
+component, we conduct an ablation study on As-
+set Audit (Table 2). Eliminating either component
+substantially degrades performance, as SR drops
+to 77.3% (−14.0 pp) without progress reward (w/o
+C1) and to 79.3% (−12.0 pp) without intra-rollout
+subtask advantage (w/o C2), while disabling both
+recovers standard GRPO (69.3%). Progress re-
+ward alone provides +10.0 pp over GRPO because
+it converts the all-zero-advantage problem into a
+meaningful gradient that rewards partial comple-
+tions, enabling the model to learn incrementally
+even from failed rollouts. Subtask advantage adds
+a further +12.0 pp by directing positive reinforce-
+ment specifically to completed subtasks while sup-
+pressing actions in failed segments, preventing the
+model from reinforcing error patterns that coexist
+with successful steps. The +4.0 pp synergy arises
+because </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our method relies on an LVLM for training
+data generation, training-time supervision, and fi-
+nal task-success evaluation. While LVLM-based
+progress scoring and task-success evaluation show
+strong agreement with human annotations, achiev-
+ing 87.3% exact agreement and 93.3% accuracy,
+respectively, the method still assumes that the
+LVLM has sufficient capability to interact with
+the target GUI environment and provide reli-
+able judgments. Self-evaluation mechanisms and
+environment-grounded success checks remain pos-
+sible directions for reducing this reliance.
+Our evaluation covers three long-horizon GUI
+scenarios derived from enterprise workflows. Al-
+though these scenarios involve different applica-
+tions and interaction patterns, this limited scope
+does not fully represent the diversity of real-world
+GUI environments. Broader validation on more
+diverse public GUI benchmarks, including </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing GUI benchmarks primarily target short-
+horizon tasks (e.g., the median task in OS-
+World (Xie et al., 2024) requires only ∼6
+steps, well below the 15-step long-horizon thresh-
+old (Kang et al., 2026)), which are insufficient for
+21085
+studying the credit assignment and progress quan-
+tification challenges that arise in long-horizon set-
+tings. We therefore construct three desktop sce-
+narios from real enterprise workflows, each requir-
+ing 20–40 sequential operations. Within each sce-
+nario, task instances are generated by varying sce-
+nario variables such as target entities and opera-
+tion rules. Changing these variables alters the GUI
+pages the agent encounters, requiring it to locate
+UI elements at different positions, interpret vary-
+ing dropdown options and search results, and make
+content-dependent decisions (e.g., approve vs. re-
+ject based on visual barcode comparison), </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thereby
+diversifying the visual states and decision com-
+plexity across instances. The dataset contains 264
+training tasks and 150 evaluation tasks, with train-
+ing and evaluation sets using mutually exclusive
+variable values to ensure no evaluation instance
+appears during training.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each scenario, we define a set of evaluation
+rules that specify the conditions for task success
+(Section B.3.1). After a rollout completes, an
+LVLM-as-judge evaluates the full trajectory against
+these rules and produces a binary outcome: success
+if all rules are satisfied, failure otherwise. To val-
+idate the reliability of this approach, we compare
+LVLM-as-judge determinations against indepen-
+dent human annotations on 150 trajectories (50 per
+scenario). Table 5 reports the agreement: accu-
+racy reaches 93.3% with F1 = 0.946, confirming
+that LVLM-based evaluation is a reliable proxy for
+human judgment.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To verify the reliability of LVLM-based progress
+reward computation (Section 3.1), we conduct in-
+dependent human checklist scoring on all 150 eval-
+uation trajectories. Human annotators judge each
+trajectory on a per-checkpoint basis, producing a
+Table 6: Agreement between LVLM-based progress
+scoring and independent human checklist annotation on
+150 evaluation trajectories.
+Metric Value
+Exact agreement 87.3% (131/150)
+Pearsonr0.932 (p &lt;10 −66)
+Weighted Cohen&#x27;sκ0.934
+Deviation≤0.2 98.0% (147/150)
+Mean score difference 0.016
+continuous n/C score in the same format as the
+LVLM. Table 6 summarizes the agreement. Pear-
+son r= 0.932 and weighted κ= 0.934 indicate
+that LVLM-based progress scoring is a reliable
+proxy for human judgment.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +407,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

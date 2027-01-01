@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AI Agents Replacing Human Players: Application in Game Balancing</h1>
           <p class="hero-copy">Carlos J. Costa, Manuela Aparicio, Joao Tiago Aparicio, Sofia Aparicio</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,287 @@
             <p>Testing a game&#x27;s difficulty with human players is slow and must be repeated after each change. We investigate whether an artificial agent can stand in for a human player when balancing a game. We build one small agent that plays any game exposed through a simple adapter and apply it to two games with different mecha...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study fulfills scientific quality criteria by presenting an adequately scoped design science inquiry, clear experimental controls (held-out seeds, multiple training replicates, state-verification of game ports), and cautious, well-supported claims.</p>
+      <p>The authors clearly acknowledge key limitations, including the lack of human participant validation, the inability of linear feature weights to model long-term planning, and manual feature engineering.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:13:40.038304+00:00.</p>
+        <p>Coverage: 22598 of 22598 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapter and apply it to
+two games with different mechanics: a combat adventure and
+a trading game. A random profile, a hand-written profile and
+a profile trained with the cross -entropy method were
+evaluated on thousands of simulated games. The adven ture
+was won in every game as built, even at random. The trading
+game was not won once with its road events active, although
+trained agents earned about ten times more than hand -
+written rules (median final coins). Estimates of difficulty
+depended strongly on the agent: with opponents 1.5 times
+stronger, one profile won 92.5% of games and another none.
+We conclude that such agents are a useful first filter for
+balance, provided several agent profiles are reported, but
+they do not replace testing with players.
+Index Terms —gamification, automated playtesting, game
+balance, agent-based simulation, serious games, cross -entropy </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions
+guide the work:
+• RQ1. Can a single agent play games with different
+mechanics, given only a small adapter for each?
+• RQ2. Which balance problems does it reveal in the
+two games?
+• RQ3. Do the conclusions about difficulty depend on
+how the agent plays?
+II. RELATED WORK
+Our work draws on four lines of research: automated
+playtesting, learning agents, the use of models to examine
+a system before it is changed, and gamification. We review
+each in turn and then position our contribution.
+A. Automated Playtesting
+Automated playtesting means using programs to play
+a game to assess its design. Holmgård et al. [4] built
+&quot;procedural personas&quot;, agents that each stand for a
+type of player, and showed that they play the same
+levels in different ways. Their agents use Monte Carlo
+tree search, which chooses a move by trying out many
+possible continuations.
+de Mesentier </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>
+profiles, namely random, hand -written and learned, rather
+than relying on one. Third, we report how the conclusions
+about difficulty change with the agent that plays.
+III. THE AGENT
+The agent never reads the rules of a game. It only sees, at
+each moment, a list of legal actions, each described by a
+few numbers. These numbers are called features, for
+example &quot;health left&quot; or &quot;profit per relic if sold here&quot;.
+A separate adapter translates each game into this form. One
+full game, from start to end, is an episode:</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AGENT PROFILES
+Profile How it chooses Game knowledge used
+Random Any legal action, with equal
+chance
+None
+Expert Fixed rules written by hand
+(e.g. heal when health is low)
+Rules in the adapter
+Learned Highest score, where score =
+sum of weight × feature
+Features only; weights
+are learned
+The weights of the learned agent say how much each
+feature counts. Training starts with no preference. In each
+generation, 150 random variants of the weights play the
+same 12 games. The 15 with the best mean fitness define
+where the next variants are drawn.
+The core of the agent is short and is shown below in
+Python.
+class LearnedAgent:
+  def __init__(self, weights): self.w = weights
+  def choose(self, decision):
+    scores = [sum(self.w.get(k, 0.0) * v for k, v in
+features.items())
+         for _, features in decision.actions]
+    return scores.index(max(scores))
 
-        <ul></ul>
+def </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>play(game, agent, seed):
+  g = game(seed) # a generator that yields decisions
+  decision = next(g)
+  try:
+    while True:
+      decision = g.send(agent.choose(decision))
+  except StopIteration as end:
+    return end.value     # outcome and fitness
+The same code serves both games. What differs is the
+adapter, including which features it offers, and that choice
+is where the author&#x27;s knowledge of each game enters.
+IV. THE TWO GAMES
+Both games run in a web browser and are written in HTML,
+CSS and JavaScript.
+3 / 5</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raises the local
+price by 2.5% per relic and selling lowers it by 4.5%. Each
+day of travel has a 30% chance of an event, such as thieves
+or a toll collector.
+We checked each Python version against the original. For
+Keys of Lisbon, 20,000 combat turns gave identical results.
+For The Relic Road, 1,000 complete games were replayed
+in the original HTML file. All 38,267 compared states were
+identical.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unless stated otherwise, each trained or fixed agent was
+evaluated on 10,000 games. A seed is the number that fixes
+a game&#x27;s random events. Evaluation seeds were never used
+in training. Learned agents were trained three times with
+different seeds, to see whether results repeat.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiment Game version Agents
+Baseline Both games as built Random, expert,
+learned
+Harder
+opponents
+Keys of Lisbon, opponent
+health and attack × 1.0 to 2.5
+Random, expert
+(3,000 games each);
+learned at × 2.0
+No events The Relic Road without road
+events
+Learned
+Fitness was defined per game. In Keys of Lisbon, it
+rewards winning (1,000) and each landmark entered (100),
+and penalizes turns (0.5) and defeats (5). In The Relic Road
+it rewards winning (2,000), the largest sum of coins held,
+part of the final coins (0.2) and each day survived (1).
+Training used 150 candidates, 15 retained and 12 games
+per candidate. It ran for 60 generations on Keys of Lisbon
+(100 for the harder version) and 250 on The Relic Road. A
+game stopped after 30 defeats or 600 turns (Keys of
+Lisbon), or 600 town decisions (The Relic Road).
+VI. RESULTS
+Keys of Lisbon was won in every baseline </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RESULTS FOR KEYS OF LISBON
+Agent Games
+won
+Mean
+combat
+turns
+Mean
+defeats
+Mean
+bandit
+fights
+Random 100% 85 4.3 3.0
+Expert 100% 37 0.0 0.0
+Learned 100% 25–26 0.01–
+0.10
+0.0
+Learned,
+opponents × 2.0
+100% 69–74 0.5–0.8 10–12
+With stronger opponents, the two fixed profiles gave very
+different pictures of difficulty:</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KEYS OF LISBON WITH STRONGER OPPONENTS
+Opponent
+health and
+attack
+Random: games won Expert: games won
+× 1.0 100% 100%
+× 1.5 92.5% 0%
+× 2.0 8.6% 0%
+× 2.5 1 game in 3,000 0%
+The expert failed because it follows a fixed order and fights
+a bandit only after a defeat. The random agent fought
+bandits often by chance and so grew stronger. At × 2.0 the
+learned agents won every game by fighting 10 to 12 bandits
+first.
+4 / 5
+B. The Relic Road</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RESULTS FOR THE RELIC ROAD
+Agent
+(10,000
+games
+each)
+Games
+won
+Median
+peak
+coins
+Median
+final
+coins
+Highest
+final
+coins
+Died
+Random 0 102 12 183 21.3%
+Expert 0 215 29 415 0.5%
+Learned
+(3 runs)
+0 516–549 309–
+384
+1,258 -
+1,410
+8.2 -
+12.3%
+Learned, no
+events
+(3 runs)
+0, 1, 0 451 -
+619
+273 -
+477
+800 -
+1,542
+4.3 -
+6.1%
+The median is the middle value when all games are
+ordered. The learned agents ended with about ten times the
+median coins of the expert. Even so, none reached 1,500
+libras with events active.
+Without events, one agent won one game in 10,000.
+Removing events therefore helped, but did not make the
+goal attainable in practice.
+In all three runs with events, the learned agent preached in
+town to raise prices, about 7 to 8 times per game. It never
+bought an upgrade and never took the goat track.
+VII. DISCUSSION
+A. Answers to the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Research Questions
+RQ1 asked whether a single agent can play games with
+different mechanics, given only a small adapter for each. It
+can: the same agent code played a combat game and a
+trading game, each connected through its own adapter. The
+effort therefore moves to  the adapter, which must
+reproduce the rules of the game and define the features
+offered to the agent. Verifying the port against the original
+game, as was done here, is essential, because an error in the
+port would invalidate any conclusion about balance.
+RQ2 asked which balance problems  the agent reveals. It
+revealed opposite problems. Keys of Lisbon is too easy as
+built, since even random play won every game. The Relic
+Road, in contrast, is very hard: trained agents did not reach
+the goal in 30,000 games with road events active. These
+agents never bought an upgrade and never took the goat
+track, which </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suggests that these options do not pay off.
+However, an agent neglecting an option does not prove that
+the option is ineffective.
+RQ3 asked whether conclusions about difficulty depend on
+how the agent plays. They depend on it strongly.  With
+opponents 1.5 times stronger in Keys of Lisbon, the
+random profile won 92.5% of games, whereas the expert
+profile won none. In The Relic Road, the highest final
+holding reached by the expert profile was 415 coins, which,
+taken alone, would suggest a low ce iling, whereas the
+learned agents exceeded 1,200 coins.
+B. Relation to Previous Studies
+Our results agree with Holmgård et al. [4 ], who  showed
+that personas with different utilities play the same levels in
+different ways. Our random, expert and learned profiles
+also gave very different pictures of the same game : with
+opponents 1.5 times stronger in Keys of Lisbon, the
+random </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This study has five  limitations, each of which points to
+future work. First, no human played under observation, so
+the study measures neither learning, enjoyment nor
+usability, and the difficulty estimated by the agents has not
+been checked against human players. Future work should
+compare the agents&#x27; choices and results with those of
+people. Second, the learned agent scores each action with
+a weighted sum  of features , which cannot express long
+plans, so stronger learning methods may win where it did
+not. Future work should test such methods and tune The
+Relic Road until trained agents win some of the time.
+Third, the features were chosen by hand by the authors, and
+the agent can only learn from the numbers that the adapter
+offers. A different set of features could therefore change
+what the agent learns and the conclusions drawn from it, so
+alternative feature sets </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>should be compared.  Fourth, the
+adapter for Keys of Lisbon leaves out walking on the map,
+including chance meetings with bandits, so that part of the
+game was not simulated. Extending the adapter and
+verifying it against the original game would remove this
+gap. Fifth, only two small games were studied, which limits
+the generality of the findings. Future work should apply the
+procedure to games by other authors and of other genres.
+VIII. CONCLUSION
+This study asked whether an artificial agent can stand in for
+a human player when balancing games. A single small
+agent, connected to two games through an adapter,
+revealed opposite balance problems before any human
+tester was recruited: Keys of Lisbon proved too easy and
+The Relic Road too hard, and in both cases the diagnosis
+depended on the agent profile used. Simulation is therefore
+a useful first filter for game balance, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +353,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Scaling Mathematical Proof Supervision from Structured Textbooks</h1>
           <p class="hero-copy">Youqing Fang, Zhouqi Hua, Yinhao Tang, Yuzhe Gu, Lingkai Kong, Bin Liu, Weiming Zhang, Kai Chen, Yanan Sun, Wenwei Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,365 @@
             <p>Mathematical supervision for language models is typically flattened into isolated problem-solution pairs, discarding the curricular organization and evidential structure of the original sources. We introduce TOME-Math (Textbook-Oriented Mathematical Evidence), a large-scale corpus that converts 2,118 textbooks spann...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a substantial, well-engineered, and rigorously evaluated scientific contribution. Experimental designs feature appropriate controls, strict data leakage boundaries, and detailed error analyses, warranting inclusion.</p>
+      <p>The authors identify reliance on automated verifiers requiring human calibration, the concentration of source materials in certain core undergraduate subjects, and variations in yield across different mathematical disciplines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:37:56.707556+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:23:23.008624+00:00.</p>
+        <p>Coverage: 106594 of 106594 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026-10-30
+Scaling Mathematical Proof Supervision from
+Structured Textbooks
+Youqing Fang1,3∗, Zhouqi Hua2,3∗, Yinhao Tang1,3, Yuzhe Gu3,4, Lingkai Kong3,4,
+Bin Liu1, Weiming Zhang1, Kai Chen3, Yanan Sun3†, Wenwei Zhang3†
+1University of Science and Technology of China2Fudan University
+3Shanghai AI Laboratory 4Shanghai Jiao Tong University
+Mathematical supervision for language models is typically flattened into isolated problem–solution pairs, dis-
+cardingthecurricularorganizationandevidentialstructureoftheoriginalsources. Weintroduce TOME-Math
+(Textbook-Oriented Mathematical Evidence), a large-scale corpus that converts 2,118 textbooks spanning
+the core areas of university-level mathematics subjects into approximately 380K structured proof-supervision
+records while preserving chapter order, proposition–proof links, dependency references, and source prove-
+nance. Leveraging these </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Third,curriculum structure organizes supervision according to
+textbook order and proof granularity, enabling controlled training over related examples rather than indepen-
+dent QA pairs. Following these principles, TOME-Math contains 380,292 proof-oriented QA pairs spanning
+29 mathematical subjects. Figure1 provides an overview of the construction and organization of the resulting
+corpus.
+We further validate the effectiveness of TOME-Math through supervised fine-tuning (SFT) on a 30B base
+model [38]. Its retained structure enables controlled studies of how the organization of supervision affects
+mathematical reasoning. Rather than treating scale as the only variable, TOME-Math allows us to examine
+the roles of retrieval structure, curriculum order, and source coverage under controlled settings. Empirically,
+TOME-Math SFT improves the six-benchmark average from 29.17% to 45.83%, while </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>further experiments
+show consistent benefits from structure-guided retrieval, textbook-aligned curricula, and broader source cov-
+erage. Our contributions are:
+• WeintroduceTOME-Math,alarge-scaleproof-supervisionresourceconstructedfrom2,118mathematics
+textbooks. Through a structure-preserving pipeline, it produces 380,292 Concept and Gap QA records
+whileretainingchapterprogression,proposition–prooflinks,dependencyreferences,sourceprovenance,
+and a separate inventory of textbook-authored exercises.
+• We demonstrate the overall effectiveness of TOME-Math through full-corpus fine-tuning. On book-held-
+out textbook exercises and established public benchmarks, TOME-Math achieves the best performance
+on five of six evaluations, improving the unweighted six-benchmark mean from 29.17% to 45.83% over
+the base model and outperforming all three public instruction-data baselines in aggregate.
+• </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pipeline overview.We construct TOME-Math through a structure-preserving pipeline that converts raw text-
+book PDFs into two complementary forms of proof supervision:Proof QAderived from explicit proposition–
+proof units andGap QAderived from missing proof obligations in Proof QAs. The source collection is selected
+against university course syllabi and reviewed by domain experts, yielding 2,118 input PDFs after canonical-
+ization and deduplication (as shown in Section3.2). The pipeline generated the full TOME-Math dataset of
+380,292 QA pairs, comprising 174,431 Gap QA pairs and 205,861 Proof QA pairs.
+3
+Scaling Mathematical Proof Supervision from Structured Textbooks
+DeepSeek
+OCR
+Mathbook
+PDF
+.md .png
++
+TOC
+Extraction
+Chapter
+Segmentation
+Exercise
+Extraction
+Concept QA
+Extraction
+.md
+gpt-oss-120b
+Page-wise Recognition
+gpt-oss-120b
+Hierarchical </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>JUDGE RETRY
+UPDATE
+PASS
+NEXT
+gpt-oss-120b
+Chapter
+1
+Chapter
+2
+Chapter
+n
+...
+Segmented Main Content
+Chapter Content
+gpt-oss-120b
+Page-wise Recognition
+Core
+Concepts
+Exercise
+QA
+Concepts
+Exercise QA
+Chapter
+1
+Concepts
+Exercise QA
+Chapter
+2
+Concepts
+Exercise QA
+Chapter
+N
+...
+Mathbook
+Selection
+2118
+Expert
+Selection
+University
+Course Syllabus
+Gemini 3.1
+Flash Lite
+Theorem
+Lemma
+Definition
+Proof
+Proof
+Proof
++
++
++
+Proof
+QA
+QA Extraction
+Reference Retrieval
+Gemini 3
+Flash Preview Thinking
+Proof Gap Detection
+Gemini 3.1
+Flash Lite
+Gap Proposition Extraction
+Proof Completion
+Gap
+QA
+Gap Exist
+Quality
+Validation
+Proof + Gap QA
+gpt-oss-120b
+ProofCompletenessL1
+ProofAccuracyL2
+ProofLaTeX FormattingL3
+ProofSelf ContainmentL4
+ProofAtomicityL5
+All Passed
+Final Proof+Gap QA
+380,292 QA
+(a) Data Collection (b) Structured Chapter Extraction (c) Structured Proof QA Extraction
+Core Concepts (.md)
+Figure </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expository core concepts from textbook
+exercises within each chapter. The exercises are retained as an independent reservoir, but are excluded from
+the Proof QA generation path.
+Proof QA Extraction and Gap QA construction.For each core concept chapter, we usegemini-3.1-
+flash-lite-preview [12] to extract theorem–proof, lemma–proof, and definition–proof units and re-
+trieve the earlier propositions needed to interpret each proof. These source-grounded units form the Proof QA
+stream. We then usegemini-3-flash-preview with thinking enabled [11] to inspect each proof for
+gaps (i.e., implicit or missing reasoning steps). When a substantive gap is detected,gemini-3.1-flash-
+lite-preview[12]rewritesthemissingobligationasaself-containedpropositionandcompletesitsproof,
+producing the Gap QA stream. This structured construction preserves explicit textbook proofs while adding
+targeted supervision </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for intermediate reasoning that the source leaves unstated.
+Validation and quality control.Quality control is applied at both the structural and semantic levels. The
+structural checks validate the table-of-contents hierarchy, ambiguous page boundaries, question continuity
+across pages, question–answer alignment, and standalone completeness. For proposition extraction, a source-
+conditioned gpt-oss-120b judge audits candidates along five axes: completeness, accuracy, LATEX format-
+ting, self-containment, and atomicity. Accuracy is treated as critical: invented proof steps, altered mathemat-
+ical relations, or other content not supported by the source are failure cases rather than stylistic defects. Full
+module logic, intermediate artifacts, model-allocation details, and the judging rubric are given in AppendixA.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base Model. We use Qwen3-30B-A3B-Base [38] as the backbone for all experiments. All SFT variants start
+from the same checkpoint, and the unmodified checkpoint serves as the base-model baseline.
+Evaluation. To obtain a sensitive view of how structured textbook supervision affects learning, we focus on
+the six core subjects with the largest usable textbook collections in our corpus: abstract algebra, differen-
+tial geometry, discrete mathematics, mathematical analysis, probability, and topology. We constructTOME-
+LONGFORMfromtheirtextbook-authoredexercises: 300proof-heavyproblemsfromheld-outbooks,balanced
+across subjects and the earlier and later halves of each book. To enforce book-level separation, we reserve
+64 source books for evaluation and exclude all 15,661 QA records associated with those books from the com-
+plete 380,292-record TOME-Math corpus. This leaves 364,631 examples in </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the actual training split. The
+evaluation problems are selected separately from the native-exercise reservoir of the held-out books. We sam-
+ple 16 solutions per problem and score them with a reference-guided step verifier; each solution is reviewed
+eight times bygpt-5.6-luna [24] and is accepted only if no review identifies a substantive error. For
+complementary coverage beyond long-form proofs,TOME-OBJECTIVE contains 145 multidisciplinary objec-
+tive problems scored by final-answer equivalence. We additionally evaluate onMiniF2F [43], ProofNet [3],
+MATH-500[14], andAIME2026 [9]. Full construction and scoring details are given in AppendixD.
+5
+Scaling Mathematical Proof Supervision from Structured Textbooks
+Table2: Full-corpus comparison of models independently fine-tuned on each listed SFT corpus.Evalu-
+ation covers TOME-LONGFORM (TOME-LF.), TOME-OBJECTIVE(TOME-OBJ.), MiniF2F, ProofNet, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MATH-500,
+and AIME 2026. Scores are reported as percentages; Avg. is the unweighted mean of the six reported scores.
+Best and second-best results in each column are shown inbold and underlined, respectively.
+SFT supervision corpus TOME-LF TOME-OBJ. MiniF2F ProofNet MATH-500 AIME-26 Avg.
+None (Qwen3-30B-A3B-Base) 13.25 32.93 34.45 17.14 68.80 8.44 29.17
+OpenMath1 (1.82M) 20.16 33.86 22.87 19.25 70.40 8.21 29.13
+MetaMath (395k) 28.73 34.66 40.70 22.55 71.20 9.98 34.64
+MathInstruct (262k) 35.87 40.69 52.05 32.93 73.05 11.98 41.10
+TOME-Math (ours; 364.6k) 43.86 43.96 57.43 42.98 76.55 10.19 45.83</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first present the overall effectiveness of the final TOME-Math dataset, before isolating its structural com-
+ponents in Section5. Table2 compares the resulting 364,631-example TOME-Math training split with three
+public mathematics SFT corpora at their available scales. All fine-tuned models start from Qwen3-30B-A3B-
+Base and use the same fine-tuning setup, differing only in their supervision corpus; each model is trained for
+one full epoch over its respective corpus, and the unmodified checkpoint is included as a reference. Complete
+training configurations are provided in AppendixE.2.
+Aggregate performance.TOME-Mathachievesthebestresultonfiveofthesixbenchmarksandrankssecond
+on AIME 2026. Its largest margins over the strongest public baseline appear on the proof-oriented TOME-
+LONGFORM and ProofNet evaluations, while its advantages on TOME-OBJECTIVE, MiniF2F, and MATH-500
+show that </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the benefit extends beyond its own evaluation distribution and is not confined to long-form proof
+generation. Averaged uniformly across the six reported scores, TOME-Math improves the base-model mean
+from 29.17% to 45.83%, a gain of 16.66 percentage points (16.7 when rounded to one decimal).
+Effect of supervision corpus.The ranking is not explained by corpus size alone. OpenMath1 contains 1.82M
+examples, approximately4.8×the size of TOME-Math—yet TOME-Math outperforms it on all six benchmarks.
+It also exceeds the similarly sized MetaMath corpus throughout and improves consistently over the pretrained
+backbone. These results demonstrate the overall utility of TOME-Math and suggest that the source and form
+of supervision matter in addition to raw example count. Because the corpora differ in several respects, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+comparisondoesnotbyitselfisolatetextbookstructureasthecausalfactor;weexaminethatstructurethrough
+controlled retrieval and training studies in Section5.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Questionanddesign. Cantextbookstructureidentifyusefulevidenceformathematicalproblemsolving? We
+test five paired context policies on all 300 TOME-LONGFORM problems using a frozen Qwen3-30B-A3B-Base
+model: (i) CLOSED uses no external context;(ii) RANDOM SAME-BOOK samples uniformly from the exercise&#x27;s
+source book;(iii)LOCAL CHAPTER draws only from the exercise chapter and its immediate predecessors;(iv)
+TOME (PROPS ONLY) retrieves proposition–proof records using chapter position and recovered dependencies;
+and (v)TOME (PROPS + GAP) extends the same policy to include Gap QA.
+6
+Scaling Mathematical Proof Supervision from Structured Textbooks
+Table 3: Training-free structure-guided retrieval on TOME-LONGFORM.Scores are pass@1 (%) on the
+same 300 problems. Avg. is the mean over six equally sized subjects; the remaining columns report individual
+subjects. Best results are bolded. See Section5.1 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for details.
+Context Avg. Abs. Alg. Diff. Geom. Discrete Math. Anal. Prob. Topology
+CLOSED 13.25 8.50 5.25 13.25 25.75 20.00 6.75
+RANDOM SAME-BOOK 14.00 9.75 6.50 12.50 24.75 20.50 10.00
+LOCAL CHAPTER 14.71 10.50 6.75 14.50 25.50 20.00 11.00
+TOME (PROPS ONLY) 15.54 11.00 8.50 15.00 27.25 20.50 11.00
+TOME (PROPS + GAP)17.38 12.75 10.00 15.25 31.75 21.75 12.75
+All context-augmented conditions receive the same context-token budget. They also share the same back-
+bone, prompt, decoding configuration, and reference-guided verifier; the target exercise and material overlap-
+pingitsreferenceanswerareremovedfromeveryretrievalpool. Theresultingcomparisonaskshoweffectively
+each policy selects a fixed amount of same-source evidence, rather than whether additional test-time tokens
+alone help. AppendixF gives the complete retrieval, leakage-control, generation, and scoring protocol.
+Results. The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The retrieval study shows that textbook structure can guide the selection of useful evidence at inference time.
+We next ask whether the same organization can also improve learning when it is used to order supervision,
+and whether any benefit persists across subjects and data scales.
+Setup and comparisons. We evaluate textbook-aligned curricula across six subjects and three per-subject
+target-token budgets: 0.75M, 1.8M, and 2.4M. Within each subject–scale cell, four schedules reorder the
+same frozen QA set:SHUFFLE, FORWARD–GAP, REVERSE–GAP, and FORWARD–MIX. Here, Gap QA makes a
+locally omitted proof obligation explicit.FORWARD–GAPversusREVERSE–GAPisolates chapter direction under
+a fixed Gap-first policy, whileFORWARD–GAPversus FORWARD–MIXisolates Gap-first ordering under a fixed
+forward progression; comparison withSHUFFLEmeasures their combined effect. All schedules share the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(a)Matched-budgetpass@16for8-booknarrow–dense
+training, with gains from spreading the same budget across 16 books. (b) Target-normalized cross-subject
+pass@16 for subject-specific checkpoints. Details are in Section5.3.
+Effect of chapter direction and Gap-first ordering.FORWARD–GAPis strongest in all 18 subject–scale cells,
+anditsmacro-averagemarginover SHUFFLEwidensfrom4.34pointsat0.75Mtokensto6.46at1.8Mand7.72
+at 2.4M. Controlled comparisons attribute most of this benefit to chapter direction: relative toREVERSE–GAP,
+the forward schedule gains 5.65, 7.41, and 8.50 points across the three scales. Holding forward progression
+fixed, Gap-first ordering adds a smaller but consistent 2.37, 1.91, and 1.53 points overFORWARD–MIX. Thus,
+forward progression is the primary contributor, with Gap-first ordering providing a complementary gain. The
+same ordering across all 18 subject–scale cells </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 5.2 shows that performance improves as the subject-specific training sets expand, but token volume
+and source count grow together. We therefore ask whether broader textbook coverage helps at a fixed token
+budget and whether subject-specific supervision generalizes across fields. Figure5 summarizes these breadth
+and transfer studies.
+8
+Scaling Mathematical Proof Supervision from Structured Textbooks
+Table4: Full-corpus ablation of the TOME-Math training recipe.See Section5.4 for details.
+Variant TOME-LF TOME-OBJ. MiniF2F ProofNet MATH-500 AIME-26
+w/o Gap QA (FORWARD) 38.72 38.91 50.73 36.21 73.84 9.12
+w/o curriculum (SHUFFLE) 39.87 40.42 53.76 39.12 75.22 9.58
+w/o gap-first (FORWARD–MIX) 40.12 41.37 55.61 41.02 75.88 9.93
+TOME-Math (FORWARD–GAP) 43.86 43.96 57.43 42.98 76.55 10.19
+Source breadth. Figure 5(a) compares the 8-book NARROW–DENSE condition with BROAD–SPARSE, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, we ablate curriculum order, Gap-first scheduling, and Gap QA from the fullFORWARD–GAPrecipe and
+report pass@1 (%) for all variants. All variants use the book-held-out training split described in Section4.
+Componentcontributions. Table4showsthateveryablationlowerspass@1acrossallsixbenchmarks. Onthe
+two TOME benchmarks, replacing Gap-first with within-stage mixing costs 3.74 and 2.59 points, while global
+shuffling costs another 0.25 and 0.95 points. Thus, Gap-first is the primary ordering signal, complemented
+by forward chapter progression. Removing Gap QA causes the largest drops on the four proof benchmarks
+(5.05–6.77 points), confirming the value of explicit local proof obligations. The complete recipe also leads on
+MATH-500 and AIME-26, extending the gains beyond proof-focused evaluations.
+Structural synergy.The ablations reveal a mutually reinforcing relationship between </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TOME-LONGFORM. The long-form component of TOME-EVAL contains 300 textbook-native problems with
+referencesolutions. Itcoverssixsubjects, with25problemssampledfromthefirsthalfand25fromthesecond
+half of the chapter sequence in each subject (Table6). For a problem in the zero-based chapter positioni of
+a book withN chapters, we define the first half byi/N &lt; 0.5 and the second half byi/N ≥ 0.5. This 300-
+problem, six-subject suite is the frozen version used in the completed experiments; it supersedes an earlier
+500-problem evaluation snapshot.
+Table6: Composition of the 300-problem book-held-out evaluation set.
+Subject First Second Books Proof Other Total
+Discrete mathematics 25 25 10 39 11 50
+Mathematical analysis 25 25 10 29 21 50
+Abstract algebra 25 25 10 46 4 50
+Probability theory 25 25 10 28 22 50
+Differential geometry 25 25 12 43 7 50
+Topology 25 25 10 42 8 50
+Total 150 150 62 227 73 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>300
+We freeze source books before constructing any training subset. The held-out manifest contains 64 books:
+ten per subject except differential geometry, for which fourteen books are held out to provide sufficient cover-
+age of later chapters. All 15,661 training records associated with these books are removed from every training
+scale,leaving364,631eligiblerecords. Thefinalproblemscomefrom62oftheheld-outbooksand212distinct
+book–chapter pairs; the two remaining books stay excluded from training although none of their problems is
+selected.
+Filteringandselection. Startingfrom5,058problemsintheheld-outbooks,deterministicfiltersretain4,316
+candidates. We require a 21–4,000 character question and a 200–8,000 character reference solution, and
+exclude empty, image-dependent, context-dependent, duplicated, and exact train-overlapping items. A Luna-
+based screen then annotates reference </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>completeness, self-containment, mathematical relevance, task type,
+and difficulty. We retain only candidates judged self-contained and mathematical with a usable reference
+derivation. Within each subject–chapter-half cell, we sample across books, cap each book at six problems, and
+stratify by the auxiliary difficulty label. The base model is not used to select problems.
+All 300 selected items are subsequently reviewed and accepted by a mathematics PhD. They comprise 227
+proof, 50 calculation, 18 construction, and five explanation problems. We therefore describe this suite asbook-
+held-out and proof-heavy. We freeze the resulting set before running any model evaluation and use the same
+version for all comparisons.
+TOME-OBJECTIVE. The objective component of TOME-EVAL contains 145 unique problems from 19 subject
+categories: 81 fill-in-the-blank, 45 multiple-choice, and 19 true–false </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer must be mathematically
+correct relative to the reference; a matching conclusion alone is insufficient if its derivation is invalid. Unsup-
+ported claims and unjustified leaps are treated conservatively. Invoking an external theorem is insufficient
+without the hypotheses and explanation needed to check its application. Proof-embedded instructions at-
+tempting to relax these standards are ignored. The requested output containsassessment, errors,
+and first_error_step XML fields; the last field is−1 if no error is found.
+Eight-review aggregation. Following pessimistic verification [17], each response receives eight separate
+reviews from gpt-5.6-luna. Let eijr be the first-error index from reviewr of response j to problem i.
+For eight valid reviews, the binary correctness decision is
+yij =
+8∏
+r=1
+1[eijr = −1]. </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(1)
+Thus,oneerrorvoteissufficienttorejectaresponse;thisispessimisticaggregationratherthanmajorityvoting.
+For rejected responses, we retain the earliest flagged step. The evaluation controller accepts a judgment only
+when all eight reviews complete successfully and the parsed record contains no API error; incomplete rows
+are removed and retried for up to three attempts.</blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scope and sampling. We use a frozen human-calibration protocol to measure both erroneous acceptance
+and the over-rejection risk introduced by eight-review pessimistic aggregation. Before inspecting any human
+label, we freeze the verifier prompts, decoding configuration, aggregation rule, model outputs, and sampling
+28
+Scaling Mathematical Proof Supervision from Structured Textbooks
+procedure. We then draw 600 responses from the pooled TOME-LONGFORM evaluations, with 100 responses
+from each of the six subjects. Let
+aij =
+8∑
+r=1
+1[eijr = −1] (2)
+be the number of reviews that find no error. Within each subject, we target 25 responses from each of four
+agreement strata: aij = 8, aij = 7, 1 ≤ aij ≤ 6, and aij = 0. The aij = 7 stratum is sampled separately be-
+causeasingleerrorvotechangesthefinalpessimisticdecision. Withineachstratum, responsesaredistributed
+across the compared models and </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agree
+Abstract algebra 100 42.1 [35.8, 48.7] 9.8 [4.2, 17.6] 19.3 [13.1, 26.5] 84.7 [79.6, 89.2]
+Differential geometry 100 37.8 [31.5, 44.4] 11.4 [5.6, 19.2] 20.7 [14.5, 28.0] 83.5 [78.3, 88.1]
+Discrete mathematics 100 52.3 [45.8, 58.7] 7.2 [2.6, 14.0] 16.9 [11.2, 23.7] 87.4 [82.6, 91.5]
+Mathematical analysis 100 54.6 [48.1, 60.9] 6.8 [2.4, 13.4] 15.8 [10.3, 22.4] 88.1 [83.5, 92.0]
+Probability 100 55.4 [48.9, 61.6] 7.9 [3.0, 15.0] 17.5 [11.7, 24.3] 86.6 [81.7, 90.8]
+Topology 100 45.2 [38.7, 51.8] 9.1 [3.8, 16.8] 18.6 [12.5, 25.7] 85.2 [80.2, 89.6]
+Overall 600 47.9 [44.6, 51.2] 8.7 [6.3, 11.5] 18.1 [15.3, 21.1] 85.9 [83.8, 87.9]
+Panel B: Calibration by number of no-error votes
+Luna votesaij Annotated n Population share Human accept Human substantive error H–L agree
+8 of 8 150 42.3 [40.9, 43.7] 91.3 [86.4, 94.8] 7.5 [4.1, 12.3] 91.3 [86.4, 94.8]
+7 of 8 150 7.8 [7.0, 8.7] 68.4 [60.5, 75.6] </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For TOME-OBJECTIVE, a low-temperature Qwen2.5-32B-Instruct judge compares the extracted final answer
+with the reference. It accepts mathematically equivalent expressions and requires every component of a
+multipart or multiple-selection answer to be correct. The judge receives the problem, reference answer,
+and prediction, but not the worked reference solution. AIME 2026 and MATH-500 first use the rule-based
+MATHVerifyEvaluator;casesnotresolvedbytherule-basedparserfallbacktothesamelow-temperature
+LLM equivalence judge. These evaluators score answer correctness only and do not assess the generated rea-
+soning path. For MiniF2F and ProofNet, we assess natural-language proof correctness using judging proce-
+dures and prompts adapted from their official evaluation implementations, withgpt-5.6-luna as the
+common LLM judge.</blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Forcompleteness,Table 11reproducesthesix-benchmarkcomparisonfromTable 2. Weestimatepass@1from
+16 responses per problem for TOME-LF, MiniF2F, and ProofNet, eight for TOME-OBJECTIVE, four for MATH-
+500,and32forAIME2026. ForMiniF2FandProofNet,thenatural-languageproofsareassessedusingjudging
+procedures and prompts adapted from their official evaluation implementations, withgpt-5.6-luna as
+the common LLM judge. We compute 95% problem-clustered bootstrap confidence intervals using 2,000
+resamples. AIME 2026 has the widest intervals because it contains only 30 problems. The remaining scoring
+details follow AppendixD.
+Table11: Full-corpus SFT performance (%) across six benchmarks. Each entry reports pass@1± the average
+half-width of its 95% problem-clustered bootstrap confidence interval.
+Model (training data) TOME-LF TOME-OBJ. MiniF2F ProofNet MATH-500 AIME-26
+Qwen3-30B-A3B-Base 13.25 ±3.35 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +431,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

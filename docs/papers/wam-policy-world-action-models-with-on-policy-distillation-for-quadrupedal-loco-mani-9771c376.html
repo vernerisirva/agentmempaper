@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>WAM-Policy: World Action Models with On-Policy Distillation for Quadrupedal Loco-Manipulation</h1>
           <p class="hero-copy">Junlin Long, Xu Deng, Yiran Wang, Yue Yang, Yang Zhao, Zeyu Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,359 @@
             <p>Arm-free quadrupeds can perform loco-manipulation, walking on three legs while manipulating with a front leg, yet no existing policy for it follows language instructions. World action models (WAMs) have emerged as effective language-conditioned manipulation policies, but are pretrained for robot arms and sample slow...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a technically solid, transparent, and reproducible study addressing both computational and architectural hurdles of deploying world action models on legged platforms. The experiments and statistical tests solidly support the scoped contributions.</p>
+      <p>The manuscript explicitly addresses its core limitations, including the simulation-to-real gap, evaluation restricted to a single quadruped platform and controller, end-to-end loop latency exceeding chunk execution time, and manual task reward design for Stage 2 RL tuning.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:11:33.067986+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:21:31.572494+00:00.</p>
+        <p>Coverage: 90174 of 90174 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Arm-free quadrupeds can perform loco-manipulation,
+walking on three legs while manipulating with a front leg,
+yet no existing policy for it follows language instructions.
+World action models (WAMs) have emerged as effective
+language-conditioned manipulation policies, but are pre-
+trained for robot arms and sample slowly. WAM-Policy
+turns one WAM into a quadrupedal loco-manipulation pol-
+icy via two stages. The first, Cross-Morphology Pol-
+icy Adaptation and Acceleration, adapts the arm-centric
+WAM to quadrupeds and distills the transferred policy into
+a student with one video and two action steps by on-
+policy self-distillation (OPSD). This student, however, is
+bounded by its teacher, which only imitates demonstrations.
+The second stage, Task-Specific Improvement and Merg-
+ing, therefore tunes the teacher by reinforcement learning
+(RL) and merges the slow specialists into one few-step </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stu-
+dent by multi-teacher on-policy distillation (M-OPD). On
+QLM-Bench, ten simulated tasks with 1,000 demonstrations
+synthesized without teleoperation, the transferred policy
+reaches 77.0%, and the OPSD student keeps 76.7% while
+sampling 14 times faster. Task-specific RL and M-OPD
+lift it to 85.0%. We also deploy the OPSD student on a
+real Unitree Go2 Air. WAM-Policy thus achieves a stronger
+quadrupedal policy at a fraction of the inference cost. Code
+&amp; Website.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are:
+•Cross-morphology adaptation and acceleration.
+Stage 1 replaces only the visual and action interfaces
+of a W AM, fine-tunes it on quadruped demonstrations,
+and accelerates it by a few-step form of on-policy self-
+distillation (OPSD) [69], in which the same network with
+more sampling steps labels the student&#x27;s own samples.
+The transferred policy reaches 77.0%, and the OPSD
+student keeps 76.7% (69.3% without distillation) while
+sampling 14 times faster.
+•Task-specific improvement and merging.Stage 2 tunes
+specialist teachers by per-task reinforcement learning and
+merges them by multi-teacher on-policy distillation (M-
+OPD) [40], which routes each context to the teacher of its
+task. On pushing a box and opening a door, the specialists
+succeed in every episode, against 47% and 53% for the
+OPSD teacher, and the M-OPD student reaches 90% and
+87%, raising the ten-task success from 76.7% </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LingBot-V A is pretrained for arms: its video stream sees
+the head and wrist cameras of a manipulator, and its action
+stream emits a 30-dimensional dual-arm command [24].
+We replace only these two interfaces and keep the rest
+of the model, including the frozen V AE and text encoder
+(Stage 1.1 in Fig. 2). We call this transfer cross-morphology
+rather than cross-embodiment, which in manipulation often
+means a different arm or gripper: our target is an arm-free
+quadruped that manipulates with one of its legs. Fine-tuning
+both streams with the new interfaces on the QLM-Bench
+demonstrations (Sec. 4) with flow matching gives the trans-
+ferred policyπ θ0, one policy for all ten tasks, still with the
+high-NFE sampler.
+Visual adaptation.The robot carries two body-mounted
+RGB cameras: a wide-angle ego camera at the head looks
+forward, and a top-down camera, raised above the trunk and
+pitched </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The high-NFE sampler makesπ θ0 too slow for real time.
+We take it as the teacherπ T, withθ 0 frozen and its original
+sampler, and distill it in a single training phase into a stu-
+dentπ S withθ S =θ 0 + ∆, where the LoRA update [18]
+∆is the only trained parameter, and with its sampler re-
+duced directly toN v/Na = 1/2(Fig. 3, top);Φ ZT,Φ AT
+andΦ ZS ,Φ AS denote their samplers. As in On-Policy Self-
+Distillation (OPSD) [69], the policy is distilled from itself,
+but our teacher sees the same context as the student and is
+ahead through its high-NFE sampler rather than through ad-
+ditional context.
+Targets and loss.For each training contextH, we draw
+(ϵZ, ϵA)once, keep it with the context, and compare the two
+deterministic samplers on the same noise,
+ˆZ= Φ ZS (ϵZ |H), ˆA= Φ AS (ϵA |sg( ˆZ), H),
+ZT = ΦZT(ϵZ |H), A T = ΦAT(ϵA |Z T, H). (1)
+The target chunkA T is conditioned on the teacher&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The OPSD student is bounded by its teacher, which only im-
+itates the demonstrations, so Stage 2.1 tunes the transferred
+policy itself by reinforcement learning, one task at a time,
+adjusting a policy that imitation has already made compe-
+tent rather than learning one from scratch [19]. For a taskg,
+only a LoRA update∆ g on top ofθ 0 is trained, which gives
+a specialist teacherπ gT with the original high-NFE sampler.
+We tune two tasks, pushing the box and opening the door,
+with a window-level variant of DiffusionNFT [71].
+From states of the teacher&#x27;s own closed-loop rollouts, a
+slowly updated copy of the policy runs groups of candidate
+windows of several chunks, each with one noise pair kept
+over the window. Each window receives one reward com-
+puted only from the trajectory of the task object or of the
+foot relative to it: how far the box advances without de-
+viating from a straight </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stage 2.2 merges the specialists into one 1/2-NFE student
+for all tasks by on-policy distillation from several teach-
+ers [40], which we route by task. LetGbe the set of tasks
+tuned in Stage 2.1 andg(ℓ)the task of the instructionℓin a
+contextH. The routed teacher is
+πM(· |H) =
+(
+πg(ℓ)T (· |H), g(ℓ)∈ G,
+πT(· |H),otherwise, (4)
+and M-OPD optimizes Eq. (3) withπ T replaced byπ M: the
+routed teacher gives the targets of Eq. (1) on every context,
+and each teacher fills the teacher cache only with closed-
+loop contexts of its own tasks. The student continues from
+the OPSD student, so∆starts from its update instead of
+zero, and keepsN v/Na = 1/2. As in OPSD, half of the
+contexts of an update come from the student&#x27;s own rollouts,
+so the routed teacher also labels the contexts that the student
+passes through while it moves from its Stage 1 behavior
+toward a specialist.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1.Success rate (%) on QLM-Bench Standard100.W AM-Policy rows use 300 episodes (100 cases×3 policy seeds).±is the
+standard deviation of the ten-task mean over policy seeds 42, 43, and 44, and Seeds gives the successes out of 100 episodes for each. NFE
+gives the video/action sampling steps. Time is the per-chunk sampling time of the two streams on an RTX 5070 Ti, without encoding the
+observations and with the LoRA update of each student merged (Sec. G); a chunk covers 0.32 s of robot time. Leg-Manip is averaged
+over three training seeds, each evaluated on the 100 cases with evaluation seed 42, so it has no results per seed. Each specialist teacher is
+evaluated on all ten tasks but used by M-OPD only on its own task (Eq. (4), Sec. F). Shaded rows are our method.
+Method NFE Time (s) Fridge Oven Valve Drawer Door Press Basket Kick Push Sweep All Seeds
+Leg-Manip [17] – – 93 90 93 70 0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>80 80 87 17 7 61.7 –
+Stage 1: OPSD
+Teacher 25/50 2.226 100 100 100 97 53 77 100 97 47 0 77.0±4.0 77/73/81
+Student w/o distillation 1/2 0.156 100 100 47 0 93 93 100 97 60 3 69.3±1.2 68/70/70
+Student (Ours) 1/2 0.159 100 100 100 97 37 83 100 100 50 0 76.7±4.7 82/75/73
+Stage 2: M-OPD
+Specialist teacher (push box) 25/50 2.746 100 100 87 70 63 90 100 93 100 10 81.3±2.5 84/79/81
+Specialist teacher (open door) 25/50 2.740 100 100 97 87 100 83 100 100 43 53 86.3±6.5 80/93/86
+Student (Ours) 1/2 0.159 100 100 97 93 87 83 100 100 90 0 85.0±2.6 84/83/88</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>QLM-Bench (Quadrupedal Loco-Manipulation Bench-
+mark) is a MuJoCo benchmark for language-conditioned
+loco-manipulation in which a Unitree Go2 manipulates with
+its front-left leg, with the two cameras, the commands, and
+the whole-body controllerCof Sec. 3.1.1. The benchmark
+has ten tasks (Fig. 4): close a fridge door, close an oven
+door, turn a valve, pull open a drawer, open a room door,
+press a button, lift a basket, kick a ball through a goal, push
+a box into a target area, and sweep a block into a target area.
+Demonstration synthesis.For each task, a large multi-
+modal model drafts a reference trajectory of commands
+from a short description of the task (Fig. 2, bottom left). Af-
+ter human review, the reference is retargeted to randomized
+scenes and executed byC, and the successful episodes are
+kept as demonstrations, with neither teleoperation nor hand-
+designed trajectories. This </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives 1,000 demonstrations, 100
+per task, each recording the two camera streams, the exe-
+cuted commands, and a language instruction. We will re-
+lease the benchmark and the demonstrations with our code.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation protocol.We evaluate on QLM-Bench
+(Sec. 4) with its Standard100 protocol: ten held-out scene
+configurations (cases) per task, a time limit of 24 to 60 s per
+task, and policy seeds 42, 43, and 44 on each case, for 300
+episodes per policy. A policy seed only sets the initial noise
+of the policy, while the case fixes the scene, its reset, and
+the physics. Simulation waits for the policy at every chunk,
+so success rates do not depend on inference speed. Paired
+McNemar tests between the policies are in Sec. I.
+Policies.Teacheris the transferred policyπ θ0 of Stage 1.1
+(Sec. 3.1.1) with its original high-NFE sampler, which we
+call the OPSD teacher where it appears next to the specialist
+teachers.Student w/o distillationsamples the same param-
+eters (∆ = 0) withN v/Na = 1/2.Student (Ours), which
+we call the OPSD student, is the 1/2-NFE policyθ 0 + ∆
+that OPSD trains on equal shares </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The transferred policy, the Teacher of Tab. 1, succeeds in
+77.0% of the episodes as one language-conditioned RGB
+policy for all ten tasks. Leg-Manip, which trains a point-
+cloud planner for each task on 4 to 80 demonstrations
+(Sec. F), reaches 61.7%; opening the door has no demon-
+strations, so we record 0.
+Table 2.Training contexts.Success rate (%)
+after 300 updates;±and Seeds as in Tab. 1,
+andηas in Eq. (3).
+Variant All Seeds
+Teacher cache only (η= 1) 77.0±3.5 79/73/79
+Streaming only (η= 0) 76.3±4.0 80/72/77
+OPSD (Ours,η= 0.5) 76.7±4.7 82/75/73
+Table 3.Longer training.Successes out of
+100 episodes with policy seed 42.
+Variant Updates Successes
+Teacher cache only (η= 1) 300 79
+Teacher cache only (η= 1) 2,000 77
+OPSD (Ours,η= 0.5) 300 82
+OPSD (Ours,η= 0.5) 900 79
+Table 4.Distillation objective.Suc-
+cesses out of 100 episodes with policy
+seed 42; distilled for 900 updates.
+Variant </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Speed.The teacher takes 2.226 s to generate a chunk that
+covers 0.32 s of robot time, about seven times slower than
+real time (Tab. 1). With 1/2 NFE, the same parameters take
+0.156 s, 14 times faster and about half the duration of a
+chunk; Sec. G gives the measurement.
+Cost of reducing steps.Without distillation, this speed
+lowers success from 77.0% to 69.3% (Tab. 1). The loss
+comes from pulling the drawer open and turning the valve,
+which together cost 15 points of the ten-task mean, and is
+partly offset by opening the door and pressing the button.
+Distillation.OPSD recovers the success of the teacher at
+1/2 NFE, with 76.7% against 77.0% (Tab. 1). On the same
+cases and seeds, it gains 53 episodes and loses 31 against
+the student without distillation, and restores the two tasks
+that fewer steps break: pulling the drawer open rises from 0
+to 29 of 30 episodes and turning the valve from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Merging
+The OPSD student matches but does not exceed its teacher,
+so Stage 2.1 tunes the transferred policy on two tasks on
+which it often fails, pushing the box (47%) and opening
+the door (53%). Each specialist teacher succeeds in all 30
+episodes of its own task (Tab. 1); its training curves are in
+Fig. S1. Stage 2.2 merges both by M-OPD into one 1/2-
+NFE student, which learns the other eight tasks from the
+OPSD teacher (Sec. 3.2.2). The M-OPD student pushes the
+box in 90% and opens the door in 87% of the episodes,
+against 50% and 37% for the OPSD student, so it keeps
+most of the gain of its specialist teachers; on each of the
+other eight tasks it differs from the OPSD student by at
+most one episode, and it still never sweeps the block, which
+the router does not send to the open-door specialist (53%;
+Sec. F). Through these two tasks alone, its ten-task success
+rises to 85.0%, above the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training contexts.We vary the source of the training
+contexts throughη(Tab. 2): the teacher cache alone already
+supervises the student on its own samples, and streaming
+contexts add those that it reaches in closed loop (Sec. 3.1.2).
+All three students recover the teacher at 1/2 NFE, with
+76.3% to 77.0% against 77.0%, so OPSD is not sensitive to
+the source of its contexts: the recovery comes from the ob-
+jective that the three share, the same-noise regression along
+the student&#x27;s own sampling chain. We use the equal mixture
+by default.
+Number of updates.We train beyond the default 300 up-
+dates to test whether the student keeps improving (Tab. 3).
+With the teacher cache only, 2,000 updates give 77 suc-
+cesses in 100 episodes against 79 after 300, and with the
+default mixture, 900 updates give 79 against 82. The dis-
+tillation loss on held-out contexts keeps falling slowly over
+these </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>updates (Fig. S2), but the closed-loop success does
+not follow it, so we keep the default 300 updates.
+Distillation objective.We replace the regression of
+OPSD by distribution matching [62, 63], which trains the
+student against the difference between the scores of the
+teacher and of a second model fitted to the student&#x27;s own
+outputs, on streaming contexts (Tab. 4, Sec. C). After 900
+updates, this student succeeds in 59 of 100 episodes, below
+the 68 of the student without distillation, whereas OPSD
+Real
+Sim
+Press button
+Real
+Sim
+Kick ball
+Real
+Sim
+Push box
+Figure 5.Key frames of real-robot and simulated rolloutsof the OPSD student on the three tasks of Tab. 7. For each task, the top row
+(Real) is a rollout on the Unitree Go2 Air and the bottom row (Sim) a rollout in QLM-Bench; time runs from left to right.
+reaches 79 after the same number of updates. In this con-
+figuration, matching </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We deploy the OPSD student on a Unitree Go2 Air with
+the two cameras of Sec. 3.1.1: the ego view comes from
+the Go2&#x27;s built-in camera and the top-down view from a
+RealSense D435i. The command interface and the whole-
+body controllerCare those of the simulation, and the stu-
+dent runs off-board, with the V AE, on a workstation with
+a single RTX 5070 Ti that connects to the robot by wired
+Ethernet. The policy is trained only on simulated data from
+QLM-Bench and sees no real-robot data.
+We test three tasks with ten trials each, and the OPSD
+student succeeds in 7 of 30 trials overall (Tab. 7). Figure 5
+compares key frames of real-robot and simulated rollouts
+of these tasks, and Fig. 1 (top) shows time-lapse compos-
+ites of real-robot rollouts. On this workstation, sampling
+takes 0.159 s per chunk, but the closed loop takes 0.66 s
+with the encoding of the observations; since this exceeds
+the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.32 s of a chunk, the robot holds its last command be-
+tween chunks.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We apply the distillation to LingBot-V A on LIBERO, with
+the same loss, student sampler, and LoRA rank as on the
+quadruped (Tab. S2). On LIBERO-Long, OPSD raises the
+success of the student without distillation from 91.8% to
+98.2%, a gain of 6.4 points. It is also 1.8 points above
+the teacher-cache-only variant. On LIBERO-Pro2.0, OPSD
+gains 3.6 points under static and 3.8 points under runtime
+perturbations over the student without distillation (overall
+3.9 points, the task-averaged difference of Tab. S6). The
+streaming-only variant gains 5.8 and 3.9 points (overall 4.9
+points), 1.0 points above OPSD overall. The teacher-cache-
+only variant gains 4.8 and 2.3 points (overall 3.8 points).
+Compared with the teacher-cache-only variant, OPSD is 1.1
+points lower under static and 1.5 points higher under run-
+time perturbations, with an overall difference of 0.1 points,
+and the streaming-only </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•Task coverage of Stage 2.Stage 2.1 tunes only two tasks,
+each with a reward designed for its task object. Extend-
+Table S5.Paired comparisons on QLM-Bench.∆is the suc-
+cess rate of the first policy minus that of the second, in points;
++/−counts the pairs in which only the first or only the second
+policy succeeds;pis the exact two-sided McNemar test on these
+counts. T: Teacher, the OPSD teacher; W/o: Student w/o distilla-
+tion; OPSD: our student, the Student (Ours) of Tab. 1; M-OPD: the
+M-OPD student of Tab. 1; tc, str: Teacher cache only (η= 1) and
+Streaming only (η= 0). Students are evaluated after 300 updates
+unless a superscript gives the number of updates. 228 of the 300
+episodes of the M-OPD student run under the second evaluation
+configuration of Sec. G; its 60 episodes of pushing the box and
+opening the door run under the configuration of the other rows.
+Comparison∆ +/−p
+300 </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episodes
+tc vs. W/o+7.754/31 0.017
+str vs. W/o+7.049/28 0.022
+OPSD vs. W/o+7.353/31 0.021
+tc vs. T0.012/12 1.0
+str vs. T−0.711/13 0.84
+OPSD vs. T−0.311/12 1.0
+OPSD vs. tc−0.310/11 1.0
+OPSD vs. str+0.310/9 1.0
+str vs. tc−0.710/12 0.83
+M-OPD vs. W/o+15.759/121×10 −8
+M-OPD vs. T+8.030/67×10 −5
+M-OPD vs. OPSD+8.332/77×10 −5
+Policy seed 42, 100 episodes
+tc2000 vs. W/o+916/7 0.093
+OPSD900 vs. W/o+1117/6 0.035
+OPSD900 vs. tc2000 +24/2 0.69
+ing it to more tasks calls for rewards that need less task-
+specific design.
+•Scope of evaluation.All results use one quadruped, one
+whole-body controller, and one manipulating leg, and
+Standard100 varies the scenes of the ten training tasks;
+transfer to other legged robots and generalization to un-
+seen tasks or instructions are not evaluated.
+•End-to-end latency.On the real robot, sampling takes
+0.159 s per chunk, but the closed loop takes 0.66 s with
+the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encoding of the observations, about twice the 0.32 s
+that a chunk covers, so the loop is not yet real time. Ac-
+celerating the encoder is the next step.
+•Simulation-to-real gap.W AM-Policy is trained only in
+simulation, and the OPSD student succeeds less often on
+the real robot than in simulation (Tab. 7). Adding real-
+robot data is a natural next step.
+I. Statistical Analysis</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table S5 lists paired comparisons between the policies of
+the main paper on QLM-Bench. Two episodes form a pair
+when they share the case and the policy seed, which gives
+300 pairs per comparison (100 for policy seed 42 alone).
+For each comparison we report the exact two-sided McNe-
+Table S6.Paired comparisons on LIBERO.∆,+/−, andpare
+as in Tab. S5, and 95% CI is a bootstrap interval of∆. W/o: Stu-
+dent w/o distillation; OPSD: the OPSD (Ours) of Tab. S2; tc, str,
+once: Teacher cache only (η= 1), Streaming only (η= 0), and
+Collected once; SFT: SFT only (no teacher). Students are eval-
+uated after 300 updates unless a superscript gives the number of
+updates.
+Comparison∆ +/−95% CIp
+LIBERO-Pro2.0, 2,520 episodes
+tc vs. W/o+3.8237/143 [1.5, 6.0]2×10 −6
+str vs. W/o+4.9249/127 [2.9, 6.8]3×10 −10
+OPSD vs. W/o+3.9232/136 [1.7, 6.0]6×10 −7
+OPSD vs. tc+0.1127/125 [−1.1, 1.3] 0.95
+str vs. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +425,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

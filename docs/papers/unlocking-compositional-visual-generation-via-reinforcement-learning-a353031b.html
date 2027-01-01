@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Unlocking Compositional Visual Generation via Reinforcement Learning</h1>
           <p class="hero-copy">Jialuo Li, Chieh-Yun Chen, Jiannan Huang, Min Shi, Fengzhe Zhou, Humphrey Shi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,228 @@
             <p>We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sam...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study provides clear empirical and theoretical justifications for each component of the proposed post-training pipeline, establishes strong experimental baselines and ablations across multiple model families, and ensures strict separation between training rewards and downstream benchmark evaluations.</p>
+      <p>The authors document residual diversity decay over prolonged training steps, the limitation of automated metrics relative to subjective human nuances, and boundaries on generalizing to unified multimodal models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-31T06:18:43.980496+00:00.</p>
+        <p>Assessed: 2027-01-01T17:11:18.644865+00:00.</p>
         <p>Coverage: 196255 of 196255 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduceImago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image
+(T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work
+centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently
+explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with
+an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward
+hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM
+(MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones.
+Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency
+and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm
+regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields
+Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B
+and 8B while closely approaching Nano-Banana 2. We release our code, prompt corpora, evaluation infrastructure,
+and model weights as an open recipe for T2I RL post-training.
+Project Pagehttps://jialuo-li.github.io/Imago-Web/
+Training Codehttps://github.com/SHI-Labs/Imago
+Eval Infrahttps://github.com/SHI-Labs/ImgEval
+Data &amp; Modelhttps://huggingface.co/collections/shi-labs/imago
+Aug &#x27;24 May &#x27;25 Nov &#x27;25 Jan &#x27;26 Mar &#x27;26 Jun &#x27;26 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Widely used compositional benchmarks such as GenEval [19] and DPG-Bench [20] have two limitations: they rely
+on short prompts such as &quot;a red dog, &quot; giving limited insight under longer constraints, and their scores have largely
+saturated on modern models [61, 62].
+To address these limitations, we select seven benchmarks spanning three regimes based on mean prompt length:
+short (under 100 words), medium (100 to 300 words), and long (over 300 words). The short-prompt regime comprises
+T2I-CompBench [63], TIIF-Bench [64], and SpatialGenEval [65]. T2I-CoReBench [10] and LPD-Bench [66] form the
+medium-prompt regime, and Arena-T2I-Hard [67] and LongBench-T2I [9] the long-prompt regime. Across all seven
+benchmarks, we use Kimi-K2.6 [68] as the default MLLM judge. Appendix B provides the detailed evaluation settings.
+To verify that this suite avoids saturation, we evaluate 26 T2I models [5, 7, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learned human-preference models are commonly used to measure visual appeal. However, adopting correlated
+preference models as both RL training rewards and evaluation metrics introduces evaluation bias, favoring models
+tuned on aligned objectives [13, 34, 35]. To assess this mutual dependency, we evaluate four common preference
+models: PickScore [22], ImageReward [21], HPSv3 [15], and UnifiedReward [16]. Each evaluator scores the 26 models&#x27;
+outputs across all seven benchmarks; we standardize model means within each benchmark and compute pairwise
+Pearson correlations over the pooled model–benchmark entries (standardization and PCA details in Appendix B.4).
+As shown in Fig. 4 (left), PickScore displays the lowest average correlation with the other candidates ( ¯r= 0.54),
+whereas the remaining models exhibit higher average correlations ( ¯r= 0.60 to 0.69, with pairwise </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before deploying a reward model within the RL loop, we evaluate whether its scores correlate with the compositional
+benchmarks we aim to optimize. Specifically, we assess candidate rewards on the prompt–image pairs generated by
+the 26 T2I models across all benchmarks from Sec. 3.1. For each benchmark, we compute the Pearson correlation
+between reward scores and benchmark scores, measuring how reliably each reward tracks compositional capability.
+Candidate rewards.We evaluate six reward models across two paradigms: preference-trained models (HPSv3 [ 15],
+PickScore [22], ImageReward [21], and UnifiedReward [16]) and pretrained models evaluated zero-shot (CLIPScore [85]
+alongside our proposed formulation, which we designate ProbScore). For ProbScore, given an image x, a prompt
+c, and the evaluation templateq below, we prompt Qwen3.5-9B [86] to rate semantic alignment and compute </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+probability-weighted score under the model&#x27;s next-token distribution over{1,...,10}in a single forward pass:
+rprob(x,c) = 110∑︂10s=1s˜pϕ(s|x,c,q),˜p ϕ(s|x,c,q) = pϕ(s|x,c,q)∑︁10s′=1pϕ(s′|x,c,q) ,(1)
+wherepϕ denotes the frozen MLLM&#x27;s next-token probability over the rubric support. Since UnifiedReward and
+ProbScore share the same Qwen3.5-9B backbone and differ only in preference tuning, this comparison directly isolates
+how preference tuning affects a reward model&#x27;s ability to assess compositional quality.
+ProbScore prompt template
+System:You are an expert image evaluator. Please assess how accurately the provided image matches the text prompt. Apply
+maximum strictness. Score the alignment on a scale from 1 to 10, where 1 means completely mismatched and 10 means
+perfectly matched. Output your response strictly in the following JSON format: {&quot;score&quot;: </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.324
+Z-Image
+Base (w/o RL) 3.978 85.68 77.91 90.79 91.10 77.97 3.256
+CLIPScore 4.005 86.05 77.51 91.16 91.26 77.58 3.296
+HPSv3 3.938 81.41 74.15 89.42 89.39 70.21 2.989
+UnifiedReward 4.046 85.49 78.58 93.18 91.46 79.24 3.430
+ProbScore 4.127 87.97 81.93 94.62 92.36 80.95 3.557
+despite sharing the same base MLLM. This discrepancy indicates that preference fine-tuning can bias the model
+toward broad perceptual preferences, weakening its ability to verify compositional constraints.
+ProbScore generalizes across MLLM families.To verify that the high correlations of ProbScore are not specific to
+the Qwen3.5 family, we substitute Qwen3.5-9B with Gemma-4-E4B-it [87] and GLM-5.3-Flash [88] under identical
+settings. As shown in Fig. 6, all three MLLM families achieve consistently high mean correlations across the seven
+benchmarks and maintain strong alignment as prompt length increases. This </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>High benchmark correlation does not guarantee optimization efficacy; to test this connection, we evaluate Qwen3.5-9B
+ProbScore, CLIPScore, HPSv3, and UnifiedReward as RL rewards while holding all other training configurations con-
+stant. Specifically, we fine-tune FLUX.2-Klein-Base-4B for 500 steps and Z-Image for 300 steps using DiffusionNFT [1].
+During training, we apply neither classifier-free guidance (CFG) [89] nor KL regularization [90]; at evaluation, each
+model uses its standard configuration. The complete experimental setup is detailed in Appendix E.
+Benchmark correlation translates to training performance.As reported in Tab. 1, training with ProbScore yields
+the highest compositional scores across both base models on all seven benchmarks. Crucially, the comparison between
+Page 6 of 59
+Unlocking Compositional Visual Generation via RLPreprint
+T2I-
+CompBench
+TIIF-
+Bench
+Spatial-
+Ge</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>via
+(s−1)/4×100 ) before (Base) and after RL across Qwen3.5 (4B, 9B, 27B), Gemma-
+4-31B, and GLM-5.3-Flash (320B). Lines mark medians and whiskers mark ranges.
+Table 2:Visual appeal.Mean
+PickScore (×100) on 200 Draw-
+Bench prompts.Bold: best.
+Reward FLUX.2-Klein-Base-4BZ-Image
+Base (w/o RL) 22.35 22.37
++ CLIPScore 22.46 22.41
++ HPSv3 22.80 23.09
++ UnifiedReward 22.9123.17
++ ProbScore 22.92 23.01
+ProbScore and UnifiedReward directly mirrors our findings in Sec. 4.1: the reward model that tracks benchmark
+scores better also trains a better T2I model. This consistency confirms that benchmark correlation reliably predicts
+how well a reward guides model training.
+ProbScore preserves visual appeal without reward hacking.As reported in Tab. 2, ProbScore achieves visual
+appeal scores comparable to preference-trained rewards across both base models. Qualitative comparisons in Fig. 21
+(Appendix </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>I) support this finding. Preference-trained rewards such as HPSv3 frequently suffer from reward hacking,
+generating unprompted subjects to artificially increase aesthetic scores. In contrast, ProbScore preserves prompt
+fidelity while improving overall visual quality. We attribute this quality gain partly to training without CFG. Because
+ProbScore evaluates unguided samples during optimization, the T2I model must produce clear images for the MLLM
+to recognize and reward semantic alignment, which in turn encourages higher visual quality.
+ProbScore avoids the token dilution of prompt likelihood.We compare ProbScore against SpectraReward [ 32],
+a single-pass training-free reward on the same frozen MLLMpϕ that scores an imagex by its mean log-likelihood of
+reconstructing theL-token promptc= (c 1,...,c L):
+rprob(x,c) = 110∑︂10s=1s˜pϕ(s|x,c,q), r SR(x,c) = 1L∑︂Ll=1 logpϕ(cl|x,c &lt;l).(2)
+Both </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models. This pattern highlights two findings. First, even though
+Imago-Short averages roughly 30 words, its compositional gains transfer well to benchmarks spanning hundreds
+of words. Second, training directly onImago-Long from the start is suboptimal: we hypothesize that exposing a
+base model to dense multi-hundred-word descriptions before it reliably satisfies simpler constraints makes early RL
+exploration harder.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>during optimization, cutting both rollout and update time. Crucially,
+this NFE reduction preserves the marginal distribution of every generated candidate:
+Proposition 6.1(Marginal distribution invariance)
+If the branch stepm is chosen independently of the rollout noise and allG branches inherit the solver state attb, then
+every candidatexk0 generated by tree sampling has the same marginal distribution as under independent sampling:
+ptree(xk0|c) =p θold(xk0|c),∀k∈{1,...,G}.(7)
+Proposition 6.1 holds for any noise scaleκ≥0; the proof is provided in Appendix D.1.
+Gradient variance reduction.Evaluating all G candidates at the shared branch states= (x tb,tb) also simplifies
+the group gradient and lowers its variance. Differentiating the unweighted DiffusionNFT loss (Eq. (4)) with respect to
+θsplits the group update into a trust-region pull towardv old and thereward gradient(derivation in </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>80.98 89.03 92.97 79.09 3.529 +12.36
+Z-Image
+Base (w/o RL) 3.978 85.68 77.91 90.79 91.10 77.97 3.256 –
+Independent Sampling 4.107 88.32 83.0294.0393.24 82.72 3.640 +5.24
+Tree Sampling 4.157 88.96 84.14 93.99 94.45 83.18 3.743 +6.45
+SANA-1.5-1.6B
+Base (w/o RL) 3.712 69.17 63.22 53.35 83.13 51.51 2.494 –
+Independent Sampling 3.833 74.06 73.91 64.1891.6063.17 3.178 +15.40
+Tree Sampling 3.840 74.35 74.29 64.84 91.59 63.45 3.257 +16.28
+constraining velocity direction, we add a scalarnorm regularization(NormReg) term to the DiffusionNFT objective:
+ρ(xt,c,t) = ∥vθ(xt,c,t)∥ 22∥vref(xt,c,t)∥ 22,L total(θ) =L NFT(θ) +β norm Ec,xt,t[︂(︁√︁ρ(xt,c,t)−1 )︁2]︂.(10)
+Unlike full KL regularization∥vθ−v ref∥22, Eq. (10) anchors only the scalar norm ratio near 1.0 while leaving velocity
+direction free to follow the reward. Compared with the one-sided hinge penalty of NormGuard [ 105], which we
+empirically </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>80.70 88.61 92.87 77.95 3.508 –
+Tree 1.45× 4.03683.8680.9889.03 92.97 79.09 3.529 +0.70
+Tree + DAVE 1.39× 4.020 84.02 80.98 89.74 93.19 79.34 3.602 +1.16
+Z-Image
+Independent 1.00× 4.107 88.32 83.0294.0393.24 82.72 3.640 –
+Tree 1.63× 4.157 88.96 84.14 93.9994.4583.183.743 +1.13
+Tree + DAVE 1.63× 4.172 89.32 84.89 93.91 94.24 83.74 3.737 +1.40
+SANA-1.5-1.6B
+Independent 1.00× 3.833 74.06 73.91 64.18 91.60 63.17 3.178 –
+Tree 1.31× 3.84074.3574.29 64.84 91.5963.453.257 +0.72
+Tree + DAVE 1.29× 3.841 74.30 74.41 65.22 91.90 63.39 3.272 +0.92
+DAVE with NormReg improves compositional performance.In Tab. 7, DAVE + NormReg outperforms inde-
+pendent sampling on all seven benchmarks for both FLUX.2-Klein-Base-4B and SANA-1.5-1.6B. On Z-Image, which
+starts from a stronger base model, DAVE + NormReg matches the overall mean gain while leading on four of seven
+benchmarks. As in Sec. 6.2, we further </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that prefix-sharing efficiency and DAVE diversity combine effectively when stabilized by
+NormReg, forming the rollout sampler we adopt forImagoin Sec. 7.
+7Imago: An Online RL Recipe for Compositional T2I Generation
+Integrating the findings from Secs. 4–6, we introduceImago, an online RL post-training recipe for compositional
+T2I generation. The recipe combines zero-shot Qwen3.5-9B ProbScore as the reward signal, the two-stageImago-
+Short→ Imago-Long curriculum, and DiffusionNFT with tree sampling, DAVE, and NormReg, without CFG or KL
+regularization. Applying this recipe to SANA-1.5-1.6B, FLUX.2-Klein-Base-4B, Z-Image, and ERNIE-Image [80] with
+full-parameter updates yields four models spanning 2B to 8B parameters:Imago-2B,Imago-4B,Imago-6B, and
+Imago-8B. Full training configurations are detailed in Tabs. 14 and 24.
+Evaluation setup.We compareImagoin Tab. 9 against 26 competitive T2I </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baselines spanning proprietary systems,
+unified multimodal models, and open-source diffusion and flow-matching models. All models are evaluated on the
+seven compositional benchmarks and the DrawBench PickScore suite from Sec. 3 under default inference settings,
+with all baselines and inference configurations listed in Tab. 10 of Appendix B.
+Imagoconsistently outperforms base models across scales.In Tab. 9,Imagoimproves over its base models
+across all four scales from 2B to 8B. It gains on every compositional benchmark at 2B, 4B, and 6B, and on six of seven
+benchmarks at 8B while matching ERNIE-Image on T2I-CoReBench. Across all scales, the largest improvements appear
+in the long-prompt regime, alongside strong medium-prompt gains at 2B and 4B. Within each family,Imagoalso
+surpasses official post-trained and distilled variants:Imago-4B exceeds FLUX.2-Klein-4B, andImago-6B </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperforms
+Z-Image-Turbo on every benchmark. Whereas Z-Image-Turbo raises PickScore over Z-Image at the expense of lower
+compositional accuracy on every benchmark,Imagopreserves or improves PickScore across all four scales;Imago-8B
+achieves the highest visual-appeal score in Tab. 9. We show qualitative comparisons in Fig. 3 and Appendix I.
+Imagooutperforms much larger open-source models and approaches Nano-Banana 2.Beyond matched
+parameter scales,Imagocompetes effectively with much larger open-source and proprietary systems in Tab. 9. At
+smaller scales,Imago-2B surpasses SD-3.5-Large and FLUX.1-dev across all seven compositional benchmarks, while
+Imago-4B exceeds FLUX.2-Klein-9B and Qwen-Image-2512 in mean score and matches Krea-2-Turbo. At larger scales,
+bothImago-6B andImago-8B surpass every open-source baseline in compositional mean, setting new open-source
+state-of-the-art scores </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at 85.3 and 87.7, respectively. Specifically,Imago-6B outperforms FLUX.2-dev, MiniMax-H3-
+Image, and Nano-Banana in mean score while leading all open-source baselines on TIIF-Bench and T2I-CoReBench.
+Scaling the recipe to 8B bringsImago-8B within 0.4 points of proprietary Nano-Banana 2 overall; it further surpasses
+Nano-Banana 2 on SpatialGenEval, LPD-Bench, LongBench-T2I, the long-prompt average, and DrawBench PickScore.
+These results indicate that existing open-source T2I models already encode strong visual capabilities, and a systematic
+online RL recipe can unlock compositional gains previously achieved only by scaling model size.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T2I models.Seven compositional benchmarks are grouped by
+prompt length:TCBfor T2I-CompBench,TIIFfor TIIF-Bench, andSGEfor SpatialGenEval in the short regime;CoRefor
+T2I-CoReBench andLPDfor LPD-Bench in the medium regime; andAT2Ifor Arena-T2I-Hard andLBTfor LongBench-T2I
+in the long regime. Visual appeal is measured by mean PickScore (×100) on 200 DrawBench prompts, denotedDB.Mean
+and eachAvg.report unweighted means normalized to0–100.Boldmarks the best score per block.
+Model Size Mean Short Medium Long VisualTCB TIIF SGE Avg. CoRe LPD Avg. AT2I LBT Avg. DB
+Proprietary Model
+Nano-Banana – 84.7 4.25 89.7 78.7 84.4 90.4 90.8 90.6 87.1 3.55 79.0 22.9
+Nano-Banana 2 – 88.1 4.40 92.5 83.8 88.1 95.9 92.6 94.3 90.5 3.67 81.9 23.1
+Unified Multimodal Model
+Bagel 7B 67.3 3.85 75.1 68.8 73.7 59.7 87.5 73.6 52.1 2.55 51.5 22.7
+GLM-Image 16B 73.7 3.96 79.5 72.1 76.9 79.787.583.6 58.8 2.97 59.1 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>83.0 84.8 94.5 93.6 94.1 82.4 3.61 77.3 23.0
+ERNIE-Image 8B 84.2 4.11 86.3 80.4 82.9 92.192.8 92.5 84.2 3.58 77.9 23.0
+Imago-8B 8B 87.7 4.14 88.4 84.9 85.3 92.1 95.2 93.7 88.6 4.10 85.3 23.4
+Applying this recipe yieldsImago-2B throughImago-8B, setting open-source state-of-the-art results at 6B and 8B
+while approaching Nano-Banana 2 without sacrificing visual appeal (Sec. 7). Yet compositional benchmarks and
+PickScore capture only part of real-world quality; creativity, aesthetics, and usability keep evaluation and alignment
+co-evolving. Although DAVE widens exploration, within-group diversity still declines over training, leaving sustained
+diversity preservation open. Finally, extending this recipe to unified multimodal models and video generation remains
+a compelling next step.
+We release our code, prompt corpora, evaluation suite, and weights as an open recipe for T2I RL </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aesthetics over prompt faithfulness [ 67], and
+learned evaluators are vulnerable to Goodhart overoptimization under RL [ 34–36, 39, 179]. When an evaluation
+metric correlates strongly with the training reward, it favors aligned policies and masks reward hacking.
+These limitations motivate a two-axis evaluation protocol: we evaluate compositional capability across seven non-
+saturated benchmarks spanning short, medium, and long prompts under a unified MLLM judge [68], and separately
+assess visual appeal using the most independent preference model, PickScore on DrawBench prompts.</blockquote></details></li><li><strong>Contribution clarity — pages 36–37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unified MLLM judge.All seven compositional benchmarks from Sec. 3.1 are evaluated with Kimi-K2.6 [ 68] served
+via vLLM [210] with thinking mode disabled. Tab. 11 summarizes prompt counts, word-length statistics, native
+scoring scales, and[0,1]normalization formulas for each suite.
+Benchmark-specific scoring protocols.All seven benchmarks follow their official prompt templates, answer
+parsing, and scoring rules. Across the suite, we replace heterogeneous upstream judges with Kimi-K2.6 and exclude
+non-compositional splits or aesthetic sub-metrics where present:
+Page 36 of 59
+Unlocking Compositional Visual Generation via RLPreprint
+Table 10:Default inference configurations for baseline models.&quot;None&quot; marks guidance-distilled pipelines without
+CFG, &quot;–&quot; marks proprietary API defaults, italics denote proprietary systems, and Bagel lists text / image CFG scales.
+Model Resolution Steps CFG Model </blockquote></details></li><li><strong>Contribution clarity — pages 51–52</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Fig. 21, we compare the pretrained base models against variants trained with CLIPScore, HPSv3, UnifiedReward, and
+ProbScore. Preference-trained rewards such as HPSv3 frequently hallucinate unprompted subjects to raise aesthetic
+scores, such as adding an audience to an empty concert hall or pedestrians to a city street, and can override the
+Page 51 of 59
+Unlocking Compositional Visual Generation via RLPreprint
+prompted style. In contrast, ProbScore adheres to the prompt while improving visual quality.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

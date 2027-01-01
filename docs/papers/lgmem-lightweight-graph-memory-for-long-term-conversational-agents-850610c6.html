@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LGMem: Lightweight Graph Memory for Long-Term Conversational Agents</h1>
           <p class="hero-copy">Zhipeng Zhang, Haoran Xiong, Yang Yang, Junbo Wang, Yipeng Yu, Guoqing Chao, Liang Yao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,332 @@
             <p>Agents engaged in sustained interactions need to accurately recover dispersed and evolving facts from growing dialogue histories. Existing structured memory systems face two challenges: (1) how to construct memory cost-effectively while preserving fine-grained evidence; and (2) how to reliably obtain sufficient evid...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers an exceptionally clear design, thorough empirical verification against diverse baselines, transparent computational and token accounting, and sound ablation studies across multiple model families.</p>
+      <p>The manuscript notes lower comparative gains in purely multi-session associative reasoning where global synthesis is needed, and bootstrap intervals for LongMemEval-S overlap zero against the strongest baseline.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:25:01.040579+00:00.</p>
+        <p>Coverage: 86979 of 86979 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents engaged in sustained interactions need to accurately recover dispersed and
+evolving facts from growing dialogue histories. Existing structured memory sys-
+tems face two challenges: (1) how to construct memory cost-effectively while
+preserving fine-grained evidence; and (2) how to reliably obtain sufficient ev-
+idence from memory. To address these challenges, we introduce Lightweight
+Graph Memory (LGMem), a memory framework that combines efficient mem-
+ory construction with reflection-guided iterative retrieval. During construction,
+LGMem uses lightweight entity and keyword extraction to incrementally connect
+original sentences through shared anchors, building graph memory that retains raw
+dialogue evidence without calls to large language models (LLMs). At query time,
+LGMem uses local graph propagation to retrieve candidate evidence across ses-
+sions and stateful reflection to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During construction, LGMem
+connects original sentences through shared entity and keyword anchors. It incrementally builds
+graph memory with sentence–segment membership links, preserving raw dialogue evidence, prove-
+nance, and temporal information without LLM calls. At query time, LGMem first retrieves candidate
+evidence across sessions through anchor activation and local graph propagation. It then uses stateful
+reflection to assess the evidence, track known information and remaining gaps in an explicit query
+state, and refine queries to iteratively gather missing evidence.
+On LongMemEval-S with GPT-5.6-Luna, LGMem improves QA accuracy over the strongest base-
+line, REMem-I, by 2.54%, while reducing generative token consumption for memory construction
+and access by 97.95%. On BEAM, LGMem significantly outperforms the strongest baselines, Mem-
+GAS at 100K, REMem-I at 500K, and MRAgent at </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1M, by 9.84%, 8.39%, and 13.33%, respec-
+tively, with corresponding token reductions of 84.49%, 72.57%, and 28.20%. The code is available
+at https://github.com/zhangzhp56/LGMem. Our main contributions are as follows:
+• We introduce LGMem, a lightweight graph memory framework that incrementally orga-
+nizes raw dialogue evidence into a unified anchor–sentence–segment graph. By using entity
+and keyword anchors, LGMem preserves fine-grained evidence and provenance without re-
+lying on LLMs during memory construction.
+• We further introduce stateful reflection into LGMem&#x27;s iterative memory access. By main-
+taining an explicit query state, LGMem assesses accumulated evidence, identifies unre-
+solved gaps, and guides follow-up retrieval through lightweight local graph propagation.
+• Extensive experiments on LongMemEval-S with two generator backbones and on BEAM
+with dialogue histories up to 1M </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inspired by LinearRAG ( Zhuang et al. , 2026), LGMem represents dialogue history with three node
+types: segmentsdk that preserve contiguous dialogue context, sentencessj that provide fine-grained
+evidence, and anchors ai that represent extracted entities or keyword phrases. These nodes form a
+unified, relation-free anchor–sentence–segment graph: anchors link to their source sentences, and
+each sentence links to its unique parent segment.
+Evidence units and shared anchors. Each arriving session Dt is segmented into consecutive
+windows of dialogue turns, and each turn is split into sentences. Segment and sentence nodes re-
+tain raw text, session and speaker provenance, and the session timestamp τt. LGMem extracts
+anchors through two complementary lightweight methods: named entity recognition (NER) using
+spaCy (Honnibal et al., 2020) and sentence-level keyphrase extraction using TextRank ( </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a retrieval query, LGMem activates relevant anchors and propagates their scores through
+neighboring sentences and anchors before aggregating sentence scores to rank their parent segments.
+Following shared anchors across hops enables retrieval to reach related evidence distributed across
+sessions beyond the initially activated concepts.
+Query activation. Given a retrieval query q′, which may be the original question or a follow-up
+query, LGMem extracts entity and keyword anchors. Let sim(x,y ) denote the cosine similarity
+between text embeddings ( Reimers &amp; Gurevych , 2019), and let Ui(q′) denote the query anchors of
+the same type as graph anchor ai. Its relevance score is
+ri = maxu∈Ui(q′) sim(u,a i). (1)
+LGMem selects up toKa anchors with the highest relevance scores as seeds and assigns them initial
+activationsz(0)i =ri; all remaining anchors have zero initial activation.
+Local </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence pool and query state. Across retrieval rounds, the evidence pool P (r) stores accumu-
+lated raw evidence, while the blocked set B(r) records evidence excluded from subsequent retrieval.
+Evidence items are merged by stable identifier and ranked. Let X (r) denote the resulting evidence
+view presented to the reflection module at round r.
+LGMem organizes its current findings in an explicit query state S (r) = ( ey(r), F (r), T (r), M(r)),
+consisting of a draft answer, evidence-supported facts, structured temporal records, and unresolved
+information gaps. Separating the persistent evidence pool from the explicit query state allows
+LGMem to retain raw evidence while tracking what has been established and what remains un-
+resolved. Both persist across retrieval rounds, and state entries retain references to their supporting
+evidence.
+Reflection and targeted retrieval. At round r, an </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based reflection procedure Φ takes the
+original question and its time reference, the current evidence view X (r), the previous query state
+S (r−1), and the query history H(r), which contains all queries executed through that round. It
+returns an updated state, follow-up queries Q(r+1), newly blocked evidence identifiers ∆B(r), an
+evidence-sufficiency judgmentb(r) ∈ {0, 1}, and a confidence score c(r) ∈ [0, 1]:
 
-        <ul></ul>
+S (r), Q(r+1), ∆B(r),b (r),c (r) = Φq,τ q, X (r), S (r−1), H(r). (5)
+The procedure incorporates newly supported information into the state, uses evidence timestamps
+and τq to interpret temporal relations, and updates the draft answer and remaining gaps. If the
+evidence is insufficient, it generates up toKq follow-up queries that target the unresolved gaps while
+retaining relevant entity, event, and temporal constraints. This gap-driven update directs subsequent
+retrieval </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets. We evaluate on LongMemEval-S (Wu et al., 2025) (500 questions) and BEAM (Tavakoli
+et al., 2026) at three dialogue-history scales: 100K tokens (400 questions), 500K tokens (700 ques-
+tions), and 1M tokens (700 questions). Dataset and metric details are in Appendix C.1.
+5
+Accepted at ICLR 2027
+Table 1: LongMemEval-S performance (%) and generative memory-processing costs with GPT-5.6-
+Luna and Qwen3.6-27B-FP8. Within each generator, best values are bold and second-best values
+are underlined; 0 denotes no generative calls in that stage, and – indicates exclusion from resource
+comparisons.
+Method Performance (%) ↑ Build Tokens (M) ↓ Reasoning Tokens (M) ↓ Total (M) ↓ Calls ↓
+Judge F1 In Out In Out
+GPT-5.6-Luna
+Dense RAG 63.00 45.63 – – – – – –
+LinearRAG 57.40 40.26 – – – – – –
+RAPTOR 56.60 40.77 53.124 1.067 0 0 54.191 4,174
+MAGMA 62.60 43.56 69.055 44.046 0 0 113.101 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>224,019
+LightMem 74.60 20.42 14.020 12.342 0 0 26.362 10,718
+SimpleMem 71.40 45.54 61.636 17.715 4.324 0.724 84.399 9,782
+MemGAS 69.60 28.52 82.671 5.141 4.495 0.051 92.358 38,322
+MRAgent 74.00 58.15 40.272 86.917 3.576 0.618 131.383 49,383
+REMem-I 78.60 54.78 175.603 130.341 4.501 0.120 310.565 49,179
+LGMem (Ours) 80.60 51.97 0 0 5.590 0.789 6.379 906
+Qwen3.6-27B-FP8
+Dense RAG 57.00 44.12 – – – – – –
+LinearRAG 50.00 39.72 – – – – – –
+RAPTOR 52.80 40.67 54.269 1.061 0 0 55.329 4,161
+MAGMA 50.80 40.08 81.163 38.294 0 0 119.457 247,441
+LightMem 74.40 8.68 17.089 9.341 0 0 26.429 12,305
+SimpleMem 58.20 43.79 66.364 12.356 3.801 0.393 82.914 9,623
+MemGAS 48.80 15.87 86.873 2.935 4.511 0.090 94.409 38,322
+MRAgent 64.80 50.39 42.616 64.612 12.008 0.830 120.067 51,644
+REMem-I 71.80 54.51 168.484 73.347 4.366 0.370 246.567 49,070
+LGMem (Ours) 77.20 60.08 0 0 5.738 0.480 6.218 890
+Baselines. We </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compare LGMem with nine representative baselines from five categories—raw-
+text retrieval: Dense RAG (Lewis et al., 2020); hierarchical retrieval: RAPTOR ( Sarthi et al., 2024);
+compression-based memory: LightMem ( Fang et al. , 2026) and SimpleMem ( Liu et al. , 2026);
+graph-based memory and indexing: LinearRAG (Zhuang et al., 2026), MAGMA (Jiang et al., 2026),
+and MemGAS ( Xu et al. , 2026b); and iterative memory systems: MRAgent ( Ji et al. , 2026) and
+REMem-I (Shu et al. , 2026). Detailed baseline configurations are provided in Appendix D.2.
+Experimental protocol. We use GPT-5.6-Luna for generative stages and MiniLM for encoding,
+except that MemGAS retains its official Contriever retriever. We also evaluate all methods with
+Qwen3.6-27B-FP8 in non-thinking mode on LongMemEval-S and BEAM-100K. Following the of-
+ficial protocols, GPT-4o-mini evaluates LongMemEval-S and GPT-4.1-mini </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluates BEAM with
+dialogue-level macro-averaging; methods within each BEAM scale share an answer prompt. Judge
+score is primary and token F1 diagnostic. Costs cover generative memory construction and query
+reasoning, excluding final answer generation and evaluation.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongMemEval-S. As shown in Table 1, with GPT-5.6-Luna, LGMem achieves a Judge score of
+80.60, outperforming the strongest baseline, REMem-I, by 2.00 percentage points while reducing
+total generative token consumption by 97.95%. With Qwen3.6-27B-FP8, LGMem achieves a Judge
+score of 77.20, maintaining a 2.80-point advantage over LightMem while reducing token consump-
+tion by 76.47%. Across both settings, LGMem uses the fewest generative tokens among the methods
+included in the resource comparison. LGMem also exhibits a favorable quality–runtime trade-off
+under local Qwen serving; detailed results and analysis are provided in Appendix E.6.
+6
+Accepted at ICLR 2027
+Table 2: BEAM performance (%) and generative memory-processing costs with GPT-5.6-Luna
+across 100K–1M-token histories. Qwen3.6-27B-FP8 results on BEAM-100K are reported in Ap-
+pendix E.2. Within each scale, best values are bold and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>second-best values are underlined; 0 denotes
+no generative calls in that stage, and – indicates exclusion from resource comparisons.
+Method Performance (%) ↑ Build Tokens (M) ↓ Reasoning Tokens (M) ↓ Total (M) ↓ Calls ↓
+Judge F1 In Out In Out
+BEAM-100K
+Dense RAG 54.25 29.05 – – – – – –
+LinearRAG 56.26 29.56 – – – – – –
+RAPTOR 47.07 27.67 4.339 1.298 0 0 5.636 5,306
+MAGMA 56.76 28.66 2.819 1.155 0 0 3.974 5,094
+LightMem 51.34 29.73 0.445 0.405 0 0 0.850 368
+MemGAS 61.10 29.58 4.636 0.035 36.277 0.308 41.256 567
+SimpleMem 55.61 28.88 3.424 1.254 0.430 0.329 5.437 1,620
+MRAgent 56.51 29.20 0.471 0.613 4.238 0.580 5.901 1,736
+REMem-I 58.21 30.05 4.871 0.517 3.455 0.155 8.999 1,317
+LGMem (Ours) 67.12 30.26 0 0 5.449 0.950 6.399 891
+BEAM-500K
+Dense RAG 52.06 27.50 – – – – – –
+LinearRAG 53.07 27.78 – – – – – –
+RAPTOR 48.46 27.86 25.302 5.315 0 0 30.617 21,033
+MAGMA 54.77 28.74 21.511 8.189 0 0 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>29.700 38,055
+LightMem 54.65 31.48 2.755 2.261 0 0 5.017 2,258
+MemGAS 51.19 26.75 35.515 0.144 80.856 0.342 116.856 1,400
+SimpleMem 56.30 28.88 26.330 9.524 0.757 0.573 37.184 5,194
+MRAgent 57.74 29.41 2.899 3.227 8.352 1.462 15.940 3,767
+REMem-I 59.81 30.21 36.607 2.311 6.113 0.286 45.317 2,721
+LGMem (Ours) 64.82 30.04 0 0 10.651 1.781 12.432 1,731
+BEAM-1M
+Dense RAG 50.87 28.93 – – – – – –
+LinearRAG 53.00 28.60 – – – – – –
+RAPTOR 47.27 28.97 43.085 6.230 0 0 49.315 24,570
+MAGMA 52.34 29.49 40.524 14.738 0 0 55.262 69,169
+LightMem 53.90 32.00 4.245 3.300 0 0 7.545 3,274
+MemGAS 52.41 26.84 64.861 0.145 80.538 0.394 145.938 1,372
+SimpleMem 55.64 28.62 54.071 20.200 0.779 0.617 75.667 8,369
+MRAgent 57.65 30.19 4.078 3.996 9.246 1.483 18.803 4,280
+REMem-I 57.06 30.64 68.433 2.257 6.119 0.298 77.107 2,698
+LGMem (Ours) 65.34 30.57 0 0 11.552 1.948 13.500 1,874
+BEAM. As reported in Table 2, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LGMem achieves the highest Judge score at all three dialogue-
+history scales. It surpasses the strongest baseline at each scale—MemGAS at 100K, REMem-I at
+500K, and MRAgent at 1M—by 6.01, 5.02, and 7.69 percentage points, respectively. Compared
+with these strongest baselines, LGMem reduces total generative token consumption by 84.49%,
+72.57%, and 28.20% at the three scales, respectively. These Judge-score gains are statistically sig-
+nificant at all three history lengths (Appendix E.4). Moreover, as the dialogue history grows ten-
+fold from 100K to 1M tokens, its per-question token consumption increases only from 16.00K to
+19.29K, indicating that query-time processing does not grow proportionally with the full dialogue
+history. LightMem and MRAgent construct their persistent memory entries from user turns only,
+which comprise 5.4–8.5% of source-dialogue tokens across the three scales </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate five ablated variants with GPT-5.6-Luna on all 500 LongMemEval-S questions. The
+comparison assesses graph retrieval, TextRank keyword anchors, iterative reflection, temporal pro-
+cessing, and the joint removal of graph retrieval and reflection. Figure 3 reports the module ablations,
+Figure 4 shows the effect of reflection depth, and Table 3 compares reflection strategies.
+Graph memory and anchors. Replacing graph retrieval with dense segment retrieval reduces the
+score from 80.60% to 76.40%, showing the value of structured graph access over direct similarity
+matching. Removing TextRank keyword anchors lowers the score to 79.40%, indicating that key-
+word anchors complement entity anchors. Appendix E.8 further analyzes how anchor selection and
+propagation depth affect evidence retrieval.
+Table 3: Access strategy comparison on LongMemEval-S. All configurations use the same </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TEMPORAL-REASONING CASE
+What gardening-related activity did I do two weeks ago?
+Query date: May 5, 2023  •  Target date: around April 21, 2023
+Figure 5: A case study of reflection-guided retrieval on LongMemEval-S. LGMem recovers an
+answer-bearing event missed or under-ranked by one-shot baselines through a targeted second-round
+query.
+Reflection depth. Increasing the maximum reflection rounds from one to three improves the Judge
+score from 73.60% to 80.60% and Token F1 from 47.99% to 51.97%, while increasing the tokens
+consumed during query reasoning from 3.44M to 6.38M (Figure 4). Further rounds provide no
+accuracy gain: at four and five rounds, the Judge scores are 79.40% and 80.20%, respectively, while
+the corresponding token consumption rises to 7.49M and 8.69M. The default three-round setting
+attains the highest Judge score and Token F1, while using fewer tokens than four or five </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongMemEval-S. LongMemEval-S ( Wu et al. , 2025) contains 500 QA instances, each paired
+with a user–assistant history of approximately 50 sessions and 115K tokens. Its six abilities cover
+single-session user facts, single-session assistant information, single-session preferences, multi-
+session reasoning, temporal reasoning, and knowledge updates. Questions may require locating
+evidence across sessions, interpreting temporal references, or resolving information that changes
+over time. Each method receives the ordered dialogue history with speaker labels and timestamps,
+the question, and the question date when available. Category labels and answer-session identifiers
+are retained only as evaluation metadata and are not included in model prompts.
+BEAM. We evaluate BEAM ( Tavakoli et al. , 2026) at history lengths of 100K, 500K, and 1M
+tokens. Each evaluated dialogue is paired with 20 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions spanning ten abilities: abstention,
+contradiction resolution, event ordering, information extraction, instruction following, knowledge
+updates, multi-session reasoning, preference following, summarization, and temporal reasoning.
+These settings test memory access and reasoning as the dialogue history grows while preserving a
+common set of abilities across scales.
+Evaluation metrics. For LongMemEval-S, the primary metric is binary judge accuracy under the
+official yes/no correctness prompt, using GPT-4o-mini as the evaluator. For BEAM, GPT-4.1-mini
+applies the official category-specific protocol: event ordering uses normalized Kendall τ , while the
+other nine abilities use rubric scores of 0, 0.5, or 1. Scores are first averaged within each dialogue
+and then macro-averaged across abilities. For both datasets, token F1 measures normalized token
+overlap with the reference answer </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 reports the key parameters that determine each baseline&#x27;s outputs. Parameter selection fol-
+lows the original paper and official code whenever their settings apply to the target dataset. If no
+target-dataset configuration is available, we preserve the published memory and retrieval procedure
+and introduce only the input-unit or evaluation-interface adaptation required by the benchmark.
+MiniLM is shared across baselines to control the encoder, except that MemGAS retains its official
+Contriever to avoid changing its retrieval pipeline; the final-answer template is shared across meth-
+ods on BEAM. All BEAM scales use the same frozen settings and differ only in history length and
+evaluation instances. RAPTOR has no official LongMemEval-S preprocessing, so we follow the
+MemGAS LongMemEval comparison by treating each session as a leaf and apply the official RAP-
+TOR tree construction </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8 reports category-level results on LongMemEval-S and BEAM-100K. For LongMemEval-
+S, Tmp., Mul., KU, Sgl-U, Sgl-A, and Pref. denote temporal reasoning, multi-session reason-
+ing, knowledge updates, single-session user facts, single-session assistant information, and single-
+session preferences. For BEAM, ABS, CR, EO, IE, IF, KU, MSR, PF, SUM, and TR denote
+abstention, contradiction resolution, event ordering, information extraction, instruction following,
+knowledge updates, multi-session reasoning, preference following, summarization, and temporal
+reasoning. Avg. is the official overall score reported in Tables 1 and 2.
+Table 8: Category-level QA scores (%) on LongMemEval-S (Judge accuracy) and BEAM-100K
+(official macro score) with GPT-5.6-Luna. Best results within each column are bold; second-best
+results are underlined.
+(a) LongMemEval-S
+Method Tmp. Mul. KU Sgl-U Sgl-A Pref. A </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate all methods on BEAM-100K with Qwen3.6-27B-FP8 in non-thinking mode. All
+methods use the same shared BEAM answer prompt and the official GPT-4.1-mini evaluation pro-
+tocol. Resource accounting follows the main comparison: token costs and calls include generative
+memory construction and query-time reasoning, but exclude final answer generation and evaluation.
+Table 9 reports the results.
+Table 9: BEAM-100K performance (%) and generative memory-processing costs with Qwen3.6-
+27B-FP8. Best values are bold and second-best values are underlined; 0 denotes no generative calls
+in that stage, and – indicates exclusion from resource comparisons. Final answer generation and
+evaluation are excluded from token costs.
+Method Performance (%) ↑ Build Tokens (M) ↓ Reasoning Tokens (M) ↓ Total (M) ↓ Calls ↓
+Judge F1 In Out In Out
+Dense RAG 46.93 24.86 – – – – – –
+LinearRAG 51.37 26.31 </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use paired bootstrap resampling to quantify sampling variation in the primary Judge-score com-
+parisons. LongMemEval-S resamples its 500 questions, while BEAM resamples complete dialogues
+20
+Accepted at ICLR 2027
+so that questions from the same dialogue remain grouped. Each interval uses 100,000 resamples.
+Table 10 reports LGMem&#x27;s difference from the strongest baseline in each main setting.
+Table 10: Paired bootstrap 95% confidence intervals for the primary Judge-score differences. Dif-
+ferences are LGMem minus the strongest baseline and are reported in percentage points.
+Setting Baseline Difference 95% CI
+LongMemEval-S (Luna) REMem-I 2.00 [−1.60, 5.60]
+LongMemEval-S (Qwen) LightMem 2.80 [−1.80, 7.40]
+BEAM-100K MemGAS 6.01 [2.11, 10.06]
+BEAM-500K REMem-I 5.02 [2.47, 7.54]
+BEAM-1M MRAgent 7.69 [5.04, 10.31]
+On BEAM, LGMem significantly outperforms the strongest baseline at all three </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>history lengths,
+with all 95% confidence intervals excluding zero. On LongMemEval-S, LGMem also leads under
+both generators, by 2.00 and 2.80 percentage points, while reducing memory-processing tokens by
+97.95% and 76.47%, respectively. These results show that LGMem improves QA performance while
+using fewer tokens for memory construction and access.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>K controls the number of segments retrieved by each query. Because evidence accumulates across
+queries and reflection rounds, the pool may grow too large; Kf limits the final evidence selected for
+answer generation. We vary each budget separately in full BEAM-100K evaluations with GPT-5.6-
+Luna, holding the other budget and all remaining settings fixed.
+Table 11: Sensitivity to the number of segments retrieved per query on BEAM-100K, with the final-
+evidence budget fixed at Kf = 20 . Tokens and calls cover retrieval and reflection; Token F1 is
+diagnostic.
+Retrieved segments K Judge (%) Token F1 (%) Query tokens (M) Calls A vg. rounds
+20 66.49 30.05 6.04 840 1.69
+30 (selected) 67.12 30.26 6.40 891 1.68
+40 65.78 29.90 7.09 979 1.73
+AcrossK = 20, 30, 40, Judge scores stay within 1.34 percentage points, while query tokens increase
+from 6.04M to 7.09M. Neither alternative improves the </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For the full runs, Qwen3.6-27B-FP8 was served locally with vLLM in non-thinking mode on four
+NVIDIA L20 GPUs. We deployed two model replicas, each using tensor parallelism across two
+GPUs. We determined the highest stable concurrency for each method before the full evaluation;
+the reported runtimes therefore characterize complete-run throughput under method-specific stable
+concurrency rather than single-query latency. Runtime includes memory construction or indexing,
+retrieval and query reasoning, and final answer generation, whereas token cost includes only gener-
+ative memory construction and query reasoning.
+Table 13: Performance, token cost, and runtime on LongMemEval-S with Qwen3.6-27B-FP8. Best
+values are bold.
+Metric RAPTOR MAGMA MemGAS LightMem SimpleMem MRAgent REMem-I LGMem
+Runtime (s) ↓ 12,496 158,756 25,034 39,890 61,152 61,686 307,794 6,682
+Judge Acc. (%) ↑ 52.80 50.80 </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further investigate how anchor selection and propagation depth affect evidence retrieval on
+LongMemEval-S. We disable reflection and use a shared evidence budget of 4,000 tokens. Sen-
+tence coverage is computed across all 500 histories, while supporting-session recall is evaluated on
+the 470 answerable questions using the official annotations.
+Table 14: Effect of NER and TextRank on evidence retrieval on LongMemEval-S (%).
+Anchors Sentence coverage Structural reachability Graph recall Recall (4K)
+Dense — — — 91.41
+NER-only 29.40 66.78 55.21 92.48
+TextRank-only 82.53 90.47 88.53 93.49
+NER + TextRank 83.00 92.06 90.65 93.13
+23
+Accepted at ICLR 2027
+Anchor selection. Sentence coverage measures the fraction of sentences linked to anchors. Struc-
+tural reachability and graph recall measure the fractions of supporting sessions reachable from query
+seeds within the propagation limit and </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 16: Module ablations on BEAM-1M with GPT-5.6-Luna across 35 histories and 700 ques-
+tions.
+Variant Judge (%) ↑ ∆ (pp)
+LGMem 66.33 —
+w/o NER 64.72 −1.61
+w/o TextRank 63.30 −3.03
+w/o Multi-hop 64.77 −1.56
+w/o State 63.40 −2.93
+w/o Temporal 64.84 −1.49
+w/o Reflection 58.66 −7.67
+We conduct finer-grained module ablations on BEAM-1M, using an independent run of the full
+LGMem system as the reference. As shown in Table 16, removing NER, TextRank, or multi-hop
+expansion reduces the Judge score, with the largest drop among the graph variants coming from
+removing TextRank (3.03 points). Removing explicit state and temporal processing lowers the score
+by 2.93 and 1.49 points, respectively. Removing reflection causes the largest drop overall (7.67
+points), highlighting the value of using evidence gaps to guide follow-up retrieval over long histories.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +404,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

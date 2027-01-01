@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Distill the Correction, Not the Rewrite: Hindsight Twins for Self-Improving Text-to-Image Models</h1>
           <p class="hero-copy">Jiaze Li, Jingyang Chen, Wenhao Zhao, Haoran Xu, Zhenlong Yuan, Dianmo Sheng, Yuanxing Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,479 @@
             <p>Text-to-image models can learn from their own mistakes by distilling a self-teacher conditioned on a vision-language critic&#x27;s revised prompt. However, such self-teachers barely improve alignment, and both they and their hindsight-contrast variants absorb the critic&#x27;s unintended additions to the scene, such as lighti...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides an insightful diagnosis of failure modes in text-to-image self-distillation, supported by clear theoretical decomposition and extensive empirical ablations. The experiments demonstrate strong rigor, cross-backbone generality, multi-seed reporting with standard deviations, and multi-round stability.</p>
+      <p>The authors identify appropriate limitations, such as weaker performance gains on complex global 2D spatial layouts compared to attribute/count binding, the compute requirement of querying a 30B VLM critic during training rollouts, and the restriction to static image models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-18T18:37:48.031928+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:19:16.386532+00:00.</p>
+        <p>Coverage: 110093 of 110093 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Text-to-image models can learn from their own mistakes by
+distilling a self-teacher conditioned on a vision-language
+critic&#x27;s revised prompt. However, such self-teachers barely
+improve alignment, and both they and their hindsight-
+contrast variants absorb the critic&#x27;s unintended additions to
+the scene, such as lighting or scenery. We attribute this to two
+factors: (1) the prompt already specifies the desired fix, so a
+useful revision must go beyond the failed span, often rewrit-
+ing the entire scene and adding details that overshadow the
+fix; (2) although the critic localizes the error to a single
+span, self-teachers condition on the rewrite, entangling the
+∗Corresponding author.
+intended fix with unintended additions. Motivated by these
+insights, we propose Hindsight Twins (HinT), which fills the
+critic&#x27;s revision template once with the intended fix and once
+with the observed error and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distills only their velocity differ-
+ence, anchored at the user&#x27;s prompt. Because text encoders
+spread the edit of a single slot to all other tokens, HinT fur-
+ther aligns the twins&#x27; token states outside the slot. Across
+Qwen-Image-2512, SD3.5-M, and FLUX.2-klein, HinT keeps
+the rate of critic-induced bias at the base-model level while
+matching or exceeding the alignment gains of prior self-
+distillation, and it keeps improving over twelve rounds of
+self-training where contrastive baselines decay.
+1
+arXiv:2611.31048v1  [cs.CV]  23 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over 82% of test images under a sunset-
+favoring critic. Yet replacing only the failed span in the user&#x27;s
+prompt is no option either: since the prompt already states
+the desired fix, it stays unchanged and yields no training
+signal. Thus, we attribute this dilemma to two factors:
+• Because replacing only the failed span leaves the orig-
+inal prompt unchanged, a meaningful revision must
+expand the prompt; in doing so, the critic rewrites the
+entire scene, introducing unrequested setting, lighting,
+and phrasing that far outweigh the fix.
+• Although the critic can localize the error to a specific
+span, existing self-teachers condition on the entire
+rewritten prompt without controlling for these addi-
+tional changes, so their supervision entangles the in-
+tended fix with the critic&#x27;s unrequested additions.
+Motivated by these insights, we propose Hindsight Twins
+(HinT), which restores </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>span-level localization inside the
+critic&#x27;s own wording. Alongside the observed error and the
+intended fix, the critic returns its revision as a slotted tem-
+plate; filling the slot with the fix yields the revised prompt,
+whereas filling it with the observed error yields itshindsight
+twin, a critic-worded description that the failed sample
+already satisfies [ 3, 57]. By comparison, contrasting the
+user&#x27;s prompt against its hindsight edit is also span-local, but
+it lacks scene context and trains unstably in Sec. 4. Because
+text encoders propagate a single-slot edit to surrounding
+tokens, HinT further aligns the twin&#x27;s token states outside
+the slot to those of the revision in Sec. 3.3. With the two
+prompts matched outside the slot, adding the teacher velocity
+difference between the two prompts to the original-prompt
+anchor cancels the shared rewrite and keeps only the fix in
+Fig. 3, so </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>refreshing the teacher from the student each round
+compounds the correction rather than the critic&#x27;s habits.
+Across Qwen-Image-2512, SD3.5-M, and FLUX.2-klein,
+HinT consistently improves compositional alignment with-
+out inheriting the critic&#x27;s visual habits, and sustains its gains
+over multi-round training. On held-out GenEval2 prompts,
+it raises EMA Soft-TIFA geometric mean (GM) over the
+base model by 11.4, 11.1, and 1.9 points (2.8 current; 7.9
+EMA at round twelve) on the three backbones, respectively;
+compared with the cross-author pair, it leads by 4.4 and
+1.6 points on Qwen-Image-2512 and SD3.5-M, and over-
+takes it on FLUX.2-klein as the pair decays over rounds,
+while keeping habit rates at the base-model level under sun-
+set, cold-light, and vintage critics. Extended analysis in
+Sec. 5 further validates our diagnosis: adding the rewrite
+back into HinT&#x27;s target reintroduces the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>critic&#x27;s habit without
+improving alignment, forbidding the critic from expanding
+the prompt hurts contrastive gains, and aligning token states
+keeps critic-added scenery out of the contrast.
+In summary, our contributions are threefold:
+• We diagnose why text-to-image self-distillation inher-
+its the critic&#x27;s style: through a velocity-space decom-
+position and controlled habit probes, we show that the
+critic&#x27;s scene rewrite dominates the teacher signal and
+compounds into a student habit that cross-author con-
+trasts fail to cancel.
+• We propose Hindsight Twins, which fills a slotted critic
+revision with the intended fix and the observed error, dis-
+tilling their velocity difference under an evolving teacher.
+• We introduce token-state alignment, which keeps the
+twins identical outside the slot in feature space, prevent-
+ing critic-added scenery from leaking into the contrast.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To verify both factors in Sec. 2.1, we separate the local fix
+from the scene rewrite in the teacher&#x27;s velocity field. Given
+a failed image for user prompt c and the critic&#x27;s expanded
+revision r, replacing the failed span with what the image
+actually shows yields two descriptions of the flawed image:
+h in the user&#x27;s words, and a matched counterpart ˜rinside
+the critic&#x27;s scene description. Let v(p) denote the teacher&#x27;s
+predicted velocity under prompt p on the same re-noised
+image at noise level σ. Supervising a student conditioned
+on c toward v(r) applies the full-prompt update ∆pos =
+v(r)−v(c), which decomposes into three terms:
+∆pos =v(r)−v(˜r)| {z }
+∆twin
+−
+
+v(c)−v(h)
+
+| {z }
+∆hind
++v(˜r)−v(h)| {z }
+∆drift
+.(1)
+Here, ∆twin and ∆hind change only the failed span while
+keeping the critic&#x27;s or the user&#x27;s surrounding text fixed,
+whereas ∆drift compares two descriptions of the same </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>flawed
+image and captures the critic&#x27;s scene rewrite alone. Because
+c and r both state the intended fix, ∆twin and ∆hind enter
+Eq. (1) with opposite signs and largely cancel out, leaving
+∆pos dominated by ∆drift. Meanwhile, the cross-author pair
+uses v(r)−v(h) = ∆ twin + ∆drift: subtracting h recovers
+the local fix ∆twin, but still leaves the entire scene rewrite
+∆drift in the teacher signal.
+To test this decomposition in practice, we probe the
+SD3.5-M teacher across 1,146 re-noised first-round failures
+from σ= 0.05 to 0.95 in Fig. 2a, matching results on Qwen-
+Image-2512 and FLUX.2-klein in Appendix Tabs. 9 and 10.
+Across the entire noise schedule, the full-prompt update
+∆pos closely tracks the rewrite drift ∆drift with a median co-
+sine of 0.47 to 0.70; at high noise (σ≥0.65 ), where global
+layout forms [21], only 5.7% of the energy of ∆pos projects
+onto the local fix ∆twin. In </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Slotted critique.To pair the revised prompt with a negative
+counterpart that shares the critic&#x27;s exact scene description,
+we ask the critic for a slotted revision templateTalongside
+its error diagnosis, as detailed in Sec. B. For a failed rollout
+in Fig. 3, the critic identifies the intended fix f, the observed
+error a in place of the failed span in c, and a slotted revision
+template T at the diagnosed span. Filling the slot with f and
+a yields the revised prompt r=T(f) and its hindsight twin
+˜r=T(a) . Unlike the user-worded hindsight edit h, r and ˜r
+share every word outside the slot, so their contrast cancels
+the surrounding rewrite even when the critic heavily expands
+the prompt, as verified in Appendix Tab. 8.
+Correction-only target.To supervise the student under c
+without pulling it toward the critic&#x27;s rewrite, HinT replaces
+v¯θ(xσ, σ, r)in Eq. (2) by adding the twin velocity </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difference
+to the original-prompt anchor, see Fig. 3. Writing v¯θ(p) for
+v¯θ(xσ, σ, p)at a shared (xσ, σ)with σ∼ U(0.05,0.95), the
+target velocity on a failed rollout is
+v⋆ =v ¯θ(c) +λ w(σ)v¯θ(r)−v ¯θ(˜r),(3)
+where λ &gt;0 scales the contrast and w(σ) = 2σ. As shown
+in Sec. 2.2, ∆twin reliably isolates the intended fix at high
+4
+noise, where global layout forms, whereas its direction is
+unreliable at low noise once layout is already set. Setting
+w(σ) = 2σ keeps the average weight atEσ[w(σ)] = 1 while
+attenuating the contrast for σ &lt;0.5 and amplifying it for
+σ &gt;0.5 , concentrating corrective updates on high-noise
+states without changing the overall scale λ. On accepted roll-
+outs, we omit the contrast term so that v⋆ =v ¯θ(c) anchors
+the student to the teacher, and train the student by substitut-
+ing v⋆ for v¯θ(xσ, σ, r)in Eq. (2). Because r and ˜rdiffer
+only in the slot, canceling the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sharing the template T matches r and ˜rin text space, yet
+encoding the two prompts separately still changes token rep-
+resentations outside the slot. Through bidirectional or causal
+attention, the slot edit propagates to surrounding tokens and
+lets critic-added scenery leak back into the velocity contrast
+in Sec. 5.2. To keep non-edited tokens identical in feature
+space, we copy r&#x27;s text-encoder output states onto ˜rat all
+positions outside the edited span in Fig. 3, which replaces
+both prefix and suffix states under bidirectional encoders
+(span replacement) and reduces to copying the shared suffix
+under causal encoders (suffix alignment).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Keeping the teacher fixed at the base model θ0 caps how
+much the student can improve, since every update still an-
+chors the student to the initial model. To accumulate gains
+across rounds, HinT updates the teacher to the current stu-
+dent ( ¯θ←θ ) at the start of each round, samples a fresh
+set of rollouts for the critic to judge, and maintains an ex-
+ponential moving average (EMA) of the student&#x27;s LoRA
+weights [18, 42], as summarized in Appendix Alg. 1. Re-
+freshing the teacher, however, compounds whatever signal is
+present in the target. When the target retains the rewrite drift
+∆drift, each new teacher inherits the critic&#x27;s style from the
+previous round and amplifies it further, as shown in Fig. 2c.
+Because HinT cancels the shared rewrite in ∆twin and an-
+chors accepted rollouts at v¯θ(c), each teacher refresh carries
+forward only the learned corrections.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backbones and protocols.We train LoRA adapters [ 18]
+on three rectified-flow backbones with distinct text encoders:
+Qwen-Image-2512 [ 49] (Qwen2.5-VL), SD3.5-M [ 10]
+(CLIP+T5), and FLUX.2-klein-base-4B [7] (Qwen3), with
+full settings in Appendix Tab. 6. Our primary protocol
+splits the 800 GenEval2 prompts [24] into 400 training and
+400 held-out prompts (four images per prompt), training
+for four rounds of 60 updates on Qwen-Image-2512 and
+six rounds on SD3.5-M and FLUX.2-klein. We report
+EMA (decay 0.98) and final-round (Cur.) weights, and
+evaluate the checkpoints zero-shot on GenEval [ 14] and
+OneIG-Bench [9] in Tab. 2. Following [50], we also evaluate
+Qwen-Image-2512 in Tab. 3 on 800 GenEval2 prompts after
+training on 800 disjoint grammar prompts detailed in Sec. A.
+Baselines.Our baselines isolate the role of each component
+in HinT. Thepositive self-teacher[ 29, 47, 50] supervises </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+student directly with v¯θ(r) via Eq. (2), distilling the critic&#x27;s
+full revision without filtering. To subtract what the failed
+image already shows, thecross-author paircontrasts the
+full revision r against the user-worded hindsight prompt h,
+adding v¯θ(r)−v ¯θ(h) to v¯θ(c). Theuser-worded hindsight
+contrastinstead contrasts c against h directly in the user&#x27;s
+words, isolating a local edit without the critic&#x27;s scene context.
+Rather than operating in velocity space,SFT on the revised
+promptapplies r at the sample level: it regenerates failed
+images from r, keeps those that pass the critic under c, and
+fine-tunes on them with flow matching. Finally,Diffusion-
+NFT[ 59] replaces verbal critiques with a scalar reward (the
+fraction of satisfied questions per rollout) for on-policy RL.
+Critic and judges.All methods share a Qwen3-VL-32B
+critic [4]. Following the official GenEval2 protocol, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we
+report Soft-TIFA geometric mean (GM) from its Qwen3-VL-
+8B judge as our primary metric, alongside a cross-family
+InternVL3.5-38B judge (J2, also used for habit probing) [46]
+and detector-based GenEval to rule out same-family bias.
+Moreover, Secs. B and C confirm that our findings hold with
+an InternVL3.5-38B critic, official benchmark scorers, and
+a second habit rater (0.98 correlation), while Sec. 5.3 tests
+robustness to simulated critic errors.
+Fairness and cost.All methods share the same prompts,
+critic, rollout budget, LoRA rank, and update schedule, with
+each baseline tuned over its own teacher rule, EMA, and
+contrast scale in Sec. A. Main results average three to four
+seeds for HinT and the cross-author pair and two to three
+for other baselines, reusing fixed settings without retuning
+on the 800-prompt Qwen-Image-2512 benchmark or zero-
+shot transfers. On failed rollouts, HinT </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matches the cross-
+author pair at three teacher passes, adding under 4% training
+time over the positive teacher and zero inference cost in
+Appendix Tab. 6.
+5
+Table 1.Comparison on held-out GenEval2 prompts.We report Soft-TIFA GM under EMA and current (Cur.) weights alongside
+the independent InternVL3.5-38B judge score (J2); baseline implementation notes and seed standard deviations are in Sec. A and
+Appendix Tab. 13.Boldmarks the best result per column.
+Qwen-Image-2512 SD3.5-M FLUX.2-klein
+Method EMA Cur. J2 EMA Cur. J2 EMA Cur. J2
+Base model 33.9 50.4 19.6 35.4 23.5 40.9
+Positive teacher 33.5 34.8 51.5 — 21.4 38.8 — 20.0 36.5
+SFT on revised prompt — 38.6 54.1 — 21.8 39.2 — 8.6 29.5
+DiffusionNFT 33.3 33.8 50.4 19.8 20.0 36.0 23.0 22.5 40.5
+Cross-author pair 40.9 41.9 56.5 29.128.545.827.322.4 45.8
+User hindsight 43.2 42.0 57.2 24.8 24.7 41.1 10.4 5.4 25.8
+HinT (ours) 45.3 44.7 59.2 30.7 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27.5 47.9 25.4 26.3 43.9
+Table 2.Evaluation on untouched benchmarks.GE and OI
+denote GenEval overall score (×100) and OneIG-Bench General-
+Object alignment, respectively, evaluated on the checkpoints from
+Tab. 1 (User hindsight is omitted on FLUX.2 where training col-
+lapsed).Boldindicates the best performance.
+Qwen-Image SD3.5-M FLUX.2
+Method GE OI GE OI GE OI
+Base model 73.9 82.9 67.3 73.1 76.4 79.1
+Positive teacher 74.3 82.9 68.9 74.6 72.7 77.5
+Cross-author pair 75.2 83.4 73.5 75.679.6 79.9
+User hindsight77.983.0 72.1 72.6 — —
+HinT (ours) 77.3 84.1 74.1 76.1 77.5 80.0</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GenEval2 alignment.As shown in Tab. 1, HinT reaches
+45.3, 30.7, and 25.4 EMA Soft-TIFA GM (26.3 current on
+FLUX.2-klein) across Qwen-Image-2512, SD3.5-M, and
+FLUX.2-klein on held-out prompts, gaining 11.4, 11.1, and
+1.9 points (2.8 current) over the base models while also
+improving ImageReward [ 53] and HPSv2.1 [ 51] in Ap-
+pendix Tab. 18. On the 800-prompt Qwen-Image-2512
+benchmark with disjoint training prompts in Tab. 3, HinT
+reaches 49.0 GM, surpassing the base model by 17.2 points.
+Compared with full-revision baselines, HinT beats the posi-
+tive self-teacher by 5.4 to 11.8 GM on held-out prompts and
+15.1 in Tab. 3, and outperforms sample-level SFT by 6.7 to</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by rewrite drift ∆drift. Compared with the scalar-reward RL
+baseline DiffusionNFT, single-rollout HinT leads by 21.6
+points in Tab. 3 and by 11.0 over four-rollout DiffusionNFT
+in Appendix Tab. 15, showing that velocity distillation pro-
+vides much denser supervision than a scalar reward. Finally,
+HinT outperforms the cross-author pair by 4.4 and 4.6 GM
+on Qwen-Image-2512 in Tabs. 1 and 3 and by 1.6 EMA GM
+(2.1 J2) on SD3.5-M; on FLUX.2-klein, where six-round
+EMA trails the higher-variance pair (25.4 vs. 27.3), HinT
+achieves stronger current weights (26.3 vs. 22.4), overtakes
+it in later rounds in Fig. 4c, and avoids the collapse of user
+hindsight (10.4 EMA GM), underscoring the value of can-
+celing the critic&#x27;s rewrite inside a shared scene template.
+Zero-shot transfer.As shown in Tab. 2, HinT improves
+over every base model on both untouched benchmarks, reach-
+Table 3.GenEval2 results </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on Qwen-Image-2512 with disjoint
+training prompts.Models train for four rounds on 800 disjoint
+grammar prompts and are evaluated on all 800 GenEval2 prompts
+under current weights (EMA reports GM under EMA weights),
+with full-protocol, multi-rollout, and test-time revision comparisons
+in Appendix Tab. 15.
+Method GM↑AM↑J2↑Pick↑ EMA↑
+Base model 31.8 78.3 48.8 23.86 —
+DiffusionNFT 27.4 76.4 44.6 23.78 30.4
+Positive teacher 33.9 78.6 51.3 23.83 32.6
+Cross-author pair 44.4 82.2 58.7 23.79 42.5
+User hindsight 43.5 82.8 57.6 23.92 43.0
+HinT (ours) 49.0 84.2 62.8 23.99 47.2
+ing 77.3, 74.1, and 77.5 on GenEval and achieving top
+OneIG-Bench scores of 84.1, 76.1, and 80.0 across Qwen-
+Image-2512, SD3.5-M, and FLUX.2-klein, while leading
+on all three backbones under the official OneIG scorer and
+improving T2I-CompBench++ [19] in Appendix Tabs. 19
+and 20. Because GenEval shares short templated </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompts
+with GenEval2, user hindsight edges out HinT on Qwen-
+Image-2512 (77.9 vs. 77.3), yet fails to transfer to scene-rich
+OneIG-Bench prompts (83.0 vs. 82.9 base, degrading SD3.5-
+M to 72.6); similarly, although the cross-author pair starts
+higher on six-round FLUX.2-klein GenEval, continued train-
+ing degrades it below the 76.4 base to 72.6 by round twelve
+while HinT rises to 78.8 in Sec. D, showing that isolating
+∆twin yields durable, transferable binding.
+Multi-round stability.As shown in Fig. 4 and Ap-
+pendix Tab. 14, HinT sustains or expands its gains over
+twelve rounds while contrastive baselines degrade as re-
+tained drift compounds. User hindsight drops steadily after
+round six on Qwen-Image-2512 (48.2 to 45.4 GM) and falls
+below the 19.6 base model to 15.9 on SD3.5-M. Meanwhile,
+the cross-author pair decays by 5.5 points on Qwen-Image-
+2512 (48.4 to 42.9 vs. HinT&#x27;s 54.1 to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sec. 2 showed that both full-revision distillation and cross-
+author pairs retain the rewrite drift ∆drift in Eq. (1), causing
+the student to inherit the critic&#x27;s habits. Beyond the de-
+fault critic&#x27;s natural scene additions analyzed in Sec. 5.1,
+we run controlled stress tests across eight backbone–critic
+settings favoring warm sunset light, cold overcast light, or
+vintage film framing under current weights in Fig. 5 and
+Appendix Fig. 7 and Tabs. 11 and 12. Under the sunset
+critic, HinT keeps sunset prevalence at 1.2% to 2.4% across
+backbones (matching the 1.4% to 2.7% base rates) while
+raising GM from 31.8, 19.6, and 23.5 to 49.3, 30.2, and 25.4
+on Qwen-Image-2512 (800-prompt protocol), SD3.5-M, and
+FLUX.2-klein. In contrast, the positive self-teacher and
+cross-author pair drive sunset prevalence to 82.1% to 99.6%;
+even though Soft-TIFA does not penalize unrequested light-
+ing, this </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Rows 1 to 3 of Tab. 4, replacing the positive
+self-teacher with a contrastive target under a frozen teacher
+on SD3.5-M raises GM from 21.4 to 25.4 for both the cross-
+author pair and hindsight twins, while only hindsight twins
+prevent habit transfer (2.2% vs. 81.9% Sun.). Refreshing
+the teacher each round lifts the unweighted twin from 25.4
+to 29.0 GM in Row 5. Because w(σ) = 2σ doubles the
+effective step size near σ= 1 , applying it without weight
+averaging increases last-step variance in Rows 4 and 6 (24.9
+and 27.5 GM), whereas pairing it with LoRA EMA smooths
+larger high-noise updates to reach 30.7 GM in Row 8, sur-
+passing the evolving cross-author pair at its best unweighted
+7
+Table 5.Reintroducing rewrite drift into HinT&#x27;s targeton SD3.5-
+M (six rounds, evolving teacher). Adding λd w(σ) ∆drift to Eq. (3)
+(λ= 2 , w(σ) = 2σ) interpolates from HinT (λd = 0) to the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>noise-
+weighted pair ( λd = 2.0 ). We report EMA GM, J2, and plain-
+background rate (Plain, %) under the default critic, and current GM
+and sunset rate (Sun., %) under the sunset critic.Boldmarks the
+best trained model.
+Default critic Sunset critic
+λd GM↑J2↑Plain GM↑ Sun.↓
+Base model 19.6 35.4 62.2 19.6 2.2
+0 (HinT) 30.7 47.9 76.2 30.2 2.4
+0.5 30.1 47.4 63.6 28.2 95.4
+1.0 28.9 45.9 46.8 23.6 99.5
+2.0 (pair) 26.5 44.8 53.1 ∗ 16.0 99.6
+setting in Row 7 (29.2 GM, where high-noise weighting in-
+stead amplifies ∆drift) while an extrapolated positive teacher
+collapses to 11.4 GM in Sec. D. Finally, encoding r and ˜r
+separately without token-state alignment under the sunset
+critic on FLUX.2-klein lets the critic&#x27;s scene leak across the
+shared suffix and lowers GM from 25.1 to 24.0 in Rows 9
+and 10, as analyzed in Sec. 5.2.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sec. 2.2 showed in velocity space that rewrite drift ∆drift
+dominates whole-prompt updates, whereas contrasting the
+failed span inside a shared scene isolates the local fix ∆twin.
+To verify this in student training, we add λd w(σ) ∆drift
+from Eq. (1) back into HinT&#x27;s target on SD3.5-M under a
+fixed schedule in Tab. 5. Under the default critic, raising
+λd from 0 to 2.0 lowers GM from 30.7 to 26.5 and J2 from
+47.9 to 44.8, cuts plain backgrounds from 76.2% to 46.8%
+at λd = 1.0, and on one λd = 2.0 seed amplifies the warm
+light in 4.5% of revisions into 25.9% sunset images; under
+the sunset critic, λd = 0.5 already yields 95.4% sunset
+images and drops GM from 30.2 to 28.2.
+Restricting the critic from expanding c at the source can-
+not replace HinT either. Tightening the SD3.5-M critic
+prompt from full-scene revisions (23 median words) to
+UniEvo [50] rules (15 words) or emphasis edits (10 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because HinT relies on critic-diagnosed slots in Sec. 3.2,
+we test how wrong critiques affect SD3.5-M training by
+randomly replacing 25% or 50% of valid critiques each
+round with critiques from other failed prompts in Sec. A.
+Across two seeds under EMA weights, HinT eases from 30.9
+to 30.4 and 28.4 GM and the unweighted pair from 30.2 to
+29.7 and 27.8, with habit rates unchanged: unlike systematic
+rewrite drift, mismatched contrasts are uncorrelated across
+prompts and damped by the anchor v¯θ(c) in Eq. (3), so HinT
+keeps its lead.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark judges.On GenEval2, we report Soft-TIFA
+geometric mean (GM) and arithmetic mean (AM) from the
+official Qwen3-VL-8B judge [24], alongside J2 from an inde-
+pendent InternVL3.5-38B judge [46] that answers the exact
+same atomic questions and aggregates them in the same way.
+Unless noted otherwise, single-column judge and quality
+metrics (J2 in Tabs. 1, 13 and 14 and Tab. 18) evaluate current
+weights on Qwen-Image-2512 (or whenever student EMA
+is unused) and EMA weights on SD3.5-M and FLUX.2-
+klein. GenEval uses its official Mask2Former detector, and
+PickScore in Tab. 3 is averaged over prompt–image pairs. On
+OneIG-Bench, Tabs. 2 and 17 compute mean dependency-
+gated question accuracy separately with Qwen3-VL-8B
+and InternVL3.5-38B (J2) for cross-benchmark consistency,
+while Tab. 20 runs OneIG-Bench&#x27;s official Qwen2.5-VL-7B
+scorer and confirms the same ranking.
+Qwen-Image-2512, </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OneIG-Bench, T2I-CompBench++, and direct GenEval.
+Tab. 17 adds seed standard deviations to Tab. 2 and reports
+OneIG-Bench&#x27;s General-Object and Portrait subsets sepa-
+rately under Qwen3-VL-8B and InternVL3.5-38B (J2). HinT
+shows low seed variance (at most 1.7 points on GenEval and
+0.7 on OneIG-Bench), beats the cross-author pair on General
+Object across all three backbones under both judges, and
+stays within 0.6 points of the base model on Portrait. Scor-
+ing the same images with OneIG-Bench&#x27;s official Qwen2.5-
+VL-7B judge (Tab. 20) confirms the same ranking on Gen-
+eral Object (84.0± 0.0, 75.0± 1.1, and 79.0± 0.5for HinT vs.
+83.5, 72.1, and 77.4 base). On zero-shot T2I-CompBench++
+(Tab. 19), HinT improves over every base model on Color,
+Shape, Texture, 2D Spatial, Numeracy, and Complex; com-
+pared with the cross-author pair, it leads on Color, Shape,
+and Complex across all three </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unrequested
+scene additions does not hurt visual quality: HinT improves
+both ImageReward (1.63 to 1.76 on Qwen-Image-2512, 1.26
+to 1.43 on SD3.5-M, and 1.20 to 1.39 on FLUX.2-klein)
+and HPSv2.1 over all three base models. It also preserves
+or slightly improves PickScore (23.86 to 23.99 on Qwen-
+Image-2512 in Tab. 3; 22.88 to 22.98 across seeds vs. 22.86
+base on SD3.5-M) and keeps LAION aesthetics within 0.13
+points of the base models. By contrast, the cross-author pair
+lowers HPSv2.1 below the base model on Qwen-Image-2512
+(32.9 vs. 34.3) and FLUX.2-klein (29.2 vs. 29.6), and user
+hindsight degrades all three metrics on SD3.5-M.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>splits (2,394 images per model).Boldmarks the best trained model per backbone.
+Attribute binding Spatial &amp; numeracy Holistic
+Method Color↑Shape↑Texture↑Spatial↑3D-spatial↑Numeracy↑Non-spatial↑ Complex↑
+Qwen-Image-2512
+Base model 80.4 61.5 74.7 28.7 40.7 69.6 30.9 39.4
+Cross-author pair 82.3 62.2 74.931.8 42.469.731.2 39.9
+HinT (ours) 84.0 62.4 77.0 30.4 42.1 71.2 31.1 40.7
+SD3.5-M
+Base model 79.8 55.5 72.8 30.4 37.1 60.1 31.6 37.3
+Cross-author pair 83.5 61.1 76.334.939.9 63.431.8 38.6
+HinT (ours) 84.5 63.3 77.3 32.2 40.2 64.5 31.6 38.8
+FLUX.2-klein
+Base model 79.7 55.4 72.6 35.0 38.2 57.5 31.0 38.5
+Cross-author pair 82.4 56.174.5 39.137.763.1 31.4 38.4
+HinT (ours) 83.4 58.3 73.7 38.8 37.9 61.0 30.9 38.7
+lowers plain-background rates from 51.4% (base) to 45.2%
+under the default critic and to 14.9% (with 4.7% sunset) un-
+der the sunset critic. Copying only the shared content tokens
+after </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Span-level versus global spatial errors.HinT localizes
+each correction to a failed phrase inside a shared scene tem-
+plate, which is naturally suited to object attributes, materials,
+counts, and actions in Tabs. 16 and 19. When a failure
+instead stems from global multi-object layout across the can-
+vas, swapping a relational phrase in text provides weaker geo-
+metric guidance than explicit spatial conditioning, explaining
+why 2D spatial gains in Tab. 19, while consistently positive
+over every base model, are smaller than attribute gains. Com-
+bining slotted twin contrasts with lightweight spatial cues
+such as critic-predicted bounding boxes is a natural next step.
+Training-time critique and extension beyond static
+images.While HinT adds zero latency or VLM calls at
+inference time and finishes post-training in under two
+hours across backbones, each training rollout still queries
+a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +545,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

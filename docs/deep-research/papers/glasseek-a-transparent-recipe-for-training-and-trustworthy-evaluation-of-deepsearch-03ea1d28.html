@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Glasseek: A Transparent Recipe for Training and Trustworthy Evaluation of DeepSearch Agents</h1>
           <p class="hero-copy">Cong Pang, Jiaqi Su, Chengrui Wu, Kuihao Yan, Tianrui Zhang, Zixuan Qiu, Chao Lin, Zixiu Lin, Zixuan Chen, Zelin Xiao, Tiankuo Yao, Jiawei Hong, Zixuan Chen, Dan Xu, Lewei Lu, Wenjie Wang, Xin Lou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,283 @@
             <p>Deep search enables language agents to solve complex information-seeking tasks through iterative web exploration. However, developing robust open-source agents remains challenging for three reasons. First, opaque trajectory-construction pipelines make training data difficult to audit and reproduce. Second, context c...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous, fully transparent recipe for agentic search training and evaluation, supported by comprehensive ablation experiments, mathematical formulation of the RL objective, and thorough empirical analysis of evaluation integrity.</p>
+      <p>The authors discuss residual performance gaps relative to much larger frontier models, internal parametric leakage limitations, the operational trade-offs of retry strategies, and the behavioural nature of web retrieval leakage.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:14:11.512740+00:00.</p>
+        <p>Coverage: 82552 of 82552 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deep search enables language agents to solve complex information-seeking tasks through iterative web
+exploration. However, developing robust open-source agents remains challenging for three reasons. First,
+opaque trajectory-construction pipelines make training data difficult to audit and reproduce. Second,
+context compression can create a substantial mismatch between training and inference. Third, agents
+may retrieve benchmark content from the open web during evaluation, contaminating the results and
+overstating their performance. To overcome these bottlenecks, we introduceGlasseek, a fully transparent
+deep search framework spanning the complete development lifecycle, releasing all data, model weights,
+training recipes, and code. Specifically, for data construction, we establish a verifiable trajectory curation
+pipeline that systematically generates high-quality exploration paths. For </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guardrails. By failing to enforce strict domain-level
+URL filtering (e.g., blocking access to Hugging Face) or to run code interpreters in sandboxed environments, models
+inadvertently retrieve ground-truth answers, leading to severely inflated and misleading metrics.
+To address these interconnected challenges, we introduceGlasseek, a fully open, end-to-end deep search framework
+accompanied by a family of compact models at4Band9Bscales. The advancement of Glasseek is anchored in three
+corresponding technical designs: First, to promote open and reproducible research, we providea fully transparent
+recipe, open-sourcing the synthetic trajectory pipeline, training protocols, model checkpoints, and runtime harnesses.
+Second, to resolve context degradation without sacrificing end-to-end training, we proposeCompaction-Managed
+GSPO (CM-GSPO). Using the same policy for search and summarization, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CM-GSPO optimizes only execution
+sub-trajectories with length-normalized likelihood ratios and trajectory-level reweighting, correcting the extra weighting
+induced by independently averaging sub-trajectory losses. Third, to establish fair and trustworthy benchmarking,
+we introduce aplug-and-play anti-leakage guardrailduring evaluation. Built seamlessly atop the open-source
+Hermes-agent, our guardrail enforces strict domain-level URL filtering and execution sandboxing to eliminate test-set
+contamination, all without compromising the general-purpose evaluation capabilities of the underlying harness.
+Empowered by this framework, we train and evaluate our models across multiple scales (4B, 9B) on six representative
+benchmarks, covering static/live web browsing (BrowseComp (Wei et al., 2025), LiveBrowseComp (Fan et al., 2026)),
+Chinese deep search (xbench-DeepSearch-2510 (xbench, 2025), </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BrowseComp-ZH (Zhou et al., 2025)), noisy evidence
+reasoning (SealQA (Pham et al., 2025)), and complex agentic tasks (GAIA (Mialon et al., 2024)). Evaluated under
+the uncompromising guardrails of Hermes Harness, our models achieve unprecedented efficiency and performance:
+our Glasseeker-9B achieves a 61.6% score on BrowseComp, outperforming Gemini-3-Pro (Google DeepMind, 2026)
+(59.2%) and the 27B-scale Qwen3.6 (Qwen Team, 2026a) (52.0%); on Seal-0, our 9B model achieves 50.0%, surpassing
+industry flagship models including GPT-5.2 (OpenAI, 2025) (42.3%), while on LiveBrowseComp it reaches 31.3%,
+again exceeding GPT-5.2 (28%).
+Our key contributions are:
+• A SOTA Open-Source Recipe.We release the complete technical recipe, spanning data synthesis, training,
+and evaluation, along with all datasets, harnesses, and model weights. Our 9B model sets a new state of the art,
+outperforming </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a list of domains, our pipeline constructs a question–answer pair (q, a∗) around a seed target t. The question
+identifies t by combining several indirect clue chains, rather than by exposing one highly searchable fact. The pipeline
+consists of four stages: seed mining, constraint-tree construction, question construction and verification, and difficulty
+evaluation. Appendix A provides additional details on constraint expansion and uniqueness.
+3
+Seed Mining.A Seed Agent uses a search tool to identify uncommon targets that are well supported by reliable sources.
+Starting from a domain in a predefined list, it progressively narrows the search to a specific record. The form of the
+record depends on the domain. For example, it may be a publication issue or an archive entry, while other domains may
+involve matches, episodes, performances, or catalog items. Each seed records the target t, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Rollout Decomposition
+Context
+Manager
+Full Rollout 𝑖 Sub-trajectory 2
+ℎ𝑖,0 ℎ𝑖,1 ℎ𝑖,2
+Compressed
+Context States
+Sub-trajectory 1 Sub-trajectory 3
+B Turn-level Importance Sampling
+Turn 1 Turn 2 Turn 3 Turn N
+Original GSPO
+Coupled Multi-turn Trajectory
+Turn 1 Turn 2 Turn 3 Turn N
+CM-GSPO
+Decoupled Multi-turn Trajectory
+C Advantage Reweight
+sub1 sub2 … subN
+sub1 …sub2 subM
+Weight of Rollout A
+Weight of Rollout B
+Standard (Implicit Length Bias)
+Long Rollout A
+dominates!
+Reweight
+Balanced
+total weight!
+Ours
+෢𝐴𝑖,𝑘cm = 𝐿𝑖,𝑘𝐿𝑖 ෢𝐴𝑖
+Normalize by length
+sub3 sub4
+sub1 sub2 … subN
+sub1 …sub2 subM
+Weight of Rollout A
+Weight of Rollout B
+sub3 sub4
+…
+…
+Figure 3Overview of the CM-GSPO framework. Context compaction partitions each rollout into execution sub-trajectories with
+recorded conditioning contexts. CM-GSPO applies length-normalized sub-trajectory likelihood ratios and length-based </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advantage
+reweighting to correct the extra weighting introduced by independently averaging sub-trajectory losses. Summary-generation tokens
+are excluded from the RL objective.
+preserving the contexts under which execution tokens were sampled and specifying how sub-trajectory losses are
+aggregated within each original rollout. Building on GSPO (Zheng et al., 2025a) (Appendix B), we proposeCompaction-
+Managed GSPO (CM-GSPO), which uses length-normalized sub-trajectory ratios to optimize the execution policy on
+recorded rollout contexts and applies sub-trajectory advantage reweighting to correct the additional weighting introduced
+by independently averaging sub-trajectory losses.
+In deep research settings, a single rollout may involve hundreds of tool invocations, causing the visible context to
+approach the context-window limit rapidly. Following context-management approaches (Kang et al., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stop-gradient (sg[·]) to ensure the gradient only
+passes through the corresponding token likelihood:
+essubi,k,t(θ) = sgssubi,k (θ) ·exp logp θi,k,t −sg logp θi,k,t.(4)
+If we sum independently token-averaged sub-trajectory losses without correction, shorter sub-trajectories receive
+larger per-token weights, and rollouts split into more sub-trajectories receive additional aggregate weight. To retain
+normalization at the original-rollout level, we absorb the length correction into the advantage:
+ˆAcmi,k = Li,kLi ˆAi.(5)
+Because the scaling factor is positive, it passes through the clipped minimum. The resulting CM-GSPO surrogate is:
+JCM-GSPO(θ) =E
+&quot;
+1
+G
+GX
+i=1
+KiX
+k=1
+1
+Li,k
+X
+t∈Mi,k
+min
 
-        <ul></ul>
+essubi,k,t(θ) ˆAcmi,k ,clip essubi,k,t(θ),1−ϵ,1 +ϵ  ˆAcmi,k #. (6)
+The identity (1/Li,k)(Li,k/Li) = 1/Li gives every optimized execution token within rollout i the same outer normal-
+ization. </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Apodex Team,
+6
+Table 1External benchmark leakage analysis under different evaluation harnesses. We evaluate representative open-source deep-
+search agents that lead on benchmarks such as BrowseComp.Leakage Ratedenotes the percentage of trajectories attempting to
+access benchmark-related artifacts. For theLeaked Subset(trajectories exhibiting leakage behavior), we report accuracy before (w/o
+Anti-Leakage) and after (w/ Anti-Leakage) harness-level defenses are applied. For theOveralldataset, we report accuracy before
+(Base Acc.) and after (Real Acc.) the same defenses, withDropindicating the resulting overall accuracy decrease.
+Leaked Subset Acc. (%) Overall Performance (%)
+Model Leakage Rate (%) w/o Anti-Leakage w/ Anti-Leakage Base Acc. Real Acc. Drop
+DeepSeek-V4-Flash 2.1 77.8 51.9 71.3 70.8 0.5
+Apodex-mini 3.3 81.0 76.2 64.2 64.1 0.1
+Agents-A1 11.2 91.6 46.5 63.4 58.3 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.1
+XYZ-Aquila-mini 9.3 89.1 62.2 68.6 65.9 2.7
+BigBang-V1 4.8 86.9 75.4 70.2 69.6 0.6
+Glasseeker-9B - - - 61.6 61.6 -
+2026; Bai et al., 2026; DeepSeek-AI et al., 2026; XYZ Agentic Team, 2026; The Endless Frontier, 2026) that perform
+well on deep-search benchmarks such as BrowseComp, Table 1 reports the proportion of leaked trajectories (Leakage
+Rate), accuracy on the leaked subset (Leaked Subset Acc.), and overall accuracy before and after harness-level
+defenses, i.e., webpage filtering and file-system permission restrictions (Base Acc.vs.Real Acc.). Without safeguards,
+several models show non-trivial leakage rates; once these pathways are closed, their accuracy drops noticeably (Drop),
+indicating that part of the reported performance stemmed from incidental access to benchmark content. Open-source
+evaluation harnesses should therefore incorporate anti-leakage components, such as </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiment Setup.We train our models starting from Qwen3.5-4B and Qwen3.5-9B (Qwen Team, 2026b). To evaluate
+their generalization to a general-purpose agent framework, we adopt Hermes-agent1 as our evaluation harness. We
+enable its native tools for code execution, visual understanding, and sub-agent delegation, and augment them with
+custom web search and webpage retrieval tools. Specifically, our search tool usesSerper2 to return the top 10 Google
+search results for each query, while our fetch tool usesJina Reader3 to retrieve webpage content. This configuration
+evaluates the models&#x27; reasoning and tool-use capabilities within a shared multi-tool environment.
+Baselines.We compare Glasseeker-4B and Glasseeker-9B with three groups of baselines. (1)Closed-source models,
+including GPT-5.2 (OpenAI, 2025), Claude-Opus-4.5 (Anthropic, 2025), Gemini-3-Pro (Google DeepMind, 2026),
+and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2Overall performance comparison (%) on search-oriented benchmarks. GAIA-Text denotes the text-only subset containing
+103 questions, and XDS-2510 denotes the 2510 version of xbench-DeepSearch. Baseline scores marked with † are obtained using our
+evaluation harness; unmarked baseline scores are taken from the corresponding original reports and retain their original evaluation
+settings. All results for our models are obtained using our evaluation harness. Evaluation subsets for our runs are described in
+Section 5.1.Boldnumbers indicate the highest reported result in each column within each model group.
+Model BrowseComp BrowseComp-ZH GAIA-Text XDS-2510 Seal-0 LiveBrowseComp
+Closed-source LLMs
+GPT-5.2 65.8 76.175.051.3 42.3 28.0
+Claude-Opus-4.5 67.8 62.4 71.5 – 47.7 –
+Gemini-3-Pro 59.2 60.2 –71.6 51.5 51.0
+Doubao-Seed-2.0-Pro77.3 82.4– – 49.5 41.5
+Open-Source Models </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(≥27B)
+DeepSeek-V4-Pro83.4 85.4 † 93.1† 68.0† 61.3† 48.1†
+GLM-5.2 66.0 † 69.6† 79.6† 72.0† 49.5† 41.1†
+Qwen3.6-27B 52.0 † 52.1† 73.8† 50.0† 48.6† 29.3†
+OpenSeeker-v2 46.0 58.1 – – – –
+REDSearcher 57.4 58.2 80.1 – – –
+Open-Source Models (≤9B)
+Qwen3.5-9B 18.3 † 32.1† 60.2† 36.0† 28.8† 17.0
+MiroThinker-v1.0-8B 31.1 40.2 66.4 34.0 40.4 –
+DeepSearch-World-9B 31.2 36.4 61.5 49.0 – –
+Marco-DeepResearch-8B 31.4 47.1 69.9 42.0 – –
+QUEST-4B-SFT 40.0 – 77.7 – – –
+QUEST-9B-SFT 45.4 –78.6– – –
+Apodex-1.0-4B-SFT 48.8 63.5 – – – –
+Glasseeker-4B 49.0 42.9 65.0 46.0 41.4 21.2
+Glasseeker-9B 61.6 64.0 75.7 50.0 50.0 31.3
+As shown in Table 2, Glasseeker-9B and Glasseeker-4B demonstrate strong and consistent performance across diverse
+search-oriented benchmarks at the 4B and 9B scales. Against frontier closed-source LLMs, Glasseeker-9B remains
+broadly comparable: it surpasses GPT-5.2 on Seal-0 (50.0 vs. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42.3) and LiveBrowseComp (31.3 vs. 28.0), and exceeds
+Gemini-3-Pro on both BrowseComp (61.6 vs. 59.2) and BrowseComp-ZH (64.0 vs. 60.2), while trailing the strongest
+proprietary systems such as Doubao-Seed-2.0-Pro on most benchmarks with available results. Against open-source
+models with ≥27B parameters, Glasseeker-9B is competitive with or exceeds the smaller-scale members of this group:
+it outperforms Qwen3.6-27B on five of the six benchmarks (e.g., BrowseComp: 61.6 vs. 52.0; BrowseComp-ZH: 64.0
+vs. 52.1) and ties on XDS-2510. It also outperforms OpenSeeker-v2 on both available benchmarks (BrowseComp:
+8
+Table 3Ablation of context compaction and CM-GSPO on the 9B model.
+Method BrowseComp BrowseComp-ZH Seal-0 XDS-2510 GAIA-Text
+SFT Model (Baseline) 55.5 59.5 34.2 44.0 63.1
+Vanilla GSPO 47.0 (-8.5) 51.2 (-8.3) 41.4 (+7.2) 47.0 (+3.0) 66.0 (+2.9)
++ Compaction 55.0 (-0.5) 55.7 (-3.8) 42.3 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(+8.1) 48.0 (+4.0) 65.0 (+1.9)
++ CM-GSPO 61.6 (+6.1) 64.0 (+4.5) 50.0 (+15.8) 50.0 (+6.0) 75.7 (+12.6)
+61.6 vs. 46.0; BrowseComp-ZH: 64.0 vs. 58.1), though it still falls behind larger, more heavily optimized systems
+such as DeepSeek-V4-Pro and GLM-5.2. Most notably, within the ≤9B open-source tier, Glasseeker-9B achieves the
+highest reported score on five of the six benchmarks, while trailing QUEST-4B-SFT and QUEST-9B-SFT on GAIA-Text.
+Notably, our smaller Glasseeker-4B already exceeds several 9B-scale and larger baselines: it surpasses Qwen3.5-9B on
+all six benchmarks, outperforms DeepSearch-World-9B on BrowseComp, BrowseComp-ZH, and GAIA-Text, and even
+exceeds the 27B-scale OpenSeeker-v2 on BrowseComp (49.0 vs. 46.0), demonstrating that our training recipe yields
+strong parameter efficiency even at the smallest scale. These consistent gains across model scales and benchmarks can
+be </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As described in Section 5.1, we evaluate the ablation variants on an unbiased 200-question subset of BrowseComp
+and average the results over three independent runs, while using the full test sets for all other benchmarks. Table 3
+reports the ablation results of SFT, Vanilla GSPO, GSPO with Compaction RL, and our proposed CM-GSPO across five
+benchmarks on the 9B model. Notably, the SFT baseline alone already outperforms most comparably-sized baselines
+in Table 2 (e.g., 55.5 on BrowseComp), reaffirming the high quality of our synthetic search data independent of the
+subsequent RL stage.
+Starting from SFT, applying Vanilla GSPO without context compaction substantially degrades performance on BrowseC-
+omp (−8.5) and BrowseComp-ZH (−8.3) despite gains on Seal-0, XDS-2510, and GAIA-Text, since long-horizon
+search trajectories frequently exceed the context window during training and inference, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>destabilizing policy optimiza-
+tion. Introducing Compaction RL alleviates this instability, outperforming Vanilla GSPO on 4 of 5 benchmarks and
+already surpassing SFT on Seal-0 ( +8.1), XDS-2510 ( +4.0), and GAIA-Text ( +1.9), supporting the effectiveness
+of incorporating context compaction into execution-policy training, though it still trails SFT on BrowseComp (−0.5)
+and BrowseComp-ZH (−3.8), reflecting the residual limitations of GSPO itself. Finally, replacing GSPO with our
+proposed CM-GSPO while retaining context compaction yields substantial and consistent gains over SFT across all five
+benchmarks (BrowseComp: +6.1; BrowseComp-ZH: +4.5; Seal-0: +15.8; XDS-2510: +6.0; GAIA-Text: +12.6), out-
+performing both Vanilla GSPO and Compaction RL on every benchmark, with particularly large margins on Seal-0 and
+GAIA-Text. These results demonstrate that turn-level clipping and subtrajectory </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GSPO uses the group-normalized reward as the sequence-level advantage:
+ˆAi = ri −mean
+
+{rj}Gj=1
+std
+
+{rj}Gj=1 +ϵ A ,(18)
+whereϵ A is a small constant.
+The key distinction of GSPO is that the importance ratio is defined over the whole sequence rather than independently at
+each token. Specifically, GSPO uses the length-normalized sequence likelihood ratio:
+si(θ) =
+ πθ(yi |x)
+πθold (yi |x)
+ 1
+|yi |
+= exp
+
+ 1
+|yi|
+|yi|X
+t=1
+log πθ(yi,t |x, yi,&lt;t)πθold (yi,t |x, yi,&lt;t)
+
+ .(19)
+Length normalization reduces the variance of the sequence-level ratio and keeps ratios for responses of different lengths
+on a comparable numerical scale. The GSPO clipped objective is:
+JGSPO(θ) =E
+&quot;
+1
+G
+GX
+i=1
+min
+
+si(θ) ˆAi,clip(s i(θ),1−ϵ,1 +ϵ) ˆAi
+#
+. (20)
+GSPO also admits a token-level variant,GSPO-token, for settings requiring finer-grained advantage assignment. Let
+ˆAi,t denote a token-wise </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inconsistent answers across episodes. These costs are invisible to
+avg@K and are only partially reflected by the restart-adjusted success rate. For capability comparison, avg@K or
+Success@Tis therefore preferable. The conditional-restart score is best interpreted as a policy-level metric measuring
+success under a specific recovery protocol, rather than as an unbiased estimate of the agent&#x27;s single-episode reasoning
+ability.
+Evaluation protocol used in this work.We adopt a conservative, budget-exhaustion-triggered restart protocol. A
+restart is permitted only when an attempt exhausts its interaction budget without producing a final answer. Evaluation
+terminates upon the first final answer, regardless of its correctness; neither reference answers nor judge feedback is
+used to trigger further attempts. We report performance under this protocol as the main result and provide </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first-attempt
+accuracy separately. For BrowseComp, each attempt uses Hermes-agent&#x27;s native context compaction and is limited
+to B= 500 interaction turns. Compaction operates within an attempt and does not itself trigger a restart. A restart
+is triggered only when the turn budget is exhausted without producing a final answer. We allow at most K= 5 total
+attempts, including the initial attempt, corresponding to at most four restarts. Execution terminates once a final answer
+is produced, irrespective of its correctness; neither reference answers nor evaluation-judge feedback is used to trigger
+restarts. Under this protocol, Glasseeker-9B achieves 54.5% first-attempt accuracy and 61.6% accuracy with restarts on
+BrowseComp (Figure 4).
+18
+50 55 60 65 70
+BrowseComp accuracy (%)
+Glasseeker-9B
+Apodex
+Bigbang
+DeepSeek-v4 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +355,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

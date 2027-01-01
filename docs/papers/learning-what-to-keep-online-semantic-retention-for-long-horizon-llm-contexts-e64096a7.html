@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts</h1>
           <p class="hero-copy">William Watson, Nicole Cho</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,538 @@
             <p>Long-horizon LLM agents continually accumulate interaction history, but active context is finite: to continue operating, agents must decide what information to retain as context is compacted, before knowing what future tasks will need. We study this decision as bounded online semantic retention, in which each arrivi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an original, mathematically sound problem formulation, thorough experimental evaluation with appropriate controls, extensive ablations across model architectures and loss functions, and candid discussion of limitations.</p>
+      <p>The authors explicitly detail limitations, including the small trajectory count on some datasets, reliance on terminal gold support annotations, divergence between one-step hindsight and exact full-horizon value early in trajectories, and degradation on out-of-distribution streams like M3Exam.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:24:43.878658+00:00.</p>
+        <p>Coverage: 152647 of 152647 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon LLM agents continually accumu-
+late interaction history, but active context is fi-
+nite: to continue operating, agents mustdecide
+what information to retain as context is com-
+pacted, before knowing what future tasks will
+need. We study this decision as boundedon-
+line semantic retention, in which each arriving
+memory must be rejected or admitted by evict-
+ing an incumbent under a fixed budget B. We
+introduce SAVOR, a Slate-Aware Valuation for
+Online Retention policy that jointly scores all
+B+ 1 potential removals. After a conversa-
+tion trajectory ends, one-step hindsight judges
+each removal by how many future tasks the
+remaining memory can still support, yielding
+pairwise supervision while keeping inference
+causal. Across LoCoMo, PersonaMem-v2,
+and PerLTQA, the best fixed heuristic changes
+with the stream, and no fixed rule is reliable
+across all three. Trained jointly, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAVOR closes
+37.8%, 39.3%, and 59.4% of the random-to-
+oracle gap on test trajectories, respectively, out-
+performing the best heuristic by 19.3, 1.6, and
+23.2 points and the best Gemini rater by 14.1,
+2.9, and 79.6 points. SAVORgatekeepswhen
+most arrivals are noise andcurateswhen nearly
+every memory is evidence, while deciding in
+8–12 ms on CPU.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and a newly ar-
+riving memory xt, we evaluate the utility of each
+successor slate of size B, (i.e., remove incumbent
+a for xt, remove incumbent b for xt, reject xt, etc.).
+After a conversation trajectory ends, one-step hind-
+sight scores each successor slate by how many fu-
+ture tasks the remaining memories canfullysup-
+port (Andrychowicz et al., 2018; Gao et al., 2024),
+and a Bradley–Terry objective learns the resulting
+pairwise ranking (Bradley and Terry, 1952). Com-
+paring all potential successor slates provides super-
+vision beyond the removal chosen by the hindsight
+reference policy, while future tasks and support
+labels remain unavailable at inference. We there-
+fore introduce SAVOR (Slate-Aware Valuation for
+Online Retention), which evaluates eachremoval
+in context of the slate it leaves behind, rather than
+scoring memories independently (Ie et al., 2019;
+Bello et al., </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2019).
+Across LoCoMo (Maharana et al., 2024),
+PersonaMem-v2 (Jiang et al., 2025), and PerLTQA
+(Du et al., 2024), the strongest heuristic changes
+from MMR (Maximal Marginal Relevance), to
+LIFO (Last-In, First-Out), to FIFO (First-In, First-
+Out), respectively; no single rule is reliable across
+all three (Table 2). In contrast, SAVOR-Joint,
+which is SAVOR trained jointly on all three bench-
+marks, closes 37.8%, 39.3%, and 59.4% of the
+Random-to-Oracle gap on test trajectories, respec-
+tively, outperforming the best heuristic and zero-
+shot Gemini rater on every benchmark. Its retention
+behavior shifts with stream composition: when ev-
+idence is sparse, it predominantly rejects arrivals
+(gatekeeping); when evidence is dense, it more
+often admits arrivals by evicting incumbents (cura-
+tion). Ranking all potential removals helps transfer
+to slates produced by the learned policy&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stream and slate.Candidate memories
+x1, . . . , xT arrive sequentially under a fixed budget
+B. Before arrival xt, the retained slate is St with
+|St| ≤B. Once the slate is full, i.e. |St|=B ,
+xt and the B incumbents form the candidate set
+Ct =S t ∪ {xt}={c t,1, . . . , ct,B+1}.
+Removal actions.At capacity, an action at ∈
+At ={1, . . . , B+ 1}selects one candidate to re-
+move: St+1 =C t \ {ct,at}. Removing xt rejects
+the arrival; removing an incumbent admits it in
+that memory&#x27;s place. We therefore formulate reten-
+tion through its complement: every action scores a
+removal, and whatever is not removed remains.
+Causal state.The policy observes st =
+(St, xt, Ht, t), where Ht contains the memories
+from the last N=20 stream positions that are no
+longer in the slate (Rae et al., 2020; Bulatov et al.,
+2022). It contains only information observed by
+time t: no future memory, task, or support </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>annota-
+tion is available to the policy. A policy π maps st
+toa t and, after the final arrival, producesS T+1 .
+All-support coverage.Future tasks are repre-
+sented by probes PT ={q 1, . . . , qM }, available
+only for training supervision and evaluation. Let
+E(q) denote the memories required by probe q.
+A probe is covered only whenallof its required
+evidence survives:
+Cov(q;S) =1[E(q)⊆S],
+U(S;P) = 1|P| ∑︂q∈P Cov(q;S).
+Thus, keeping two of three required memories re-
+ceives the same credit as keeping none; §D.3 moti-
+vates this all-or-nothing criterion.
+The retention objective at budget B is the ex-
+pected coverage of the final slate:
+Jπ(B) =E π [U(S T+1 ;P T )].(1)
+The policy must therefore preserve evidence for
+tasks it has not observed while acting only on in-
+formation available so far.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One-step hindsight proxy.The consequence of
+a removal is only observable later, once future tasks
+are known. Completed training trajectories there-
+fore let us supervise earlier decisions in hindsight
+(Andrychowicz et al., 2018; Gao et al., 2024), while
+inference remains causal. Ideally, we would label
+actionaby its fullcost-to-go,
+Qπ(st, a) =Eπ[U(S T+1 ;P T )|s t, a],
+the expected final coverage after taking a and con-
+tinuing with policy π (Ross and Bagnell, 2014).
+Computing this quantity for every potential re-
+moval would require a full rollout per action, so we
+instead construct a one-step hindsight proxy (Ng
+et al., 1999; Sun et al., 2018; Cheng et al., 2021).
+Let Qt ⊆ PT be the probes not yet posed at
+step t. For removal a, we freeze its successor slate
+Sat+1 =C t \ {ct,a} and draw K=32 bootstrap sce-
+narios ω(1)t , . . . , ω(K)t , each containing |Qt| probes
+sampled with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replacement from Qt. The hindsight
+score under scenariokis
+˜︁Q(k)t (a) =U (︂Sat+1;ω (k)t )︂ , k= 1, . . . , K,
+the fraction of that sampled future supported by the
+slate left after removing a (Figure 3). This proxy
+is exact at the end of the stream; earlier, it ignores
+later arrivals and corrective swaps. Crucially, every
+removal at state st is evaluated against the same
+ω(k)t , so differences between actions reflect the re-
+moval, not the bootstrap draw (§D.2).
+Scenario preferences.Each sampled future in-
+duces an ordering over removals. For actions a and
+b, let a≻ k b when ˜︁Q(k)t (a)&gt; ˜︁Q(k)t (b) and a∼ k b
+when the two are equal. Pooling these outcomes
+gives the soft preference (Furuta et al., 2024), for a
+listed beforebinC t,
+pab = 1K K∑︂k=1 1(a≻ k b),(2)
+so a scenario with a∼ k b counts toward b, and a
+pair tied in every future receives pab = 0, which
+favors rejecting the arrival, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>listed last, over evicting
+an equally useful incumbent (Section C.3). Thus,
+pab = 1 when every sampled future prefers re-
+moving a, while pab = 0.5 indicates no aggregate
+preference. Unlike a hard ordering based only on
+mean hindsight scores, pab preserves how consis-
+tently the sampled futures prefer one removal over
+the other (Sections 5.3 and 6).
+Pairwise preference learning.At inference, the
+policy only needs to rank the potential removals, so
+we train rθ from pairwise preferences rather than
+regress absolute coverage. For actions a and b, a
+Bradley–Terry model predicts
+ˆpab = ˆ︁Pθ(a≻b|s t)
+=σ
+(︃ rθ(st, a)−rθ(st, b)
+τBT
+)︃
+,
+where σ is the logistic sigmoid and τBT=1.5
+(Bradley and Terry, 1952). When pab &gt; 12, the
+target therefore pushes removalaaboveb.
+We weight each pair by agreement across sam-
+pled futures, wab =|2p ab −1| , which is graded
+between 0, when the scenarios split </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evenly, and
+1, when they all favor one removal or all tie. The
+0.80 0.85 0.90 0.95 1.00
+hindsight proxy Q(k)t (a)
+0
+3
+6
+9
+scenarios
+evict item needed by 4 probes
+reject arrival
+Figure 3:Scenario-conditioned hindsight values at
+one LoCoMo decision. K=32 sampled futures com-
+pare rejecting the arrival with evicting an item support-
+ing four unresolved probes. Bars show scenario values;
+the markers above denote the 0.1, 0.25, 0.5, 0.75, and
+0.9quantile targets for the auxiliary head. Evicting the
+supporting item broadens and shifts the value distribu-
+tion downward. In this example, the hindsight supervi-
+sion therefore prefers rejecting the arrival.
+per-state ranking loss is
+LBT =− 1Wt ∑︂a&lt;b wab[︂pab log ˆpab
++ (1−p ab) log(1−ˆpab)
+]︂
+,
+(3)
+where the sum covers every pair of potential re-
+movals a, b∈ At and Wt = ∑︁a&lt;b wab. Pairs with
+mixed scenario outcomes therefore contribute </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Splits.We evaluate on Lo-
+CoMo (Maharana et al., 2024), PersonaMem-v2
+(Jiang et al., 2025), and PerLTQA (Du et al., 2024)
+(Table 1). Splits are trajectory-disjoint, and supervi-
+sion uses training trajectories only. For model selec-
+tion, we pool dev with one leave-one-trajectory-out
+(LOTO) fold: a training trajectory evaluated using
+a checkpoint trained on all other training trajecto-
+ries. Frozen models are then evaluated once on test
+(§B.1).
+Comparison Policies.We compareRandom
+(reservoir sampling);FIFO, which keeps the most
+recent memories;LIFO, which keeps the earliest;
+MMR, which favors semantic diversity using Em-
+beddingGemma embeddings (Goldstein and Car-
+bonell, 1998; Vera et al., 2025);Item-only, a hind-
+sight scorer that evaluates each memory indepen-
+dently;Masked SAVOR, a parameter-matched
+control that blocks attention between candidates;
+Gemini 3.8 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FlashandGemini 3.1 Pro, zero-shot
+independent memory raters; andOracle, a greedy
+hindsight policy using future support labels. The
+Gemini raters are uncontrolled references because
+benchmark content may appear in pretraining data.
+Additional learned baselines, including behavior
+cloning, a usefulness classifier, PPO on coverage,
+and RL-style retention methods, appear in §C.4.
+Implementation.All learned policies and MMR
+use frozen EmbeddingGemma representations
+(Vera et al., 2025). SAVOR applies a 7-layer
+Set Transformer (Lee et al., 2019) with 19.8M
+trainable parameters (§D.6, Figure 10). Models
+are trained on decisions mined at a single budget
+(B=64 for LoCoMo and PersonaMem-v2; B=32
+for PerLTQA), then evaluated without retraining at
+every budget from 1 to 128. SAVOR-Spec trains
+one model per benchmark, whereas SAVOR-Joint
+trains one model across all three with equal bench-
+mark </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampling and no benchmark identifier (§C.5).
+Evaluation Procedure and Measures.We eval-
+uate each policy across memory budgets B∈
+{1, . . . ,128}, restricted to budgets below the tra-
+jectory length. At each budget, the policy acts
+causally at every arrival once the slate is full, and
+we score only the final slate using Jπ(B) (Eq. 1).
+Thus, each policy produces a coverage curve over
+memory capacity rather than at a single budget. We
+summarize each budget sweep by the fraction of
+the Random-to-Oracle area recovered, which we
+call the gap-closed scoreΓ:
+Γ(π) =
+∫︂
+B
+[Jπ(B)−J rand(B)]dB
+∫︂
+B
+[Joracle(B)−J rand(B)]dB
+.(5)
+By construction, Random scores 0 and the Ora-
+cle 1; negative values indicate performance below
+Random. Support coverage correlates with answer
+accuracy ( 0.70 on LoCoMo, 0.78 on PerLTQA,
+0.41on PersonaMem-v2; §D.4).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The strongest fixed policy changes across bench-
+marks: MMR on LoCoMo, LIFO on PersonaMem-
+v2, and FIFO on PerLTQA, and no fixed policy is
+strong across all three benchmarks (Table 2). On
+test trajectories, SAVOR-Joint reaches Γ = 0.378,
+0.393, and 0.594, respectively (Random = 0 ,
+Oracle = 1 ), exceeding the strongest fixed pol-
+icy by ∆Γ = 0.193 , 0.016, and 0.232 and the
+strongest zero-shot Gemini rater by 0.141, 0.029,
+and 0.796. The closest fixed-policy comparison
+is PersonaMem-v2, where SAVOR-Joint exceeds
+LIFO by 0.016 (95% paired CI [0.004,0.026] ); Ta-
+ble 12 reports paired intervals. Each Gemini judg-
+ment costs a call (1.8 s and $0.0006 on LoCoMo),
+and a rater that reads the whole slate would cost
+$5–13 per thousand decisions; SAVOR reads the
+slate in8–12ms on a CPU (§D.5).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAVOR-Joint remains close to benchmark-specific
+specialists: on test it differs from SAVOR-Spec
+by +0.022, −0.002, and −0.033 on LoCoMo,
+PersonaMem-v2, and PerLTQA, with all paired
+intervals spanning zero (§C.5). Specialists trans-
+fer less reliably: each falls below SAVOR-Joint on
+both other benchmarks, including the PersonaMem-
+v2 specialist on PerLTQA (Γ =−0.460 ; Table 3).
+The joint model also changes behavior with evi-
+dence density, the average share of a stream&#x27;s mem-
+ories that are evidence ( 25%, 28%, and 87%; Ta-
+ble 1). It rejects 93%, 92%, and 44% of arrivals
+on LoCoMo, PersonaMem-v2, and PerLTQA, re-
+spectively (Table 16); on the first two, admitted
+arrivals are gold support 3.0–3.4× as often as re-
+jected ones, whereas on PerLTQA it evicts by con-
+tent in about half its decisions and retains a slate
+with 88% probe-supporting memories. Traced roll-
+outs show the same shift: </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Heuristics Zero-shot LLM Specialist Joint
+Benchmark FIFO LIFO MMR Gemini3.8 Flash Gemini3.1 Pro Item-only Masked SAVORSpec. Masked SAVORJoint
+Dev +
+LOTO
+LoCoMo 0.013 0.068 0.151 0.199 0.149 0.302 0.288 0.346 0.207 0.258
+PersonaMem-v2 0.018 0.360 -0.111 0.265 0.234 0.338 0.372 0.374 0.364 0.373
+PerLTQA 0.478 -0.478 -0.180 -0.567 -0.520 0.276 0.483 0.553 -0.005 0.497
+Test
+LoCoMo 0.048 0.063 0.185 0.237 0.206 0.325 0.369 0.356 0.287 0.378
+PersonaMem-v2 0.010 0.377 -0.144 0.364 0.228 0.340 0.386 0.395 0.386 0.393
+PerLTQA 0.362 -0.362 -0.143 -0.202 -0.216 0.463 0.604 0.627 0.212 0.594
+Table 2:Closed-loop retention across three benchmarks.Gap-closed Γ(π) (0 = Random, 1 = Oracle), pooled
+over dev plus the LOTO fold (top) and the held-out test trajectories (2, 20, and 6; PersonaMem-v2&#x27;s are a seeded
+random 20 of 200; bottom). SAVOR-Joint: one model for all three benchmarks, without benchmark </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Set conditioning.Masking candidate-to-
+candidate attention at the same parameter count
+(Table 21) changes SAVOR-Joint by −0.051
+on LoCoMo, −0.009 on PersonaMem-v2, and
+−0.502 on PerLTQA, where Γ falls from 0.497
+to −0.005. The specialist masked controls trail
+SAVOR by 0.058 on LoCoMo and 0.069 on
+PerLTQA and match it on PersonaMem-v2.
+Item-only scoring, trained with the same hindsight
+supervision but without candidate interactions,
+trails SAVOR-Spec on all benchmarks (Table 2).
+On PersonaMem-v2, where half the probes need
+several memories (Table 1), 11 of 56 attention
+heads attend to a candidate&#x27;s evidence partners
+more than 1.5× as strongly as to unrelated
+memories (up to 4.4×), a pairing learned without
+support labels (§C.1).
+Ranking and quantile supervision.Neither ob-
+jective alone reproduces SAVOR-Joint across three
+benchmarks. Removing the quantile auxiliary low-
+ers PerLTQA from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Γ = 0.497 to 0.372, while
+quantile regression alone lowers PersonaMem-v2
+from 0.373 to 0.224. Hard pairwise labels out-
+perform soft scenario preferences on LoCoMo
+and PersonaMem-v2 but underperform them on
+PerLTQA. For benchmark specialists, Bradley–
+Terry ranking alone suffices (§C.3).
+All-removal supervision.Restricting training to
+comparisons involving the reference action changes
+closed-loop Γ by +0.050 on LoCoMo, −0.096 on
+PersonaMem-v2, and −0.126 on PerLTQA relative
+to ranking all potential removals. Uniform pair
+weights produce no material change (Table 21).
+Learned baselines.On the same data, a logistic-
+regression usefulness classifier beats SAVOR-Joint
+on LoCoMo dev ( Γ = 0.416 vs. 0.258) but
+stays near Random on PerLTQA (0.033), behavior
+cloning falls below Random on PersonaMem-v2,
+and PPO on final coverage trails on LoCoMo test
+(0.283vs.0.378) (§C.4).
+Training </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reference-only training raises held-out accuracy
+at selecting the hindsight-best removal from 75%
+to 91%, yet changes closed-loop Γ by +0.050,
+−0.096, and −0.126 on LoCoMo, PersonaMem-
+v2, and PerLTQA relative to all-removal training
+(§C.3). Behavior cloning matches SAVOR-Joint&#x27;s
+offline accuracy (74.9% vs. 75.4%) yet falls below
+Random on PersonaMem-v2. We therefore select
+models by closed-loop rollout.
+0 20 40 60 80 100 120
+Budget B
+80
+81
+82
+83
+84
+85
+86Safe Evictions (%)
+SAVOR-Joint
+Gemini 3.8 Flash
+Gemini 3.1 Pro
+MMR
+FIFO
+LIFO
+Random
+0 20 40 60 80 100 120
+Budget B
+4.5
+5.0
+5.5
+6.0
+6.5
+7.0Mistake Evictions (%)
+0 20 40 60 80 100 120
+Budget B
+9.5
+10.0
+10.5
+11.0
+11.5
+12.0
+12.5
+13.0Critical Evictions (%)
+Figure 4:Exclusion quality across LoCoMo budgets.Excluded memories aresafeif they support no probe, a
+mistakeif they are one of several memories required by a probe, andcriticalif they are </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evidence is limited by benchmark scale, repli-
+cation, and the supervision and evaluation assump-
+tions studied here. Some benchmarks contain few
+independent trajectories, and most ablations use a
+single seed; across replicated runs, SAVOR-Joint
+varies by 0.03–0.04 on LoCoMo and PerLTQA, so
+smaller ablation differences should be interpreted
+cautiously. Training uses one-step hindsight val-
+ues rather than exact cost-to-go, with the largest
+disagreement early in the stream (§C.7), motivat-
+ing evaluation by closed-loop rollout. Tie han-
+dling also matters: when all sampled futures tie,
+we favor rejecting the arrival; splitting these ties
+evenly lowers PersonaMem-v2 by ∆Γ = 0.152
+(§C.3). Evaluation relies on gold support prove-
+nance and all-support coverage, which correlates
+with downstream answer accuracy in our QA check
+(§D.4). Out of distribution, SAVOR-Joint often
+resembles LIFO </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 pools dominance area across trajectories.
+Table 12 gives a 95% interval for each difference
+between SAVOR-Joint and a comparator, from a
+paired bootstrap over trajectories ( 10,000 resam-
+ples): each resample draws trajectories with re-
+placement and recomputes both policies&#x27; pooled
+Γon the same draw, so shared trajectory difficulty
+cancels. With two or three LoCoMo trajectories per
+split the bootstrap has few distinct resamples, so Ta-
+bles 14 and 15 list every trajectory. SAVOR-Joint
+is ahead of every heuristic on both splits, with inter-
+vals that exclude zero, except FIFO on PerLTQA,
+where the interval spans zero on both; its lead over
+LIFO on PersonaMem-v2 is small ( +0.013 dev,
++0.016 test) but resolved on both. The specialist
+leads it on LoCoMo and PerLTQA dev, and neither
+gap is resolved on test.
+Table 13 repeats SAVOR-Joint&#x27;s training with
+two more seeds; a seed sets </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablations
+Two design choices are meant to let a scorer trained
+on reference-walk states act well on the states it
+creates itself (Section 3.3): every state labels a rank-
+ing over all B+1 removals, and pair weights wab
+discount comparisons the sampled futures disagree
+on. We retrain the LoCoMo and PerLTQA SA-
+VOR-Spec models with one change each, keeping
+data, architecture, seed, and training schedule fixed,
+and evaluate by the same closed-loop rollout.Ref-
+erence pairs onlykeeps only Bradley–Terry pairs
+that involve each state&#x27;s reference action (the high-
+est mean scenario value), close to behavior cloning
+of the reference walk;uniform weightssets every
+wab = 1.
+Restricting the labels to reference-action pairs
+is the larger loss, and it replicates. On LoCoMo it
+leaves every offline metric essentially unchanged
+but cuts closed-loop Γ by 28%, below the item-
+only ablation ( 0.302), and </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess whether support coverage translates into
+downstream task performance, we evaluate ques-
+tion answering using memories retained by each
+policy across 1,039 questions. Table 33 reports
+answer accuracy across all three benchmarks. Rela-
+tive to Random, SAVOR-Joint improves accuracy
+by 6.4 percentage points on LoCoMo and 15.4
+points on PerLTQA, with respective confidence in-
+tervals of [0.002,0.122] and [0.083,0.226] for the
+accuracy differences. Against the strongest heuris-
+tic, improvements on both benchmarks are positive
+but not statistically significant. On PerLTQA, SA-
+VOR-Joint improves accuracy by approximately
+31 percentage points over either Gemini retention
+policy. On PersonaMem-v2, downstream accuracy
+does not consistently track coverage improvements,
+highlighting the distinction between retaining sup-
+porting evidence and successfully using it </blockquote></details></li><li><strong>Contribution clarity — pages 34–35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>during
+generation.
+Coverage tracks answer accuracy.Across poli-
+cies, accuracy rises with coverage. Over resampled
+0.20 0.25 0.30 0.35 0.40
+Q(k)t (a)
+0
+2
+4
+6
+8
+10scenarios
+position 64 (breaks 3)
+keep
+evict
+0.30 0.35 0.40 0.45 0.50 0.55
+Q(k)t (a)
+0
+1
+2
+3
+4
+5
+6
+position 149 (breaks 3)
+0.45 0.50 0.55 0.60 0.65
+Q(k)t (a)
+0
+2
+4
+6
+8
+10
+position 230 (breaks 3)
+0.80 0.85 0.90 0.95 1.00
+Q(k)t (a)
+0
+2
+4
+6
+8
+10
+position 365 (breaks 4)
+Figure 12: The same critical item&#x27;s ˜︁Q(k)t distribution (evict vs. keep) at four decision points spread across LoCoMo
+conv-30. Evicting it lowers mean coverage by 0.03–0.05 at every point sampled, while overall achievable coverage
+rises from about0.3to0.9.
+Policy LoCoMo PersonaMem-v2 PerLTQA
+No memory 0.129 0.276 0.000
+Random 0.182 0.564 0.489
+Best heuristic 0.233 0.538 0.611
+Gemini Flash 0.2350.5770.329
+Gemini Pro 0.233 0.551 0.331
+SAVOR-Joint0.2460.5580.643
+Oracle </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.392 0.635 0.703
+Table 33:Downstream QA accuracy across 1,039 questions.(Gemini 3.8 Flash answerer; exact match on
+PersonaMem-v2, LLM judge elsewhere). Qs = questions answered per policy. Oracle: greedy coverage oracle at the
+same budget. Full: unbounded history. Best heur.: the heuristic with the highest Γ on that benchmark in Table 2;
+MMR here uses Granite embeddings (Table 36 compares the two encoders for MMR).
+five-question scenarios, ten per trajectory and built
+as in Section 3.3, coverage and accuracy correlate
+at 0.70 on LoCoMo, 0.78 on PerLTQA, and 0.41
+on PersonaMem-v2. The anchors agree (Table 33):
+on LoCoMo the coverage oracle&#x27;s 64 memories
+answer 0.40 of questions, against 0.52 for the full
+history and 0.08 for no memory, and on PerLTQA
+the oracle reaches0.77against0.00.
+Policy differences are resolved only on
+PerLTQA.There the two SAVOR variants are
+the most accurate </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +616,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

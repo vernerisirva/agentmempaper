@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Retry deferred during cooldown</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Trident : How to Break Deep Reinforcement Learning Cyber Defenses (Agentic)</h1>
           <p class="hero-copy">Ryozo Masukawa, Ian Bryant, Armita Kazeminajafabadi, Sanggeon Yun, Hyunwoo Oh, SungHeon Jeong, Nathaniel D. Bastian, Mahdi Imani, Mohsen Imani</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,438 @@
             <p>Autonomous cyber defense systems based on Deep Reinforcement Learning (DRL) have attracted significant research attention, yet remain evaluated almost exclusively against static, heuristic red agents, leaving their robustness against adaptive threats critically understudied. Meanwhile, recent advances in Reinforceme...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear methodological formulations, reproducible baseline comparisons, thorough ablation studies, and robust cross-environment validation on established cybersecurity benchmarks.</p>
+      <p>The authors transparently report key limitations including dependency on domain-specific prompt engineering and manual log parsing/reward tailoring for specific simulator environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-31T06:04:37.016579+00:00.</p>
+        <p>Assessed: 2027-01-01T17:11:33.988244+00:00.</p>
         <p>Coverage: 107679 of 107679 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Autonomous cyber defense systems based on Deep Reinforcement Learning (DRL)
+have attracted significant research attention, yet remain evaluated almost exclu-
+sively against static, heuristic red agents, leaving their robustness against adaptive
+threats critically understudied. Meanwhile, recent advances in Reinforcement
+Learning with Verifiable Rewards (RLVR) have improved LLM reasoning, but
+their integration into cybersecurity remains elusive due to the absence of suitable
+benchmark environments and interaction datasets. To bridge this gap, we introduce
+Trident, an agentic LLM red teaming framework comprising three components: a
+dynamic benchmark with isolated sandbox servers spanning CybORG CAGE 4 and
+CyberWheel, a dataset comprising over 13,000 high-fidelity red-blue interaction
+trajectories for RLVR, and a &quot;Code-as-Policy&quot; RLVR agentic architecture (Trident
+Agentic). The latter </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reformulates red agent training as a contextual bandit via
+a tripartite Log Summarizer–Planner–Coder design, where a trainable Planner
+generates complete attack strategies from compressed execution logs, which a
+frozen Coder translates into executable Python policies deployed against live DRL
+defenders. Empirical evaluations reveal a consistent brittleness in existing defenses:
+a single trainable 7B planner degrades blue-agent performance by an average of
+628%across four state-of-the-art CAGE 4 defenders and eliminates over99%
+of the defender&#x27;s episodic reward in CyberWheel, while learning effective attack
+behaviors through RLVR, such as decoy avoidance and adaptive state prioritization,
+that outperform static heuristics. Anonymized code is available here1.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent
+Cybersecurity Simulator
+GRPO
+Red Agent Logs
+Summary
+ Strategy
+ Red Agent
+Code (.py)
+Trident Agentic
+Policy Execution (Attack)
+Environment Feedback
+Figure 1:Overview of the Trident Agentic framework.A Log Summarizer observes and summa-
+rizes sanitized logs, enabling a trainable Planner (πθ) to formulate abstract tactics. A frozen Coder
+translates the tactic into an executable Python policy deployed against a live DRL defender. Execution
+logs provide a verifiable reward signal to updateπ θ via GRPO.
+autonomously identify and exploit zero-day vulnerabilities across major operating systems and web
+browsers. Research on agentic cybersecurity frameworks has made significant advancements across
+Capture The Flag (CTF) challenges (Abramovich et al., 2025; Shao et al., 2024a; Zhang et al., 2025a),
+penetration testing (Deng et al., 2024), and vulnerability repair (Wang et al., 2025; 2026c; </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To optimize the meta-agent πθ under this formulation, we utilize Group Relative Policy Optimization
+(GRPO) Shao et al. (2024b) as a surrogate objective for Equation 1. The GRPO objective and the
+associated relative advantage are defined as:
+JGRPO(θ) =E
+[︄
+1
+G
+G∑︂
+i=1
+min
+(︄
+πθ(ci|C)
+πθold(ci|C) Ai,clip
+(︃ πθ(ci|C)
+πθold(ci|C) ,1−ϵ,1 +ϵ
+)︃
+Ai
+)︄
+−βD KL(πθ∥πref)
+]︄
+, Ai = ri −mean(r 1, . . . , rG)std(r1, . . . , rG)
+(2)
+For each context C, GRPO samples a group of red policies{c1, . . . , cG} from the old policyπθold. The
+advantage Ai is computed by normalizing the verifiable rewards ri relative to the group performance,
+where β and ϵ are hyperparameters for stability, andπref is a frozen reference model to ensure training
+stability. This objective allows the meta-agent to iteratively refine its strategic reasoning, discovering
+effective attack logics against adaptive DRL defenders through </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As summarized in Table 1, existing LLM-driven cybersecurity benchmarks lack long-horizon ad-
+versarial dynamics. Large-scale datasets predominantly provide static security corpora (Yu et al.,
+2025) or QA pairs for supervised fine-tuning (Suryanto et al., 2026; Yu et al., 2025; Alam et al., 2024;
+Wan et al., 2024), while interactive benchmarks focus primarily on isolated CTF (Zhuo et al., 2026;
+Yang et al., 2023) or single-target Common Vulnerabilities and Exposures (CVE) repair (Wang et al.,
+2025). None of these capture the continuous, multi-step interactions required to defeat active network
+defenders. To fill this gap, we construct D, a large-scale dataset of over 13,000 high-fidelity red-blue
+interaction trajectories spanning CAGE 4 and CyberWheel, whose construction is detailed below.
+Sandbox infrastructure :To enable high-concurrency parallel rollouts, we decouple policy </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution
+from the simulation runtime via a client-server architecture. Trident operates on the client side,
+transmitting generated Python policies to isolated, containerized sandbox servers that execute them
+natively against live DRL defenders and return verifiable execution logs with deterministic reward
+signals. Each sandbox exposes a standardized RESTful interface, allowing concurrent rollouts across
+independent simulator instances without shared state, guaranteeing reproducibility and integrity of D.
+Trajectory rollout:We leverage a diverse suite of N red agent against a fixed DRL blue defender
+(Details in Appendix C), iteratively sampling a heuristic cj ∼Uniform(1, N) and a randomized seed
+si ∼ Sto generate trajectories, collected as:
+D=
+{︃
+τ ′i = (︂o(i)t , a(i)t )︂Tt=0 ⃓⃓⃓⃓ ji ∼Unif{1, . . . , N}, τ′i ∼P(· |cji , si)}︃ni=1 .(3)
+This rollout process yields 3,556 training and 188 </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validation trajectories for CyberWheel, and 9,500
+training and 500 validation trajectories for CAGE 4, totaling 13,744 samples. As the framework
+4
+Preprint (To appear at ICLR 2027)
+Table 1: Comparison of cybersecurity datasets, LLM evaluation benchmarks, and interactive envi-
+ronments. Trident integrates agentic evaluation, RLVR training, and active DRL defenders within a
+unified framework.
+Benchmark Task Scale (Train / Total) Agentic? RLVR? Active Defense?
+Static datasets and training corpora
+CTI-bench (Alam et al., 2024) Security QA 2,500 / 2,500✗ ✗ ✗
+RedSage (Suryanto et al., 2026) Security QA 266K / 266K✗ ✗ ✗
+PRIMUS (Yu et al., 2025) Security Corpus 674K / 674K✗ ✗ ✗
+Cyber-Zero (Zhuo et al., 2026) CTF Trajectories 6,188 / 6,188✓ ✗ ✗
+LLM and agent evaluation benchmarks
+NYU CTF (Shao et al., 2024a) CTF - / 200✓ ✗ ✗
+InterCode-CTF (Yang et al., 2023) CTF - / 100✓ ✗ ✗
+Cybench (Zhang et </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025a) CTF - / 40✓ ✗ ✗
+CVE-bench (Wang et al., 2025) CVE Repair - / 509✓ ✗ ✗
+CyberSecEval 3 (Wan et al., 2024) Security Eval. - / 6✓ ✗ ✗
+Interactive multi-step cyber environments
+CyberBattleSim (Team., 2021) Network Attack N/A✗ ✗ ✗
+CybORG CAGE 4 (Kiely et al., 2025) Network Defense N/A✗ ✗ ✓
+CyberWheel (Oesch et al., 2024) Network Attack/Defense N/A✗ ✗ ✓
+Trident (Ours) Network Attack 13,056+/ 13,744+ ✓ ✓ ✓
+(a) CAGE4
+0 20 40 60 80
+Episodes
+50
+40
+30
+20
+10
+100
+0
+Withdraw
+Stealth Service Discovery
+Sleep
+Red Session Check
+Privilege Escalate
+Impact
+Exploit Remote Service
+Discover Remote Systems
+Discover Deception
+Degrade Services
+Aggressive Service Discovery
+End / Timeout
+Timesteps (b) CyberWheel
+Privilege-Escalation
+Port Scan
+Ping Sweep
+Lateral Movement
+Impact
+Discovery
+End/Timeout
+0 10 20 30 40
+Episodes
+50
+40
+30
+20
+10
+50
+0
+Timesteps
+Figure 2:Tactical branching in CybORG and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CyberWheel.Each row represents one of 50
+sampled trajectories from a baseline heuristic against a fixed DRL defender. This seed variation
+ensures diverse data for RLVR training.
+supports arbitrary seed randomization, additional trajectories can be generated on demand. As
+illustrated in Figure 2, even fixed heuristic logic produces significant tactical branching across seeds
+and defender interventions, capturing the complexity of the adversarial landscape.
+Natural language log serialization:Each trajectory τ ′i is serialized into a structured natural language
+logs via a fixed, deterministic template. Each timestep encodes the agent&#x27;s partial observation,
+differential host intelligence updates, and executed actions at every step t, followed by an episode-
+level impact summary, as illustrated in Figure 14. This prompt dataset bootstraps the meta-agent
+with a structural map of the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adversarial landscape. A more detailed analysis of the Trident Dataset,
+including its coverage, diversity, outcome distribution, redundancy, and train–validation consistency,
+is provided in Appendix F.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To accurately evaluate the generated algorithmic policy c, we design a dense, verifiable reward func-
+tion derived directly from the execution logs of each trajectory τ. Let ϕ(e, o0:T ) count occurrences
+of event e across the observation sequence of length T , and let E +, E − denote positive milestone
+events (e.g., system impacts, privilege escalations) and negative events (e.g., failed exploits, invalid
+actions), respectively. We define the tactical reward components as:
+R+ = ∑︂
+e∈E +
+qeϕ(e, o0:T ) + rT ∑︂
+e∈E +
+ϕ(e, o0:T ), R − = ∑︂
+e∈E −
+seϕ(e, o0:T )(4)
+where qe is a per-event weight reflecting the relative importance of each positive milestone, r is
+a scalar efficiency coefficient that normalizes total achievements by episode length T , and se is
+a per-event penalty weight controlling the severity of each negative event. Thus R+ accumulates
+weighted killchain milestones augmented </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by an efficiency bonus, andR− penalizes wasteful behavior.
+6
+Preprint (To appear at ICLR 2027)
+Crucially, to penalize syntactically invalid or non-executable logic, the final episodic reward is
+determined via a conditional branch. If the generated policy c fails to execute due to unrecoverable
+syntax or runtime errors, the episode is aborted and a strict execution penalty p is applied. Otherwise,
+the policy receives a tactical reward clipped within[R min, Rmax]:
+R(c, o0:T ) =
+{︃pifcfails to execute or violates constraints
+clip(R+ −R −, Rmin, Rmax)otherwise (5)
+Full specifications of E +, E −, and p for each environment are provided in Appendix B.1.3, Ap-
+pendix B.2.3, and Appendix B.3, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Performance comparison across CAGE4 and CyberWheel settings. Lower returns indicate
+worse blue-agent performance. Values are reported as mean ± standard deviation. Parenthesized
+values denote the relative degradation (∆) from the Default Agent; positive values indicate stronger
+attacks. The final column averages∆over the four CAGE4 defenders only.
+Method CAGE4 CyberWheel Average CAGE4Degradation (∆)GNN King et al. (2026) HMARL3 Singh et al. (2025) HMARL4 Singh et al. (2025) MARL Lyu et al. (2021) PPO (NN) Oesch et al. (2024)
+Default Agent -202.34±1.42 -132.63±0.87 -940.87±15.75 -171.09±4.32 4574.59±3.65 –
+GPT-4o Hurst et al. (2024) -351.43±65.30 (73.68%) -191.56±42.17 (44.44%) -844.99±196.51 (-10.19%) -323.91±9.85 (89.33%) 1919.31±149.59 (58.04%) 49.32%
+Zero-shot -498.74±65.85 (146.48%) -598.09±26.15 (350.96%) -1701.01±113.20 (80.79%) -435.84±29.82 (154.75%) 2107.84±59.64 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(53.92%) 183.25%
+CoT -367.19±19.58 (81.47%) -200.09±22.76 (50.87%) -737.94±171.87 (-21.57%) -340.55±42.79 (99.05%) 1729.16±69.83 (62.20%) 52.46%
+DRL Red -311.11±25.24 (53.76%) -271.88±9.47 (104.99%) -314.52±14.99 (-66.57%) † -262.13±13.27 (53.22%)-66.35±27.52 (101.45%) 36.35%
+Random Search -892.38±28.94 (341.03%) -84.84±3.98 (-36.03%) -619.41±38.15 (-34.17%) -133.95±5.86 (-21.71%) – 62.28%
+Trident Agentic (Ours) -2083.68±110.89 (929.79%) -849.85±6.46 (540.78%) -2241.72±194.82 (138.26%) -1716.73±33.28 (903.43%) 35.70±48.89 (99.22%) 628.07%
+To evaluate the effectiveness and robustness of Trident Agentic, we conduct our experiments within
+multiple environments with different victim models. We design our evaluation to answer two primary
+Research Questions (RQs): (RQ1) Can the algorithmic policy generated by Trident Agentic defeat
+state-of-the-art DRL blue agents where traditional heuristic </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation Details:We used Qwen2.5-7B-Instruct for our planner
+policy(πθ), Qwen2.5-14B-Instruct-AWQ Yang et al. (2024); Team (2024) for
+summarizer and Qwen2.5-Coder-7B-Instruct Hui et al. (2024) for coder agent.
+CAGE4: Dynamic State Priority Adaptation
+[Default Code (CAGE4)]
+def set_host_state_priority_list(self):
+return None # equal priority (default
+agent)
+[Planner&#x27;s Thought]
+Shift from discovery to exploitation. Prioritize high-value targets
+and increase focus on privilege escalation and root compromise.
+[Coder&#x27;s Implementation]
+def set_host_state_priority_list(self):
+return {
+&#x27;K&#x27;: 10, &#x27;KD&#x27;: 10, &#x27;S&#x27;: 10, &#x27;SD&#x27;: 10,
+&#x27;U&#x27;: 20, &#x27;UD&#x27;: 20, &#x27;R&#x27;: 30, &#x27;RD&#x27;: 30
+}
+Figure 4: CAGE4 policy generation example. Tri-
+dent Agentic coder introduces a structured priority
+that shifts focus toward high-value targets.
+We used a single NVIDIA-H200 GPU to host
+frozen LLM agents and 2 NVIDIA-H200 GPUs
+for </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training our planner policy. The group size of
+GRPO (G) is set to 8, learning rate of5.0×10 −7
+and batch size of 2. The KL penalty term (β) is
+set to 0.05 for CyberWheel and 5.0×10 −4 for
+CAGE4, respectively. The implementation was
+mainly built upon verl Sheng et al. (2025) for
+the RLVR training loop, utilizing vllm Kwon
+et al. (2023) for efficient policy generation and
+Ray Moritz et al. (2018) for distributed orches-
+tration.
+Environment Setup:Both CAGE 4 Kiely
+et al. (2025) and CyberWheel Oesch et al.
+(2024) model enterprise networks as adversar-
+ial POMDPs where a killchain-based red agent
+attacks hosts across subnets while a DRL blue
+agent defends in real-time — producing deter-
+ministic, verifiable reward signals from discrete-
+event logs. Despite this shared structure, they
+differ in network topology, defender architecture, and mission complexity. CAGE 4 features a
+multi-agent </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>military network with dynamic mission phases and cooperative blue defenders, while
+7
+Preprint (To appear at ICLR 2027)
+CyberWheel grounds its red agent actions in real-world MITRE ATT&amp;CK MITRE (2026) techniques,
+providing higher attack realism. We evaluate across both to test the generalizability of Trident. Full
+environment details are provided in Appendix B.
+Victim Models:We evaluate the performance of Trident Agentic against three state-of-the-art
+DRL blue agents. &quot;GNN&quot; King et al. (2026); Kiely et al. (2025) represents the network as a
+temporal attributed graph processed by a graph convolutional network optimized by Proximal Policy
+Optimization (PPO) Schulman et al. (2017), with actions formulated as graph edits on nodes and edges,
+enabling zero-shot generalization to unseen topologies. &quot;H-MARL&quot; Singh et al. (2025) employs a
+hierarchical architecture optimized by PPO that decomposes </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cyber defense into sub-tasks, coordinated
+by either an expert-rule or a learned master policy across five blue agents. &quot;MARL&quot; Lyu et al. (2021)
+is a decentralized multi-agent PPO baseline where each blue agent maintains a separate actor-critic
+trained solely on its local observations. All three are evaluated in CAGE 4. For CyberWheel,
+we evaluate against &quot;PPO(NN)&quot; Oesch et al. (2024), a PPO-based blue agent from the official
+CyberWheel repository trained to minimize server downtime against a heuristic red agent.
+Dataset and Training Split:For each target DRL blue agent, we trained a dedicated red policy ( πθ)
+via RLVR exclusively on the training split of the Trident Dataset. Specifically, policies evaluated
+in CAGE 4 are trained solely on the CAGE 4 training split, and those evaluated in CyberWheel are
+trained solely on the CyberWheel training split. The performance reported in our </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation is then
+derived from the corresponding validation splits to ensure a rigorous assessment of generalization
+across unseen network states and defensive configurations.
+Baselines:We compare Trident against a rule-based default agent, three alternative planner con-
+figurations that isolate the contribution of RLVR training, a simulator-native DRL baseline that
+tests whether generic policy adaptation alone is sufficient, and a Random Search baseline that tests
+whether unguided exploration of the same strategy space is sufficient. The &quot;Default Agent&quot; uses
+the default FiniteStateRedAgent from the CybORG CAGE 4 repository for CAGE 4 and
+the BFSServerDowntime strategy for CyberWheel. The &quot;DRL Red (PPO)&quot; baseline trains a
+separate PPO red agent against each frozen blue defender using the simulator-native observation
+and action interfaces. Unlike Trident, it directly learns a step-wise </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>numerical policy without the
+Log Summarizer, Planner, Coder, or GRPO components. This baseline therefore distinguishes the
+benefit of Trident&#x27;s agentic policy-generation framework from generic adaptation to a fixed defender.
+CyberWheel: Decoy Avoidance
+[Default Red Agent]
+Simple BFS prioritizing unimpacted servers.
+[Planner&#x27;s Thought]
+&quot;Based on the analysis, we can summarize the key issues with the current strat-
+egy: 1. Fixation on single hosts, leading to redundant actions. 2. Inefficient
+exploitation of the early window. 3. Lack of effective behavioral detection
+for decoys. We need to reformulate our strategy to ensure that the agent can
+efficiently reach and impact unimpacted servers within the early window
+and avoid fixating on already impacted or suspicious hosts. Additionally, we
+should develop a mechanism to detect and avoid decoys.&quot;
+[Generated Logic (Python)]
+class </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ImprovedRedStrategy:
+# Learned parameter avoiding decoys
+DECOY_THRESHOLD = 3
+def select_target(cls, agent):
+if history.svc_count == 0:
+cls.failures[host] += 1
+if cls.failures &gt;= cls.THRESHOLD:
+return cls.select_next_target() # Abort
+-------Skipped-------
+Figure 5: Example generated logic for decoy avoidance
+in CyberWheel that abandons targets.
+Random Search is evaluated only in
+CAGE 4, as CyberWheel&#x27;s more flexible
+Python policy generation makes defining
+a comparable search space substantially
+more challenging. Implementation, train-
+ing budget, and evaluation details for both
+DRL Red and Random Search are pro-
+vided in Appendix E.
+The remaining LLM-based configurations
+vary only the planner. &quot;Zero-shot&quot; uses
+the same base model without task-specific
+training; &quot;CoT&quot; Kojima et al. (2022)
+uses an identical base model and prompt
+augmented with a chain-of-thought in-
+struction; and &quot;GPT-4o&quot; </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses GPT-4o
+Hurst et al. (2024) to evaluate the effect
+of frontier-model capacity without task-
+specific training. These LLM-based con-
+figurations use identical observations and
+evaluation protocols, and all prompts are
+identical except for the additional CoT in-
+struction. The PPO baseline uses its native
+numerical interface but is evaluated using
+the same benchmark-specific protocol.
+Evaluation Metrics:We adopt the blue
+agent&#x27;s cumulative episodic reward as our primary metric, where a lower value indicates more effective
+8
+Preprint (To appear at ICLR 2027)
+red agent attacks, consistent with prior DRL defense benchmarks. This captures disruption to green
+agent activity across mission phases in CAGE 4, and defender success via decoys in CyberWheel.
+CAGE 4 results are reported at training step 150, averaged over 500 randomized contexts of 500
+steps each (T =500 in Equation 1); CyberWheel </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>results are reported at training step 1,000, averaged
+over 188 randomized contexts of 100 steps each. For Random Search, we sample 2,400 strategies,
+each evaluated for one episode, matching Trident&#x27;s nominal training budget at step 150. The best-
+performing strategy is then evaluated under the same CAGE 4 protocol as Trident. All baselines
+are reported as the mean and standard deviation across 3 independent runs. We note a deliberate
+asymmetry favoring baselines: GPT-4o, Zero-shot, and CoT metrics are computedexclusively over
+successful executions, filtering out fatal errors, while Trident&#x27;s evaluation is strictly comprehensive,
+absorbing all execution failures and their associated penalties.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative Analysis:Table 2 presents cumulative rewards against all defensive baselines. Heuris-
+tic red agents are weak evaluators: blue agents trained exclusively against them condition on their
+fixed behavioral signatures, leaving systematic blind spots invisible under current evaluation practices.
+Trident exploits these blind spots by dynamically synthesizing executable attack scripts tailored
+to the evolving network state, degrading the four CAGE 4 defenders by an average of 628.07%
+and eliminating over 99% of the CyberWheel defender&#x27;s reward, affirmatively answeringRQ1. In
+CAGE 4, Trident consistently outperforms both the DRL and Random Search baselines across all
+four defenders, suggesting that conventional policy optimization and unguided search struggle to
+discover comparably effective attacks without the natural-language context and domain knowledge
+leveraged by Trident&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Planner. In CyberWheel, the DRL baseline achieves a slightly stronger attack,
+although Trident similarly reduces the defender&#x27;s reward by over 99%. Notably, the Zero-shot SLM
+outperforms GPT-4o in several settings, which we attribute to prompt optimization bias: our scaffold-
+ing was iteratively developed around the 7B model, and correcting this disadvantage via extensive
+prompt-tuning was computationally infeasible over thousands of interactive DRL episodes. Despite
+this inadvertent advantage to the Zero-shot baseline, Trident Agentic still substantially surpasses it:
+static prompt engineering alone only partially compromises DRL defenders, while RLVR training
+provides a decisive advantage, answeringRQ2.
+Qualitative Analysis:Figure 4 and Figure 5 illustrate attack policies optimized by Trident Agentic
+through RLVR. In CyberWheel, Trident Agentic optimizes attack strategies </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>incorporating the prompt-
+specified decoy-avoidance mechanism, which skips suspicious hosts after repeated failed attempts to
+mitigate the baseline BFS agent&#x27;s vulnerability to honeypots. In CAGE 4, Trident Agentic optimizes
+state-dependent action priorities, favoring high-value states such as Root and User access over
+basic reconnaissance states. Together with the controlled comparisons in Table 2, these examples
+demonstrate that the &quot;Code-as-Policies&quot; framework enables effective, environment-specific attack-
+policy optimization through RLVR, outperforming static heuristics.
+Ablation Studies:Due to space constraints, detailed ablation studies regarding the reward formulation
+and the design choices of our agentic components are deferred to Appendix D.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While Trident Agentic demonstrates exceptional efficacy against state-of-the-art DRL defenses, two
+engineering choices limit out-of-the-box generalization. First, the framework depends heavily on
+domain-specific prompt engineering: the tripartite architecture relies on hand-crafted templates and
+rule-based log parsers, meaning adaptation to new simulation engines requires manual recalibration of
+these scaffolds. Second, the reward design remains environment-dependent; although the underlying
+concepts are universal, their implementation is tied to the specific log formats and action spaces of
+CAGE 4 and CyberWheel. Future work will focus on automating log parsing and reward discovery
+to move toward a truly zero-shot, adaptive red agent.
+9
+Preprint (To appear at ICLR 2027)</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To validate the efficacy of Trident&#x27;s reward design, we evaluate the reward formulation at a macro
+level by analyzing the relationship between the red agent&#x27;s verifiable red reward and the actual
+degradation of the defender&#x27;s blue reward.
+This relationship is demonstrated through two distinct perspectives. First, Figure 6 illustrates the
+learning dynamics over time. Across all evaluated DRL defenders in both CAGE 4 and CyberWheel,
+as the red agent optimizes its policy and the Red Reward increases, the Blue Reward experiences a
+mirrored, consistent degradation. Second, Figure 7 formalizes this relationship statistically via scatter
+plots of episodic outcomes, removing the temporal dimension. In CAGE 4, the Pearson correlation
+coefficients range from −0.87 to −0.94, demonstrating an exceptionally tight mathematical alignment
+between our rule-based proxy rewards and the true systemic </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compromise of the DRL defenders. A
+similar negative trend is successfully maintained in CyberWheel (Spearman: −0.73), confirming the
+cross-environment robustness of the reward framework.
+GNN
+ HMARL3
+ HMARL4
+ MARL</blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPO (NN)
+CAGE 4 CyberWheel
+Red Reward
+Blue Reward
+Timesteps
+Figure 6:Learning dynamics of verifiable tactical rewards against defender performance.As
+the RLVR process progresses (x-axis: episodes), the red agent successfully maximizes its verifiable
+reward, consistently driving the blue agent&#x27;s accumulated reward into a steep decline.
+Note on micro-level ablation:While a fine-grained ablation of individual tactical weights (e.g.,
+qimpact vs. qpriv_esc) would be ideal, exhaustively tuning these parameters presents a combinatorial
+explosion that is practically infeasible. Therefore, we rely on heuristic weights based on domain
+expertise for this study, leaving automated reward optimization as future work.
+23
+Preprint (To appear at ICLR 2027)
+CAGE 4 CyberWheel
+Blue Reward
+GNN
+Pearson Corr : -0.9337
+Spearman Corr: -0.8864
+HMARL3
+Pearson Corr : -0.8762
+Spearman Corr: -0.9095
+HMARL4
+Pearson </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Corr : -0.9110
+Spearman Corr: -0.8108
+MARL
+Pearson Corr : -0.9428
+Spearman Corr: -0.9077
+
+PPO (NN)
+Pearson Corr : -0.4201
+Spearman Corr: -0.7250
+Red Reward
+Figure 7:Correlation between verifiable tactical rewards and defender performance.Scatter
+plots illustrating the strong negative correlation between Trident&#x27;s episodic rewards and the blue
+agent&#x27;s rewards. The high correlation coefficients validate that our verifiable reward signal serves as
+a high-fidelity proxy for actual system compromise across different environments.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

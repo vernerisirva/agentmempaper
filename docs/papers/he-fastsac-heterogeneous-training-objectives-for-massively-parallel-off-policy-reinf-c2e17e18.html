@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>HE-FastSAC: Heterogeneous Training Objectives for Massively Parallel Off-Policy Reinforcement Learning</h1>
           <p class="hero-copy">Thomas Bi, Carmelo Sferrazza, Raffaello D&#x27;Andrea</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,370 @@
             <p>Off-policy reinforcement learning has recently emerged as an alternative to on-policy methods on massively parallel simulators, since reusing replay-buffer data improves sample efficiency. Current recipes in this regime optimize actor and critic under a single training objective, whose hyperparameters are tuned per...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This is an exceptionally thorough empirical study addressing a relevant scalability question in GPU-accelerated off-policy reinforcement learning, backed by extensive ablations and solid statistical reporting.</p>
+      <p>The authors document tasks where performance decreases (such as HumanoidBench stair and DMC HopperHop), describe the heuristic nature of uncorrected n-step off-policy updates, and discuss limitations regarding manual grid selection.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:21:49.290828+00:00.</p>
+        <p>Coverage: 96265 of 96265 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Off-policy reinforcement learning has recently emerged as an alternative to on-
+policy methods on massively parallel simulators, since reusing replay-buffer data
+improves sample efficiency. Current recipes in this regime optimize actor and
+critic under a single training objective, whose hyperparameters are tuned per task
+or per benchmark suite. In this paper, we present HE-FastSAC, which instead
+trains a population of policies under heterogeneous training objectives in a sin-
+gle run, with minimal overhead. To this end, we partition the parallel environ-
+ments into groups, each with its own target entropy and discount factor. The
+groups share a single actor and critic conditioned on the two values, and each
+group is trained on the data collected by all groups. When evaluated on 56
+continuous-control tasks from four benchmark suites, HE-FastSAC outperforms
+strong off-policy baselines in </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sample efficiency and final score, with one fixed
+hyperparameter set and the same group&#x27;s policy deployed on every task. Ab-
+lations show that a group benefits both from the data collected by groups with
+other training objectives and from sharing the networks with them. Project page:
+https://thomasbi.me/hefastsac
+0
+0.5
+1
+0.54
+0.64 0.64
+0.76
+Mean normalized score
+AUC (56 tasks)
+0.70 0.78 0.81 0.89
+Final score (56 tasks)
+0
+40k
+80k
+24k
+34k
+60k
+39k
+58k
+reference
+optimized
+Steps per second
+0 0.5 1
+0
+0.5
+1
+Fraction of training budget
+Learning curve (56 tasks)
+FastTD3 FastSAC FlashSAC HE-FastSAC
+Figure 1: Benchmark summary. With one fixed hyperparameter set and the same group deployed on
+56 tasks from four suites, HE-FastSAC outperforms FastSAC, FlashSAC, and FastTD3 in area under
+the learning curve (AUC) and in final score. Bars and curve show the mean of normalized scores
+over 5 seeds with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a single run. We split the parallel environments into groups and train one policy per
+group, each with its own target entropy and discount factor. All groups share one actor and one critic,
+which take these two values as input so that each group keeps its own policy and value function.
+Since FastSAC is off-policy, we train every policy on the experience that all groups collect. Training
+the population takes only 2 to 11% longer per iteration than training a single policy, since the number
+of environments, the networks, and the batch size stay the same.
+We find that the policy of each group learns faster and reaches a higher final score than when it is
+trained alone. As a result, one run yields a good policy for each training objective. Further, the
+gain comes about equally from the more diverse experience and from training one network on all
+training objectives. Our interpretation is </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>higher value keeps it more ran-
+dom. The standard heuristic sets ¯H=−|A|, where|A|is the action dimension, and we state target
+entropies in units of|A|throughout. The discount factor controls how far into the future rewards
+count, with an effective horizon of1/(1−γ)steps. Together with the reward, ¯Handγspecify the
+training objective.
+2
+Nparallel environments
+discount factorγ g
+0.97 0.99 0.995
+target entropy ¯Hg +0.25|A|
+0
+−|A|
+replay buffer
+sample
+relabel to a
+random group actor, critic
+conditioned on ¯Hg,γ g
+nine training objectives
+each policy steps the environments of its group
+Figure 2: Overview of HE-FastSAC. The parallel environments (squares) are split into nine groups,
+each with its own target entropy and discount factor. The groups share the replay buffer, the actor,
+and the critic. Every sampled transition (bar) is relabeled to a random group, so each group learns
+from the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HE-FastSAC extends FastSAC to a population of policies. We first add two components adopted
+from FlashSAC (Kim et al., 2026) to FastSAC, reward normalization with a fixed critic support (RN)
+and noise repeat (NR). We call the result FastSAC+RN+NR and use it as the baseline whenever we
+measure the effect of the population. HE-FastSAC then splits the environments into groups with
+their own target entropy and discount factor, conditions one actor and one critic on these two values,
+and trains every group on the experience of all groups through cross-mixture relabeling (Figure 2).
+With a single group, it reduces to FastSAC+RN+NR.
+Base recipe.The base recipe is FastSAC (Section 2) with two changes adopted from FlashSAC,
+reward normalization for the critic and noise repeat for exploration. FastSAC&#x27;s categorical critic rep-
+resents only returns inside its support, which must match the task&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and occasionally gives
+long ones (Dabney et al., 2021). All other parts follow FastSAC, with one set of hyperparameters
+that we use unchanged on every task and suite (Appendix A).
+Groups.We split theNparallel environments evenly intoKgroups by interleaving them, i.e.,
+environmentibelongs to groupimodKfor the whole run. A groupgis defined by its target
+entropy ¯Hg and its discount factorγ g, the two values that FastSAC tunes per task. We useK= 9
+groups on the grid ¯Hg ∈ {0.25,0,−1} · |A|,γg ∈ {0.97,0.99,0.995}, which combines values
+common in prior recipes (Haarnoja et al., 2018b; Seo et al., 2025a; Kim et al., 2026; Hansen et al.,
+3
+2024) with a more exploratory target entropy of0.25· |A|. Each group has its own temperatureαg,
+adjusted to ¯Hg by the dual loss of Section 2, and one reward normalizer per discount factor tracks
+the returns of all environments, since the scale ofG t depends </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>onγ.
+One actor and one critic.We use one actor and one critic for all groups, so that both are trained on
+all training objectives and do not grow withK. To represent a different policy and value per group,
+we append the group&#x27;s target entropy and its log horizonlog 11−γg to the input, standardize them
+over the grid, and denote this vector byc g. Unlike a one-hot group index,c g has two dimensions for
+anyK, gives groups with similar values similar inputs, and could in principle take values between
+the grid points, which we do not evaluate. The log horizon separates the discount factors, which lie
+close together as values (0.97,0.99, and0.995) but imply horizons of about 33, 100, and 200 steps.
+Unless noted otherwise, we evaluate HE-FastSAC with the actor conditioned on the default group,
+¯H= 0andγ= 0.99, which are the values we use for FastSAC.
+Cross-mixture relabeling.If each group were </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained only on its own transitions, an exploitative
+group would rarely see the rewards found by the exploratory ones. We therefore train every group on
+the experience of all groups, as in the cross-mixture training of MEME (Kapturowski et al., 2023).
+At every gradient update, each sampled transition is assigned a groupg′ drawn uniformly at random,
+independent of the group that collected it. The transition then updates the actor, the critic, and the
+temperature ofg ′ only, whereas in MEME each sample updates every member.
+For a one-step target, a transition(s, a, r, s′)relabeled tog ′ has the critic target
+y= ˜r+γ g′
+(︂
+Q ¯ϕ(s′, a′, cg′)−α g′ logπ θ(a′ |s ′, cg′))︂, a ′ ∼π θ(· |s′, cg′),(1)
+whereQ ¯ϕ is the target critic and˜ris normalized with the normalizer ofγ g′. Every group-dependent
+quantity of the target is that ofg ′: the discount factor, the temperature, the reward normalizer, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first compare HE-FastSAC with other off-policy methods (Section 4.1). We then measure what
+a policy gains from the population (Section 4.2), what selecting the deploy group per task adds
+(Section 4.3), and how much more time the population takes to train (Section 4.4). Section 5 then
+analyzes the gain from the population in more detail.
+Setup.We evaluate on 56 tasks from four benchmark suites, MuJoCo Playground (Zakka et al.,
+2025), IsaacLab (Mittal et al., 2025), HumanoidBench (Sferrazza et al., 2024), and ManiSkill (Tao
+et al., 2024), which range from classic control to humanoid locomotion and manipulation (Ap-
+pendix B). We report Playground as two suites, DMC for its port of the DeepMind Control
+Suite (Tassa et al., 2018) and joystick for its humanoid locomotion tasks. On each suite, all methods
+use the same number of parallel environments and gradient updates (Appendix A). We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>normalize
+the returns of each task by a published reference score. We report the final score, i.e., the mean over
+the last three evaluations, and the area under the learning curve (AUC), which also reflects how fast
+a method learns. Both are aggregated over the tasks and five seeds as the mean and the interquartile
+mean (IQM) with 95% stratified bootstrap confidence intervals (Agarwal et al., 2021).
+Baselines.We compare against FastSAC (Seo et al., 2025a), FlashSAC (Kim et al., 2026), and
+FastTD3 (Seo et al., 2025b). FastSAC runs in our implementation with our hyperparameters, while
+FlashSAC and FastTD3 use their published configurations, which are set per suite and per task, re-
+spectively (Appendix A). In order to isolate the effect of the population, we also compare against
+FastSAC+RN+NR, which is HE-FastSAC with a single group at the default target entropy and dis-
+count factor.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pooled over the 56 tasks, HE-FastSAC learns faster and reaches a higher final score than every
+baseline (Figure 3, top). Its mean final score is 0.89, compared to 0.81 for FlashSAC, the best of the
+three published methods. HE-FastSAC reaches this with one set of hyperparameters and the same
+group deployed on every task, whereas FlashSAC sets its hyperparameters per suite and FastTD3
+per task. It also has the highest AUC on every suite and the highest final score on every suite except
+joystick, where FlashSAC ends higher (Figure 3, bottom; Figure 8).</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A policy learns faster and reaches a higher final score inside the population than when it is trained
+alone with the same target entropy and discount factor. Figure 4 shows this by adding one compo-
+nent at a time to FastSAC. With reward normalization and noise repeat, FastSAC+RN+NR already
+outperforms FastSAC, FlashSAC, and FastTD3 (Table 5), and the population improves it further.
+The target entropies and the discount factors both contribute to this gain, but on different suites
+(Figure 8). In final score, the target entropies help most on HumanoidBench and ManiSkill, and
+the discount factors on joystick and IsaacLab, so we vary both. The gain also depends on the
+5
+0.97 0.99 0.995
+−|A|
+0
++0.25|A|
+0.64
+0.72
+0.74
+0.86 0.80
+0.88 0.87
+0.81 0.86
+γ
+¯H
+(b) Trained alone
+0.97 0.99 0.995
+0.89 0.92 0.93
+0.91 0.94 0.94
+0.89 0.92 0.92
+γ
+(c) In the population
+0.97 0.99 0.995
++0.03 +0.12
++0.03 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HE-FastSAC trains nine policies in only 2 to 11% more time than FastSAC+RN+NR needs for one
+(Table 10). The overhead is small because the nine policies share one network and every update uses
+a batch of the same size. HE-FastSAC also has a higher throughput than FlashSAC, FastTD3, and
+the reference implementation of FastSAC (Appendix E).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A single training objective might perform as well as the population if its target entropy and discount
+factor were tuned for each task. In order to test this, we train FastSAC+RN+NR with each of the
+nine configurations of our grid and pick the best one per task. We pick it either on the same seeds
+it is scored on (in-sample), which favors the sweep, or on the other four seeds (leave-one-seed-out).
+HE-FastSAC matches both with the same default group on every task (Figure 5a), and it needs one
+run per task instead of nine.
+6
+0.8 0.9
+FastSAC+RN+NR 1 1
+independent networks 9 1
+homogeneous behavior 1 9
+HE-FastSAC 9 9
+relabeling off 9 9 †
+noise scales only 1 1 ‡
+Mean final score
+0.65 0.7 0.75
+Mean AUCcollect train
+Figure 6: Heterogeneous collection versus joint training on the 12-task subset. Each factor gives
+part of the gain over FastSAC+RN+NR and only both give all of it; relabeling off </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every one of the nine groups reaches a higher final score inside the population than when it is trained
+alone (Figure 5b to d). The groups with the longest horizon gain the most, as they are the worst of
+the grid when trained alone but reach the level of the others inside the population. We attribute this
+to the shared critic. Values over a long horizon are slow to learn alone, but the shared critic learns
+them together with the values over shorter horizons. The population thus turns nine configurations
+of unequal quality into nine policies of similar quality, which is why one fixed group can match
+per-task tuning.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HE-FastSAC differs from FastSAC+RN+NR in two ways. Nine policies collect the experience
+instead of one (heterogeneous collection), and one network is trained on nine training objectives
+instead of one (joint training). In order to separate the two, we train one variant with each factor
+alone (Figure 6). The independent networks keep the heterogeneous collection but give every group
+its own actor and critic, trained on the shared replay buffer as in CERL (Khadka et al., 2019), which
+takes nine times the parameters and update compute of HE-FastSAC. The homogeneous-behavior
+variant keeps the joint training but lets the default group&#x27;s policy step every environment.
+Both factors matter, as each of them alone gives about half of the gain in final score. We attribute
+the gain from heterogeneous collection to states and rewards that only some of the policies reach,
+and the gain from joint </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The gain holds across different choices of the grid. We train HE-FastSAC on four other grids, two
+with fewer or more groups and two with halved or doubled ranges, and the default group outper-
+7
+FastSAC+RN+NR 1 4096
+HE-FastSAC 9 455
+2×2 grid 4 1024
+5×5 grid 25 164
+half range 9 455
+double range 9 455
+0.85 0.9 0.95
+Mean final score
+0.7 0.75
+Mean AUCK N/K grid
+Figure 7: Sensitivity to the grid on the 12-task subset. The default group outperforms Fast-
+SAC+RN+NR on every grid, and its gain is smallest with doubled ranges. The columns give the
+number of groupsK, the environments per groupN/KatN= 4096, and the grid, with log horizon
+to the right and target entropy up. Dashed rules mark FastSAC+RN+NR and HE-FastSAC.
+forms FastSAC+RN+NR on all of them (Figure 7; Appendix F). The number of groups, and with
+it the number of environments per group, has little influence, as four and 25 groups </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The gain is not specific to FastSAC, as adding a population of nine groups to FlashSAC (Kim et al.,
+2026) also improves its AUC and final score (HE-FlashSAC in Table 11). Its groups combine three
+target entropies around FlashSAC&#x27;s default with our three discount factors (Appendix F). As before,
+the grid and the deployed group are the same on every task, whereas FlashSAC sets its discount
+factor per suite. On the two joystick tasks, however, FlashSAC with its own discount factor scores
+higher.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A HYPERPARAMETERS AND IMPLEMENTATION DETAILS
+FastSAC+RN+NR and HE-FastSAC use one hyperparameter set across all benchmarks (Table 1),
+chosen for FastSAC and used unchanged for HE-FastSAC. The set was fixed in preliminary experi-
+ments before the benchmark runs and was not tuned per task or per suite; most values are the defaults
+of FastSAC&#x27;s reference implementation or values commonly used in this regime (Seo et al., 2025b;
+Kim et al., 2026).
+Table 1: Hyperparameters of FastSAC, FastSAC+RN+NR, and HE-FastSAC. Values spanning the
+three columns are shared. Per-task critic supports of FastSAC are in Table 4.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conditioning vectorsc g; environmentiin groupg(i) =imodK; ac-
+torπ θ; critic headsQ ϕ1 , Qϕ2 with targetsQ ¯ϕ1 , Q¯ϕ2; temperaturesα 0, . . . , αK−1; replay bufferD
+1:foreach environment stepdo
+2:a i ∼π θ(· |si, cg(i))for every environmenti, with noise repeat
+3:step the environments; store the transitions inD; update the reward normalizer of eachγ g
+4:foru= 1, . . . , Udo
+5:sampleB n-step transitions fromD
+6:drawg ′ ∼Uniform{0, . . . , K−1}for each transition
+7:a ′ ∼π θ(· |st+m, cg′)for each transition
+8:y j =R g′ +b γmg′
+(︁
+Q ¯ϕj (st+m, a′, cg′)−α g′ logπ θ(a′ |s t+m, cg′))︁ forj∈ {1,2}
+9:ϕ j ←ϕ j −λ ˆ∇ϕj LQ(ϕj;y j)forj∈ {1,2}
+10:logα g ←logα g −λ ˆ∇logα g
+[︁
+−αg
+(︁¯ℓg + ¯Hg)︁]︁ for each groupg
+11:ifuis eventhen
+12:θ←θ−λ ˆ∇θ E[︁αg′ logπ θ(a|s, c g′)−min j Qϕj (s, a, cg′)]︁,a∼π θ(· |s, cg′)
+13:end if
+14: ¯ϕj ←τ ϕj + (1−τ) ¯ϕj forj∈ {1,2}
+15:end for
+16:end for
+which spawns the robots </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C FULL RESULTS
+Table 5 gives the pooled values behind Figures 3 and 4, and Table 6 their sensitivity to the aggre-
+gation. Figure 8 breaks them down per suite, Tables 7 and 8 per task, and Figures 9 to 13 show the
+learning curves of all 56 tasks.
+Differences between components and tasks.Of the two components adopted from FlashSAC,
+reward normalization changes the pooled scores little on its own, since its role is to replace a per-
+task critic support with one fixed support for every task. Noise repeat adds a clear gain on both
+metrics, in line with what FlashSAC reports. Together, the target-entropy and discount groups add
+0.05 over FastSAC+RN+NR in both mean final score and mean AUC. In final score, the discount
+groups help on DMC, joystick, and IsaacLab, at some cost on HumanoidBench. HE-FastSAC scores
+below FastSAC+RN+NR on HumanoidBench stair and on DMC HopperHop. On ManiSkill, </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every
+method except FastTD3 is at or near the success ceiling on three of the four tasks, and only the
+fourth, PickSingleYCB, separates their final scores.
+Statistics.Every interval is a 95% stratified bootstrap confidence interval in the manner of Agarwal
+et al. (2021). The tasks are fixed strata and the five runs of each task are resampled with replacement,
+so the intervals describe the uncertainty over seeds on these tasks and not over unseen tasks. The
+interval on a difference between two methods resamples the two methods independently, which
+is conservative for methods computed from the same runs, such as the selected group against the
+default group. The IQM is the mean of the middle half of all runs of all tasks. On the 12-task subset
+of Section 5 this window holds 30 of 60 runs and covers different tasks for different methods, so
+the tables of Appendix F report the mean only. The </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.553] 0.563 [0.545, 0.581] 0.700 [0.688, 0.711] 0.778 [0.762, 0.793]
+FlashSAC 0.638 [0.629, 0.646] 0.685 [0.678, 0.694] 0.811 [0.797, 0.825] 0.892 [0.879, 0.903]
+FastSAC 0.642 [0.632, 0.652] 0.675 [0.661, 0.688] 0.778 [0.764, 0.791] 0.839 [0.824, 0.854]
++RN 0.650 [0.642, 0.658] 0.699 [0.690, 0.709] 0.770 [0.758, 0.783] 0.835 [0.820, 0.849]
++RN+NR 0.711 [0.705, 0.717] 0.762 [0.755, 0.769] 0.837 [0.827, 0.846] 0.897 [0.890, 0.903]
++entropy groups (K=3) 0.740 [0.734, 0.745] 0.786 [0.779, 0.792] 0.875 [0.868, 0.882] 0.920 [0.915, 0.924]
++discount groups (K=9): HE-FastSAC 0.758 [0.754, 0.763] 0.816 [0.810, 0.822] 0.887 [0.882, 0.892] 0.928 [0.926, 0.931]
++deploy-group selection0.772[0.767, 0.776]0.825[0.820, 0.830]0.901[0.896, 0.905]0.937[0.934, 0.939]
+19
+Table 6: Sensitivity of the pooled means to the aggregation. Mean AUC and mean final score of the
+rows of Table 5, pooled over the 56 </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>11: Pooled results on the 12-task analysis subset (Figures 5, 6, and 7 and Section 5.5). Mean
+of the normalized AUC and final score, with confidence intervals in brackets. The in-sample best
+configuration is selected on the evaluations it is scored on and is a bound.
+Method Mean AUC Mean final score
+FastSAC+RN+NR(0,0.99)0.681 [0.674, 0.688] 0.870 [0.845, 0.887]
+best per task, in-sample (bound) 0.767 [0.758, 0.777] 0.930 [0.924, 0.935]
+best per task, leave-one-seed-out 0.757 [0.751, 0.764] 0.911 [0.890, 0.929]
+per-environment noise scales 0.666 [0.654, 0.680] 0.858 [0.840, 0.876]
+HE-FastSAC, entropy groups only (K=3) 0.714 [0.706, 0.722] 0.895 [0.884, 0.904]
+HE-FastSAC, default group 0.769 [0.762, 0.778] 0.942 [0.938, 0.946]
++deploy-group selection 0.776 [0.768, 0.784] 0.948 [0.940, 0.954]
+relabeling off (shared network, own data) 0.658 [0.648, 0.669] 0.807 [0.779, 0.832]
+independent </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the analysis tasks.
+Mean final score and mean AUC of FastSAC+RN+NR trained alone at the group&#x27;s target entropy
+and discount factor, of the group inside HE-FastSAC, and their difference, with confidence intervals
+in brackets; the values behind Figure 5b to d. Groups are labeled by target entropy in units of|A|
+and discount factor.
+Group( ¯H/|A|, γ)Mean final score Mean AUC
+alone inside difference alone inside difference
+(+0.25,0.97)0.813 0.893 +0.080 [+0.059, +0.102] 0.676 0.717 +0.041 [+0.027, +0.055]
+(+0.25,0.99)0.858 0.925 +0.067 [+0.051, +0.083] 0.671 0.751 +0.080 [+0.068, +0.092]
+(+0.25,0.995)0.745 0.924 +0.179 [+0.158, +0.196] 0.605 0.746 +0.142 [+0.132, +0.152]
+(0,0.97)0.879 0.910 +0.031 [+0.006, +0.061] 0.731 0.739 +0.008 [-0.005, +0.021]
+(0,0.99)0.870 0.942 +0.072 [+0.054, +0.097] 0.681 0.769 +0.088 [+0.078, +0.099]
+(0,0.995)0.716 0.943 +0.228 [+0.212, +0.245] 0.589 0.766 </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>factor, with a mean
+ρgh of 0.70 for pairs with the same discount factor and 0.14 for the pairs with the shortest and the
+longest horizon. Nevertheless, no pair of groups conflicts, asρ gh is positive on average for every
+pair. An optimizer step works against a group slightly more often than in the reference, in which
+only mini-batch noise can cause it. With doubled ranges, the gradients align less, while every pair
+remains aligned on average and a step works against a group about as often as on our grid. We
+interpret these results as follows. The training objectives of the groups differ enough to point their
+gradients in partly different directions, but not enough for an update to systematically work against
+any of them, even with doubled ranges. This agrees with Section 5.3, where giving each group its
+own actor and critic does not improve on sharing them.
+Table 14: Gradient alignment </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>between groups on the analysis tasks. The gradients of the groups of
+HE-FastSAC point in partly different directions, yet an optimizer step works against a group only
+slightly more often than in the reference. Mean cosineρ gh over all pairs of groups, and the share
+of measurements in which one optimizer step works against a group, with confidence intervals in
+brackets.
+Mean cosineρ gh Step against a group (%)
+Method Critic Actor Critic Actor
+FastSAC+RN+NR, nine random parts 1.00 [1.00, 1.01] 1.00 [1.00, 1.00] 9.2 [9.0, 9.4] 2.2 [2.1, 2.2]
+HE-FastSAC 0.38 [0.37, 0.39] 0.50 [0.49, 0.50] 11.7 [11.6, 11.9] 2.6 [2.6, 2.7]
+double range 0.21 [0.21, 0.22] 0.32 [0.31, 0.32] 11.2 [11.0, 11.4] 2.6 [2.5, 2.7]
+H UNCORRECTEDn-STEP RETURNS
+We train HE-FastSAC and FastSAC+RN+NR with 1-step returns on the analysis tasks, in order to
+test whether the gain of HE-FastSAC depends on the uncorrectedn-step </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>between the expected values of the two targets, relative to the standard deviation of the
+uncorrected one across transitions. The uncorrected target is lower than the Retrace target by 1.2%
+of this standard deviation for HE-FastSAC and by 0.8% for FastSAC+RN+NR. For HE-FastSAC,
+the difference is about as large for transitions collected by another group as for those collected by the
+group they are relabeled to (1.2% and 1.3%). Relabeling thus adds no bias beyond the one the un-
+corrected return already has on a group&#x27;s own transitions, which are also off-policy since an earlier
+version of its policy collected them.
+Table 15: Uncorrected 3-step against 1-step returns on the analysis tasks. Both methods perform
+worse with 1-step returns, while the gain of HE-FastSAC is at least as large. Mean AUC and mean
+final score, and the gain of HE-FastSAC over FastSAC+RN+NR, with confidence intervals </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in brack-
+ets.
+3-step return (ours) 1-step return
+Method Mean AUC Mean final score Mean AUC Mean final score
+FastSAC+RN+NR 0.681 [0.674, 0.688] 0.870 [0.845, 0.887] 0.563 [0.553, 0.573] 0.773 [0.756, 0.788]
+HE-FastSAC 0.769 [0.762, 0.778] 0.942 [0.938, 0.946] 0.666 [0.656, 0.676] 0.847 [0.837, 0.858]
+Gain of HE-FastSAC +0.088 [+0.078, +0.099] +0.072 [+0.054, +0.097] +0.103 [+0.089, +0.117] +0.074 [+0.056, +0.094]
+31</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +436,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

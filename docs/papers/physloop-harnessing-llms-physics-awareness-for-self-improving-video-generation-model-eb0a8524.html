@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models</h1>
           <p class="hero-copy">Yuxuan Chen, Xiaojie Li, Hao Chen, Juncheng Ma, Kewei Zhang, Zhongjing Du, Guoqiang Wei, Fangfang Wang, Zhen Dong, Zhiyang Dou, Liming Zhao, Yan Zeng, Jianwei Zhang, Daquan Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,233 @@
             <p>Video generation models produce visually realistic videos but still struggle with physical dynamics and causal consistency. Learning from generated videos requires fine-grained physical supervision, yet reliable quality judgments, correction pairs, and controlled variations are difficult to obtain. Large language mo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a robust, well-engineered methodology addressing a prominent limitation in generative video modeling, accompanied by comprehensive empirical validation across both independent human judgments and external benchmarks.</p>
+      <p>The authors clearly acknowledge simulator coverage boundaries, potential discrepancies introduced by appearance refiners, sensitivity to unobserved initial conditions, and remaining hurdles before closing the recursive self-improvement training loop.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:11:56.017698+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:22:12.706847+00:00.</p>
+        <p>Coverage: 68455 of 68455 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video generation models produce visually realistic videos but still struggle with physical dynamics
+and causal consistency. Learning from generated videos requires fine-grained physical supervision, yet
+reliable quality judgments, correction pairs, and controlled variations are difficult to obtain. Large
+language models (LLMs) possess physical knowledge, but struggle to reliably guide video generation
+models in producing their training videos. We presentPhysLoop, a unified harness designed to
+support physically grounded self-improvement in video generation models. The harness guides and
+constrains LLMs throughout video generation, selection, and correction, distilling their physical
+knowledge into physically consistent videos. The framework supports controllable training-data
+construction and inference-time video repair. By identifying and correcting failures, PhysLoop marks
+a key </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1Overview of PhysLoop and its two applications: training-data construction and video repair. The harness
+guides LLMs to identify physical errors and generate physically consistent videos through simulators and other tools.
+generated behavior satisfies the intended physical requirements. Feedback from these outcomes guides the
+LLM in correcting how its knowledge is applied, while repeated assessment determines which videos are
+suitable to retain. The accepted videos serve as physical supervision from which video generation models can
+learn, providing a path to distilling the LLM&#x27;s physical knowledge, made executable and checked in simulation,
+into their generated behavior. This paper builds and evaluates this supervision; fine-tuning on it to close the
+loop is the next step. The same workflow supports controllable training-data construction and the assessment
+and repair of </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>physical errors in generated videos.
+We make the following contributions:
+• A simulator-grounded harness toward RSI.PhysLoop guides an LLM agent to turn its physical knowledge
+into executable simulations, verifies both the simulated event and the refined video against one task
+specification, and returns failures to the responsible stage, providing the data-construction, assessment,
+and repair steps that a self-improvement loop for video models requires.
+• Two applications of one workflow.The harness constructs training data through controlled parameter
+variation and repairs physical errors in existing videos through interval replacement.
+• Data and benchmarks.We build PhysLoop-100K (100K refined video–text pairs from 2.5K events,
+with their generating configurations and simulator depth, instance segmentation, and object-state
+annotations) and two evaluation sets, PhysLoop-Gen (100 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks) and PhysLoop-Repair (50 tasks).
+• Evaluation.We compare PhysLoop with three standalone video generators and five variants that replace
+the agent backbone or replace or remove the refiner, using blinded human judgments, automatic metrics,
+and the external Physics-IQ Verified benchmark.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PhysLoop takes a text request, optionally accompanied by image or video references, and returns a generated
+or repaired video together with its task specification and run record. As shown in Figure 1, the same LLM
+takes on six roles in the workflow: (1) writing the task specification, (2) acquiring assets and building the scene,
+(3) running simulation and rendering through the simulator, (4) verifying the simulation, (5) invoking a video
+generation model, therefiner, to refine appearance, and (6) verifying the final video. Data construction and
+video repair share this workflow, with task constraints and outputs specific to each application (Sections 3.5
+and 3.6).
+4
+(b)  Controlled variation
+v = 1.5 m/s
+Before impact
+Intact
+v = 3.0 m/s
+Before impact
+Cracked
+v = 5.0 m/s
+Before impact
+Shattered
+(c)  Representative diverse cases
+Rigid-body interaction
+ Cloth motion
+Fluid behavior
+ Complex </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unreal Engine (UE) [9] is the primary simulator integrated into the harness, while Taichi [19] and Genesis [2]
+provide additional support. Given the initial conditions and permitted actions specified by the agent, the
+physics solver numerically computes the resulting motion according to the physical model of the scene.
+Simulator adapters are conversion interfaces that translate scene configurations into each simulator&#x27;s inputs
+and transfer the resulting motion to UE with aligned coordinates and timing.
+Multiple camera views share the same simulation timeline. Alongside RGB, the harness captures depth and
+instance segmentation and records object states and backend-provided contact or event signals. Each frame
+is linked to its simulation time and camera configuration, allowing verification to relate visible behavior to
+physical states.
+After simulation checks pass, appearance refinement </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Successful execution does not establish that the requested event occurred. The verifier compares simulation
+states and visual observations with the predefined event requirements and physical conditions. For a collision
+task, it checks whether contact occurred and whether the subsequent motion satisfies the specification.
+Conservation checks account for external forces, dissipation, and numerical error.
+The final-video check evaluates whether visible behavior preserves the target event and its physical relationships
+after refinement. Refinement may alter motion that passed simulation checks, so the verifier reassesses the
+refined result against the same event requirements.
+If either simulation or final-video verification fails, the verifier returns a failure description with supporting
+simulation or visual evidence to the agent. Using this feedback and the recorded history, the agent </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revises
+the configuration for the responsible stage. A missed collision may require changes to the scene or initial
+conditions, while a refinement error may require different refiner inputs.
+Execution ends when all required checks pass or a user-set budget on revision rounds and video-model calls is
+exhausted; if no candidate passes, PhysLoop returns the candidate with the fewest failed checks and marks its
+unresolved failures in the run record. The specification, configurations, observations, and revision history
+remain linked in this record. Human review is optional: users can review candidates during verification, and
+their judgments are recorded together with automated checks and agent revisions.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frame rate and contains
+exactlyb−aframes. The output is assembled as
+V ′ =V 0:a ∥ ˆVa:b ∥V b:T ,(1)
+where ∥ denotes concatenation at the original frame boundaries. The splice retains the source segments
+outside[a, b). The same operation reconstructs the full clip whena= 0andb=T.
+6
+Method Human (Gen) Model (Gen) Task
+Phys. Real. Causal Win PC SA IQ AQ Gen Repair P-IQ
+Video Generation Models
+Gemini Omni 3.11 3.82 3.18 18.94 20.7939.1771.17 50.40 49.00 14.67 31.66
+H3 3.63 4.27 3.55 44.9322.9838.68 68.47 50.62 53.00 18.00 28.14
+Seedance 2.5 3.804.293.80 53.79 21.51 38.69 67.6350.6373.00 19.33 48.07
+Seedance 2.5
+Claude Opus 5 3.82 3.82 3.84 64.18 20.23 36.69 67.66 49.71 71.00 78.6753.75
+Kimi K3 3.63 3.69 3.69 54.41 19.90 37.32 68.54 50.42 69.00 68.67 52.04
+GPT-6 Astra
+Gemini Omni 3.53 2.96 3.51 45.45 12.71 35.8475.1146.72 67.00 62.00 12.08
+H3 3.86 3.45 3.90 58.21 17.48 37.12 68.77 48.65 73.00 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PhysLoop-100K covers broad physical categories, including kinematics, dynamics, rigid-body dynamics,
+magnetism, fluid mechanics, flexible and elastic materials, and fragmentation and fracture. For each case, the
+system automatically varies relevant physical parameters, such as mass and initial velocity, together with
+assets, scenes, lighting, and camera views. The dataset includes all valid combinations of the parameter
+settings defined for each case, allowing users to select configurations of interest.
+PhysLoop-100K contains 100,000 accepted videos from 2,500 distinct physical events. Each event contributes
+an average of 40 videos from 3–5 viewpoints, with 2–4 key parameters varied across multiple values. Alongside
+refined video–text pairs and their generating configurations, the dataset provides the original simulation
+renders with their corresponding depth maps, instance segmentation </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maps, and object states. We split the
+dataset by source event, keeping all views and parameter variants of an event in the same split. Three
+annotators provided 7,500 judgments on a random sample of 2,500 accepted videos. Of these judgments, 6,225
+(83.0%) indicated both physical consistency with the task specification and preservation of the simulated
+motion after refinement. Treating individual judgments as independent, the 95% Wilson confidence interval
+was 82.13%–83.83%. The supplementary material lists representative event families and examples of their
+parameter grids.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate video generation on PhysLoop-Gen, video repair on PhysLoop-Repair, and how well generated
+video continuations match recorded physical events on Physics-IQ Verified. The default configuration uses
+GPT-6 Astra [35] as the agent backbone and Seedance 2.5 [7] for video refinement. With the refiner fixed, we
+compare the default backbone against Claude Opus 5 [1] and Kimi K3 [32]. With the backbone fixed, we
+compare the default refiner against MiniMax H3 [31], Gemini Omni (Gemini Omni 1.1 Flash) [15], and a
+no-refiner configuration.
+Across the three benchmarks, each method may call its video generation model up to five times per task and
+returns one final output; PhysLoop configurations also allow at most ten simulation revisions, and no human
+8
+review was used in these runs. For standalone baselines, we retain the first valid output. The supplementary
+material provides model </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Human Evaluation.The five-point attribute ratings and automatic quality metrics apply to PhysLoop-Gen.
+PhysLoop-Repair is evaluated using the human pass-vote rate defined below. Human raters score physical
+plausibility, visual realism, and causal consistency on five-point scales. Overall win rate reflects pairwise
+preferences for physical and visual quality, with ties counting as half a win. Each video is assigned to multiple
+raters, with method identities hidden and presentation order randomized.
+Automatic Evaluation.VideoPhy&#x27;s VideoCon-Physics evaluator [ 3] provides Auto-PC for physical common-
+sense and Auto-SA for adherence to the shared task description. VBench [21] measures imaging quality (IQ)
+and aesthetic quality (AQ). For each metric, we average scores over cases valid across compared configurations.
+Task-Specific Metrics.For PhysLoop-Gen, a task passes if pass votes strictly </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outnumber fail votes, and the
+task success rate is computed over all 100 tasks. For PhysLoop-Repair, we divide pass votes by all valid pass
+and fail votes across the 50 tasks for each method.
+Task-specific performance is the primary criterion, while human ratings provide the main assessment of
+generated-video quality. Compared with standalone Seedance 2.5, PhysLoop scores slightly lower on SA and
+AQ, lower on PC, and higher on IQ; the disagreement on physical plausibility may partly reflect limitations of
+automatic evaluation. Following prior work, we treat automatic metrics only as supporting references. They
+may favor visual styles common to video generators, while physical errors unfolding over time can be difficult
+to detect from sparsely sampled frames [4, 55].</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall Comparison.Table 1 summarizes results on PhysLoop-Gen, PhysLoop-Repair, and Physics-IQ
+Verified for standalone video generators and PhysLoop configurations. On PhysLoop-Gen, PhysLoop achieves
+an 85% task-success rate, compared with 73% for standalone Seedance 2.5. It also receives higher human
+ratings for physical plausibility (4.06 vs. 3.80) and causal consistency (4.12 vs. 3.80), although its visual
+realism rating is lower than that of standalone Seedance 2.5 (3.72 vs. 4.29). The gap in perceived realism is
+most apparent in material appearance and backgrounds.
+On PhysLoop-Repair, the pass-vote rate was 86.00% for PhysLoop and 19.33% for standalone Seedance 2.5,
+the strongest standalone baseline. All three standalone video generators received pass votes on fewer than 20%
+of valid judgments, showing that they struggle to satisfy the repair task&#x27;s combined requirements. A </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>successful
+repair must correct the physical error while preserving the required source content and connecting coherently
+to surrounding events. PhysLoop expresses these requirements in an explicit reconstruction task and checks
+both the simulated event and the refined video against them. These results support the shared workflow of
+scene construction, simulation, and verification for correcting existing videos, extending its utility beyond
+controllable generation. With GPT-6 Astra fixed, adding Seedance 2.5 refinement increased the generation
+task success rate from 80.00% to 85.00% and the repair pass-vote rate from 60.67% to 86.00%. Human-rated
+visual realism increases from 2.59 to 3.72, accompanied by slightly higher ratings for physical plausibility
+and causal consistency. Even without any video-model calls, the w/o Refiner configuration exceeds every
+standalone generator on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PhysLoop-Repair (60.67% vs.≤19.33%), so these gains do not come from repeated
+video sampling. Results also vary across refiners: H3 and Gemini Omni yield lower success rates on both
+tasks under the same backbone. The final video must satisfy both the requested appearance and the physical
+requirements of the task.
+On Physics-IQ Verified, the default configuration scores 52.06, compared with 48.07 for standalone Seedance</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(53.75), despite lower success on PhysLoop-Gen and PhysLoop-Repair. The differing rankings suggest that
+task completion and agreement with an observed physical continuation capture distinct aspects of performance.
+A plausible event may still differ from the specific dynamics of the reference video. Refiner choice also matters:
+9
+with GPT-6 Astra fixed, H3 and Gemini Omni score 39.10 and 12.08, respectively, both below the default
+Seedance 2.5 configuration.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PhysLoop depends on the coverage of its simulators, assets, and verification conditions. Reconstructing a
+video requires assumptions about unobserved geometry, materials, and initial states, so a valid simulation
+may not recover the original physical process. Appearance refinement can introduce new errors, and local
+replacement may be insufficient when a mistake has already changed later events. These limitations constrain
+which videos can be accepted as learning signals and may require human review for ambiguous cases.
+Extending PhysLoop to a complete RSI training loop requires connecting weakness discovery, candidate
+generation, verification and repair, data selection, and model updates across successive rounds. Each updated
+video model should influence which failures are targeted and which candidates are generated next. Future
+work must establish whether this process yields sustained </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gains on held-out events while preserving video
+quality and data diversity. Independent evaluation, tracking the effects of incorrect quality judgments, and
+controlling simulation and training costs will be necessary to support reliable self-improvement with decreasing
+human intervention.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced PhysLoop, a harness that guides LLMs to realize their physical knowledge as videos under
+simulator constraints. One workflow constructs training data, detects physical errors, and repairs them by
+interval replacement, improving human-judged task success and repair over standalone generators at some
+cost in realism. These are the capabilities that recursive self-improvement requires before any model update:
+PhysLoop provides a quality-control component toward RSI, and fine-tuning video models on its data to close
+the loop is our next step.
+LLM Usage Statement
+ChatGPT assisted in editing or refining author-produced writing, related work, code, experiments, figures,
+data, and research ideas. This assistance focused on refining existing material, with scientific decisions and
+interpretation remaining with the authors. GPT-6 Astra, Claude Opus 5, Kimi K3, Seedance, MiniMax
+H3, </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accepted videos
+from PhysLoop-100K, with one video per physical event. The sampled videos could differ across annotators.
+Annotators saw the refined video, its task specification, and the native simulation render, and judged whether
+the refined video was physically consistent with the specification and whether it preserved the simulated
+motion. Of the 7,500 judgments, 6,225 (83.0%) were positive on both criteria. Because every sampled video
+had passed the final verifier, this rate also measures how often the verifier&#x27;s acceptance agrees with human
+judgment.</blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>count,
+frame rate), that each camera moves only as declared, that the initial scene is free of unintended contacts,
+that compiled object placements match the simulator&#x27;s pre-simulation state, and, when a depth reference
+exists, that native depth agrees with the declared reference support surface (mean absolute error≤1cm, 95th
+percentile≤2cm). Joint frames must coincide within 2mm and0.1◦ at the initial pose.
+16
+Semantic review.The verifier, i.e., the agent LLM in its verification role, checks the evidence bundle against
+the task conditions. The bundle contains event-selected keyframes from each camera, the contact records,
+sampled trajectories and constraint states, and the quality-gate results. After refinement, the final-video
+check applies the same task conditions to the refined video, because refinement can alter motion that passed
+simulation.
+B.2 Budgets, Stopping, and Human </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Raters see the task description and one video, then give separate integer scores from 1 to 5 for physical
+plausibility, visual realism, and causal consistency. Figures S3 and S4 show the annotation interfaces. Raters
+judge observable evidence at normal playback speed: attractive appearance should not raise the physical-
+plausibility score, and physical correctness should not be equated with visual realism. N/A is used when an
+attribute cannot be judged; it is not a zero score.
+Task completion is judged independently as pass, fail, or unjudgeable. An explanation is required for an
+unjudgeable response; raters can also explain their other judgments. A pass requires completion of the
+prompt&#x27;s core event with plausible key physical relationships and causal order. Unjudgeable responses are
+excluded from the valid-vote denominator. Pairwise items show two outputs for the same task and ask for </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On Physics-IQ Verified, we use the first 120 output frames at 24fps for each continuation. Direct continuation
+methods receive a three-second recorded context clip, while UE-based methods reconstruct the scene from the
+transition frame and a scene description. The scores measure agreement between generated and recorded
+continuations under each method&#x27;s input conditions.
+D Representative Prompts and Skill Rules
+We use the paddle-wheel task (Fig. S1) to illustrate the prompts at each stage.
+Task request.
+A steel ball falls from a short chute onto one blade of a six-bladed rigid paddle wheel. The wheel
+rotates about a horizontal axle, and another blade knocks a colored ball off its support. The
+second ball rolls down a short ramp into a basket.
+Scene-construction request.
+Use the reference image for the layout of the wheel axle, blades, both balls, the support, the ramp,
+and the basket. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +299,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

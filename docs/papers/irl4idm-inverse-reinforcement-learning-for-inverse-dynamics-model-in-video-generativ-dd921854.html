@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>IRL4IDM: Inverse Reinforcement Learning for Inverse Dynamics Model in Video Generative Robot Planner</h1>
           <p class="hero-copy">Lei Huang, Zihan Zhu, Tong Ren, Zhengbo Zou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,313 @@
             <p>Video generation models are emerging as scalable robot planners that can be pretrained on internet-scale video data to capture broad physical priors. However, the inverse dynamics that grounds the generated videos to executable robot actions remains challenging. Current works approach this by supervised learning on...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper makes a well-scoped algorithmic contribution with solid experimental validation, rigorous ablation of each component, and fair discussion of baselines and limitations.</p>
+      <p>The authors identify limitations regarding reliance on representation quality from the learned visual encoder, vulnerability to diffusion model hallucinations, and lack of real-robot evaluation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:23:40.023547+00:00.</p>
+        <p>Coverage: 45910 of 45910 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fine-grained behaviors. In this work, we
+propose IRL4IDM, which uses inverse reinforcement learning
+to learn an inverse dynamics model from video demonstrations
+that are originally used to train or finetune video generation
+models,without relying on any action labels or heuristic design
+for robot behaviors. We first learn a dense reward function
+from videos using temporal alignment. Then, we learn the in-
+verse dynamics model by sampling pseudo-subgoals from video
+demonstrations and training a goal-conditioned policy with
+learned rewards using online reinforcement learning. Finally,
+we substitute sampled pseudo-subgoals with model-generated
+videos for finetuning to bridge the domain shift between pseudo-
+subgoals and synthesized subgoals. We demonstrate the efficacy
+of our approach in robot manipulation benchmarks, including
+5 tasks in Meta-World and 4 tasks in LIBERO, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation models to
+executable robot actionswithout relying on action-labeled
+demonstrations or handcrafted grasping heuristics. Our
+method leverages the same collection of actionless videos
+used to train or finetune the video generation model, and
+uses them to train the IRL-based IDM. Specifically, we
+first learn a visual encoder through temporal alignment and
+construct a reward function based on the latent-space distance
+between the robot&#x27;s current visual observation and the next
+subgoal image. We then sample pseudo-subgoals from videos
+and train a goal-conditioned IDM online via reinforcement
+learning (RL) using the learned reward. Finally, we replace
+sampled pseudo-subgoals with goals synthesized by the
+video generation model for finetuning to further improve
+performance. To better position our method within this
+research landscape, Figure 1 illustrates different ways of
+obtaining </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dataset; (3) Finetuning the inverse dynamics model with sequence of subgoals from video
+generative model to close the domain shift between sampled and generated goal sequences.
+learned reward to train a goal-conditioned IDM. Empirically,
+when combined with video generation models, our IRL-
+based IDMsubstantially outperforms prior approaches
+on tasks where they struggle the most.
+III. Methodology
+Our objective is to learn a goal-conditioned IDM for a
+video generation-based robot planner using IRL from video
+demonstrations without action labels. Our approach consists
+of three stages. First, we use the same set of video demon-
+strations to train a visual encoder and to train or finetune a
+video generation model (III-A). Second, we sample frames
+from videos as conditioning subgoals and use the learned
+reward for RL (III-B) to train the IDM conditioned on these
+pseudo-subgoals. Finally, we </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>subgoal references by uniformly subsampling
+each demonstration video into(g k0 , gk1 , . . . , gkm), whereg ki
+denotes thei-th subsampled frame from thek-th video
+andg k0 is the initial frame. For each subgoal indexi∈
+{1, . . . , m}, we compute an averaged subgoal embedding
+¯gi = 1K ∑︁Kk=1 φ(gki ), yielding(¯g1, . . . ,¯gm). Given the next
+observations t+1 and the currently active subgoal indexi, we
+define the embedding-space distanced=∥φ(s t+1)−¯gi∥2
+and shape the reward as a weighted combination of (i) a
+distance termd, (ii) a subgoal completion bonus whend &lt; δ,
+and (iii) a sparse environment success signal [56], [57]. The
+overall reward function is shown in line 14 of Algorithm 1.
+Our training procedure for learning an IDM for video
+generation-based robot planning (Algorithm 1) is built on
+Soft Actor-Critic (SAC) [58], but it can be readily adapted
+to other online RL algorithms. At </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the beginning of each
+episode, we randomly sample a demonstration video and
+uniformly subsample it to form a pseudo-subgoal sequence
+τgoal = (g 1, . . . , gm), whereg 0 is the initial frame and is
+excluded from the active subgoal list. During interaction, the
+goal-conditioned policyπ ϕ(· |st, gi)selects an action based
+on the current observations t and the active pseudo-subgoal
+gi. After executing the action, we compute the rewardr t
+using the learned reward function above. If the embedding-
+space distance satisfiesd &lt; δ, we advance to the next
+pseudo-subgoal by incrementing index. This produces the
+transition
+(︁
+(st, gi), at, rt,(s t+1, gj)
+)︁
+, which is stored in the
+replay buffer. Here,δis a fixed threshold that determines
+whether the current observation is sufficiently close to the
+active pseudo-subgoal in the latent space.
+For optimization, we follow SAC with twin Q-functions
+and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gkm)▷ Subgoal sampled from demo
+6:else
+7:τ goal ←f(v 0, c)▷ Subgoal from video generation
+8:end if
+9:i←1▷Initialize subgoal index (index 0 is forv 0)
+10:foreach environment stepdo
+11:a t ∼π ϕ(at |s t, gi)
+12:s t+1 ∼p(s t+1 |s t, at)
+13:d←φ(s t+1,¯gi)▷Distance to averaged subgoal emb
+14:r t ←αd+β1 {d&lt;δ} +γ1 {success}
+15:j←min
+(︁
+i+1 {d&lt;δ}, m
+)︁
+▷Next subgoal if reach
+16:D ← D ∪ {((s t, gi), at, rt,(s t+1, gj))}
+17:i←j
+18:end for
+19:foreach gradient stepdo
+20:Update critics(θ 1, θ2)and actorϕ.
+21:Soft-update target critics( ¯θ1, ¯θ2).
+22:end for
+23:end for
+As a result, how the subgoal sequenceτ goal is instantiated
+becomes an important design choice. We consider two ways
+of constructingτ goal.
+(i) Model-synthesized subgoals.We use the conditional
+video generatorf(v 0, c)to produce a sequence of future
+subgoals(g 1, . . . , gm). When the generator is sufficiently
+accurate, these </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+We report success rates of 5 tasks in Meta-World, with each computed by rolling out 25 episodes (300 steps per episode). De-emphasized
+results are from [32]. Methods marked with ∗ require action labels in videos. Results from original papers are included in parentheses.
+Method door-close door-open faucet-open hammer assembly Overall
+DP∗ 94.4% 73.6% 82.4% 7.2% 0.8% 51.7%
+GCDP∗ 96.0% 68.0% 80.0% 14.0% 5.6% 52.7%</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A VDC w/ Replan [31]100.0%(89.3%) 56.0% (72.0%) 68.0% (24.0%) 24.0% (8.0%) 12.0% (6.7%) 52.0% (40.0%)
+Grounding V2A [32] 76.0% (85.6%) 8.0% (76.0%) 0.0% (87.2%) 0.0% (43.2%) 12.0% (16.8%) 19.2% (61.76%)
+Ours 96.0% 92.0% 96.0% 56.0% 80.0% 84.0%
+IV . Experiments
+A. Experiment Setup
+a) Benchmarks:We evaluate our method on tabletop
+manipulation tasks from two standard benchmarks: Meta-
+World [35] and LIBERO [59]. In Meta-World, we consider 5
+tasks: 3 that do not require explicit grasping to succeed (door-
+close,door-open, andfaucet-open) and 2 that require explicit
+grasping (hammerandassembly), as illustrated in Fig. 3.
+Meta-World uses a 4-dimensional action space consisting
+of end-effector position deltas and the normalized gripper
+torque. In LIBERO, we consider 4 tasks: 2 that do not require
+explicit grasping (open the top drawer of the cabinetand
+open the microwave) and 2 that do (put </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the black bowl on
+the plateandput the black bowl on top of the cabinet), as
+shown in Fig. 4. LIBERO uses a 7-dimensional action space
+consisting of end-effector position and orientation deltas,
+together with the gripper force.
+b) Baselines:For Meta-World, we compare against
+both BC baselines and video-generation-based baselines.
+The BC baselines include Diffusion Policy (DP) and Goal-
+Conditioned Diffusion Policy (GCDP) [1], which require
+demonstrations with ground-truth action labels. The video-
+generation-based baselines include A VDC [31], which relies
+on intermediate representations, and Grounding Video to Ac-
+tion (V2A) [32], which learns through random exploration.
+For LIBERO, we compare against the two video-generation-
+based baselines, A VDC and Grounding V2A.
+We note that both A VDC and Grounding V2A depend on
+heuristic grasp primitives. For benchmark tasks with </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>publicly
+available implementations, we use the released heuristics
+from the original work. For tasks where the corresponding
+heuristic settings are not accessible, we tune the grasp
+heuristics based on released values. In contrast, our method
+does not use any handcrafted grasp heuristics.
+c) Implementation Details:For our method, we use a
+pretrained ResNet18 [60] backbone and TCC [54] for reward
+learning. The goal-conditioned IDM is trained with SAC,
+and our implementation is built on the XIRL codebase [47].
+We adopt A VDC [31] as the video generation model due
+to its lightweight architecture. For the subgoal completion
+thresholdδ, we setδ= 0.21for all Meta-World tasks,
+except faucet-open, for which we useδ= 0.16; and we set
+δ= 0.25for all LIBERO tasks, except put-black-bowl-on-
+top-of-cabinet, for which we useδ= 0.28. To trigger the
+transition from Stage III-B to Stage III-C, we use </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the success
+Fig. 3. The 5 tasks from the Meta-World benchmark. Top row shows each
+task&#x27;s initial state and bottom row shows each&#x27;s successful final state.
+Fig. 4. The 4 tasks from the LIBERO benchmark. The first 3 tasks start
+with the same initial state.
+rate as the criterion and set the threshold to∆ = 0.8. In the
+learned reward, we setα=−0.1,β= 7.5, andγ= 15in
+its formulation. For all baselines, we use the official code
+released by the original papers [31], [32]. We do not use any
+handcrafted heuristics to mitigate hallucinations in the video
+generation model. All policies are trained and evaluated on
+a single RTX 4090 24GB GPU. The inference of the video
+generation model during the evaluation takes 6∼7 seconds.
+B. Meta-World Results
+For each Meta-World task, we collect 15 videos from a
+fixed camera view following [32], and use them to train both
+the video generation model and the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>goal-conditioned IDM
+via IRL. Table I summarizes the results. Overall, our work
+achieves the highest success rates on 4 out of 5 tasks and
+obtains the best overall performance.
+A key observation is that prior video generation-based
+methods paired with inverse dynamics struggle onhammer
+andassemblyas they require precise and nuanced interactions
+between the gripper and the object. Baselines implement
+handcrafted heuristics and grasp primitives for improvement,
+but still achieve much lower performance on precise ma-
+nipulation compared to other tasks. In contrast, our method
+performs strongly on precise manipulation tasks, improving
+success rates by a large margin and highlighting the efficacy
+of learning an IDM through IRL.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+We report success rates of 4 tasks in LIBERO Kitchen Scene. Each success rate is computed by rolling out 25 episodes (150 steps per episode).
+Method open-microwave open-top-drawer-of-
+cabinet
+put-black-bowl-on-
+plate
+put-black-bowl-on-top-
+of-cabinet
+Overall</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A VDC w/ Replan [31] 0.0% 0.0% 0.0% 0.0% 0.0%
+Grounding V2A [32] 12.0% 20.0% 0.0% 0.0% 8.0%
+Ours 88.0% 96.0% 84.0% 68.0% 84.0%
+C. LIBERO Results
+For each LIBERO task, we collect 20 videos following
+[32], and use them to train both the video generation model
+and the goal-conditioned IDM via IRL. The results are
+reported in Table II. Our method substantially outperforms
+the video generation-based baselines on all four tasks and
+achieves a large margin in overall success rate.
+A notable observation is that the baseline methods transfer
+poorly to precise manipulation tasks in LIBERO, with A VDC
+and A VDC w/ Replan failing on all evaluated tasks and
+Grounding V2A achieving only limited success on the two
+opening tasks that do not require grasp behavior to succeed.
+In contrast, our method performs strongly on both non-
+grasping and grasping tasks, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>includingput-black-bowl-on-
+plateandput-black-bowl-on-top-of-cabinet, which require
+accurate object interaction and placement. These results
+suggest that our IRL-based goal-conditioned IDM provides
+substantially more effective grounding for video generation-
+based planning in more challenging manipulation settings.
+D. Failure Analysis
+Failures in our evaluation fall into two categories: defective
+subgoal frames from the video generation model, and the
+IDM failing to reach a valid subgoal. We inspect the syn-
+thesized subgoals in failed episodes and observe no obvious
+hallucinations or physically implausible frames, suggesting
+that the dominant failure mode lies in the IDM rather than
+the video generation model. Notably, for grasping tasks, all
+failures occur in the grasping phase: the robot arm either
+moves its end-effector along an incorrect direction or fails to
+close the gripper </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thresh-
+old. We attribute this limitation to the random-exploration
+mechanism in Grounding V2A, which makes it difficult to
+discover the precise actions required for success [32].
+F. Improvement by Finetuning
+We further study the effect of the finetuning stage intro-
+duced in Section III-C, where the goal-conditioned IDM is
+trained with subgoals synthesized by the video generation
+model. This stage is designed to reduce the mismatch be-
+tween demonstration-sampled pseudo-subgoals and model-
+generated subgoals, as well as the domain gap between
+real images in videos and generated images. To quantify its
+impact, we compare policies trained with and without this
+finetuning stage. Figure 5 shows that finetuning consistently
+improves performance across all five Meta-World tasks, with
+absolute gains in success rate ranging from 12% to 28%.
+G. Ablation Study
+Q:Are milestone and sparse </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment reward necessary?
+In Stages III-B and III-C, we define the learned reward as
+rt =αd+β1 {d&lt;δ} +γ1 {success}. To evaluate the contribution
+of the milestone reward and the sparse environment reward,
+we conduct an ablation study on thedoor-opentask using</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+Ablation on learned reward formulation usingdoor-opentask.
+Reward Formulationαd αd+β1 {d&lt;δ} Full
+Success Rate 0.0% 48.0% 68.0%
+three reward settings: (i) the distance-based dense reward
+only, (ii) the dense reward together with the milestone reward,
+and (iii) the full reward function. Each agent is trained for
+250k environment steps without entering the finetuning stage.
+As shown in Table III, using only the distance-based dense
+reward fails to learn a successful policy. Adding the mile-
+stone reward substantially improves performance, indicating
+that intermediate progress signals are important for effective
+optimization. Incorporating the sparse environment reward
+further boosts the success rate, showing that the sparse task-
+completion signal provides useful additional supervision.
+Q:Is a tighter subgoal-switching threshold always beneficial?
+One might expect that a smaller </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thresholdδfor subgoal
+switching would improve performance by forcing the robot
+to reach each subgoal more accurately. However, our results
+show the opposite. We conduct this ablation on theput-
+black-bowl-on-top-of-cabinettask in LIBERO before Stage 3.
+When the threshold is set to 0.25, the success rate is 48.0%;
+when relaxed to 0.28, it increases to 64.0%. We conjecture
+that the pretrained encoder provides imperfect reward sig-
+nals for subgoal matching. Therefore, enforcing overly strict
+subgoal completion may hinder learning. Allowing the agent
+to approximately reach a subgoal before moving to the next
+one appears more effective.
+V . CONCLUSIONS
+To ground video generation-based robot planning to exe-
+cutable robot actions, we propose IRL4IDM, an IRL-based
+framework that learns an IDM without action labels or hand-
+crafted grasping heuristics. By combining reward </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning,
+pseudo-subgoal-conditioned online RL, and finetuning with
+model-synthesized subgoals, IRL4IDM substantially outper-
+forms video generation-based baselines on Meta-World and
+LIBERO, especially on tasks requiring precise gripper-object
+interaction and grasping.
+Our approach has several limitations: reward estimation
+depends on the quality of the learned visual representation,
+video generation models remain subject to hallucination, and
+we have not yet evaluated transfer to real robots or broader
+task distributions. Future work will extend the framework to
+longer-horizon manipulation tasks by improving the video
+generation model&#x27;s ability to predict long-horizon future
+without quality degradation and building a richer set of
+primitive policies for reaching diverse subgoals.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +379,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

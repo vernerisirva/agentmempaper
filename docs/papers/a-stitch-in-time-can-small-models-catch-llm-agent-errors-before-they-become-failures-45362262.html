@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>A Stitch in Time: Can Small Models Catch LLM Agent Errors Before They Become Failures?</h1>
           <p class="hero-copy">Payal Fofadiya, Darshan Fofadiya, Kartik Jain, Sunil Tiwari</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,561 @@
             <p>Tool-using language-model agents often fail because of one early misstep that every later step faithfully builds on. We ask whether a small model reading only the agent&#x27;s own trace can spot such a misstep before it turns into a failure. For step labels with known consequences we build AgentSlips: 12,000 simulated to...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear contributions, robust baselines, well-controlled experimental designs, and candid reporting of negative transfer results, making it scientifically sound and suitable for inclusion.</p>
+      <p>Limitations are extensively addressed, including template dependence in AGENTSLIPS, distribution gaps between synthetic error injections and deployed multi-agent failures, small sample sizes in real benchmarks, and context truncation constraints.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:12:29.854362+00:00.</p>
+        <p>Coverage: 79621 of 79621 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FOFADIY Aet al. 1
+A Stitch in Time: Can Small Models Catch
+LLM Agent Errors Before They Become Failures?
+Payal Fofadiya
+pfofadiya@linkedin.com
+Darshan Fofadiya
+darshan.fofadiya@shopify.com
+Kartik Jain
+kartikas@qti.qualcomm.com
+Sunil Tiwari
+suniltiwari@ebay.com
+Abstract—Tool-using language-model agents often fail because
+of one early misstep that every later step faithfully builds on. We
+ask whether a small model reading only the agent&#x27;s own trace
+can spot such a misstepbeforeit turns into a failure. For step
+labels with known consequences we buildAGENTSLIPS: 12,000
+simulated tool-agent episodes in four domains with injected
+errors of nine types and emergent outcomes. We proposeSTITCH,
+a sub-million-parameter causal transformer that scores every
+proposed action before it executes, and four algorithms around
+it: a schema-agnostic encoding for unseen tools, a conformal
+alarm threshold with </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agentkeep acting on its corrupted
+beliefs. Whether the episode fails is decided by checking the
+final world state against the task, so outcomes are emergent:
+one third of episodes that contain an error still succeed,
+because the agent recovers or the error happens to be harmless.
+This separates the two things a monitor must tell apart—an
+error and a failure.
+Contributions.
+1) AGENTSLIPS, named after theslipsof human-error
+research—errors in carrying out an intended action [13],
+[14]—a labelled dataset of 12,000 agent episodes
+(68,638 steps, 7,626 error onsets) across four tool-use
+domains, with step-level root-cause labels for nine error
+types, recovery annotations and emergent episode out-
+comes, plus the simulator that generates it (Section IV).
+2) STITCH(Step-level Trace Inspection To Catch Hazards),
+a sub-million-parameter causal transformer that reads
+a trace token by token and </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>emits, at every step, a
+pre-execution error probability, a post-observation error
+probability and a failure probability. A label-freeprove-
+nanceinput tells the model where in the trace each word
+or number was seen before (Section V, Alg. 1).
+3) Four algorithms that make such a monitor deployable
+(Section VI): a schema-agnostic encoding for transfer to
+unseen tools (Alg. 2); a conformal alarm threshold with
+a guaranteed false-alarm rate, calibrated from successful
+runs alone (Alg. 3); late fusion with a feature model
+(Alg. 4); and a recipe for transferring the simulator-
+trained model to real traces (Alg. 5).
+arXiv:2612.47830v1  [cs.AI]  30 Dec 2026
+2 FOFADIY Aet al.
+4) An evaluation on two public benchmarks of real agent
+failures, Who&amp;When and TRAIL, set beside the pub-
+lished results of LLM judges and a trained attributor
+(Section VIII). It is complemented on AGENTSLIPSby
+early warning </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at a fixed false-alarm budget, transfer
+to held-out domains, and a closed-loop intervention
+simulation (Section VII).
+Findings.(i) Pre-execution detection is feasible with a tiny
+model: STITCHreaches 0.975 AUROC on AGENTSLIPS, on
+par with a feature-engineered GBM, and fusing the two lifts it
+to 0.982. (ii) A model that reads raw tokens does not transfer
+to unseen tools; the schema-agnostic encoding raises held-out-
+domain AUROC by 0.07–0.20 and overtakes the feature model
+on one domain, but domain-agnostic features and even hand-
+written rules remain stronger on the others. (iii) Error detection
+is not failure prediction: a third of erroneous episodes recover,
+so a step detector spends much of its false-alarm budget
+on harmless errors; conformal calibration from successful
+runs makes that budget a guarantee rather than an estimate.
+(iv) Acting on alarms in closed loop lifts task success </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A STITCH IN TIME: CATCHING LLM AGENT ERRORS EARLY 3
+(a) WhatSTITCHreads and when it scores
+[TASK] · · ·[THINK]r t [ACT]a t [EACT] [OBS]o t [EOBS] · · ·
+stept
+causal transformerf ϕ: word, position, segment andprovenanceembeddings
+ppret at[EACT]
+isa t wrong?
+before it runs
+ppostt at[EOBS]
+was stept
+wrong, giveno t?
+qt at[EOBS]
+will the episode fail?
+alarm whenA t = max
+(︁
+ppret ,max u&lt;t ppostu )︁ &gt; θ⇒holda t
+(b) Pipeline, and where each algorithm acts
+AGENTSLIPSsimulator
+4 domains, 9 error
+types, step labels
+Encoding: plain or schema-
+agnostic (roles,
+placeholders)Alg. 2
+Feature GBM
+36 hand-built step features
+STITCH
+train, score causallyAlg. 1
+Conformal alarmfrom
+successful runs onlyAlg. 3
+Late fusion
+stacked logitsAlg. 4
+Real traces: Who&amp;When (184 multi-agent logs), TRAIL (148 traces)
+pretrain on AGENTSLIPS, fine-tune per foldAlg. 5
+Fig. 1. Overview. (a) STITCHreads an agent&#x27;s trace </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>monitor that flags them is already too late. For
+an ignored tool error the erroneous step is the one that proceeds
+with the fabricated value. In a repetition loop every redundant
+repeat is labelled, but only the first is an onset; unrecovered
+loops run into the 20-step limit. Episode labels give success,
+failure reason (wrong outcome, premature submit, step limit),
+the index of the first error and the injected errors, from which
+each episode can be regenerated deterministically.
+D. Statistics and splits
+We generate 3,000 episodes per domain (12,000 in all; mean
+length 5.72 steps; 68,638 steps). 54.7% of episodes contain
+at least one error and 63.7% succeed. Every episode without
+an error succeeds, but episodes with an error succeed 33.7%
+of the time, so errors and failures are related but distinct
+(Fig. 3). Failures divide into wrong outcomes (2,663), prema-
+ture submissions (1,084) and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A STITCH IN TIME: CATCHING LLM AGENT ERRORS EARLY 5
+0 200 400 600 800 1000 1200
+Error onsets (steps)
+Wrong tool
+Ignored tool error
+Wrong entity
+Arithmetic error
+Repetition loop
+Hallucinated value
+Constraint violation
+Stale value
+Premature submit
+a How often each error type occurs
+0 20 40 60 80 100
+Episodes that fail (%)
+all erroneous
+episodes: 66%
+14
+50
+55
+59
+65
+68
+73
+79
+100
+b Not every error leads to failure
+Fig. 3. AGENTSLIPSerror statistics. (a) Number of error onsets per type over all 12,000 episodes. (b) Share of episodes that fail, among episodes whose
+errors are all of one type (dashed: all episodes with any error). Wrong-tool errors are usually caught by the tool&#x27;s own error message and repaired; premature
+submission always fails.
+B. Architecture and objective
+The encoder is a pre-norm causal transformer [78] with 2
+layers, model width 128, 4 heads, feed-forward width 256 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+GELU, followed by a final layer norm (740,610 parameters
+with the training vocabulary). Two linear heads read the hidden
+state: an error head and a failure head. The error head is read at
+each[EACT]token, givingp pret before the observation exists,
+and at each[EOBS]token, givingp postt ; the failure head is
+read at[EOBS], givingq t. Because attention is causal, every
+score depends only on the prefix that would be available at
+that moment in deployment. The loss is the sum of binary
+cross-entropies for the two error readouts and0.5×the cross-
+entropy of the failure readout against the episode outcome at
+every step. We train with AdamW (learning rate2×10 −3, one-
+cycle schedule, weight decay 0.01, batch 16, gradient clipping
+1.0, dropout 0.1) for 5 epochs and keep the epoch with the
+best validation pre-execution AUROC. Implementation is in
+PyTorch [79]; training takes about 22 minutes </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relation, and not the entity itself, is what most
+reference errors violate. The provenance input is computed
+on the original words, so it is unaffected. With the encoding
+6 FOFADIY Aet al.
+Algorithm 1STITCHtraining and causal scoring
+Input:labelled episodesD={(x,{y t}, z)}; encoderenc
+(plain or Alg. 2); weightλ
+1:build vocabulary fromenc(D train); initialisef ϕ (causal
+transformer, headsh err, hfail)
+2:forepoch= 1, . . . , Edo
+3:forminibatchB⊂ D train do
+4:(w, g, π)←enc(x)▷tokens, segments,
+provenance
+5:H←f ϕ(w, g, π)with a causal mask
+6:p pret ←σ(h err(Heat )),p postt ←σ(h err(Heot )),
+qt ←σ(h fail(Heot ))
+7:L ← ∑︁t [︁ℓ(ppret , yt) +ℓ(ppostt , yt) +λ ℓ(qt, z)]︁
+8:AdamW step on∇ ϕL; one-cycle learning rate
+9:end for
+10:keepϕwith the best validation pre-execution AUROC
+11:end for
+12:deploy:at steptreadp pret at[EACT]beforea t runs, and
+ppostt , qt at[EOBS]
+Algorithm 2Schema-agnostic </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>needs to know how often it will interrupt
+a run that would have succeeded. Settingθat the empirical
+(1−α)quantile of successful validation runs estimates that
+rate, but does not bound it. Alg. 3 uses split-conformal calibra-
+tion [59], [61], [62]. Lets i be the largest alarm score of thei-th
+ofnsuccessful calibration runs. Ifθis the⌈(n+ 1)(1−α)⌉-
+th smallests i, a new successful run exchangeable with them
+alarms with probability at mostα. This bound holds on
+Algorithm 3Conformal alarm threshold
+Input:scorer; calibration episodes thatsucceeded{x i}ni=1
+(no step labels); target false-alarm rateα; optional confi-
+dence1−δ
+1:fori= 1, . . . , ndo
+2:s i ←max t At(xi),A t = max
+(︁
+ppret ,max u&lt;t ppostu )︁ ▷
+alarm track
+3:end for
+4:sorts (1) ≤ · · · ≤s(n)
+5:ifmarginal guaranteethenk← ⌈(n+ 1)(1−α)⌉
+6:elsek←min{k: Pr[Beta(n+ 1−k, k)&gt; α]≤δ}▷
+training-conditional
+7:end if
+8:θ←s (k) (+∞ifk &gt; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A STITCH IN TIME: CATCHING LLM AGENT ERRORS EARLY 7
+Algorithm 5Transfer to real traces
+Input:STITCHpretrained with Alg. 2 on AGENTSLIPS; la-
+belled real tracesR; budgetL= 1024tokens
+1:foreach tracer∈ Rdo
+2:steps←messages (Who&amp;When) or LLM/tool spans
+(TRAIL); author←agent kind or tool name
+3:cut each step&#x27;s text tomax(6,⌊850/T⌋ −4)words▷
+fitsL
+4:y t ←1for annotated error steps
+5:end for
+6:foreach cross-validation fold(R tr,R te)do
+7:ϕ←pretrained weights; fine-tune 6 epochs onR tr
+(λ= 0, lr5·10 −4)
+8:scoreR te withp postt ; the top-ranked step(s) are the
+predicted error location(s)
+9:end for
+VII. EXPERIMENTS
+A. Setup
+All detectors are trained on the 8,400 training episodes,
+tuned on the 1,200 validation episodes and evaluated once on
+the 2,400 test episodes. Step-level metrics compare the 1,537
+test error onsets with the 9,949 clean test steps; repeat steps
+of a loop after its onset are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>excluded, since flagging them is
+trivial once the loop has been caught. We report AUROC (with
+a 95% episode-level bootstrap interval), AUPRC, and F1 at the
+threshold that maximises F1 on validation. STITCHresults are
+the mean over 3 training seeds (seed spread in parentheses);
+bootstrap intervals and per-type results use seed 0. We ask five
+questions on AGENTSLIPS; Section VIII turns to real agents.
+B. RQ1: Can a small model detect erroneous steps?
+Table IV answers yes. Before the action executes, STITCH
+reaches 0.975 AUROC and 0.914 AUPRC, against 0.727
+for the hand-written rules and 0.952 for the n-gram model.
+It matches the feature-engineered GBM in AUROC (0.975;
+intervals overlap) and exceeds it in AUPRC (0.914 vs. 0.904)
+and F1 (0.849 vs. 0.831), through higher recall (0.756 vs.
+0.714) at slightly lower precision. Seeing the observation adds
+about one AUROC point for every learned </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>detector. That
+STITCHlearns, from raw tokens and generic provenance tags,
+what the GBM was given through features designed with
+knowledge of the taxonomy is the main result; that neither
+reaches perfect recall shows the task is not trivial even on
+clean simulated data.
+Fusion.STITCHand the GBM reach the same AUROC from
+different inputs, and their errors differ: stacking their logits
+(Alg. 4) lifts pre-execution AUROC to 0.982 (+0.007 over
+STITCH, 95% CI [+0.005, +0.010]; +0.007 over the GBM)
+and post-observation AUROC to 0.990, with AUPRC 0.932
+before execution. Both detectors receive substantial weight
+(logit coefficients 0.61, 0.85 for STITCHand the GBM), so
+neither subsumes the other.Schema-agnostic encoding in
+domain.Encoding traces schema-agnostically (Alg. 2) costs
+some accuracy where the domains are known, because the
+model can no longer use tool names and domain vocabulary:</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IV
+STEP-LEVEL ERROR DETECTION ON THEAGENTSLIPS TEST SPLIT(1,537
+ERROR ONSETS, 9,949CLEAN STEPS). PRE:SCORED BEFORE THE ACTION
+EXECUTES;POST:AFTER ITS OBSERVATION. F1AND RECALL(R)AT THE
+VALIDATION-OPTIMAL THRESHOLD;BEST PER COLUMN AND MODE IN
+BOLD. STITCH:MEAN OF3SEEDS(AUROCS.D.≤0.0012);INTERVAL
+FROM SEED0.
+Detector AUROC [95% CI] AUPRC F1 R
+Rules pre 0.727 [0.713, 0.741] 0.387 0.441 0.321
+N-gram LR pre 0.952 [0.947, 0.957] 0.844 0.743 0.677
+post 0.955 [0.950, 0.960] 0.850 0.756 0.653
+Feature GBM pre0.975[0.972, 0.978] 0.904 0.831 0.714
+post0.984[0.982, 0.986] 0.932 0.851 0.759
+STITCHpre0.975[0.971, 0.978]0.914 0.849 0.756
+post0.984[0.982, 0.987]0.940 0.876 0.804
+Fusion (Alg. 4) pre0.982[0.980, 0.984] 0.932 0.867 0.768
+post0.990[0.989, 0.992] 0.957 0.893 0.820
+0.952 pre-execution AUROC against 0.975 for plain STITCH
+(means over 3 seeds), with 0.43M instead of 0.74M parame-
+ters.
+C. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target on average (5.08%
+atα= 5%for STITCH). The conformal threshold keeps the
+mean at or belowαfor every detector and everyα, as theory
+says, but its realised rate still exceedsαin about half of the
+draws (47%), because the guarantee holds on average over
+calibration sets. The training-conditional rule, withδ= 0.1,
+exceedsαin only 10% of draws, at a cost in detection of 3.2
+points atα= 5%. Because calibration needs only episodes that
+are known to have succeeded, an operator can re-calibrate a
+deployed monitor from routine logs.
+E. RQ4: Does detection prevent failures?
+Detection is only useful if acting on it helps. We close
+the loop in the simulator (protocol in Section VII-VII-G):
+when the alarm level before a step crosses the threshold, the
+agent re-checks that step. If the step is truly erroneous, the re-
+check fixes it with probabilityq; the corresponding injection
+is removed and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the episode is re-simulated from the same
+seed, so everything downstream changes accordingly. A false
+alarm costs one re-check and changes nothing. At most three
+re-checks are allowed per episode. Fig. 6 shows task success</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+FALSE-ALARM CONTROL(ALG. 3). 2,000RANDOM CALIBRATION SETS
+OF762SUCCESSFUL EPISODES EACH; FAR:REALISED FALSE-ALARM
+RATE ON THE REMAINING SUCCESSFUL EPISODES(MEAN,AND SHARE OF
+DRAWS WITHFAR&gt;α). CAUGHT:FAILING TEST EPISODES ALARMED IN
+TIME,THRESHOLD FROM THE REAL VALIDATION SET. PAC:
+TRAINING-CONDITIONAL RULE,δ= 0.1.
+α= 5%α= 10%
+Detector Rule FAR&gt;αCaught FAR&gt;αCaught
+STITCHquantile 5.08 53 22.0 10.13 54 45.7
+conformal4.9447 21.59.9949 42.8
+PAC3.9010 18.28.6814 36.5
+Feature GBM quantile 5.09 55 23.9 10.11 52 43.7
+conformal4.9248 22.59.9348 42.6
+PAC3.909 16.98.6114 40.4
+Fusion quantile 5.11 55 24.4 10.10 52 40.8
+conformal4.9749 24.19.9648 38.4
+PAC3.9211 19.18.6515 33.9</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+EARLY WARNING ON TEST EPISODES. THRESHOLD SET SO THAT THE
+GIVEN SHARE OF SUCCESSFULvalidationEPISODES ALARM. CAUGHT:
+FAILING EPISODES ALARMED AT OR BEFORE THEIR TERMINAL STEP.
+LEAD≥1:SHARE OF THOSE ALARMS AT LEAST ONE STEP EARLY. EP.
+AUROC:MAXIMUM ALARM LEVEL AS A FAILURE SCORE.
+Caught (%) Lead≥1(%) Ep.
+Detector @5% @10% @10% AUROC
+Rules 9.3 9.3 82 0.657
+N-gram LR 27.5 41.5 73 0.757
+Feature GBM 23.9 43.7 55 0.806
+STITCH18.0 (±3) 44.5 (±1) 89 0.822
+against the average number of re-checks per episode. Without
+a monitor, 64.1% of test episodes succeed; a perfect monitor
+that flags exactly the labelled error steps reaches 100.0% with
+q= 1and 84.2% withq= 0.5. With STITCHat a 10%
+false-alarm budget, success rises to 77.6% at 0.25 re-checks
+per episode; the GBM, at the same budget and cost, reaches
+only 68.3%, because its first alarm lands on the erroneous
+step itself far less often: </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>held-out files traces:
+tool names, paths, entities and the domain&#x27;s own phrasing all
+become one unknown symbol. The schema-agnostic encoding
+(Alg. 2) addresses exactly this, and it helps on every held-out
+domain: 0.558→0.757 on files (95% CI of the gain [+0.175,
++0.223]); 0.619→0.725 on calendar (95% CI of the gain
+[+0.063, +0.148]); 0.447→0.514 on shopping (95% CI of
+the gain [+0.040, +0.096]); 0.595→0.749 on data (95% CI
+of the gain [+0.114, +0.190]). Against the domain-agnostic
+GBM, the schema-agnostic STITCHit beats the GBM on data;
+remains below it on files, calendar, shopping (0.757 vs. 0.923,
+0.725 vs. 0.758, 0.514 vs. 0.696). On shopping the five hand-
+written rules, which use no domain vocabulary at all, are the
+best held-out detector (0.737), a reminder of how much of in-
+domain AUROC is vocabulary. Delexicalising traces is thus
+most of the way to a transferable learned </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>computes the alarm levelA t from the
+current trace; at the firsttwithA t &gt; θthe step is re-checked.
+Ify t = 1, with probabilityqthe injection that caused it is
+removed and the episode is regenerated from its seed with the
+remaining injections; the monitor then resumes from steptof
+the new trace, with its running maximum reset. Ify t = 0the
+monitor resumes att+ 1. The reported cost is the number of
+re-checks; the length of the regenerated episode is not counted.
+The oracle monitor alarms exactly at labelled error steps.
+VIII. REALAGENTFAILURES: WHO&amp;WHEN ANDTRAIL
+AGENTSLIPSis simulated, so the question that matters
+most is whether what it teaches carries over to real agents.
+We use two public benchmarks with human step labels.
+Who&amp;When[8] contains 184 failed multi-agent logs: 126 from
+algorithm-generated CaptainAgent teams and 58 from hand-
+crafted Magentic-One runs on GAIA and </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IX
+MODEL WIDTH AND TRAINING-SET SIZE(PRE-EXECUTION TESTAUROC,
+SEED0;TRAINING TIME ON ONECPUCORE).
+Configuration Parameters AUROC Train time
+width 32 0.14M 0.959 16 min
+width 64 0.30M 0.974 17 min
+width 128 0.74M 0.975 22 min
+25% of training data 0.57M 0.902 7 min
+50% of training data 0.65M 0.964 12 min
+100% of training data 0.74M 0.975 22 min
+every error annotated by span, one of 21 categories and an
+impact level. One of its annotation files are not valid JSON
+and are skipped by the official scorer; we skip the same ones,
+leaving 147 traces.
+Protocol.Both benchmarks are small, so every detector is
+trained and tested by 3×5-fold cross-validation over traces:
+grouped by question for Who&amp;When, so that the same task
+never appears in both training and test folds, and stratified by
+source for TRAIL. All detectors see identical folds. A trace is
+read as a sequence of steps (messages, or </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-call and tool
+spans), and a detector scores every step. On Who&amp;When, the
+top-scoring step is the predicted decisive step and its author
+the predicted agent. On TRAIL, thektop-scoring steps are the
+predicted error locations, withkproportional to trace length
+at the rate observed in the training folds; a category classifier
+(logistic regression on TF–IDF and step features) then labels
+each predicted location. We fixkbecause TRAIL&#x27;s official
+location accuracy is recall only: flagging every span scores
+0.97 at a precision of 0.26 (Table XI). We therefore also
+report location precision. We score with the official metrics:
+step and agent accuracy for Who&amp;When; location accuracy,
+joint location–category accuracy and weighted category F1 for
+TRAIL. The detectors are the feature and n-gram models of
+Section V, re-built on each benchmark&#x27;s step texts; a position-
+only GBM; and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A STITCH IN TIME: CATCHING LLM AGENT ERRORS EARLY 11
+number from the setting in which the judge does not see the
+task&#x27;s ground-truth answer, since none of our detectors does.
+A. Who&amp;When
+Table X and Fig. 8a give the results. Trained on four fifths
+of the benchmark, small detectors localise the decisive step far
+more often than the zero-shot GPT-4o methods of [8]: the n-
+gram logistic regression reaches 39.9% on algorithm-generated
+logs against at most 16.6% for GPT-4o, and the n-gram
+logistic regression reaches 20.7% on the long hand-crafted
+logs against at most 8.8%. Against the strongest published
+systems—a Claude-Sonnet-4 judge (38.8% and 19.0%) and
+AgenTracer-8B (37.3% and 20.7%), an 8B model trained with
+reinforcement learning on separate failure data—our best step
+accuracy (39.9% and 20.7%) is level with theirs on algorithm-
+generated logs and level with theirs on hand-crafted </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>logs,
+within two standard deviations over repeats counting as level,
+with models four to five orders of magnitude smaller. Agent-
+level accuracy tells a different story: naming the responsible
+agent is where the large judges are strongest (up to 65.1%
+and 63.8%), and our detectors, which pick the agent of the
+top-scoring step, reach 56.6% and 50.6%. Position alone is a
+strong cue: the position-only GBM localises 21.2% and 10.9%
+of decisive steps, which says that much of the attainable step-
+level signal on this benchmark is structural, and that position
+should be a standard baseline for failure attribution.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table XI and Fig. 8b give the results. On the 116 GAIA
+traces, trained detectors that predict about as many locations
+as annotators marked (on average 4.0 per trace) are competitive
+with the strongest long-context LLM. The feature gbm locates
+0.520 of the annotated error spans, against 0.546 for Gemini-
+2.5-Pro and 0.535 for o3, and the Feature GBM reaches a
+joint location–category accuracy of 0.211, against 0.183; 62%
+of its predicted locations are annotated errors. Category F1 is
+the exception: the best trained detector reaches 0.343 against
+0.389 for Gemini-2.5-Pro, because a classifier trained on about
+a hundred traces cannot match an LLM&#x27;s reading of what went
+wrong. The SWE-bench part is too small to rank methods: its
+31 traces have dense errors, and random choice ofksteps
+already reaches location accuracy 0.214 and joint accuracy
+0.109, comparable to every trained detector </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(0.111–0.164)
+and above every published LLM (at most 0.050). Finally,
+flagging every step reaches location accuracy 0.97 on GAIA
+at a precision of 0.26; any method that outputs many locations
+will look good on location accuracy alone, and we recommend
+that TRAIL results report the number of predicted locations
+and their precision.
+C. What transfers from simulation
+The three uses of STITCHseparate what the simulator
+teaches from what the real folds teach. Used zero-shot, the
+AGENTSLIPSmodel localises 12.7% and 0.0% of Who&amp;When
+decisive steps and reaches a TRAIL GAIA joint accuracy
+of 0.038, at or below the random level (12.0% and 4.2%;
+0.074). Fine-tuning the pretrained model reaches 13.8% and
+1.7% on Who&amp;When and 0.077 on TRAIL, against 19.8%,
+4.6% and 0.125 for the same architecture trained from scratch:
+pretraining on simulated errors does not help (-6.1 and -2.9
+points on Who&amp;When, </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>-0.048 joint accuracy on TRAIL). On
+both benchmarks, however, the transferred transformer does
+not beat the feature and n-gram models trained on the same
+folds (39.9% on algorithm-generated Who&amp;When logs; 0.211
+on TRAIL GAIA). With a hundred-odd real traces, a model
+of hand-built step features remains the stronger choice; what
+the simulator offers is a starting point for a learned monitor,
+not a substitute for real labels.
+IX. DISCUSSION
+Errors are not failures.The most consequential de-
+sign choice in AGENTSLIPSis that outcomes are emergent.
+It exposes a tension that failure-only benchmarks such as
+Who&amp;When cannot show. A detector that is excellent at
+flagging erroneous steps (0.975 AUROC before execution) still
+catches only about a fifth of failing episodes at a 5% false-
+alarm budget. A third of erroneous episodes recover, and every
+alarm on them interrupts, from the user&#x27;s point of </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE X
+FAILURE ATTRIBUTION ONWHO&amp;WHEN(ACCURACY, %). PUBLISHED ROWS ARE ZERO-SHOTLLMJUDGES,ORAGENTRACER-8BTRAINED ON
+SEPARATE DATA,WITHOUT ACCESS TO THE GROUND-TRUTH ANSWER. OUR ROWS ARE TRAINED BY3×5-FOLD CROSS-VALIDATION OVER TRACES
+GROUPED BY QUESTION(MEAN OVER REPEATS;THE LARGEST STANDARD DEVIATION OVER REPEATS IS4.5POINTS). AG:ALGORITHM-GENERATED
+SUBSET(126LOGS); HC:HAND-CRAFTED SUBSET(58LOGS). BEST IN EACH COLUMN IN BOLD.
+Method (backbone) Step AG Step HC Step±3 HC Agent AG Agent HC Params
+Published Random [8] 19.1 4.2 – 29.1 12.0
+All-at-once [8] (GPT-4o) 13.5 3.5 – 51.1 53.4 –
+Step-by-step [8] (GPT-4o) 15.3 8.8 – 26.0 32.8 –
+Binary search [8] (GPT-4o) 16.6 6.9 – 30.1 36.2 –
+LLM judge [24] (DeepSeek-R1) 29.5 6.9 –65.153.4 671B
+LLM judge [24] (Claude-Sonnet-4) 38.8 19.0 – 51.1 50.0 –
+AgenTracer [24] (Qwen3-8B, RL) 37.320.7– 63.763.88B
+Ours (trained, CV) Random, expected 12.0 4.2 – </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE XI
+ERROR LOCALISATION AND CATEGORISATION ONTRAIL,OFFICIAL METRICS. PUBLISHED ROWS ARE ZERO-SHOT LONG-CONTEXTLLMS,AVERAGED
+OVER THREE RUNS; CLEMEANS THE TRACE DID NOT FIT IN THE MODEL&#x27;S CONTEXT. OUR ROWS ARE TRAINED BY3×5-FOLD CROSS-VALIDATION
+(MEAN OVER REPEATS)AND PREDICT ABOUT AS MANY LOCATIONS PER TRACE AS ANNOTATORS MARKED( ¯k).Flag every stepSHOWS THAT LOCATION
+ACCURACY ALONE REWARDS FLAGGING EVERYTHING;LOCATION PRECISION IS THE SHARE OF PREDICTED LOCATIONS THAT ARE ANNOTATED ERRORS.
+BEST IN EACH COLUMN AMONG METHODS THAT PREDICT A LIMITED NUMBER OF LOCATIONS IN BOLD.
+GAIA (116 traces) SWE-bench Lite (31 traces)
+Method Cat. F1 Loc. acc. Joint Loc. prec. Cat. F1 Loc. acc. Joint Loc. prec. ¯k
+Published Gemini-2.5-Pro [10]0.389 0.5460.183 – 0.148 0.238 0.050 – –
+Gemini-2.5-Flash [10] 0.337 0.372 0.100 – 0.213 0.060 0.000 – –
+OpenAI o3 [10] 0.296 0.535 0.092 – CLE </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>describe relations (&quot;this number has not
+been seen before&quot;, &quot;this step repeats the last one&quot;) rather than
+words remain more robust on the domain whose surface differs
+most. Fusing the two kinds of detector is the best of both in
+domain. Its value out of domain is an open question that our
+held-out experiments, with one seed per run, cannot settle.
+What remains hard.The errors that every detector
+misses—wrong entities, constraint violations, arithmetic and
+stale values—are those that require relating an argument to a
+specific earlier fact, or re-doing a computation. Provenance and
+placeholders help with the former. The latter suggests giving
+the monitor tools of its own (a calculator, a constraint checker),
+in the spirit of CRITIC [46].
+Limitations.(i) AGENTSLIPSis simulated. Thoughts and
+observations come from a few templates per step, so a learned
+detector can exploit surface </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>regularities that real traces lack.
+Numbers on AGENTSLIPSmeasure what is learnable with
+clean labels, not performance on deployed agents. (ii) Re-
+covery probabilities, error rates and the error mixture are
+design choices, not estimates from real agents, and they set
+the base rates behind every episode-level number. (iii) The
+real benchmarks are small (184 and 147 traces), contain only
+failures (Who&amp;When) or few successes, and come from a
+handful of agent frameworks. We could not measure false
+alarms on real successful runs, and the SWE-bench part of
+TRAIL is too small to rank methods. (iv) We ran no LLM
+judge ourselves, because no model API was available in
+our environment. Published numbers are quoted under their
+authors&#x27; protocols, which differ from ours: they were zero-
+shot or trained on other data, and ours are cross-validated.
+(v) Held-out-domain and transfer results use one </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We asked whether a small model can spot an agent&#x27;s
+mistakes in its own trace before they cause failure. On
+AGENTSLIPS, a 0.74M-parameter transformer flags erroneous
+actions before they execute with 0.975 AUROC, 0.982 when
+fused with a feature model, and, acting on its alarms in
+closed loop, raises task success from 64.1% to 77.6%. A
+schema-agnostic encoding narrows, but does not close, the
+gap to unseen tools; a conformal threshold turns the false-
+alarm budget into a guarantee that needs only successful runs
+to calibrate. On the real failures of Who&amp;When and TRAIL,
+detectors trained on a few dozen labelled traces localise errors
+as well as or better than published LLM judges, at a tiny
+fraction of their size, while LLMs remain better at saying who
+failed and why; a transformer pretrained on simulated errors
+does not carry that skill over. The open problems are those our
+results expose: </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +627,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

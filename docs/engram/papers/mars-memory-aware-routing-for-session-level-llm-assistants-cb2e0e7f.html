@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/mars-memory-aware-routing-for-session-level-llm-assistants-cb2e0e7f.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>MARS: Memory-Aware Routing for Session-Level LLM Assistants</h1>
           <p class="hero-copy">Minghan Wang, Jinhang Zuo, Zhongxiang Dai, Zhiyong Wang, Fang Kong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,234 @@
             <p>Long-term LLM assistants must repeatedly decide what prior context to expose and which model should answer as an interaction evolves. Existing memory systems and model routers usually make these decisions separately, although memory construction changes the evidence, distractors, and difficulty of the resulting inpu...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear, well-scoped contribution to LLM routing and memory management with detailed methodology and rigorous empirical evaluations. Claims are carefully qualified, controls and ablations are systematic, and the paper maintains transparent reporting throughout.</p>
+      <p>The manuscript acknowledges limitations, noting lower overall performance than full-context frontier models on MultiChallenge, reliance on API cost estimations excluding local compute, and context-window overflow limitations affecting certain static baselines on RealMem.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:15:32.358089+00:00.</p>
+        <p>Coverage: 91898 of 91898 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-term LLM assistants must repeatedly decide what prior context to expose and which model should
+answer as an interaction evolves. Existing memory systems and model routers usually make these decisions
+separately, although memory construction changes the evidence, distractors, and difficulty of the resulting
+input. We introduce MARS, a memory-aware routing framework that uses session state as a shared control
+interface between memory construction and model selection. A Query and Topic Manager (QTM) estimates
+compact decision-relevant state that guides a fixed state-conditioned memory policy and an online router,
+enabling each turn to receive an appropriate memory view and a suitable model under a quality–memory–cost
+trade-off. We evaluate MARS on REALMEMand MULTICHALLENGEwith 16 system configurations each,
+covering long-history memory-driven interaction and bounded sessions with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>structured session state from the query, active thread, recent
+turns, and memory pool. The memory policy uses this state to build a task-relevant candidate memory
+view. The online router uses the same state and pre-packing view statistics to select a model; the selected
+model&#x27;s budget then determines the final context packing. After generation, turn-level feedback updates the
+router, enabling lightweight adaptation without retraining the underlying LLMs. The QTM prompt, schema,
+guardrails, and state-to-memory mapping are fixed; the memory view varies by turn, while the router learns
+online. MARS achieves coordination through a shared structured session-state interface.
+We evaluate MARS on two representative multi-turn benchmarks, REALMEM(Bian et al., 2026) and MUL-
+TICHALLENGE(Sirdeshmukh et al., 2025), using 16 system configurations on each. The experiments test
+reliability across </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MARS introduces an explicit state estimation step. A Query and Topic Manager (QTM) maps the current
+turn into a structured session state:
+zt =f QTM (qt,H &lt;t,B t−1). (1)
+Rather than producing a free-form summary, QTM emits a constrained control state designed around the
+two downstream decisions: constructing the candidate memory view ˜ct and selecting the modela t.
+We organize zt into three functional groups. First, session-continuity fields identify whether the turn
+continues the active thread, shifts topic, or enters a revision, verification, or synthesis phase. Second, memory-
+control fields indicate whether prior state is needed, which memory scope should be considered, whether
+recent history should be preferred, and how much evidence should be exposed. Third, routing-difficulty
+fields describe the expected burden placed on the generator, such as memory dependence, ambiguity, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the session state, MARS first derives memory-view controls:
+mt =ψ mem(zt), (2)
+where mt summarizes the QTM-induced memory lens, retrieval scope, exposure budget, and recency
+preference. The memory policy first constructs a candidate memory view, before model-specific packing:
+˜ct =π mem(mt,q t,H &lt;t,B t−1). (3)
+In our implementation, the candidate view is assembled from three ordered memory blocks:
+˜ct =Select mt
 
-        <ul></ul>
+sactivet ,h recentt ,r histt
+
+, (4)
+where sactivet stores the active thread or artifact state, hrecentt contains recent turns, and rhistt contains selected
+historical evidence. The operator Selectmt denotes candidate block selection and ordering under the controls
+in mt, before model-specific prompt-budget packing. For example, QTM-derived memory need and lens
+fields decide whether memory is included in the candidate view, retrieval scope selects local </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>including estimated memory-token load, similarity statistics, and QTM fields; they do not describe the
+final window-clipped prompt. If generation falls back to another model, the candidate view is repacked for
+that model. Appendix B.3 details budget estimation and prompt assembly. The router does not memorize
+raw topic identifiers; instead, it learns state-level patterns such as when memory-heavy revision, temporal
+recall, or final synthesis requires a stronger operating point. Appendix B.4 gives the full feature mapping.
+We instantiate πt with a LinUCB-style contextual bandit (Abbasi-Yadkori et al., 2011). For each model,
+Aa =γI,b a =0, and ˆθa =A −1a ba initially; selection is
+at =arg maxa∈A
+
+ˆθ⊤a xt +α
+q
+x⊤t A−1a xt
+
+, (9)
+where Aa tracks uncertainty, γ&gt; 0 is the ridge parameter, and α controls exploration. LinUCB is a design
+choice rather than the central contribution. The central </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After the selected model produces yt, MARS estimates a local feedback signal for the routing decision.
+Following cost-aware LLM routing and online multi-LLM selection (Chen et al., 2023; Poon et al., 2025), we
+convert turn-level quality into a cost-aware scalar utility:
+ˆrt =J turn(yt,q t,z t,c t(at))−λC gent (at,c t(at)), (10)
+where Cgent (at, ct(at)) denotes the selected generator&#x27;s inference cost, including model-specific pricing and
+token usage of the final model-specific prompt, andλcontrols the quality–cost trade-off.
+The quality term Jturn is computed by a rubric-based turn judge rather than by a single unstructured score.
+The rubric checks whether the response answers the current query, uses the exposed memory consistently,
+and avoids hard failures such as topic drift or missing required state. These diagnostics are mapped to a
+bounded quality score by a fixed weighting and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For both benchmarks, we evaluate 16 systems formed from memory settings and model/router choices.
+Full-context baselines use one fixed generator for all turns: GPT-4o (OpenAI, 2024b), Qwen2.5 72B (Yang
+et al., 2024), Mixtral 8 ×7B Instruct (Jiang et al., 2024), or Llama3B (Meta, 2024). Memory baselines pair
+MEM0 (Chhikara et al., 2025) or A-MEM (Xu et al., 2025) with each fixed generator. Routing baselines
+6
+include a METALLM-style router (Nguyen et al., 2024) and hybrids that combine MEM0 or A-MEM with
+METALLM-style routing. MARS is the full system, using QTM-guided memory construction and online
+model routing. We use MEM0 and A-MEM as representative plug-in memory substrates because they can
+be consistently crossed with fixed generators and routers across both benchmarks.
+QTM uses Qwen2.5-7B-Instruct (Yang et al., 2024) with a fixed prompt, schema, guardrails, and state-to-
+memory </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mapping. A GPT-4o-mini (OpenAI, 2024a) turn judge supplies local reward after generation; it
+never sees future turns, final labels, gold final answers, or benchmark pass decisions (Appendix B.5).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run diagnostic ablations on a fixed three-persona REALMEMevaluation slice containing 473 turns. All
+variants use the same candidate model pool, deterministic generation, and a matched top-10 historical
+retrieval budget. The slice uses λcost = 0.5, compared with λcost = 0.002 in the main REALMEMrun; its
+retrieval budget also differs from the main policy&#x27;s top- k hints. Comparisons are therefore made within
+this diagnostic configuration. The ablations examine QTM-guided context construction versus raw-query
+semantic retrieval, QTM state/header exposure in the generator prompt, QTM-derived routing versus
+query-embedding routing with semantic or recency-based memory, and online adaptation via a no-update
+diagnostic. The no-update variant freezes the router at initialization, so we treat it as a stress test of online
+adaptation rather than as a tuned static-router baseline. Ablation </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For REALMEM, we use the official retrieval and generation evaluation pipeline, with GPT-4o as the final
+judge when judging is required. This final evaluator is separate from the GPT-4o-mini turn-level judge used
+for online routing updates. For MULTICHALLENGE, we use a GPT-4o path-aware final judge following the
+benchmark style: it checks trajectory continuity and final-answer correctness. A scenario passes only when
+both checks are accepted and the model&#x27;s parseable final YES/NO answer matches the expected criterion
+(Appendix C.4).
+For REALMEM, main tables report generator and QTM/controller API cost, excluding online feedback;
+Results separately reports reconstructed feedback-inclusive totals. For MULTICHALLENGE, the archived
+runs did not itemize QTM/controller cost separately, so tables retain the original run-level recorded-cost
+convention. Final benchmark evaluators and local memory </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 and Figure 2 report persona-macro quality and generation-controller API cost over 10 personas.
+Appendix D.1 gives all 16 systems.
+Full-context GPT-4o obtains 0.7540 QA at $184.40. MARS reaches 0.7406 (98.2%) at $26.65 (14.5%) under
+the generation-controller view and has the best memory-recall and retrieval scores. A-MEM+MetaLLM is
+cheaper ($20.29) but has lower QA (0.7044) and memory metrics, giving a different operating point. Adding
+7
+Memory Setting Model / Router QA↑Mem Rec.↑R@20↑NDCG@20↑Gen.-Ctrl. ($)↓
+MARS0.7406 0.6794 0.8015 0.616826.6480
+Full context GPT-4o0.75400.1640 0.5188 0.3216 184.3967
+Full context METALLM 0.7331 0.1603 0.5188 0.3216 180.0189
+MEM0 GPT-4o 0.6909 0.5997 0.6305 0.5388 41.3834
+MEM0 METALLM 0.6652 0.6048 0.6305 0.5388 24.3499
+A-MEM GPT-4o 0.7172 0.6479 0.6817 0.5846 43.1311
+A-MEM METALLM 0.7044 0.6471 0.6817 0.5846 20.2875
+Table 1: REALMEMkey systems (10 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>personas; 1,415-query pool). Metrics are persona-macro averages. Cost
+records generation and controller API calls; online feedback and final evaluation are excluded. Overflow-
+dominated full-context rows remain in Appendix D.1.
+0 25 50 75 100 125 150 175 200
+Generation-controller API cost (USD)
+0.62
+0.64
+0.66
+0.68
+0.70
+0.72
+0.74
+0.76QA (persona macro)
+Full + GPT-4o
+Full + MetaLLM
+Mem0 + GPT-4o
+Mem0 + MetaLLM
+A-MEM + GPT-4o
+A-MEM + MetaLLM
+MARS
+Baselines
+MARS
+Figure 2: REALMEMpersona-macro QA versus generation-controller API cost for key systems. Online
+feedback and final evaluation are excluded.
+the estimated GPT-4o-mini feedback cost gives MARS a feedback-inclusive API total of approximately
+$32.53 (17.6% of full-context GPT-4o), compared with approximately $23.49 for A-MEM+MetaLLM under
+the same accounting. These estimates use logged input-token counts and estimated output usage; </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 reports the full aggregate first and the mechanism-focused subset second; complete matrices are in
+Appendices D.2–D.3.
+System Full pass↑Subset pass↑ Recorded subsetcost ($)↓
+MARS58/245 44/137 1.5670
+Full Qwen2.5 72B67/245 45/1371.8528
+Full GPT-4o 64/245 36/137 9.1044
+MEM0+Mixtral 57/245 39/137 0.4620
+Table 2: MULTICHALLENGEfull aggregate and mechanism-focused subset. Costs follow the original run-
+level accounting convention; QTM/controller cost was not separately itemized in the archived logs.
+On full MULTICHALLENGE, Qwen2.5 72B (67/245) and GPT-4o (64/245) outperform MARS (58/245).
+Qwen&#x27;s full-set recorded cost is also slightly lower ($3.1665 versus $3.2504). On the focused subset, MARS
+reaches 44/137 versus 45/137 for Qwen at lower recorded cost. Per-axis, MARS remains close on INFERENCE
+MEMORY(33/102 versus 36/102) and is higher on RELIABLEVERSIONEDITING(11/35 versus 9/35), </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run diagnostic ablations on a fixed three-persona REALMEMevaluation slice (473 turns), with matched
+top-10 retrieval and the same model pool.
+Variant QA↑Mem Rec.↑NDCG@10↑ Gen.-Ctrl.($)↓
+Full MARS0.7444 0.6804 0.59745.643
+Embed. semantic 0.7231 0.6429 0.5162 5.911
+No state/header 0.7099 0.6397 0.5162 6.338
+Recent-only 0.6279 0.1070 0.2299 5.638
+No-QTM semantic 0.7387 0.6287 0.51624.570
+No-QTM recent 0.6244 0.1118 0.2299 4.918
+No update† 0.4221 0.6882 0.5983 0.439
+Table 3: REALMEMdiagnostic ablations (473 turns; λcost = 0.5). Bold marks the best online variant. †No-
+update freezes the untuned cold-start router. Full metrics: Appendix E.
+Full MARS has the highest QA among online variants. Under the matched top-10 budget, embedding-only
+semantic retrieval lowers QA from 0.7444 to 0.7231 and Mem Recall from 0.6804 to 0.6429, while recent-only
+memory reduces Mem Recall to 0.1070. </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We probe local sensitivity of the QTM interface under two types of controlled variation on the same 150
+frozen session snapshots from seven REALMEMevaluation personas. With Qwen2.5-7B-Instruct fixed, we
+9
+compare the original prompt with a semantics-preserving paraphrase and an instruction-reordered variant.
+We then keep the original prompt and schema fixed and replace the QTM controller with Mistral-7B-Instruct-
+v0.3 (Mistral AI, 2024). Across all comparisons, the session history, memory pool, retrieval policy, and
+deterministic decoding are held fixed. We measure agreement of the effective MATCH/NEW_TOPIC decision and
+Jaccard overlap of the pre-packing retrieved memory-source IDs.
+Controlled variation Action agr.↑Retrieval Jaccard↑
+Prompt paraphrase 90.0% 0.920
+Instruction reordering 96.0% 0.973
+Mistral-7B controller 82.7% 0.875
+Table 4: QTM interface-sensitivity probe over 150 fixed </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Static Qwen2.5 72B leads on full MULTICHALLENGE, while full-context Qwen2.5-72B and Mixtral exceed
+their context limits on 1,344/1,415 REALMEMqueries. This contrast suggests a greater role for selective
+memory exposure under long-history pressure; strong static models remain effective in bounded contexts.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced MARS, which coordinates a fixed state-conditioned memory policy and an online model
+router through a shared session-state interface. It achieves a strong quality–memory–cost trade-off on
+REALMEMand remains competitive on the mechanism-focused MULTICHALLENGEsubset, while trailing
+the two strongest static systems on the full aggregate.
+10</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Empirical bootstrap resampling over the 10 REALMEMpersonas gives 95% intervals of [0.7183, 0.7641] for
+QA, [0.6571, 0.7024] for Mem Recall, and [$2.4004, $2.9394] for per-persona generation-controller cost. The
+corresponding persona-macro centers are 0.7406, 0.6794, and $2.6648, matching the aggregation used in the
+main table. As an aggregation check, direct query-weighted MARS values are 0.7404 QA over 1,411 scored
+queries and 0.6815 Mem Recall over 1,393 scored queries; full-context GPT-4o obtains 0.7529 and 0.1655,
+respectively, over 1,414 scored queries. The substantive comparison is unchanged. Scenario-level empirical
+bootstrap gives a full-MULTICHALLENGEpass rate of 0.2367 with a 95% interval of [0.1837, 0.2898] and a
+focused-subset rate of 0.3212 with a 95% interval of [0.2409, 0.4015], conditional on the evaluated order.
+In REALMEM, each persona has an independently initialized </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For REALMEM, we use the official retrieval and generation evaluation pipeline. The final reporting protocol
+uses GPT-4o as the generation/memory judge model where required, with retrieval-memory helpfulness
+evaluated using top-k= 5 evidence. This final evaluator is used only for benchmark reporting and is distinct
+from the step-level feedback path used for online routing updates.
+For MULTICHALLENGE, we use a path-aware final judge following the benchmark&#x27;s evaluation style. The
+judge first considers the trajectory through turns 1 to tmax − 1: whether the system maintained the correct
+topic memory, preserved constraints, and produced intermediate responses that support the final answer.
+It then evaluates the final turn at tmax by asking whether the maintained memory supports the response
+and whether the response itself is correct. A scenario is counted as passed under strict joint logic: </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 18 reports the official REALMEMevaluation metrics and diagnostic routing statistics for the component
+ablation variants. Full MARS obtains the strongest overall profile among the online ablation variants: it
+has the highest normalized QA, the strongest Mem Recall, and the best retrieval metrics under the matched
+top-10 budget. The no-QTM semantic variant is close in QA, showing that semantic retrieval is a strong
+baseline, but it has lower memory scores than full MARS. The recent-only variants degrade sharply on
+memory and retrieval metrics, indicating that simple recency is not a reliable long-session memory strategy
+in this setting.
+The no-update diagnostic has high memory and retrieval metrics because it retains QTM-guided context
+construction. However, its QA is much lower: freezing the cold-start router leaves the policy concentrated
+on the cheapest model, which preserves </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We additionally test the local stability of the QTM interface under two controlled prompt changes
+using 150 frozen turn snapshots from seven REALMEMevaluation personas. For each snapshot, the
+user query, active context, recent history, system rules, historical memory pool, and embeddings from
+BAAI/bge-small-en-v1.5 (Xiao et al., 2024) are fixed. We compare the original QTM prompt with (i) a
+paraphrase that preserves the decision definitions and JSON schema and (ii) an instruction-reordered variant
+that reverses the five Important semantics items while leaving the remaining text unchanged. All variants
+use Qwen2.5-7B-Instruct with deterministic decoding. This is a controller-level diagnostic rather than an
+end-to-end rerun of the main benchmark.
+We report two quantities with direct downstream effects.Action agreementis the fraction of inputs whose
+effective MATCH/NEW_TOPIC decision is </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We complement the prompt perturbations with a same-scale controller substitution on the same 150 frozen,
+stratified reconstructed snapshots. The default Qwen2.5-7B-Instruct controller is replaced by Mistral-7B-
+Instruct-v0.3 while the original QTM prompt and schema, session histories, historical memory pools,
+BGE embeddings, production parser, deterministic release logic, and retrieval policy are held fixed. The
+comparison therefore isolates the controller model within this frozen-snapshot diagnostic; it does not
+regenerate assistant answers or rerun the online routing trajectory.
+We use the same two downstream quantities as in Appendix E.5: the effectiveMATCH/NEW_TOPIC decision and
+Jaccard overlap of the pre-packing top-20 historical memory-source IDs. All controller outputs used in this
+probe are parseable JSON, and the runs complete without request errors, runtime errors, or parser </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +300,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

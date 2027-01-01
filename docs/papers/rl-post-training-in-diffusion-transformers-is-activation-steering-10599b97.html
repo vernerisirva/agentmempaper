@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RL Post-Training in Diffusion Transformers Is Activation Steering</h1>
           <p class="hero-copy">Tuna Han Salih Meral, Kaan Oktay, Alec Helbling, Atakan Kara, Duen Horng Chau, Pinar Yanardag</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,518 @@
             <p>Reinforcement learning (RL) post-training substantially improves the visual quality, text rendering, and compositional accuracy of diffusion transformers. Because capabilities such as rendering requested text or composing multiple objects are inherently prompt-dependent, a natural hypothesis is that improving them r...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work presents an insightful, rigorously executed mechanistic discovery regarding RL post-training in diffusion models. The empirical execution is extensive across multiple architectures and domains, accompanied by theoretical grounding, controlled ablations, and balanced claims.</p>
+      <p>The authors transparently scope their findings, noting that the study specifically evaluates policy-gradient RL checkpoints rather than all visual RL methods, and explicitly caution against interpreting parameter reduction as proof that the underlying weight updates are low-rank.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:11:32.995356+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:20:52.168052+00:00.</p>
+        <p>Coverage: 102913 of 102913 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL Post-Training in Diffusion Transformers Is Activation
+Steering
+Tuna Han Salih Meral1, Kaan Oktay2, Alec Helbling3,4, Atakan Kara2, Duen Horng Chau3, Pinar Yanardag1
+1Virginia Tech, 2fal, 3Georgia Tech, 4IBM Research
+Reinforcement learning (RL) post-training substantially improves the visual quality, text rendering, and compositional
+accuracy of diffusion transformers. Because capabilities such as rendering requested text or composing multiple
+objects are inherently prompt-dependent, a natural hypothesis is that improving them requires learning complex,
+input-dependent transformations. To isolate how much of these gains an input-independent shift explains, we probe
+each RL-tuned model with a deliberately simple parameterization: a fixed set of steering vectors added to the block
+outputs of the frozen base model. On SD3.5-M, these vectors hold 65× fewer parameters than the RL-tuned </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoRA
+(0.29M against 18.8M). We fit them to match the velocity predictions of public RL-tuned checkpoints, with no
+reward in the objective. Although the vectors are identical for every prompt, token, and sampling seed, they recover
+90.0–96.3% of the reward gains of six RL-tuned image models, and 89.8% and 111.9% on two RL-tuned video
+models. Initialized at zero and trained with online RL, the vectors alone exceed the reward gains of weight-based RL
+on text rendering (OCR) and human preference (PickScore) on SD3.5-M. A constant shift thus suffices for most of
+the gain of policy-gradient RL post-training: without new input-dependent transformations, it steers the pretrained
+generator toward what it can already compute.
+Project page:https://rl-is-steering.github.io
+Text rendering (OCR)
+Human preference (PickScore)
+Base + s Base + sBase RL-tuned Base RL-tuned
+Prompt: &quot;An astronaut holding a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+velocity predictions of each RL-tuned model, with no reward
+in the objective; simply averaging the activation changes
+that RL induces recovers far less of the gain. For a given
+RL-tuned model, the same vectors are used for every prompt,
+every sampling seed, and every token (Fig. 2). In total, they
+have 1.5% of the parameters of a rank-32 LoRA on SD3.5-
+M, and they do not depend on the requested text, objects, or
+composition. Yet they can make the frozen generator render
+requested phrases, satisfy compositional constraints and im-
+prove preference scores much as its RL-tuned counterpart
+does (Figs. 1 and 5). On six RL-tuned image models span-
+ning SD3.5-M and FLUX.1-dev, multiple RL algorithms,
+LoRA and full fine-tuning, and rewards including PickScore,
+HPSv2.1, OCR, and GenEval, these fixed activation shifts
+recover 90.0–96.3% of the RL reward gain. The result ex-
+tends to video: on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two RL-tuned video generators, the same
+intervention recovers 89.8% and 111.9% of the gain.
+We next ask whether RL can learn such constant shifts
+directly from the reward in diffusion transformers. We freeze
+the generator and run Flow-GRPO [37] with only the steering
+vectors trainable, starting from zero. The trained vectors
+reach 104.6% and 103.6% of the gains of the OCR-tuned
+and PickScore-tuned SD3.5-M models, so RL achieves both
+gains by learning only a small set of constant vectors, without
+updating any pretrained weight.
+How can one constant intervention produce different im-
+provements for different prompts? The steering vectors carry
+no prompt information, so the prompt-specific part of the
+change must come from the frozen generator. Inside the
+transformer, attention, normalization and MLP layers mix
+the constant vector with prompt-dependent representations,
+so its effect on the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>output can depend strongly on the prompt.
+On SD3.5-M, we trace how the shift reaches the image:
+through what image tokens read from text tokens in joint
+attention. When image tokens read the text keys and values
+of the unsteered base model instead, with everything else
+unchanged, most of the OCR and PickScore gains disap-
+pear. The same replacement removes most of the gains of
+the OCR-tuned and PickScore-tuned models, so the steering
+vectors and RL reach the image by the same route. The
+text stream, the conditional guidance pass and the early sam-
+pling steps carry most of the gain: vectors fitted to these
+parts alone, with 531× fewer parameters than the rank-32
+LoRA, recover 89.5% of the RL gain on OCR and 73.7% on
+PickScore (Sec. 5).
+These results suggest a different view of RL post-training
+in visual generators: a constant shift suffices to steer gener-
+ation toward most of the RL </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain, and the frozen generator
+does the prompt-specific work. Although RL&#x27;s weight up-
+dates produce input-dependent activation changes, most of
+their reward gain is reproduced without new input-dependent
+transformations beyond those the base model already com-
+putes. Our main contributions are:
+• We show that fixed steering vectors, fitted with no reward
+in the objective, recover most of the gain of eight RL-tuned
+image and video models, including two full fine-tunes.
+• We find that matching the RL-tuned model&#x27;s velocity re-
+2
+covers far more of the gain than adding its average activa-
+tion change.
+• We train only the steering vectors of a frozen SD3.5-M
+with Flow-GRPO and exceed the reward gains of the RL-
+tuned OCR and PickScore models, with images rated on
+par with theirs in a user study.
+• We trace how a constant shift yields prompt-specific gains:
+on SD3.5-M, it reaches the image </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A steering vector is a constant vector added to a model&#x27;s
+hidden states at inference, which changes the model&#x27;s output
+without changing its weights [49, 56, 58]. In a model of L
+blocks and width d, let hstrℓ,i ∈R d be token i of the output
+of block ℓ∈ {0, . . . , L−1}in the image or text stream,
+str∈ {img,txt}. The steering vectors s={s strℓ,p,k} add one
+vector inR d to every token of each output (Fig. 3):
+˜hstrℓ,i =h strℓ,i +αs strℓ,p,k(t) for every tokeni.(1)
+3
+block
+𝓁
+block
+𝓁+1
+s𝓁,p,k
+t ≥ τ t &lt; τ
+c /emptyset.alt2 c /emptyset.alt2
+h h + s
+Figure 3 One steering vector shifts every token of a block
+output. The drawing shows one stream. The guidance pass p and
+step bin k select the outlined vector, which is added to every token
+h.
+The guidance pass p∈ {c,∅} and the step bin k(t)∈
+{1, . . . , K}that contains t select the vector, and the steering
+strength α scales it. Fitting and all main </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean-difference baseline.The simplest input-independent
+change adds the mean-difference steering vectors smean, a
+training-free baseline in the layout ofs. Each vector of smean
+is the RL-tuned model&#x27;s block output minus the base model&#x27;s,
+θRL
+x0
+ϵ
+t
+xt
+yp
+θRL
+θ s
+xt
+vθRL
+vθ,s
+L
+Figure 4 Fitting matches the RL-tuned model&#x27;s velocity.
+The RL-tuned model&#x27;s final latent x0 is re-noised to xt, and the
+lossLtrains onlys(dashed arrow), with no reward.
+averaged over tokens, prompts and the noise levels in its step
+bin. Both models run on the same noisy states along the RL-
+tuned model&#x27;s sampling trajectory. We measure blocks ℓ=
+0, . . . , L−1sequentially with earlier vectors already added
+to the base model, so no block&#x27;s change is counted twice.
+The vectors of smean are the two-model counterpart of the
+contrastive mean-difference vector of activation steering [49,
+58].
+Velocity matching.We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instead fit the steering vectors to
+match the output velocity of the RL-tuned model, not its
+activation changes (Fig. 4), as RaTE [9] does for one prompt
+token. Fitting minimizes
+L(s) =E
+
+
+vθ,s(xt, t, yp)−v θRL (xt, t, yp)
+
+2,(2)
+where the expectation runs over prompts y, the RL-tuned
+model&#x27;s final samples x0 for y, and t, ϵ and p, with yc =y ,
+y∅ =∅ and t drawn from the sampler&#x27;s N noise levels
+(Sec. A). In vθ,s, Eq. (1) adds only the vectors of pass p
+and of the step bin that contains t, so Eq. (2) splits into
+one independent term per pass and step bin. Both models
+stay frozen, and minimizing Eq. (2) gives the fitted steering
+vectors sfit. Velocity matching is a regression on cached
+samples of the RL-tuned model for training prompts, so the
+training loop needs neither a reward model nor sampling.
+Building the cache, measuring smean and fitting take at most</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 lists the eight RL-tuned models, all public check-
+points released by their authors. On SD3.5-M, Flow-
+GRPO [37] gives the OCR-tuned and GenEval-tuned mod-
+els and the PickScore-tuned model with and without the
+KL penalty. On FLUX.1-dev [ 6], Flow-GRPO tunes a
+LoRA for PickScore, and DanceGRPO [ 71] fine-tunes all
+weights for HPSv2.1 [ 66]. The Wan2.1 RL-tuned model
+is a GenRL [18] LoRA on Wan2.1-T2V-1.3B [63], trained
+with the LongCat-Video recipe [ 42] on HPSv3 [ 41] and
+VideoAlign [38] rewards. The VBVR-Pro RL-tuned model
+fine-tunes all weights of its base model VBVR-Pro [ 70],
+4
+Table 1 Steering vectors recover most of each RL-tuned model&#x27;s reward gain. Gains are raw reward points over the base model.
+Shares are of the RL-tuned model&#x27;s gain, with the 95% interval of thes fit share in brackets.
+Prompts Gain over base Share (%)
+Base RL method Fine-tuning Reward×seedss mean sfit </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL-tuneds mean sfit
+SD3.5-M Flow-GRPO LoRA PickScore 2,048×1 +0.952 +1.416 +1.560 61.0 90.8 [89.8, 91.7]
+Flow-GRPO, no KL LoRA PickScore 2,048×1 +1.198 +1.612 +1.693 70.8 95.2 [94.4, 96.1]
+Flow-GRPO LoRA OCR 1,018×1 +0.074 +0.325 +0.344 21.5 94.4 [90.8, 97.9]
+Flow-GRPO LoRA GenEval 553×4 +0.033 +0.260 +0.271 12.2 95.9 [92.0, 99.7]
+FLUX.1-dev Flow-GRPO LoRA PickScore 2,048×1 +0.985 +1.370 +1.522 64.7 90.0 [88.9, 91.1]
+DanceGRPO Full HPSv2.1 2,048×1 +0.042 +0.052 +0.054 79.0 96.3 [95.5, 97.2]
+Wan2.1-1.3B GenRL GRPO LoRA HPSv3 256×2 +0.777 +1.465 +1.309 59.3 111.9 [106.5, 118.0]
+Wan2.2-5B VBVR-Pro RLVR Full Rule score 250×4 +0.049 +0.072 +0.080 60.8 89.8 [76.2, 105.6]
+a supervised fine-tune of Wan2.2-TI2V-5B, by RL with a
+verifiable rule-based reward (RLVR). Of the six public RL-
+tuned video models we evaluated, only these two gain on the
+evaluated reward with a 95% interval above zero </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Tab. S13).
+We evaluate each SD3.5-M RL-tuned model on the test set
+of its reward, the two FLUX.1-dev RL-tuned models on
+the PickScore test prompts, the Wan2.1 RL-tuned model
+on VBench [24] test prompts and the VBVR-Pro RL-tuned
+model on in-domain test instances that the fit never uses,
+from its RL training tasks (Tab. 1). On FLUX.1-dev, the
+steering vectors are fitted on PickScore training prompts,
+so the PickScore test set holds out prompts from the same
+source. A gain is a model&#x27;s mean raw reward minus the base
+model&#x27;s, from the same prompts and starting noise, with a
+paired 95% bootstrap interval. We select each checkpoint
+on the reward&#x27;s validation set. The appendix gives the hy-
+perparameters (Tab. S1), full prompts and more samples
+(Sec. I).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models
+Steering vectors recover 90.0% to 96.3% of the reward gain
+of each of the six RL-tuned image models on the test sets
+(Tab. 1 and Fig. 5).
+The recovery also holds on prompts that the base model
+rarely solves. For each of the four sampling seeds, we take
+the GenEval test prompts that the base model fails at the
+other three (146 prompts). At the held-out seed, the base
+model succeeds on 14.9% of them, and the GenEval steering
+vectors recover 97.7% of the GenEval-tuned model&#x27;s+0.641
+gain. Likewise, of the test prompt-seed pairs that the base
+model fails and the RL-tuned model solves, the steering
+vectors solve 91.4% on GenEval and 75.3% on OCR, close
+to the 93.3% and 71.6% that the RL-tuned model itself solves
+at the next sampling seed (Tab. S14).
+Steering vectors also recover most of the reward gain of
+the two RL-tuned video models (Tab. 1 and Fig. 6). We fit
+the Wan2.1 steering </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Activation steering usually takes the average change as its
+constant [49, 58], and averaging needs no training. For an
+RL-tuned model, this average gives the mean-difference
+steering vectors smean (Sec. 3.3). On every model and test
+set, sfit recovers far more of the gain thansmean (Tab. 1). On
+PickScore, smean has nearly the right direction but too small
+a norm: rescaled to the norms of sfit, it gains +1.231, where
+sfit gains +1.416. On OCR, the gain lies off the averaged
+direction: the component of sfit orthogonal to smean keeps
+96% (+0.312of+0.325) of the gain ofs fit.
+Where the constant enters also matters. A prompt token
+fitted to Flow-GRPO models of SD3.5-M recovers 7% to
+32% of their gains on the PickScore, OCR and GenEval test
+sets [9]. Fitted gate scales, a fitted conditioning offset, a
+fixed prompt suffix and a higher CFG scale gain less than
+30% of what the steering vectors </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Other scorers.The PickScore steering vectors gain about as
+much as the PickScore-tuned model on two scorers outside
+the RL objective, HPSv2.1 and ImageReward [69] (Tab. 2).
+Because the PickScore-tuned model also changes image col-
+ors strongly (Tab. 2), we test whether a global color change
+accounts for its PickScore gain. A global color and tone
+transform, fitted on separate prompts to map the base model&#x27;s
+images to that model&#x27;s colors, recovers only 8% of that gain
+on validation prompts.
+Diversity and side effects.The steered base model&#x27;s sam-
+ples are about as diverse as the RL-tuned model&#x27;s (Tab. 2).
+The steering vectors of both PickScore-tuned models also
+5
+Base Base + sfit RL-tuned Base Base + sfit RL-tuned
+SD3.5-M
+OCR
+&quot;A vibrant food truck … &lt;Tacos Save Lives&gt; …&quot;
+SD3.5-M
+GenEval
+&quot;a photo of a toothbrush and a snowboard&quot;
+SD3.5-M
+PickScore
+&quot;enigmatic black square building on top of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A same-size input-dependent fit shows no detected ad-
+vantage.We compare the steering vectors with a same-size
+LoRA, an input-dependent parameterization with as many
+parameters as s, fitted by Eq. (2) on the same cached samples
+for the same number of updates (Fig. 7a). On the SD3.5-M,
+VBVR-Pro and FLUX.1-dev models, the paired 95% inter-
+val of the difference between the LoRA and the steering
+vectors includes zero (Tab. S5). On Wan2.1, the same-size
+LoRA recovers 69.7% of the RL gain, against 111.9% for
+the steering vectors.
+Supervised fine-tuning.In contrast with RL, steering vec-
+tors fall short when supervised fine-tuning teaches the base
+Table 3 RL on the steering vectors alone exceeds the gain
+of both RL-tuned models. Flow-GRPO trains only the steering
+vectors sRL of the frozen SD3.5-M, from zero. Shares are of the
+RL-tuned model&#x27;s test-set gain, with 95% intervals, and the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sfit
+rows repeat Tab. 1. Preferred: the steered image&#x27;s win rate in
+pairwise comparisons (wins plus half the ties) over 50 test prompts
+and 25 raters (Sec. G). All win rates against the base model differ
+from 50% (p &lt;0.05, sign test); none against the RL-tuned models
+do.
+Share of Preferred
+Reward Vectors RL gain (%) vs Base vs RL-tuned
+PickScores fit 90.8 [89.8, 91.7] 64% 51%
+sRL 103.6 [102.0, 105.1] 62% 52%
+OCRs fit 94.4 [90.8, 97.9] 60% 50%
+sRL 104.6 [102.1, 107.3] 65% 52%
+model a subject it cannot draw. They recover 68% to 83% of
+the identity gain of DreamBooth [50] LoRAs for six fictional
+people and 73% to 95% of the subject-similarity gain of four
+public DreamBooth LoRAs, and a same-size LoRA recovers
+more (Fig. 7a and Sec. E).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The steering vectors sfit reproduce a gain that RL has already
+found, so we next test whether policy-gradient RL reaches
+the gain when the steering vectors are all it can train. We run
+Flow-GRPO on frozen SD3.5-M, training only the steering
+vectors sRL from zero, so the training sees the reward but
+6
+Base Base + sfit RL-tuned Base Base + sfit RL-tuned
+SD3.5-M
+OCR
+&quot;A vibrant food truck … &lt;Tacos Save Lives&gt; …&quot;
+SD3.5-M
+GenEval
+&quot;a photo of a toothbrush and a snowboard&quot;
+SD3.5-M
+PickScore
+&quot;enigmatic black square building on top of a purple hill …&quot;
+SD3.5-M
+PickScore, no KL&quot;A photo of an astronaut riding a horse in the forest …&quot;
+FLUX.1-dev
+PickScore
+&quot;A sofa in the shape of an avocado, professional photography&quot;
+FLUX.1-dev
+HPSv2.1
+&quot;Petite woman with Short brown hair … doing yoga&quot;
+Base Base + sfit RL-tuned
+Wan2.1-1.3B
+HPSv3
+&quot;An astronaut flying in space, pan right&quot;
+&quot;A cute happy Corgi playing in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>detectably more af-
+ter supervised fine-tuning (DreamBooth) but not after RL,
+and (b) vectors fitted to parts of SD3.5-M recover most of the
+RL gain. Bars are 95% intervals, and dashed lines mark the fine-
+tuned model&#x27;s gain.
+not the RL-tuned model (settings in Tab. S2). On the test sets
+at two sampling seeds, Base + sRL exceeds the gains of both
+the OCR-tuned and PickScore-tuned models (Tab. 3). Like
+the RL-tuned models, it writes the text that the base model
+gets wrong and adds the suit that the base model leaves out
+(Fig. 8). The part of the RL gain that sfit misses comes from
+the fitting, not the steering-vector form, becausesRL exceeds
+both RL-tuned models&#x27; gains. In a user study, the images
+of Base + sfit and Base + sRL have a 60% to 65% win rate
+against the base model&#x27;s and are on par with the RL-tuned
+models&#x27; (50% to 52%, Tab. 3).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To see how one shared shift yields prompt-specific gains, we
+fit restricted sets of steering vectors on SD3.5-M and test
+how the change crosses joint attention.
+Finding 1. The gain favors the conditional pass, the early
+steps and the text stream.We fit each restricted set with
+the recipe and training length of the full set and evaluate it
+on the OCR and PickScore test sets at one sampling seed
+(Fig. 7b). Steering vectors that act only on the conditional
+pass recover more of the RL gains than the full set (Fig. 7b),
+whereas the unconditional-pass vectors of a full set, added
+alone, lower both rewards (Tab. S12). The vectors of the
+two passes point in similar directions and guidance subtracts
+the unconditional pass, so without its vectors the net guided
+change grows, as with a larger α. Fitted alone, either stream
+recovers most of the gain (91.4% on OCR and 84.9% on
+PickScore for the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>image stream). Within the full set, however,
+the text-stream vectors carry most of the gain when added
+alone (Tab. S12). The early step bin carries far more of
+the gain than the late one. With all three choices together,
+35,328 parameters (12% of the full set, 0.19% of the rank-32
+LoRA) recover 89.5% of the RL gain on OCR and 73.7% on
+PickScore.
+Finding 2. The gain reaches the image through what
+image tokens read from text.The text-stream vectors shift
+text tokens only, and the velocity is projected from the image
+stream, so their change must reach the image through joint
+attention [13], in which image and text tokens read the keys
+7
+Base Base + sRL RL-tuned
+SD3.5-M
+OCR
+&quot;A vintage library stamp, … &lt;Forbidden Knowledge&gt; …&quot;
+&quot;… bicycle rental kiosk … &lt;Rent A Bike Here&gt; …&quot;
+SD3.5-M
+PickScore
+&quot;steampunk cat, octane render, hyper realistic&quot;
+&quot;… anime still of a pigeon in a well tailored suit </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>…&quot;
+Figure 8 Steering vectors trained by RL alone change the im-
+ages as the RL-tuned models do. Each prompt&#x27;s images share
+one starting noise.
+and values of both streams. Replacing the text keys and
+values that image queries read with those of the unsteered
+base model on the same noisy state keeps only 20.5% of the
+steering vectors&#x27; OCR gain and 10.5% of their PickScore
+gain (Fig. 9). The RL-tuned models rely on the same route,
+retaining 26.4% (OCR-tuned) and 24.5% (PickScore-tuned)
+of their gains under this intervention, whereas resetting what
+text tokens read from image tokens preserves at least 84.4%
+of all four gains. On the OCR test prompt of Fig. S8, re-
+verting what image tokens read from text turns both mod-
+els&#x27; clean text back into the base model&#x27;s garbled text. On
+PickScore, replacing what text tokens read from other text
+tokens leaves only 43.8% of the steering vectors&#x27; gain </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turn the same shift into a different change for each
+token (Fig. S7), and one joint-attention head of dimension
+dh shows how. Let image token i with query qi put the
+attention share mi on the text tokens, and let ¯otxti and ¯oimgi
+be its attention-weighted mean values within each stream.
+If the query and the image keys and values stay fixed, and
+every text key moves by one shared vector δkey and every
+text value by δval after normalization, the share and the head
+outputo i change to (Theorem S1)
+m′i
+1−m ′i = mi1−m i eq⊤i δkey/√dh ,
+o′i −o i = (m′i −m i)¯otxti − ¯oimgi  +m ′i δval.(3)
+Both terms can depend on the prompt via qi and mi, while
+only the first uses the stream averages; without a key shift,
+o′i −o i =m iδval. In SD3.5-M, normalization before atten-
+tion generally makes the key and value shifts differ across
+tokens, and Theorem S1 gives their first-order effect. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL post-training updates the weights of a diffusion trans-
+former, so it changes the activations differently for each
+prompt and token, as prompt-specific skills such as text ren-
+dering seem to require. Yet steering vectors shared across
+all inputs and fitted with no reward in the objective recover
+most of the reward gain of six image and two video RL-tuned
+models. Trained with Flow-GRPO on a frozen SD3.5-M,
+the vectors exceed the reward gains of the OCR-tuned and
+PickScore-tuned models, and a user study rates the resulting
+8
+images on par with those of the RL-tuned models. Most
+of the RL gain thus lies in a small set of constant vectors,
+which the frozen generator turns into prompt-specific images.
+On SD3.5-M, the gain favors the conditional pass, the early
+steps and the text stream, and reaches the image through
+what image tokens read from text in joint attention. We
+hypothesize that </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy-gradient RL post-training primarily
+steers the base model toward what it can already compute.
+It remains open whether optimizing these rewards benefits
+from new input-dependent transformations at all, or whether
+current RL methods cannot learn them. All eight RL-tuned
+models use policy gradients, so preference optimization and
+reward backpropagation remain untested.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every interval is a paired 95% bootstrap interval over
+prompts with 2,000 resamples, or with 10,000 resamples
+for video, over prompts on Wan2.1 and over instances on
+VBVR-Pro.
+A. Fitting recipe
+Table S1 gives all fitting hyperparameters and the fitting cost.
+Every fit uses AdamW with betas (0.9, 0.999), eps 10−8,
+no weight decay and gradient clipping at norm 1, with one
+training seed. It starts at smean, measured on 256 calibration
+prompts. The training prompts are those of Flow-GRPO [37]
+on SD3.5-M and FLUX.1-dev, of GenRL [18] on Wan2.1,
+and of the public VBVR-Pro RL training set [70] on Wan2.2-
+5B. On SD3.5-M, the calibration and validation prompts
+come from the same training files. The learning rate rises
+linearly over the first 50 updates and stays constant until
+its decay. For the OCR-tuned and GenEval-tuned models,
+the checkpoint at 3,000 updates comes before the decay.
+New </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thus a steering vector whose weight depends on the
+input. On the five image rows and on the in-domain instances
+16
+Table S5 A same-size LoRA shows no detected advantage over the steering vectors. The same-size LoRA sits on attention output
+projections, with rank 2 on the image models and rank 1 on the video models, so it has as many parameters as s: 288,768 on SD3.5-M,
+466,944 on FLUX.1-dev and 184,320 on Wan2.1 and Wan2.2-5B. The last column is in raw reward points.
+Share (%)
+Base RL method Reward RL-tuned gains fit LoRA Rank-1 RL LoRAs fit minus LoRA
+SD3.5-M Flow-GRPO PickScore +1.560 90.8 90.8 43.1 0.000 [−0.013, +0.013]
+Flow-GRPO OCR +0.344 94.4 97.0 62.8−0.009 [−0.022, +0.003]
+Flow-GRPO GenEval +0.271 95.9 93.4 – +0.007 [−0.004, +0.017]
+FLUX.1-dev Flow-GRPO PickScore +1.346 92.1 89.5 – +0.036 [−0.005, +0.079]
+DanceGRPO HPSv2.1 +0.055 99.2 97.4 – +0.001 [0.000, +0.002]
+Wan2.1-1.3B </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uj/mi and
+¯oimgi = Pj∈img mij uj/(1−m i) be the averages of the val-
+ues within each stream, so thatoi =m i ¯otxti +(1−m i) ¯oimgi .
+Primes mark the quantities after a change. If every text key
+moves by one vector δkey and every text value by one vector
+δval, with the query and the image tokens unchanged, then
+m′i
+1−m ′i = mi1−m i eq⊤i δkey/√dh ,
+o′i −o i = (m′i −m i)¯otxti − ¯oimgi  +m ′i δval.(S2)
+Theorem S1 (Attention with shifted keys and values) (i)
+Let every text key change to kj +δ key and every text value
+19
+to uj +δ val, with the query, the image keys and the image
+values unchanged. Then the weights mij/mi within the
+text tokens and mij/(1−m i) within the image tokens are
+unchanged, and Eq.(S2)holds. (ii) For changes dqi, dkj
+and duj that may differ across tokens, the output changes to
+first order by
+doi =
+X
+j
+mij duj
++ 1√dh Xj mij (uj −o i) q⊤i dkj +k ⊤j dqi.(S3)
+(iii) If </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this case, and each of its terms can
+depend on the prompt through mij, qi, kj and uj. Petrov
+et al. [47] derive the analogous decomposition for a prefix
+added to a language model, which scales down the attention
+to the other tokens without changing its proportions and
+biases the output.
+G. User study
+Table S8 splits the overall preferences of Tab. 3 into prompt
+following and aesthetics. All 25 raters consented to take
+part and gave anonymous pairwise judgments of generated
+images. No review board reviewed the study because it col-
+lected only these anonymous judgments and kept no personal
+data.
+Table S8 Pairwise user study on SD3.5-M. Win rate (%) of the
+steered image, wins plus half the ties, for prompt following (PF),
+aesthetics (Aes) and overall preference (All). Each cell holds about
+500 judgments over 50 test prompts and 25 raters. All win rates
+against the base model differ from </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50% (p &lt;0.05, sign test), and
+none against the RL-tuned models does.
+vs Base vs RL-tuned
+Reward Vectors PF Aes All PF Aes All
+PickScores fit 65 67 64 49 53 51
+sRL 68 67 62 51 48 52
+OCRs fit 62 67 60 49 47 50
+sRL 63 60 65 52 50 52</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Steering vectors suffice to recover most of each RL-tuned
+model&#x27;s reward gain (Sec. 4.2). We make no claim of neces-
+sity, that the RL-tuned model itself needs the steering vectors
+to reach its gain. Nor do we claim that RL post-training is
+low-rank. The steering vectors recover most of the gain of
+RL-tuned models trained as LoRAs and of two full fine-tunes
+alike, so their few parameters do not imply a low-rank RL
+update. On video, the claim covers two RL-tuned models on
+two base models, Wan2.1-T2V-1.3B and Wan2.2-TI2V-5B,
+and not video RL post-training in general.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +584,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

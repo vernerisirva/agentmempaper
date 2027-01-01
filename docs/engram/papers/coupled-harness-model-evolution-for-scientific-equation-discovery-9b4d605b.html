@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Coupled Harness--Model Evolution for Scientific Equation Discovery</h1>
           <p class="hero-copy">Pengze Li, Jiaquan Zhang, Encheng Su, Yunbo Long, Zihang Zeng, Xinping Liu, Han Zhang, Junchi Yu, Shixiang Tang, Aoran Wang, Xi Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,376 @@
             <p>Large language models (LLMs) are increasingly used to discover scientific equations from experimental data. Such a discovery system has two parts that must work together: a library of executable computational tools and the model&#x27;s tool-use policy. The tools supply the solving capability, from diagnosing structure in...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript addresses an important problem in automated scientific discovery with high technical rigour. Information boundaries are strictly preserved between fitting, selection, and withheld test sets, avoiding circularity and benchmark contamination.</p>
+      <p>The authors transparently report negative findings, including the failure of large-scale reinforcement learning to improve upon SFT and the inability of the smaller controller to replace the frontier model during offline tool creation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:24:24.719942+00:00.</p>
+        <p>Coverage: 63205 of 63205 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models (LLMs) are increasingly used to discover scientific equa-
+tions from experimental data. Such a discovery system has two parts that must
+work together: a library of executable computational tools and the model&#x27;s tool-
+use policy. The tools supply the solving capability, from diagnosing structure
+in the data to fitting candidate equations; the policy plans and orchestrates their
+use. Yet existing systems adapt only one part, keeping either the toolset or the
+model fixed, which leaves the corresponding failures uncorrectable. We develop
+a coupled evolution framework that improves both parts from the same verifiable
+fit-error signal. In the tool-evolution phase, an agent grows an executable tool
+library from a small set of generic numerical operations by diagnosing its own
+failures: it authors a new tool when a capability is missing and revises its selec-
+tion rules </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when the right tool went unused. In the policy-evolution phase, a small
+open model (roughly 3B active parameters) is fine-tuned on successful tool-use
+trajectories collected with the frozen library, on training formulas screened to be
+disjoint from all evaluation benchmarks. Ablations show the two phases are com-
+plementary: with no tool library at all the same model solves almost nothing, the
+tools account for most of the gain, and trajectory training adds a further gain that
+is largest on the most difficult problems. The full system solves 79.1/71.3% of
+LSR-Synth problems at fit tolerances10 −2/10−3, reaches 63.8% pooled accuracy
+on the distributionally different SRSD-Feynman panel, and obtains a normalized
+CP3-28 aggregate of−7.27. These results suggest a broader recipe for scien-
+tific agents: let the model and its instruments improve each other under verifiable
+feedback.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2026). Either choice leaves one class of
+failures uncorrectable, and to our knowledge no equation-discovery system evolves its tool library
+and trains its tool-use policy together (Section 2). Equation discovery is also a setting where this
+coupling matters and can be studied cleanly: the equation families a new problem requires are hard
+to anticipate, so a library fixed at design time risks lacking a needed capability; whether a tool helps
+depends on the policy that invokes it, so added capability pays off only when the model learns to
+use it; and every attempt ends with a verifiable outcome, the fit error of the proposed equation on
+observations the system has not seen, which separates success from failure unambiguously and can
+drive the improvement of both parts.
+We therefore evolve both parts under the same verifiable fit-error signal. Throughout the paper we
+call everything </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outside the model theharness: the executable tool library, together with the rules that
+present the tools to the model and the rule that selects the final candidate equation. Our framework
+proceeds in two phases, each updating one part while the other is held fixed. Phase A evolves the
+harness: after each failed attempt, the system diagnoses whether the failure came from a missing
+capability or from a wrong choice by the model, and accordingly writes a new tool or revises the
+presentation and selection rules. Phase B improves the model&#x27;s tool-use policy: with the evolved
+harness frozen, a small open model is fine-tuned on successful tool-use trajectories. In this way,
+failures expand what the system can test, and successes deepen the model&#x27;s command of its tools,
+teaching it when to invoke which tool, how to set its arguments, and how to act on the returned
+evidence in the search.
+This </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problem instances.A problem instance presents the system with a table of experimental obser-
+vations. Each observation pairs an input vectorx i ∈R d, holding the measured input quantities
+(e.g., temperature and concentration in a chemistry problem), with a scalar outcomey i; the goal is
+to recover a closed-form equationy≈f(x)underlying the data. The observations are partitioned
+into three disjoint subsets,
+P= (D fit,D sel,D test),D z ={(x i, yi)}i∈Iz , z∈ {fit,sel,test},(1)
+3
+whereI z are the corresponding index sets. The three subsets play different roles. Thefitting subset
+Dfit is the only data the system sees while it searches for equations; the unknown constants of every
+candidate equation are also fitted on it. Theselection subsetD sel is a validation set: it is read only
+after the search ends, to choose among the candidate equations the search produced. Thetest subset
+Dtest is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withheld from the system entirely and is read only by the external scorer that grades the
+final equation. We callD pub =D fit ∪ Dsel thepublicdata, since the system may eventually see both
+parts, in contrast to the withheld test subset. Standard SR benchmarks specify only fitting and test
+data; the selection subset is a validation split we carve out of the public data for this study, not part
+of the original problem definition.
+Acandidate equationcis an expression tree, that is, a symbolic expression such asc(x) =
+θ1e−θ2x1 sin(θ3x2), whose numeric constantsθare fitted onD fit. Given the toleranceτspeci-
+fied by a benchmark, a candidate counts as solving the instance if its relative prediction error stays
+withinτon every test observation:
+solveτ (c,P) =1
 
-        <ul></ul>
+max
+i∈Itest
+|c(xi)−y i|
+max(|yi|,10 −12) ≤τ
+
+.(2)
+Because the error is normalized by the target&#x27;s magnitude, the criterion is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contributions identifiable in the ablations. Throughout both
+phases, the information boundary above is preserved: during a trajectory, the model and harness
+read onlyD fit; after the trajectory ends, the selection ruleσmay readD sel; and only the external
+scorer readsD test.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Phase A holds the model weights fixed and updates only the harnessH. Its input is adevelopment
+stream: a sequence of problem instances drawn from the development benchmarks (Section 4.1),
+partitioned into batchesB 1, . . . , BT that are processed one at a time. Throughout the stream, the
+loop keeps track of the set of instances the current harness has already solved.
+Trajectory generation.During Phase A the acting model is a frontier model, GPT-5.5 (OpenAI,
+2026), accessed through the OpenAI API. It works through each instance in the current batch with
+the current harness, producing a trajectory and a final equation per instance. The initial libraryL 0
+contains 25 generic numerical tools (e.g., axis transforms, residual refits, and basic verification). If
+every instance in the batch is solved, the harness is left unchanged and the loop advances to the next
+batch; otherwise, each </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>acting as thereflection model, reads each
+unsolved trajectory and diagnoses it as one of two failure types. Acapability gapmeans the library
+lacks an operation the instance needed, for example a fitter for the relevant equation family; the
+reflection model then authors a new tool, or revises an existing one, in restricted Python. Aselection
+gapmeans a suitable tool existed but the model skipped it, called it with unsuitable arguments, or
+misread its output; the reflection model then revises the interaction interfaceρor the selection rule
+σinstead. The reflection model operates only during Phase A; it produces no Phase-B training data
+and is absent at evaluation.
+Monotone acceptance.Each proposed edit is provisional until it passes two checks. First, a newly
+authored tool must pass apromotion gate: it is run on data generated for this purpose during author-
+ing and held out from the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tool&#x27;s construction, and is admitted only if it behaves as specified there.
+Second, the loop re-runs the revised harness on all previously solved instances and accepts the edit
+only if every one of them remains solved, so accumulated capability never regresses. Accepted
+edits are committed before the loop advances to the next batch. After the last batch, the resulting
+harness is frozen; we denote itH ⋆ and use it unchanged in Phase B and at evaluation. The frozen
+toolkit and its provenance analysis are summarized in Appendices A.4 and A.5, and Algorithm 1 in
+Appendix A.3 states the full loop.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of all
+evaluation benchmarks. A synthesized formulacenters the training pool only ifc̸∼efor everye∈
+5
+E, where∼holds if the two formulas match under any of three equivalence tests: canonical symbolic
+equality, affine reparametrization, or agreement on a bank of numeric probe points (Appendix A.7).
+On the admitted instances, GPT-5.5 acts as the teacher: it solves each instance with the frozen
+harness under the same information boundary used at evaluation, and the recorded trajectories yield
+state/action pairsT={(s t, at)}.
+Training setup.The controller is fine-tuned on the subset of teacher steps that demonstrably
+helped:
+θ⋆ = arg min
+θ
+−
+X
+(s,a)∈T+
+logπ θ(a|s),T + ={(s t, at)∈ T:χ(s t, at) = 1},(4)
+where the filterχkeeps a step if its action produced a candidate that was promoted, improved the
+fit error on the public data, or repaired a malformed tool call. This is cross-model </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distillation:
+the teacher trajectories come from GPT-5.5, and the separately initialized Qwen controller is the
+student, trained as a LoRA adapter on the retained action tokens. The complete recipe is given in
+Appendix A.10; extensions that did not improve on this recipe, including large-scale reinforcement
+learning, are recorded in Appendix A.6.
+Candidate selection.After a trajectory ends, the selection ruleσpicks the single equation to
+submit from the candidate archiveC; the test subset never enters this choice. On benchmarks scored
+by accuracy at a tolerance (Section 4.1),σis the Bayesian information criterion computed on the
+public data,
+ˆc= arg min
+c∈ C
+nlog [MSEpub(c) +k(c) logn,(5)
+where [MSEpub(c)is the mean squared error ofcover then=|D pub|public observations andk(c)
+is the size of the expression tree, so that among comparably fitting candidates the simpler equation
+wins. On </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and screen Phase-B&#x27;s synthetic formulas with
+a separate formula-level overlap firewall (Appendix A.7). SRSD-Feynman and CP3-28 serve as
+cross-benchmark tests, held out from both tool evolution and model training.
+Metrics.Each panel is scored under its own native convention. LSR-Synth uses accuracy at two
+fit-error tolerances, Acc@10 −2/Acc@10−3, while LSRT111 uses Acc@10 −1/Acc@10−2; a prob-
+lem counts as solved by the criterion of Equation 2, i.e., the maximum relative error over the test
+points must stay within the tolerance. Published baselines relax this by discarding each problem&#x27;s
+worst 5% of test points before taking the maximum (the trimmed-5% convention); all our numbers,
+including the whole ablation table, keep every point (all-points), which is strictly harder, and we
+6
+Table 1: LSR-Synth (129 problems) and LSR-Transform-111 accuracy (%). All entries are per-
+centages; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>slash-separated cells report the first/second accuracy threshold. LSR-Synth cells use
+Acc@10−2/Acc@10−3, while the LSRT111 column uses Acc@10 −1/Acc@10−2. Bold marks the
+highest displayed value for each benchmark and threshold within the reported conventions. &quot;–&quot;
+marks cells the source does not report.
+System Aggregate Material Chemistry Biology Physics LSRT111
+Traditional SR systems (worst-5% trimmed):
+PySR 29.5/14.5 53.3/22.7 25.9/11.1 16.7/7.0 25.8/16.7 56.76/–
+uDSR 29.5/12.4 36.0/8.0 50.0/25.0 29.2/8.3 9.1/6.8 –
+LaSR 16.0/10.1 13.3/6.7 16.7/9.3 7.0/7.0 9.9/6.8 50.45/–
+External LLM-based (worst-5% trimmed):
+SR-Scientist (GPT-OSS-120B) 63.6/49.4 74.7/60.081.5/64.866.7/43.1 40.9/34.1 –
+SR-Scientist (Qwen-480B) 49.1/24.6 86.7/69.3 40.7/5.6 50.0/26.4 34.1/13.6 –
+LLM-SR (Qwen-480B) 41.1/18.1 80.0/52.0 36.1/9.3 30.6/18.1 28.8/6.1 –
+A-SR (Llama3.1-8B) 48.3/– 68.0/– 34.7/– 50.0/– 21.6/– </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>–/40.5
+Ours (untrimmed):
+Model + tools 79.1/71.3 92.0/88.072.2/69.458.3/45.8 88.6/77.3 77.5/75.7
+quote trimmed-5% only where a matched-convention comparison is needed. SRSD-240 uses its
+original accuracy atR 2 &gt;0.999; CP3-28 publishes only per-problem MSE, which we aggregate as
+the meanlog 10NMSE (Section 4.2).
+Systems compared.Our principal system pairs a Qwen3.6-35B-A3B controller (35B total, ap-
+proximately 3B active parameters) with the frozen evolved library; the controller is trained on
+formula-disjoint synthetic trajectories (Section 3.3). Tables label this condition model + tools.
+Matched ablations use the untrained backbone with the evolved library and a deterministic traversal
+of the library without a model. The traversal calls each tool once, in a fixed order and with fixed
+default arguments, and submits from the resulting candidates by the common selection ruleσ. It
+covers </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DSODSR GE FFX
+AI-Feynman
+GPG
+GPZGD
+GPT-5.5 direct
+uDSRPySRITEA
+QLattice
+Untrained + tools
+T ools only
+Model + tools
+0
+2
+4
+6
+8
+mean log10 NMSE  ( )
+CP3-28: mean error magnitude
+1.46
+2.66
+3.05 3.16
+3.66 3.84 4.16 4.45 4.594.61
+5.02 5.09
+6.16 6.20
+6.696.917.27
+Figure 2: CP3-28 cosmology results over 28
+problems. Bars show negated meanlog 10NMSE
+(higher is better); GPT-5.5 direct is included as
+a tool-free reference. Appendix A.1 gives the
+aggregation procedure and per-problem compar-
+isons.
+Table 1 presents the primary comparison
+on LSR-Synth (129 problems), where the
+Qwen3.6-35B-A3B controller with the evolved
+library surpasses all external baselines on the
+aggregate, with the widest margins on physics
+and at the stricter10 −3 tolerance. Because pub-
+lished results use the less stringent trimmed-5%
+convention, the all-points comparison is conser-
+vative: our aggregate of 79.1 already </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exceeds
+the best external result of 63.6 (SR-Scientist),
+and under the matched trimmed-5% convention
+it rises to 96.1/95.4. On LSR-Transform-111,
+the system reaches 77.5% at Acc@10 −1 and
+75.7% at Acc@10−2 (89.2/83.8 with trimmed-
+5% scoring), compared with PySR at 56.76%
+(Acc@10−1), LaSR at 50.45% (Acc@10 −1),
+and A-SR at 40.5% (Acc@10−2).
+7
+Table 2: SRSD-Feynman-240 against published systems, as accuracy (%) atR 2 &gt;0.999per diffi-
+culty tier, on the standard and dummy-variable variants, the merged hard tiers, and the pool over all
+240. Bold marks the best value per column.
+SRSD standard SRSD dummy vars. Hard Pooled
+MethodEasy Med. Hard Easy Med. Hard(merged) (240)
+uDSR100.0 75.020.0 53.3 37.5 12.0 16.0 44.6
+PySR 66.7 45.0 38.0 20.0 10.0 2.0 20.0 28.3
+DSR 63.3 45.0 28.0 76.7 45.0 22.0 25.0 42.9
+Model + tools (ours)83.3 67.558.0 86.7 60.0 44.0 51.0 63.8
+Evaluation also moves beyond </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-SRBench
+to SRSD-Feynman and CP3-28. Their formula
+distributions differ from that of LLM-SRBench, so these panels test generalization across scientific
+equation families (Table 2, Figure 2). On SRSD-Feynman-240, under the benchmark&#x27;s original
+R2 &gt;0.999metric, the system reaches63.8pooled over all 240 problems against a published best
+of44.6(uDSR), and58.0on the hard tier against38.0; on all dummy-variable tiers, which require
+rejection of irrelevant inputs, it exceeds every published system, while uDSR keeps the easy/medium
+lead (Appendix A.2). On CP3-28, where the source publishes only per-problem MSE, we normalize
+each problem by the variance of its official test targets and aggregate as the meanlog 10NMSE. The
+trained system obtains−7.27, compared with−6.20for the best published reference (QLattice). We
+treat this as a reference comparison. Our value uses the official scoring </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>files, whereas the external
+values are the source&#x27;s order-of-magnitude scores. Appendix A.1 reports the aggregation procedure
+and the paired per-problem comparisons.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 reports raw candidate quality before post-hoc selection on every benchmark; the rows vary
+the two components the method evolves, first the tool library and then the model that controls it. A
+reference run outside the table sets the floor: the same Qwen backbone with no tool library at all,
+proposing equations directly from the data, solves 0% of LSR-Synth at both tolerances. The first
+two blocks isolate Phase A: under the same deterministic traversal, the initial pre-evolution library
+reaches 41.1/30.2 on LSR-Synth, 18.0 on SRSD hard, and−4.76on CP3-28, and the evolved library
+lifts these to 61.2/50.4, 29.0, and−6.86with no model and no training involved: the evolved tools
+carry much of the discovery capability on their own. Policy training then adds value where tool use
+must be deliberate and the problems are hardest: on the fixed evolved toolkit, the trained controller
+reaches </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>63.6/54.3 on LSR-Synth versus 54.3/46.5 for the untrained controller, surpasses the deter-
+ministic traversal on every panel, and posts its largest gains on the difficult problems, raising the
+SRSD hard score from 30.0 to 37.0 and CP3 from−6.69to−6.99. These pre-selection compar-
+isons expose the quality of the candidate sets produced by each component; final submitted scores
+use the common selection procedure described in Appendix A.9.
+The frozen toolkit contains 33 tools organized around diagnosis, discovery, and verification; Ap-
+pendix A.4 records its composition, the capability assets produced by Phase A.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3: Ablations over the two components the method evolves: the tool library (Phase A) and the
+model that controls it (Phase B).Tools evolveddistinguishes the final evolved library (✓) from the
+initial library before evolution;Model used/traineddistinguish deterministic traversal (no model),
+the untrained controller, and the trajectory-trained controller. Rows without BIC report raw candi-
+date quality before post-hoc reselection. Slash-separated entries report the first/second threshold:
+LSR-Synth uses Acc@10 −2/Acc@10−3 and LSRT111 uses Acc@10 −1/Acc@10−2. CP3-28 re-
+ports meanlog 10NMSE↓, where lower is better.
+Tools Model BIC LSR-Synth LSRT111 SRSD-240 SRSD hard CP3-28
+Conditionevolved used trained Acc@10 −2/Acc@10−3 Acc@10−1/Acc@10−2 pooled mergedlog 10NMSE↓
+Tools only (initial) – – – – 41.1/30.2 6.3/3.6 29.6 18.0−4.76
+– – –✓43.4/31.0 6.3/3.6 33.3 23.0−5.29
+Tools only </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(evolved)✓– – – 61.2/50.4 53.2/49.5 51.3 29.0−6.86
+✓– –✓77.5/69.877.5/75.762.1 45.0−6.91
+Untrained + tools✓ ✓– – 54.3/46.5 49.5/45.0 52.5 30.0−6.69
+✓ ✓–✓66.7/58.1 63.1/59.5 59.6 41.0−6.98
+Model + tools✓ ✓ ✓– 63.6/54.3 53.6/50.0 53.3 37.0−6.99
+✓ ✓ ✓ ✓79.1/71.3 77.5/75.7 63.8 51.0−7.27
+the system remains strong on both panels. Together, these checks show that the capability transfers
+across input ranges and formula families.
+Dynamics of capability growth.The ablations above compare completed systems; here
+we trace how capability accumulated, replaying the ten intermediate tool libraries recorded
+during Phase A under deterministic tool traversal; epochs 1–9 use no BIC reselection,
+Final
+Figure 3: Capability growth on LSR-Synth-129
+under deterministic tool traversal, scored with SR-
+Scientist&#x27;s trimmed-5% convention so the refer-
+ence line is like-for-like. Curves show in-domain
+and </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Meanlog 10NMSE (Figure 2).The figure summarizes the overall CP3 comparison. The bench-
+mark publishes per-problem MSEs but no common aggregate. We normalize each problem as
+NMSE=MSE/Var(y test)with the variance taken over the official 2,000-row test targets, and report
+the meanlog 10NMSE over the 28 problems. Our values use the official scoring files; published
+per-problem values use the source&#x27;s reported order-of-magnitude scores.
+Per-problem pairing (Table 4).The table complements the figure with a per-problem win/tie/loss
+breakdown against the 12 published methods for which the source provides paired values. Ties
+use the source&#x27;s order-of-magnitude resolution. After the common candidate-selection pass, the
+aggregate values for the trained controller with the evolved library and for deterministic traversal
+are−7.27and−6.91, respectively.</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Published SRSD-Feynman systems report accuracy atR 2 &gt;0.999per difficulty tier
+(easy/medium/hard, 30/40/50 problems), with a parallel set of dummy-variable tiers in which ir-
+relevant input columns are added and a solution counts only if it ignores them (Matsubara et al.,
+2024). Table 2 reports this metric per tier and pooled over all 240 problems; the external rows are
+13
+Table 4: CP3-28 (cosmology) against all 12 published methods. First column: the method&#x27;s mean
+log10NMSE↓(procedure above; lower is better; after candidate selection, our reference values are
+−7.27for the trained controller with the library and−6.91for deterministic traversal). Remain-
+ing columns: per-problem head-to-head as win % / tie % / loss % of paired problems, ordered by in-
+creasing trained-controller win rate. The pairing is at order-of-magnitude grain (equal⌊log 10 MSE⌋
+counts as a tie), which is conservative </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for us; denominators vary (22–28) because the source omits
+some per-problem cells.
+vs. meanlog 10NMSE↓Tools only Model + tools
+QLattice−6.2030.8 / 34.6 / 34.6 34.6 / 42.3 / 23.1
+ITEA−6.1625.9 / 40.7 / 33.3 44.4 / 25.9 / 29.6
+GPG−4.4540.7 / 40.7 / 18.5 48.1 / 37.0 / 14.8
+GPZGD−4.5960.7 / 25.0 / 14.3 64.3 / 21.4 / 14.3
+Operon−2.6664.3 / 28.6 / 7.1 67.9 / 25.0 / 7.1
+GE−3.6670.4 / 25.9 / 3.7 70.4 / 25.9 / 3.7
+uDSR−5.0262.5 / 20.8 / 16.7 70.8 / 12.5 / 16.7
+PySR−5.0972.7 / 22.7 / 4.5 77.3 / 18.2 / 4.5
+FFX−3.8481.5 / 14.8 / 3.7 81.5 / 14.8 / 3.7
+AI-Feynman−4.1684.0 / 12.0 / 4.0 88.0 / 8.0 / 4.0
+DSO−3.0588.5 / 7.7 / 3.8 88.5 / 7.7 / 3.8
+DSR−3.1688.9 / 7.4 / 3.7 88.9 / 7.4 / 3.7
+the published per-tier values of Matsubara et al. (2024) (Tables 4–5), and their pooled column is
+computed from those values with the same 30/40/50 weights. On our side, per-problemR 2 values
+come from the official </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section formalizes the disjointness guarantee used for the training-data of Section 3.3. LetE
+be the set of all published evaluation formulas (the union of every benchmark panel with a public
+ground-truth expression). A synthesized candidate formulacis admitted to the training pool only if
+it collides with noe∈ Eunder any of three relations; Algorithm 2 states the test.
+(i) Canonical symbolic equality.Letκ(·)map an expression to a canonical symbolic normal form
+(a deterministic simplification and normalization of the expression tree, including variable renaming
+to a canonical order). Candidateccollides witheifκ(c) =κ(e), i.e.,candeare the same expression
+up to writing.
+(ii) Affine equivalence.Two formulas are treated as the same problem if one is an affine
+reparametrization of the other, since such a rescaling is trivially absorbed by fitting. Formally,c
+collides witheif there </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exist an input affine mapϕ(x) = diag(a)x+band output scalarsα̸= 0, β
+such thatκ
+
+α c(ϕ(x)) +β
+
+=κ(e(x)).
+(iii) Numeric fingerprint.As a safety net against normalization gaps,candeare also compared
+numerically: on a fixed bank of shared probe points{x (k)}Kk=1 drawn once and reused,ccollides
+witheif the (scale-normalized) values agree to toleranceε, i.e.max k
+˜c(x(k))−˜e(x (k)) &lt; ε,
+where ˜·denotes standardization that quotients out an overall affine factor. A candidate that agrees
+pointwise with an evaluation formula is rejected even if its symbolic form was written differently.
+Algorithm 2Overlap firewall: admit a synthesized candidate only if disjoint from all evaluation
+formulas.
+1:Input:candidatec; evaluation formula setE; probe bank{x (k)}Kk=1; toleranceε
+2:foreache∈ Edo
+3:ifκ(c) =κ(e)then returnREJECT▷(i) canonical symbolic
+4:end if
+5:if∃(a,b, α, β) :κ(α c(ϕ(x)) +β) </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This appendix records the details of the candidate-selection procedure of Section 3.3. One selection
+rule is fixed per metric family, chosen once and applied symmetrically to the deterministic-traversal
+and trained-controller conditions (never tuned per panel): the BIC rule of Equation 5 on the panels
+scored by accuracy at a tolerance (LSR-Synth and LSRT111), and the error on the selection subset
+with a light complexity term on the regression-quality panels (SRSD-Feynman and CP3-28). Every
+selection rule reads only public observations: in Equation 5 thenpublic observations pool the fitting
+and selection subsets together, and no test observation enters any selection rule on any panel. For
+the trained-controller condition, a model-proposed candidate is promoted over the deterministic tool
+anchor only when it improves by a fixed margin on both public subsets, namely the error on </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+selection subset and the error on observations withheld within the fitting subset; otherwise the tool
+anchor is kept.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This appendix summarizes the training and evaluation recipe for the reported Qwen3.6-35B-A3B
+controller, its SFT adapter, and the evolved library.
+Base model and tools.The controller is Qwen3.6-35B-A3B (35B total and approximately 3B
+active parameters), run in bfloat16. The same 33-tool catalog is frozen for training and evaluation.
+The comparison conditions are tools-only deterministic traversal, an untrained controller with the
+library, and the trajectory-trained controller with the library.
+Training data.Training uses 72 programmatically generated SR tasks instantiated in the
+evaluation-time format. Their reference expressions pass the three-way overlap firewall against
+the published evaluation formulas (Appendix A.7). Teacher trajectories are rolled by GPT-5.5 with
+the frozen harness, and retained examples contain positive-signal actions with their associated result
+context. The </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +442,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

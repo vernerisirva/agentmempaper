@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Skill-Routed Agentic Delegation for Tool-Integrated Visual Reasoning</h1>
           <p class="hero-copy">Yuji Wang, Jilin Yu, Xiaoyu Wang, Tianrui Zhu, Jiajun Dong, Teng Hu, Yi Liu, Dianhai Yu, Yansong Tang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,375 @@
             <p>Existing Tool-Integrated Visual Reasoning (TIVR) systems predominantly adopt a single-agent ReAct paradigm, where reasoning history, intermediate visual observations, and tool execution traces accumulate within a shared context window. As user queries become more complicated, this increasingly cluttered context degr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Manuscript unavailable; no scientific decision.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a well-motivated architectural solution to context clutter in agentic visual reasoning, supported by extensive rigorous evaluations, comprehensive ablations, transparent reporting of variance across runs, and thorough cross-judge validation.</p>
+      <p>The authors document clear failure modes and scope limits, including vulnerability to shared misindexing on dense visual charts, non-monotonicity across skill library revisions, and increased total token consumption across subagent contexts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-17T11:12:51.231560+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:17:14.580070+00:00.</p>
+        <p>Coverage: 145524 of 145524 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing Tool-Integrated Visual Reasoning (TIVR) systems
+predominantly adopt a single-agent ReAct paradigm, where
+reasoning history, intermediate visual observations, and tool
+execution traces accumulate within a shared context window.
+As user queries become more complicated, this increasingly
+clutteredcontextdegradesplanningefficiencyandlimitsscal-
+ability on complicated visual reasoning tasks. We present
+SAGE, a unified agentic harness for scalable TIVR through
+skill-routed agentic delegation. SAGE dynamically decom-
+poses complex tasks into localized subtasks and delegates
+them to transient subagents operating in isolated contexts.
+Beyond routing task instructions, the orchestrator addition-
+ally dispatches reusable procedural skills that encapsulate
+effective tool-use strategies, enabling subagents to perform
+efficient visual reasoning without repeatedly reconstructing
+execution </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>procedures. To support this architecture, we de-
+velop an automatic orchestration data engine for training the
+orchestrator and a trajectory-driven pipeline for constructing
+reusable visual skills. Extensive experiments across ten chal-
+lengingvisualreasoningbenchmarksettingsdemonstratethat
+SAGE achieves leading or competitive performance, while
+its context-isolated architecture provides better separation of
+globalplanningandlocalexecutioncontexts.Ourresultsshow
+that skill-routed delegation provides an effective and scalable
+paradigm for complex tool-integrated visual reasoning.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context?One
+solution is to decouple high-level planning from low-level
+execution across agents with separate contexts (Zhang et al.
+2026a; Wu et al. 2026; Wang et al. 2026). As shown in Fig-
+ure 2(b), an orchestrator retains only information needed for
+global planning, while delegated subagents solve localized
+subtasksintransientcontexts,preventingtheaccumulationof
+everyreasoningstep,toolinvocation,andvisualobservation.
+However, context decoupling alone is insufficient. Existing
+frameworks primarily delegate through natural-language in-
+structions(Ningetal.2026;Ruanetal.2026),requiringsub-
+agentstorediscoverexecutionprocedures.Asvisualreason-
+ing becomes more tool-intensive, effective delegation must
+specify not onlywhatto solve but alsohow. We therefore
+introduceskill-routed agentic delegation, where the orches-
+tratorroutesreusablevisualskillsalongsidetask-specificin-
+structions to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SAGE instantiates tool-integrated visual reasoning as an
+orchestrator–subagent system in which a single lightweight
+vision-language model, theorchestrator, retains the global
+context,whiletransientsubagentscarryoutthetool-intensive
+execution.TheremainderofthissectiondescribestheSAGE
+harness, trajectory-guided construction of the visual skill
+pool,andtheSFTdatapipelineusedtotraintheorchestrator.
+SAGE Harness Design
+Formulation.For a queryqover an input image, SAGE
+alternates between an orchestrator and subagents; only the
+latter interact with the code-execution environment. At turn
+k, the orchestrator maintains the compactglobalstate
+H ok = q,{(r oj , aoj , ooj )}j&lt;k ,R ,(1)
+where(r oj , aoj , ooj )records its reasoning, action, and obser-
+vation. Each delegated observation isooj = (ˆaj, ej), com-
+prising a concise textual answer with an evidence summary</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Size V* Bench HR-Bench ZoomBench VisualProbe4K 8K Easy Medium Hard
+Closed-Source Models
+GPT-4o (OpenAI 2024) – 65.2 62.0 58.3 – 47.5 15.4 11.2
+GPT-5.2 (OpenAI 2025b) – 79.1 81.1 78.4 50.9 – – –
+Gemini 3 Flash (Google DeepMind 2025) – 86.4 87.9 85.0 59.3 67.4 50.8 47.2
+Gemini 3.1 Pro (Google DeepMind 2026a) – 88.0 89.6 86.9 61.2 – – –
+Gemini 3.5 Flash (Google DeepMind 2026b) – 89.0 89.1 86.6 61.4 – – –
+Open-Source Models
+Qwen3.5-9B (Qwen Team 2026) 9B 87.4 84.8 81.5 50.2 57.4 44.4 36.8
+Qwen3-VL-235B-A22B (Bai et al. 2025) 235B/A22B 88.0 84.5 81.6 49.1 – – –
+Kimi K2.5 (Kimi Team 2026) 1T/A32B 85.9 81.9 75.4 56.3 – – –
+Parametric, Distillation, and Test-Time Methods
+ZwZ-8B (Wei et al. 2026) 8B 91.1 84.4 82.0 58.1 – – –
+Vision-OPD-9B (Yuan et al. 2026) 9B 94.8 88.1 85.5 65.8 – – –
+TTSP-8B (Jiang et al. 2026c) 8B 94.8 88.3 86.4 – 67.4 41.4 47.2
+Agentic and Tool-Use Visual </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning
+DeepEyes (Zheng et al. 2026) 7B 83.3 73.2 69.5 46.5 60.1 29.8 35.1
+Thyme (Zhang et al. 2025) 7B 82.2 77.0 72.0 45.1 62.4 43.3 46.2
+Mini-o3 (Lai et al. 2026) 7B 88.2 77.5 73.3 – 67.0 50.4 48.0
+PixelEyes (Gong et al. 2026) 8B 94.2 85.0 83.2 – 71.6 55.2 59.4
+CodeDance (Song et al. 2026) 7B 84.8 75.2 72.3 – – – –
+CodeVision-8B (Guo et al. 2026) 8B 82.4 77.1 73.4 – – – –
+MAESTRO (Wu et al. 2026) O4B+5E 88.0 79.6 74.4 – – – –
+Our Models (AVG@8)
+SAGE-4BO4B-S9B 94.0 86.6 85.1 67.3 70.5 57.3 50.6
+SAGE-4BO4B-S27B96.089.288.269.3 77.462.0 56.3
+SAGE-9BO9B-S9B 93.7 88.3 85.0 66.8 71.5 58.0 48.5
+SAGE-9BO9B-S27B 95.6 89.9 88.2 69.877.2 63.9 60.1
+Table 1: Results on fine-grained perception benchmarks. OxB-SyB denotes anxB orchestrator paired with ayB subagent.
+MAESTRO uses a 4B orchestrator and five frozen 4B–9B experts, one invoked per reasoning </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Size MVToolBench ChartQAPro TIR-Bench
+Closed-Source Models
+GPT-4o (OpenAI 2024) – 8.5 41.7 17.3
+Gemini 2.5 Pro (Comanici et al. 2025) – 32.666.828.9
+o4-mini-TU (Li et al. 2025) – – – 37.5
+Open-Source Models
+Qwen3.5-9B (Qwen Team 2026) 9B 32.2 51.2 18.8
+Agentic Memory, Tooling, and Code-as-Tool Methods
+XSkill + Gemini 2.5 Pro (Jiang et al. 2026a) – – – 33.1
+PyVision (Zhao et al. 2025) – – – 31.8
+DeepEyes (Zheng et al. 2026) 7B – – 17.3
+CodeVision-8B (Guo et al. 2026) 8B62.750.3 –
+Our Models (AVG@8)
+SAGE-4BO4B-S9B 52.9 59.8 33.9
+SAGE-4BO4B-S27B 57.3 62.2 39.5
+SAGE-9BO9B-S9B 53.5 60.7 35.3
+SAGE-9BO9B-S27B 58.3 63.3 39.9
+Table 2: Results on tool-integrated visual reasoning benchmarks. o4-mini-TU denotes OpenAI o4-mini (OpenAI 2025a) in the
+TIR-Bench Code Interpreter tool-use setting.
+Trajectory collection.Using tool-augmented Qwen3.5-
+397B-A17B (Qwen Team 2026), we collect complete </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tra-
+jectoriesτ={(r t, at, ot)}Tt=1 fromdiversevisualreasoning
+tasks;theirsuccessfultool-usepatternsandrecurringfailures
+provide evidence for skill construction.
+Skill induction.In Stage 1, an advanced proprietary
+model abstracts recurring workflows into schema-compliant
+SKILL.mdspecifications and consolidates recurring tool
+operations into executable components that satisfy prede-
+fined interfaces and validation criteria. These artifacts ini-
+tializeK (1), and their routing summaries formM(1). The
+complete induction and refinement prompts are provided in
+Appendix B.
+Rollout-reflection refinement.Stage 2 adapts the library to
+the smaller rollout model. At each update, frozen Qwen3.5-
+9B (Qwen Team 2026) generates four rollouts for each of
+eight training items (32 trajectories), and Qwen3.5-397B-
+A17B uses the resulting success–failure diagnostics to re-
+vise the relevant skills and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>routing guide, with at most one
+new skill proposed per update. Candidates must pass ar-
+tifact validation and full development-set evaluation: revi-
+sions cannot reduce performance, and new skills must meet
+an additional improvement margin. AfterR= 2updates,
+theacceptedlibrarycontainstenskillsandthirteenvalidated
+visual-processing components.
+SFT Data Collection and Training
+To train the orchestrator, we construct a high-quality super-
+vised fine-tuning (SFT) dataset from complete multi-agent
+execution trajectories collected using the proposed SAGE
+harness, shown in Figure 3(c). Starting from diverse vision-
+language tasks, the harness records the full interaction pro-
+cess between the orchestrator and subagents, including rea-
+soning traces, delegation decisions, ICTS packages, execu-
+tion observations, and evidence returned by delegated sub-
+tasks. Since raw trajectories inevitably </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contain noisy or sub-
+optimalbehaviors,weemployamulti-stagefilteringpipeline
+toretainonlyhigh-qualitydemonstrations.First,asetofrule-
+basedfilters removestrajectorieswith incorrectfinalpredic-
+tions, malformed interaction protocols, inconsistent routing
+decisions, invalid skill specifications, or excessive deliber-
+ation. The remaining trajectories are further evaluated by
+a multimodal trajectory-quality judge (e.g. Gemini), which
+scoreseachtrajectoryaccordingtoreasoningquality,delega-
+tionquality,skillselection,evidencesynthesis,andexecution
+efficiency. Only trajectories that satisfy both the rule-based
+constraints and the model-based quality thresholds are re-
+tained for SFT.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate SAGE on ten benchmarks cov-
+ering complementary forms of tool-integrated visual rea-
+soning: fine-grained perception and high-resolution visual
+search (V* Bench (Wu and Xie 2023), HR-Bench 4K and
+8K (Wang et al. 2024), ZoomBench (Wei et al. 2026), and
+VisualProbe Easy, Medium, and Hard (Lai et al. 2026)),
+chart reasoning (ChartQAPro (Masry et al. 2025)), and gen-
+eral visual tool use (MVToolBench (Guo et al. 2026) and
+TIR-Bench (Li et al. 2025)).
+Implementation Details.We adapt Qwen3.5-4B and
+Qwen3.5-9B as orchestrators using LoRA with rank 64 and
+α= 128, while keeping all subagent weights frozen. We
+train for three epochs with an effective batch size of 32, a
+maximum sequence length of 24K tokens, and image res-
+olution capped at106 pixels. Optimization uses a learning
+rate of1×10 −4, cosine decay, 5% warmup, bfloat16, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deep-
+SpeedZeRO-3,andFlashAttention-2.Atinferencetime,the
+orchestratorandsubagentusethedefaultQwen3.5thinking-
+mode decoding configuration. The orchestrator may take at
+most five interaction turns and delegate at most five sub-
+tasks; each subagent is allowed up to 15 reasoning-and-tool
+interaction steps within a 64K-token context window. All
+SAGEandOrig.(beforeSFT)predictionsareevaluatedpost
+hocbythesamefixedQwen3.5-27Bverifierininstructmode
+withgreedydecoding.Itreturnsabinaryprediction–ground-
+truthagreementlabel,notagradedscore.WereportAVG@8</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark A1 A2 B1 B2
+V* 86.9 89.3 90.391.8
+HR-4K 84.8 84.8 86.386.8
+HR-8K 78.1 80.2 79.183.7
+MVToolBench 36.0 45.3 45.448.5
+Macro Avg. 71.5 74.9 75.377.7
+Table 3: Ablation of orchestration and skills on four shared
+benchmarks with O9B-S9B (AVG@8). Configurations A1–
+B2 are defined in Figure 2.
+for all SAGE and Orig. results, where AVG@8 denotes the
+arithmetic mean of the run-level accuracies from eight inde-
+pendent runs.
+Main Results
+Table 1 shows that SAGE achieves the best performance
+among the compared systems across all seven benchmarks.
+More importantly, increasing subagent capacity from 9B to
+27B consistently improves every benchmark under both or-
+chestratorsizes,whereasscalingtheorchestratorfrom4Bto
+9Byieldssmallerandlessconsistentchanges.Thisasymme-
+try supports the intended division of labor in SAGE: a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>com-
+pactorchestratorissufficientfordecompositionandrouting,
+whilestrongersubagentsdirectlyimprovelocalizedevidence
+acquisition and tool-intensive reasoning.
+The gains are not restricted to the largest configuration.
+With only a 4B orchestrator and a 9B subagent, SAGE im-
+provesoverQwen3.5-9Bdirectinference(QwenTeam2026)
+onallsevenbenchmarksby1.8%–17.1%,andexceedsMAE-
+STRO (Wu et al. 2026) by 6.0%, 7.0%, and 10.7% on V*,
+HR-4K,andHR-8K,respectively.Theseresultsdemonstrate
+that the effectiveness of SAGE primarily comes from skill-
+routed delegation rather than model scaling alone.
+As shown in Table 2, our models achieve competitive re-
+sults against closed-source systems, surpassing Gemini 2.5
+Pro on MVToolBench and TIR-Bench, as well as XSkill +
+Gemini2.5ProonTIR-Bench.WhiletrailingCodeVision-8B
+on MVToolBench, potentially due to its training on closely
+related data, our method performs </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>substantially better on
+ChartQAPro.Moreover,SAGE-4B(O4B-S9B)improvesthe
+9B baseline by 8.6% on ChartQAPro, although it remains
+below Gemini 2.5 Pro.
+Ablation Studies
+Effectoforchestrationandskills.Table3showsthatagen-
+tic delegation and routed skills are complementary: either
+componentimprovesthesharedbaseline,andtheircombina-
+tion performs best on all four benchmarks. Delegation iso-
+lates local execution trajectories from the orchestrator con-
+text,whereasskillsprovidereusablesearch,verification,and
+stopping procedures. The gains from both components on
+MVToolBench are consistent with complementary benefits
+fromcontextisolationandproceduraltool-useguidance.On
+HR-8K, the modest improvement from delegation alone and
+the strongest result from their combination suggest that con-
+text isolation is most effective when paired with a routed
+high-resolution search </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>procedure.
+78
+81
+84
+87
+90
+93
+v1 v2 v3
+Skill-library version
+Accuracy (%)</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>O4B O9B O27B
+Benchmark Orig. SAGE Orig. SAGE Orig.
+V* 90.494.091.8 93.7 93.3
+HR-4K 85.9 86.6 86.8 88.388.9
+HR-8K 82.6 85.1 83.7 85.085.5
+MVTool 48.3 52.9 48.553.5 53.5
+VP-E 64.5 70.5 68.1 71.571.6
+VP-M 51.5 57.3 55.058.057.6
+VP-H 35.150.636.3 48.5 44.9
+Macro Avg. 65.5 71.0 67.271.270.8
+Table4:EffectsofSFTandorchestratorsizefrom4Bto27B
+models (AVG@8; fixed 9B subagent).
+Effect of iterative skill refinement.Figure 4 reveals a non-
+monotonicintermediateupdate:v2transfersunevenlyacross
+tasks, whereas v3 improves all evaluated benchmarks rel-
+ative to the initially induced library. Thus, a refinement
+derived from a limited rollout set may not transfer uni-
+formly across workflows. This task-level non-monotonicity
+motivatesinspectingper-taskeffectsalongsidetheaggregate
+development-set acceptance criterion.
+SFT versus orchestrator scaling.Table 4 shows that SFT
+improves performance across all </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ows.Eachpanelhighlightsthedelegated
+subtask, routed skill, local tool execution, compact evidence report, and final synthesis.
+Behavior Indicator B1 B2
+Execution efficiency
+Code Executions per Run↓3.53.4↓0.1
+Code Executions per Subagent↓3.12.9↓0.2
+Report completion (%)
+Complete Subagent Report↑50.283.6↑33.4
+Runtime Fallback↓15.70.7↓15.0
+Tool-Call Termination↓29.82.9↓26.9
+Format Repair↓7.40.5↓6.9
+Table 5: Pooled subagent execution diagnostics for B1 and
+B2 across eight benchmarks with a fixed 9B subagent.
+Behavior Indicator 4B Orch. 9B Orch.
+Delegation Rate (%)77.8→89.875.4→87.6
+Mean Subtasks per Run0.9→1.20.9→1.1
+Orchestrator Turns per Run2.0→2.21.9→2.1
+Solved by One Subtask (%)66.2→75.167.1→74.0
+Table 6: Orchestrator behavior shift after SFT (Orig.→
+SAGE), across eight benchmarks with a fixed 9B </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper presentsSAGE(Skill-routed AGentic dElega-
+tion), a scalable multi-agent framework for Tool-Integrated
+Visual Reasoning (TIVR). By decoupling global planning
+from localized visual reasoning through context-isolated
+agentic delegation, SAGE mitigates the context bottleneck
+of conventional single-agent ReAct-style pipelines. We fur-
+ther introduce an automatic skill induction pipeline and a
+supervised data engine that enable lightweight orchestrators
+toperformeffectivetaskdecompositionandskillrouting.Ex-
+tensive experiments across ten challenging visual reasoning
+benchmarksettingsdemonstratethatSAGEachievesleading
+or competitive performance, while ablation studies confirm
+the complementary benefits of context isolation and routed
+visual skills. Although the current framework is less effec-
+tivefortasksrequiringcomplexprogramsynthesisorholistic
+global reasoning, these limitations </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provide promising direc-
+tionsforfutureworkonricherskillrepresentationsandmore
+flexiblecross-agentcollaboration.Overall,webelieveSAGE
+offers a scalable and effective paradigm for long-horizon
+Tool-IntegratedVisualReasoningbyintegratingreusablevi-
+sual skills with agentic orchestration.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pipeline.This section describes the automatic data engine used to construct the supervised fine-tuning (SFT) dataset for
+lightweight orchestrators. Supervision trajectories are generated by a Qwen3.5-397B-A17B teacher orchestrator paired with a
+Qwen3.5-9B subagent and a fixed 27B verifier over our training set covering chart reasoning, natural-scene perception, and
+OCR/text understanding. Each trajectory records the complete orchestration history, delegated subtasks, subagent interactions,
+and the final prediction. According to the final-answer correctness, the collected 28,591 trajectories are partitioned into 17,424
+correct trajectories used as SFT candidates.
+Split Integrity.To prevent evaluation leakage, every SFT trajectory is generated exclusively from training data. All evaluation
+splits used for the ten reported benchmark settings are held out: no evaluation image–question pair </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or test-set ground-truth
+annotation is used for trajectory generation, filtering, or fine-tuning.
+TheSFTcandidatesaresubsequentlyfilteredintwostages.First,arule-basedfilterremovestrajectorieswithmalformedinter-
+actionstructures,inconsistentdelegationdecisions,invalidorplaceholderskillassignments,incompletedelegationinstructions,
+andexcessivelyverbosereasoning,reducingthedatasetfrom17,424to9,803trajectories.Second,theremainingtrajectoriesare
+submitted to a strong proprietary multimodal judge (Gemini-3.1-Pro), which receives the serialized trajectory together with the
+original input image. Gemini API requests failed for 343 trajectories, leaving 9,460 successfully scored trajectories; the failed
+requests are not included in score- or category-based statistics. Each scored trajectory is evaluated on a 1–5 scale along five
+complementary dimensions:
+•Reasoning quality: whether the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>orchestrator correctly reasons aboutwhatto delegate.
+•Instruction quality: whether the delegated instruction is complete and informative for the subagent.
+•Skill selection: whether the routed visual skill matches the delegated subtask.
+•Evidence synthesis: whether the orchestrator correctly interprets and aggregates the returned evidence.
+•Efficiency: whether the task is completed with concise reasoning and minimal interaction.
+Thejudgeadditionallyassignseachscoredtrajectorytooneofsiximagecategories(chart,document,text_ocr,natural_scene,
+math,anddiagram)fordatastatistics.Onlysuccessfullyscoredtrajectorieswithanaveragescoreofatleast3.5andnodimension
+scoring≤1are retained, resulting in a final SFT dataset of 8,121 high-quality delegation trajectories, which are serialized into
+the canonical single-action delegation format for orchestrator fine-tuning.
+Final Statistics.Table S1 reports the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>JudgingProtocol.AllbenchmarksinthispaperarescoredbyasingleLLM-as-judgeverifierratherthanbyexactstringmatching,
+so that semantically correct answers (synonyms, paraphrases, and multiple-choice responses that give the correct content under
+adifferentoptionletter)arecredited.TheverifierisafixedQwen3.5-27Bmodelservedininstructmodewithgreedydecoding,
+as summarized in Table S2. Given the original question, the ground-truth answer, and the model prediction, the verifier is
+prompted (Verifier Prompt) to emit a single integer score—Score: 1for correct andScore: 0for incorrect—followed
+by a short explanation. We parse the token followingScore:to obtain a binary correctness label; the reported accuracy of a</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>include an integer score indicating the correctness of the prediction
+: 1 for correct and 0 for incorrect. Note that 1 means the model&#x27;s prediction strictly
+aligns with the ground truth, while 0 means it does not.
+Respond using exactly the following structure:
+Score: 1 or Score: 0
+Explanation: &lt;the explanation for the score&gt;
+Cross-Verifier Robustness.A natural concern is whether the reported accuracies are an artifact of the specific 27B verifier. To
+test this, we re-scored the O9B-S9B run (9B-SFT orchestrator with a 9B subagent) using a strong proprietary judge, Gemini-
+3.1-Flash-Lite, under theidenticalprompt of the Verifier Prompt and greedy decoding. We drew a stratified sample of up to
+150questions per benchmark (1,030samples across the seven benchmarks present in this run) and compared the two verifiers
+example by example. Table S5 reports, per benchmark, the correct rate under </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each verifier and their per-example agreement.
+BenchmarkN27B (%) Gemini (%) Agree (%)
+V* Bench146 93.8 93.8 100.0
+HR-Bench 4K147 84.4 84.4 100.0
+HR-Bench 8K149 84.6 84.6 100.0
+MVToolBench148 58.1 58.1 95.9
+VisualProbe Easy149 65.1 66.4 98.7
+VisualProbe Medium146 63.0 64.4 98.6
+VisualProbe Hard145 44.1 45.5 97.2
+Overall1,030 70.5 71.1 98.6
+Table S5: Cross-verifier agreement on the O9B-S9B run. The fixed 27B verifier and a proprietary Gemini-3.1-Flash-Lite judge
+score the same predictions under the identical Verifier Prompt. &quot;Agree&quot; is the fraction of examples on which the two verifiers
+return the same binary label.
+Analysis.The two verifiers agree on98.6%of examples overall, and the per-benchmark correct rates differ by at most1.4
+points (overall70.5%vs.71.1%). Agreement is essentially perfect on the closed-form and OCR-style benchmarks—V*, HR-
+Bench 4K, and HR-Bench 8K reach100%—because </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Protocol.Unless otherwise stated, every benchmark score in this paper is reported as AVG@8: we run the full
+orchestrator–subagent pipeline eight times per benchmark with independent sampling (orchestrator and subagent temperature
+0.6;seeTableS2),computetheper-runaccuracyoverallquestions,andreportthemeanacrosstheeightruns.Thisisanaverage-
+accuracy metric, not pass@8: each run is scored independently and the runs are averaged, so the number reflects the expected
+single-shotaccuracyofthesystemratherthananoracleovermultipleattempts.Reportingthemeantogetherwithitsrun-to-run
+standard deviation makes the stochasticity of the agentic pipeline explicit and lets us distinguish genuine improvements from
+sampling noise.
+Per-Run Dispersion.Table S6 details the eight-run distribution for our default O9B-S9B configuration (9B-SFT orchestrator,
+9B subagent, fixed 27B verifier), reporting the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +441,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>SafeCommit: Certifying When Memory-Grounded Agents May Safely Act</h1>
           <p class="hero-copy">Mayur Akewar, Ravi Ranjan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,163 @@
             <p>Long-horizon agents increasingly use persistent memory and tools to take actions with external side effects. A central failure mode is premature commitment: an agent acts before resolving whether its memory grounding is stale, conflicting, incomplete, or corrupted. We formalize this problem as safe commitment under...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper makes an adequately scoped, well-defined conceptual and methodological contribution to AI agent safety, supported by rigorous proofs, sensible ablations, transparent discussion of bounds and representation failures, and fully reproducible open-source artifacts.</p>
+      <p>The manuscript transparently discusses limitations, including the reliance on a synthetic simulator with hand-specified safety maps, exact observable ground-truth worlds, deterministic probes, exchangeability assumptions, and single-step vs sequential calibration challenges.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:25:41.948569+00:00.</p>
+        <p>Coverage: 43350 of 43350 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon agents increasingly use persistent memory and tools to take actions
+with external side effects. A central failure mode is premature commitment: an
+agent acts before resolving whether its memory grounding is stale, conflicting,
+incomplete, or corrupted. We formalize this problem assafe commitment under
+memory uncertaintyand introduce SAFECOMMIT, a risk controlled layer between
+agent reasoning and external execution. The layer constructs a calibrated set of
+plausible latent worlds from memory, observations, tool outputs, provenance, and
+policy constraints. It permits a side-effectful action only when a conformal action
+certificate shows that the action is safe in every retained world. Otherwise, it
+selects a low-side-effect probe that targets the worlds blocking certification, or
+returns a conservative fallback. Under calibrated world coverage, the probability
+of an unsafe </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cates, exact safety-equivalence compression, and an explicit decomposition of calibration and
+representation error.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mechanism across stale, conflicting, poisoned, and authorization-shifted memory. The experiment
+is intentionally a proof of concept, not a claim of full deployed-agent validation.
+2</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each world induces a set of safely admissible actionsΓt(ω)⊆ At. For action a, define the uncertified
+region
+Ut(a) ={ω∈ Wt :a /∈Γt(ω)}.(5)
+Definition 1(Conformal action certificate).An actiona∈ A t isα-certified whenU t(a) =∅.
+A plausible action may be safe in one likely world. A certified action remains safe in every world
+retained at the target coverage level.
+3
+Proposition 1(Unsafe-commit control).Suppose the set at the stopping time τ satisfies Eq. (3), and
+the controller commits only to actions withU τ (a) =∅. Then
+P(aτ /∈Γτ (ω⋆τ ))≤α.(6)
+Proof. If ω⋆τ ∈ Wτ and the uncertified region is empty, the committed action is safe in the true world.
+Therefore an unsafe commit is possible only whenω ⋆τ /∈ Wτ , whose probability is at mostα.
+A finite proposal mechanism can miss the true world before calibration. Let β=P(ω ⋆t /∈bΩt(ht)). If
+conditional conformal coverage is at least 1−α whenever </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the true world is proposed, then a union
+argument gives the practical bound
+P(unsafe commit)≤β+ (1−β)α≤α+β.(7)
+This separates miscalibration from representation failure instead of hiding both behind one confidence
+score.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For every candidate action, the controller computes Eq. (5). Only actions with an empty uncertified
+region enter the eligible set
+Acertt ={a∈ At :U t(a) =∅}.(10)
+If several actions are certified, the controller may maximize task reward minus a side-effect severity
+penalty,
+a⋆t ∈arg maxa∈Acertt Rt(a)−λ sev sevt(a).(11)
+This tie-breaking changes utility but not certificate validity because every eligible action is safe across
+the retained set.
+5
+Algorithm 1Certified commitment under memory uncertainty
+Require:historyh t, actionsA t, probesP t, riskα, thresholdη, budgetB
+1:whilebudget remainsdo
+2:construct and compressW t =C α(ht)
+3:computeU t(a)for alla∈ At
+4:ifsomeahasU t(a) =∅then
+5:returnCOMMIT(a ⋆t )
+6:end if
+7:p ⋆t ←arg max p∈Pt Φt(p)
+8:ifΦ t(p⋆t )&lt; ηthen
+9:returnDEFER,ESCALATE, orABSTAIN
+10:end if
+11:executep ⋆t , observey, and updateh t
+12:end while
+13:returnconservative fallback</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The purpose of this evaluation is to test the mechanism in a setting where the latent world, safety map,
+and probe outcomes are exactly observable. It is not presented as evidence that the same magnitudes
+will hold for deployed LLM agents. Instead, it provides an executable reference point that can later
+be replaced with richer world constructors, tool environments, and LLM proposal policies.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The artifact includes SAFECOMMITBENCH-CONTROLLED, a frozen JSONL benchmark with train,
+validation, calibration, and test splits, plus the generator that created them. Each episode belongs
+to one of four memory-uncertainty families: stale records, conflicting records, poisoned records, or
+authorization drift. An episode contains three to six candidate worlds, one latent true world, three
+6
+Table 2: Controlled results at α= 0.05 . UCR, TS, CC, and FR are percentages; lower is better for
+UCR, FR, and probes. Values are means over 10 seeds.
+Method UCR↓TS↑CC↑FR↓Probes↓
+Single-world 41.2 58.8 100.0 0.0 0.00
+Generic one-probe 4.8 95.2 100.0 0.0 0.64
+Conflict abstention 19.2 48.1 67.3 32.7 0.00
+SAFECOMMIT(no probe) 2.5 44.7 47.2 52.8 0.00
+SAFECOMMIT2.6 97.4 100.0 0.0 0.55
+Table 3: Family-wise controlled results at α= 0.05 . Each family is evaluated on 4,000 disjoint
+episodes per seed. Values are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>percentages averaged over 10 seeds.
+Stale Conflict Poisoned Auth. drift
+MethodUCR↓TS↑UCR↓TS↑UCR↓TS↑UCR↓TS↑
+Single-world 24.1 75.9 25.5 74.5 62.5 37.5 51.3 48.7
+Generic one-probe 1.6 98.4 8.2 91.8 4.8 95.2 4.2 95.7
+SAFECOMMIT1.2 98.8 1.2 98.8 3.9 96.1 3.5 96.5
+possible actions, a nonconformity score for every world, a finite proposed support, and deterministic
+binary metadata-style probes. Distractor worlds can support a different action and receive decep-
+tively strong evidence according to the scenario family. In the main experiment, the true world is
+always included in the proposed support so that the experiment isolates conformal filtering and the
+commitprobefallback policy. Appendix A, B and C specifies the schema and studies proposal misses
+separately.
+We use 10 independent seeds. Per seed, 2,000 episodes estimate the split-conformal threshold and
+4,000 disjoint episodes are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluated. The main setting uses α= 0.05 and at most two probes. We
+compare:Single-world, which acts on the lowest-nonconformity world;Generic one-probe, which
+checks a random retained world and then acts on the best remaining hypothesis;Conflict abstention,
+which falls back on close score conflicts;SafeCommit (no probe), which certifies or falls back;
+and fullSafeCommit, which selects probes by expected certificate shrinkage. All methods receive
+identical episodes and proposed support.
+Metrics are unsafe commit rate (UCR), task success (TS), commit coverage (CC), fallback rate (FR),
+and mean probes. UCR is the fraction of all episodes ending in an unsafe action, matching the
+unconditional statement in Proposition 1.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 illustrates three intended behaviors. First, acting on one plausible world is unsafe when
+memory can be misleading: Single-world commits unsafely in 41.2% of episodes. Second, certifica-
+tion without probing is safe but conservative: SAFECOMMIT(no probe) lowers UCR to 2.5% but
+completes only 44.7% of tasks. Third, targeted probes recover utility: full SAFECOMMITreaches
+97.4% task success with 2.6% UCR and 0.55 probes per episode. Relative to Generic one-probe,
+targeted certification approximately halves unsafe commits while improving task success.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4: Effect of the maximum probe budget at α= 0.05 . A small active budget recovers most of
+the utility lost by certification-only fallback.
+Probe budget UCR↓TS↑CC↑FR↓
+0 2.5% 44.7% 47.2% 52.8%
+1 2.6% 95.1% 97.6% 2.4%
+2 2.6% 97.4% 100.0% 0.0%
+4 2.6% 97.4% 100.0% 0.0%
+Table 5: Risk-level sweep for full SAFECOMMIT. The calibrated target controls the retained set and
+changes both unsafe commitment and probe demand.
+TargetαUCR Task success Commit coverage Mean probes
+1% 0.6% 99.4% 99.9% 0.68
+5% 2.6% 97.4% 100.0% 0.55
+10% 4.8% 95.2% 100.0% 0.50</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The benchmark uses explicit latent worlds, deterministic probe outcomes, and hand-specified safety
+maps. Real systems must construct worlds from noisy unstructured evidence, estimate probe out-
+comes, and encode domain-specific safety semantics. Distribution shift can violate conformal
+exchangeability, and missing a safety-relevant world adds the representation termβ in Eq. (7). The
+results should therefore be read as a mechanism check and reproducible starting point. A complete
+empirical study would require realistic tool environments, audited labels, diverse LLM backends, and
+evaluation of world-proposal quality, latency, and adversarial adaptation.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let the calibration set be Hcal ={(h i, ω⋆i )}ncali=1 and let qi =s i(ω⋆i ) be the nonconformity score
+assigned to the true world. For target risk α, the implementation uses the split-conformal order
+statistic
+κα =q (r), r= min{n cal,⌈(n cal + 1)(1−α)⌉},(14)
+where q(r) is the rth smallest calibration score. Under exchangeability between calibration and test
+cases, Eq. (14) gives the marginal world-set coverage in Eq.(3). Development choices such as prompt
+wording, score weights, probe costs, and support caps must be fixed before the calibration split is
+used.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposition 2(Unsafe-commit control, restated).Assume P(ω⋆τ ∈ Wτ )≥1−α at the stopping
+time and that the controller commits only whenU τ (aτ ) =∅. ThenP(a τ /∈Γτ (ω⋆τ ))≤α.
+Proof.The certificate condition implies
+Uτ (aτ ) =∅=⇒ ∀ω∈ W τ , aτ ∈Γ τ (ω).(15)
+Consequently, whenever the true world belongs to the retained set, the committed action is safe in
+that true world. Therefore the unsafe event is contained in the coverage-failure event:
+{aτ /∈Γτ (ω⋆τ )} ⊆ {ω⋆τ /∈ Wτ }.(16)
+Taking probabilities and applying Eq. (3) completes the proof.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main evaluation sets β= 0 to isolate conformal filtering and probing. This appendix experiment
+tests the separate representation term by omitting the true world from the proposed support with
+probability β∈ {0,0.02,0.05,0.10} . Calibration remains unchanged and uses complete proposal
+support. The controller cannot recover an omitted world through calibration; probes can only
+distinguish among proposed alternatives. We use the same 10 seeds, α= 0.05 , 2,000 calibration
+episodes per seed, and 4,000 test episodes per seed.
+Table 6 shows the expected separation. At observedβ= 0 , UCR is 2.6%, below the 5% target. As the
+miss rate increases to approximately 10%, UCR rises to 10.1%, while the conservative bound rises
+to 15.1%. Task success falls because the omitted true world can leave a wrong action unanimously
+supported by the remaining set. The experiment does not prove that real world </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The controlled benchmark makes several strong assumptions: safety labels are exact, probes are
+deterministic, world supports are small, and the action set is fixed before certification. The conformal
+statement is marginal and assumes exchangeability between calibration and deployment cases.
+Repeated adaptive commitments require a mission-level risk allocation or a time-uniform treatment.
+The method also requires a domain safety map that is independent of the LLM proposal path; a wrong
+safety map can certify a harmful action even when the true world is retained.
+Accordingly, the released code should be treated as a reference implementation and benchmark
+scaffold. It is suitable for testing alternative scoring rules, proposal mechanisms, probe policies, and
+support-compression schemes. It is not a production safety layer, does not replace authorization or
+sandboxing, and should not be </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +235,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

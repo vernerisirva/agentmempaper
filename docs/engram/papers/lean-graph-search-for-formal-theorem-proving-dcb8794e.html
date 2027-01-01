@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/lean-graph-search-for-formal-theorem-proving-dcb8794e.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Lean Graph Search for Formal Theorem Proving</h1>
           <p class="hero-copy">Yihan Xu, Jia-Chen Gu, Junyi Zhang, Di Wu, Haikang Deng, Po-Nien Kung, Kai-Wei Chang, Amit Sahai, Wei Wang, Nanyun Peng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,311 @@
             <p>Retrieving relevant lemmas is crucial for formal theorem proving, enabling provers to build machine-checkable proofs from established mathematical results. Recent retrieval systems match library declarations to a target theorem or its intermediate proof steps, but make limited use of multi-hop dependencies among dec...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a clear technical advance in formal mathematical library search, backed by comprehensive benchmarking on established datasets and verifiable execution in the Lean 4 environment without circular evaluation metrics.</p>
+      <p>The approach relies on pre-extracted static dependencies from Mathlib and involves multi-stage LLM query generation/reranking overhead, though API cost comparisons are transparently reported.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-01T17:11:04.051900+00:00.</p>
+        <p>Coverage: 103877 of 103877 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieving relevant lemmas is crucial for formal theorem proving, enabling
+provers to build machine-checkable proofs from established mathematical results.
+Recent retrieval systems match library declarations to a target theorem or its inter-
+mediate proof steps, but make limited use of multi-hop dependencies among dec-
+larations. These dependencies can reveal supporting lemmas that are not necessar-
+ily lexically similar to the target theorem but recur in proofs of related problems.
+To this end, we propose LEANGRAPHSEARCH, a graph-based retrieval method
+for Lean 4 that constructs a graph from Mathlib&#x27;s forward dependencies and tra-
+verses it to uncover supporting lemmas through multi-hop dependency chains.
+Specifically, LEANGRAPHSEARCHlinks each declaration to the premises it de-
+pends on, uses a graph-based ranking algorithm to propagate relevance from se-
+mantically matched </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>declarations to their dependencies, and reranks the expanded
+candidates against the original query. Across two mathematical retrieval bench-
+marks, LEANGRAPHSEARCHimproves recall by up to 12 percentage points over
+the strongest baseline, LeanSearch v2, on MathlibQR and increases coverage of
+complete annotated proof routes on MathlibMPR by up to 3.7 percentage points.
+More importantly, we evaluate whether these retrieval gains translate into im-
+proved end-to-end theorem proving by integrating LEANGRAPHSEARCHinto an
+iterative proving loop guided by Lean feedback. Across three theorem proving
+benchmarks, LEANGRAPHSEARCHimproves pass rate at{8,16,32}reflection
+turns by as much as 40% compared to the vanilla prover and at most 10% com-
+pared to LeanSearch v2, showing a better accuracy–cost tradeoff. These findings
+highlight the value of dependency graph search for theorem proving and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>otherwise be difficult to locate.
+To search the constructed dependency graph, LEANGRAPHSEARCHuses the target query to guide
+traversal along formal dependencies. Given an informal description or a formal goal, it first re-
+trieves declarations using embeddings and reranks them against the query to select semantically
+relevant seeds. The seed relevance scores are normalized to form the personalization distribution for
+personalized PageRank (Brin &amp; Page, 1998), which propagates relevance along dependency edges
+while repeatedly returning to the seeds, thereby expanding the candidate set. Finally, LEANGRAPH-
+SEARCHreranks the expanded candidates against the original query and combines these second-pass
+relevance scores with query-specific graph scores to produce the final ranking.
+We evaluate LEANGRAPHSEARCHon both standalone premise retrieval and downstream formal
+theorem proving. For </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>premise retrieval, LEANGRAPHSEARCHimproves Recall@100 from 82.7%
+with LeanSearch v2 to 94.7% on the 810-query fair subset of MathlibQR (Gao et al., 2026),
+confirming that dependency graph search effectively recovers additional relevant lemmas. On
+MathlibMPR (Gao et al., 2026), it improves proof route-level premise coverage, increasing Cov-
+ered@20 from 39.1% to 42.8% and Covered@50 from 41.3% to 44.2%. These results suggest that
+dependency-aware retrieval better recovers complete premise sets along annotated proof routes. For
+formal theorem proving, we integrate LEANGRAPHSEARCHinto an iterative proving loop equipped
+with Lean&#x27;s diagnostic feedback and problem-local failure memory. LEANGRAPHSEARCHcon-
+sistently outperforms the state-of-the-art retrieval baselines across FATE-H (Jiang et al., 2026),
+MathlibMPR-Prop (Gao et al., 2026), and Lean-IMO-Bench (Kung et al., 2026), </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Embedding Retrieval
+First Reranking
+T opKDeclarations SetS
+S, q
+Personalized PageRank
+d1
+d2
+ℓ1
+ℓ2
+d3
+restart
+PPR Score T opNSetT
+S, T
+Merge Candidates
+Second Reranking
+Combine Scores
+Final T opKDeclarationsSemantic Seeds Graph-Expanded Candidates
+Figure 2:Overview of LEANGRAPHSEARCH. (a)Dependency graph construction (Section 3.2).
+Static analysis withjixiaextracts references from Mathlib declarations to construct a directed
+graphG.(b)Graph-based retrieval (Section 3.3). It first retrieves semantic seeds using semantic
+embeddings, then expands the candidate set by traversing the dependency graph. Seed and graph-
+expanded candidates are merged and reranked to select the final top-Kdeclarations.
+into a contextR t, which the prover uses to construct or revise the candidateY t. A successful candi-
+date elaborates without a livesorryand satisfies the proof-hole integrity contract. This </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LEANGRAPHSEARCHconstructs a directed graphG= (V,E)from the structural references in
+Mathlib through static analysis with the jixia tool (frenzymath, 2024). Each nodei∈ Vrepre-
+sents one declaration together with its formal statement and, when available, its natural-language
+description. A directed edgei→jindicates that declarationireferences declarationjin its type
+or value. Edges therefore point from declarations to their dependencies, allowing traversal from a
+query-relevant declaration to the definitions and lemmas underlying its statement or implementation.
+This graph provides explicit formal dependency structure that complements embedding-based se-
+mantic similarity. Starting from a semantically relevant declaration, traversal can reveal potentially
+useful supporting declarations, including dependencies shared by declarations with different sur-
+face forms. The graph thus augments </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Semantic Seed Retrieval.Given a queryq, LEANGRAPHSEARCHfirst retrieves semanti-
+cally related declarations as seeds for graph propagation using the embedding–reranker retrieval
+pipeline (Gao et al., 2026). The query is encoded withQwen3-Embedding-8B(Zhang et al.,
+2025) to retrieve an initial candidate set. Each query–declaration pair is then scored for relevance
+using the reranker logits produced byQwen3-Reranker-8B(Zhang et al., 2025). The topK
+declarations ranked by these scores form the semantic seed setS.
+4
+LEANGRAPHSEARCH
+Query-personalized Propagation.To exploit the dependency structure described in Section 3.2,
+LEANGRAPHSEARCHpropagates a query-specific seed distribution over the graph. Specifically,
+LEANGRAPHSEARCHnormalizes the semantic seed scores to obtain a seed distributionvover graph
+nodes, assigning zero mass to nodes outside the seed setS:
+vi = qi ·1[i∈S]P
+j∈S </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>qj
+.(1)
+LetPdenote the row-stochastic transition matrix ofGandDthe set of dangling nodes. LEAN-
+GRAPHSEARCHcomputes personalized PageRank (PPR) (Brin &amp; Page, 1998) by iterating:
+p(k+1) =rv+ (1−r)p (k)P+ (1−r)
+ X
+i∈D
+p(k)i
+!
+v,(2)
+wherep (0) =v. The restart termrvkeeps propagation anchored to the seed distribution, while the
+transition term(1−r)p (k)Pexpands each seed toward its dependencies. Returning dangling mass
+tovpreserves the query-specific distribution.
+Graph-aware Candidate Refinement.After PPR propagation, LEANGRAPHSEARCHmerges
+the semantic seed setSwith the top-Ngraph-expanded candidates ranked by PPR score. The
+retained candidates are then scored against the original query through the Qwen reranker in a sec-
+ond reranking stage. The final score mixes the second-stage relevance score˜qi with the normalized
+PPR score weighted by a coefficientλ:
+fi = ˜qi +λzscore </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query(pi).(3)
+This procedure evaluates graph-expanded and seed candidates using the same relevance model, with
+the graph signal helping distinguish candidates with similar reranker scores. Finally, LEANGRAPH-
+SEARCHreturns the top-Kcandidates with highestf i asR(q).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Metrics.We evaluate LEANGRAPHSEARCHonMathlibQRandMath-
+libMPR, following the benchmark definitions and metrics of LeanSearch v2 (Gao et al., 2026).
+MathlibQR contains six kinds of natural-language queries, each paired with a single target decla-
+ration. We use its fair subset of 810 queries over 171 target declarations shared by all compared
+systems, and report nDCG@kfork∈ {1,5,10}and Recall@kfork∈ {10,50,100}. Math-
+libMPR contains 69 research-level Mathlib theorems with grouped premises and alternative proof
+routings. Recall@k(group) measures the fraction of premise groups hit by the top-kresults, while
+Covered@kmeasures whether the retrieved set covers every premise group in at least one complete
+proof routing. We report both metrics fork∈ {5,10,20,30,50}.
+Baselines.For non-agentic search, we compare LEANGRAPHSEARCHwith three prior
+embedding-based search </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>methods,LeanExplore,LeanFinderandLeanSearch v2 (standard
+mode)on MathlibQR (Asher, 2025; Lu et al., 2026; Gao et al., 2026). For agentic search, we
+compare LEANGRAPHSEARCHwith three search methods that use informal and formal descrip-
+tions as queries,INF-X-Retriever,ReasonIRandDIVER(Yao et al., 2025; Shao et al., 2025;
+5
+LEANGRAPHSEARCH
+Table 1: Query-to-declaration retrieval on the 810-query fair subset of MathlibQR. LeanExplore and
+LeanFinder are quoted from Gao et al. (2026). The best result in each column isbold.
+nDCG@kRecall@k
+Method 1 5 10 10 50 100
+LeanExplore 0.246 0.358 0.393 0.569 0.743 0.789
+LeanFinder 0.370 0.514 0.533 0.698 0.824 0.875
+LeanSearch v2 (standard mode) 0.472 0.596 0.616 0.765 0.821 0.827
+LEANGRAPHSEARCH(standard mode)0.473 0.604 0.629 0.794 0.899 0.947
+Table 2: Global premise retrieval on MathlibMPR. The two evaluated method rows are arithmetic
+means over </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemini 3.1 Pro and Claude Sonnet 5. Baseline results are quoted from Gao et al. (2026).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recall@k(group) Covered@k
+5 10 20 30 50 5 10 20 30 50
+INF-X-Retriever 21.2 28.2 33.9 40.0 42.6 15.9 18.8 21.7 24.6 24.6
+ReasonIR 23.9 26.9 33.3 35.6 43.8 17.4 18.8 20.3 21.7 30.4
+DIVER 27.7 38.0 46.6 52.8 55.0 18.8 24.6 29.0 33.3 37.7
+ReProver 3.0 5.5 7.6 8.8 10.3 0.0 1.4 2.9 4.3 4.3
+LeanPremise 4.1 4.8 8.0 9.9 11.5 1.4 1.4 4.3 4.3 5.8
+LeanStateSearch 6.5 9.3 12.5 16.0 20.0 2.9 2.9 7.2 10.1 13.0
+LeanSearch v2 (reasoning mode) 36.448.255.5 57.8 58.2 22.5 29.7 39.1 41.3 41.3
+LEANGRAPHSEARCH(reasoning mode)37.947.056.8 57.9 58.3 23.9 31.9 42.8 43.5 44.2
+Sun et al., 2025); three search methods that use current proof states as queries,ReProver,Lean-
+PremiseandLeanStateSearch(Yang et al., 2023; Zhu et al., 2026; Tao et al., 2025); and finally
+withLeanSearch v2 (reasoning mode)that uses a simple concatenated description and status as
+input. To estimate the robustness across different backbone </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that LEANGRAPHSEARCHconsistently improves retrieval performance at every mea-
+sured cutoff. The gains over LeanSearch v2 increase at larger cutoffs, with nDCG@10 increasing
+from 0.616 to 0.629, Recall@50 by 7.8 percentage points, and Recall@100 by 12.0 percentage
+points. In Table 2, LEANGRAPHSEARCHimproves group recall at four of the five cutoffs, with
+the exception of Recall@10. Improvements in complete-route coverage are more consistent: Cov-
+ered@k increases at every cutoff, outperforming LeanSearch v2 by 3.7 percentage points atk= 20
+and 2.9 percentage points atk= 50.
+Overall, these results suggest that graph-based retrieval improves both individual declaration re-
+trieval and the recovery of premise sets that support complete proof routes. In addition to the quan-
+titative results, our qualitative analysis reveals the following findings:
+Graph-aware expansion reveals </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To integrate LEANGRAPHSEARCHinto a verifier-grounded proof loop, we implement it as a search
+tool that can be called by LLM provers. Each problem instance contains a Lean sourcexwith one
+target proof hole. At inference roundt, the proverM θ parameterized byθgenerates a complete
+Lean source candidateY t conditioned on the problemx, the preceding candidateY t−1, the latest
+Lean compiler diagnostice t−1, optional retrieved declarationsR t, and optional failure-memory
+feedbackm t−1 as:
+Yt ∼M θ (x, Yt−1, et−1, Rt, mt−1).(4)
+The Lean compiler executesY t and returns either a successful elaboration or a structured diagnos-
+tic. Each failed candidate is followed by one revision conditioned on the latest verifier feedback,
+producing a single candidate lineage.
+Building on the common practice of incorporating verifier feedback into iterative proof refinement,
+we investigate whether </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Metrics.We consider three benchmarks with diverse fields and complexities:
+FATE-H(Jiang et al., 2026),MathlibMPR-Prop(Gao et al., 2026) andLean-IMO-Bench(Kung
+et al., 2026). FATE-H contains 100 graduate-level algebra problems, MathlibMPR-Prop contains
+the 50 propositions from MathlibMPR that admit a uniform tactic-mode interface, and Lean-IMO-
+Bench contains 30 Basic and 30 Advanced Olympiad problems. For each problem, we allow the
+backbone model at most 32 reflection turns with one optional query assigned to each turn, and
+report pass@kfork∈ {8,16,32}, wherekrepresents the number of reflection turns. We also
+report the normalized total cost over each group to assess cost effectiveness.
+Baselines.To control evaluation costs while retaining representative baselines, we mostly compare
+LEANGRAPHSEARCHwith the state-of-the-artLeanSearch v2(Gao et al., 2026) and </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thevanilla
+backbone LLM without retrieval. To align with the searching loop settings in LeanSearch v2, we
+evaluate both LeanSearch v2 and LEANGRAPHSEARCHunder theStandard ModeandReasoning
+7
+LEANGRAPHSEARCH
+Table 3: Proving results onFATE-H, grouped by whether failure memory is enabled. Relative cost
+is the full-budget API cost normalized by no retrieval within each group. The best and second best
+results in each group are shown inboldand underlined , respectively.
+Retrieval conditionpass@8pass@16pass@32Relative cost
+FAILUREMEMORYDISABLED
+No retrieval 35 42 471.00×
+LeanSearch v2 (standard mode) 49 61 701.11×
+LEANGRAPHSEARCH(standard mode) 53 69 711.09×
+LeanSearch v2 (reasoning mode) 52 68 73 1.41×
+LEANGRAPHSEARCH(reasoning mode)56 70 751.37×
+FAILUREMEMORYENABLED
+No retrieval 33 45 521.00×
+LeanSearch v2 (standard mode) 53 63 711.01×
+LEANGRAPHSEARCH(standard mode) 54 68 73 1.01×
+LeanSearch </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>v2 (reasoning mode) 54 66 731.31×
+LEANGRAPHSEARCH(reasoning mode)58 75 811.22×
+Table 4: Proving results onMathlibMPR-Prop, grouped by whether failure memory is enabled.
+Retrieval conditionpass@8pass@16pass@32Relative cost
+FAILUREMEMORYDISABLED
+No retrieval 15 18 231.00×
+LeanSearch v2 (standard mode) 31 35 39 0.82×
+LEANGRAPHSEARCH(standard mode) 32 38 410.78×
+LeanSearch v2 (reasoning mode)3337 411.01×
+LEANGRAPHSEARCH(reasoning mode)33 3839 1.06×
+FAILUREMEMORYENABLED
+No retrieval 15 19 231.00×
+LeanSearch v2 (standard mode) 33 35 39 0.76×
+LEANGRAPHSEARCH(standard mode)35 37 400.78×
+LeanSearch v2 (reasoning mode) 33 36 39 0.99×
+LEANGRAPHSEARCH(reasoning mode) 3137 400.96×
+Mode. Each of the five configurations is evaluated with failure memory both disabled and enabled,
+respectively. Specifically, each retrieval action produces five queries conditioned on the current
+theorem, proof candidate, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Lean diagnostic, with each query retrieving up to 50 declarations.
+Gemini 3.1 Pro is the prover backbone throughout all experiments. Within each benchmark, the
+prover prompt, verifier, action budget, and model settings are fixed across all configurations.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 3 to 5 show the pass rates and costs relative to the no-retrieval baseline on the three bench-
+marks. Our results reveal the following findings:
+Graph retrieval improves proof completion.LEANGRAPHSEARCHin Standard Mode outper-
+forms LeanSearch v2 in Standard Mode at every evaluated reflection budget across all sets, while
+achieving performance comparable to LeanSearch v2 in Reasoning Mode. The number solved across
+the 210 problems within 32 turns increases from 136 to 143 without memory and from 134 to 142
+with memory. LEANGRAPHSEARCHin Reasoning Mode yields further improvement, reaching the
+highest total number of solved problems, with particularly strong results on FATE-H.
+The benefit is also visible at smaller reflection budgets. Comparing results across budgets reveals
+improvements that are less apparent from pass@32 alone. On FATE-H, Standard Mode without
+memory solves 69 </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>problems within 16 turns using LEANGRAPHSEARCH, compared with 61 us-
+ing LeanSearch v2. In Reasoning Mode with memory, LEANGRAPHSEARCHsolves 75 FATE-H
+problems within 16 turns, exceeding the 73 problems solved by LeanSearch v2 within 32 turns.
+8
+LEANGRAPHSEARCH
+Table 5: Proving results onLean-IMO-Bench, grouped by whether failure memory is enabled.
+Retrieval condition
+Basic Set (n= 30) Advanced Set (n= 30)
+pass@8pass@16pass@32Rel. cost pass@8pass@16pass@32Rel. cost
+FAILUREMEMORYDISABLED
+No retrieval 12 16 161.00×77 81.00×
+LeanSearch v2 (standard mode) 15 15 181.49×4 8 9 1.82×
+LEANGRAPHSEARCH(standard mode)16 17 211.40×5 9 101.88×
+LeanSearch v2 (reasoning mode) 14 16 212.04×7 9 102.56×
+LEANGRAPHSEARCH(reasoning mode) 14 16 19 2.09×78 102.53×
+FAILUREMEMORYENABLED
+No retrieval 13 15 171.00×5 6 71.00×
+LeanSearch v2 (standard mode) 13 16 161.61×6 7 81.64×
+LEANGRAPHSEARCH(standard mode) 15 18 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>201.64×79 9 1.61×
+LeanSearch v2 (reasoning mode)16 1818 1.94×7 10 122.31×
+LEANGRAPHSEARCH(reasoning mode) 15 17 18 2.25×79 122.20×
+Failure Memory Disabled Failure memory Enabled
+0 4 8 12 16
+No retrieval $13.86
+LS Std. $11.22
+LGS Std. $10.46
+LS Reas. $13.72
+LGS Reas. $13.89
+0 4 8 12 16
+No retrieval $14.28
+LS Std. $11.58
+LGS Std. $10.94
+LS Reas. $14.24
+LGS Reas. $13.02
+Figure 3:Cost efficiency on theorem proving. LS= LeanSearch,LGS= LEANGRAPHSEARCH,
+Std.= Standard Mode,Reas.= Reasoning Mode. For each of the 10 configurations, we compute
+total API cost divided by the number of solved problems on the union of 210 theorem-proving
+instances. Solved counts are measured by pass@32. Lower values indicate better cost efficiency.
+Failure memory improves proving performance under limited reflection budgets.Atk= 8,
+enabling failure memory increases the total number of solved problems across all four </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per solved problem than LeanSearch v2.
+Our qualitative analysis suggests that, by following multi-hop dependencies, LEANGRAPHSEARCH
+uncovers supporting lemmas used in related proofs that direct query matching may miss. Retrieving
+these premises contributes to improved downstream theorem proving. Examples illustrating this
+mechanism are provided in Appendix C.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Corpus and graph representation.The implementation builds on the Mathlibv4.28.0-rc1
+corpus released with LeanSearch v2 (Gao et al., 2026), retaining its declaration metadata, infor-
+mal descriptions, and precomputed embeddings. The released dependency graph contains 310,579
+declarations and 4,528,330 forward edges extracted withjixia(frenzymath, 2024). The builder
+resolves structured references to declaration names, removes self-references and duplicate targets,
+and ignores references whose targets are absent from the graph. Its dependency-only profile uses for-
+ward dependency edges with unit weights. The transition matrix is stored in compressed sparse row
+format, with a separate indicator for dangling nodes. Inclusion of theorem proof-body references is
+controlled at graph-construction time and recorded in the graph metadata.
+Semantic retrieval and relevance scores.Queries are </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problems and model calls.The proving evaluation uses 100 FATE-H problems, the 50 Math-
+libMPR entries selected by the released proposition-ID list, and 30 problems from each Lean-IMO-
+Bench difficulty level (Jiang et al., 2026; Gao et al., 2026; Kung et al., 2026). Benchmark loaders
+retain the formal statements and required source context. The Olympiad loader supplies the prob-
+lem description and Lean statement while keeping solution and grading fields outside the model
+input. Gemini 3.1 Pro is the prover backbone in the reported experiments. The implementation
+requests temperature zero for proof generation, query generation, and the reasoning-controller calls.
+Each revision is conditioned on the current candidate, latest diagnostic, and available retrieval and
+failure-memory context, maintaining a single proof trajectory.
+Verification and proof-hole integrity.The Lean verifier </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>useslean-interactwith a Mathlib
+environment, withv4.28.0-rc1as the fallback toolchain version. Its default timeout is 600
+seconds per verification call. The integrity-aware path isolates one target proof hole and preserves
+the surrounding source as an immutable prefix and suffix. The model returns a tactic body, which
+the host inserts into this source. Before compilation, the checker rejects changes to the protected
+context, additional top-level commands, and prohibited constructs such assorry,admit, and
+newly introducedaxiomdeclarations. The checks ignore comments and string contents. Under
+this contract, success requires both valid source boundaries and successful Lean elaboration without
+unresolvedsorryobligations.
+Reflection budgets.The implementation records the initial attempt at round zero and subsequent
+revisions with increasing round indices. The reported evaluation measures </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +377,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -1,6 +1,6 @@
 # Passive nomination comparison v1
 
-Offline research module. No runtime entry point, database, network, configuration, automatic enrollment or execution path. It uses the public in-memory comparator. It makes no provider calls, invokes no acquisition and does not write to the existing observation series. Run synthetic tests explicitly from the repository root.
+The order engine in paper_scout/ps5_order.py is a pure research module. No runtime entry point, database, network, configuration, automatic enrollment or execution path. It uses the public in-memory comparator. It makes no provider calls, invokes no acquisition and does not write to the existing observation series. Run synthetic tests explicitly from the repository root.
 
 ```sh
 python3 -B -m unittest discover -s experiments/queue_observer_v1 -p 'test_*.py'
@@ -8,7 +8,7 @@ python3 -B -m unittest discover -s experiments/queue_observer_v1 -p 'test_*.py'
 
 ## Input contract
 
-Only a future separately approved trusted collector could provide the transient inputs. It must first establish the unique normal owner, exclusions, revision evidence, score vintage, alias closure and unchanged scoring profile. Use the same exclusion-filtered pool, selected candidates, day, stored scores, nominal maximum, prior attempts, J cursor, seed and pre-reservation comparison used by the existing queue comparator. Use only a copied input. Never restore private state for an offline comparison. The module checks the deterministic four-order replay against that witness. Matching orders do not prove identical unseen outsiders. A future adapter must bind the entire input at capture, before any result is known. A serialized historical band trace alone cannot recreate it.
+The isolated PS5 collector supplies the transient inputs. It must first establish the unique normal owner, exclusions, revision evidence, score vintage, alias closure and unchanged scoring profile. Use the same exclusion-filtered pool, selected candidates, day, stored scores, nominal maximum, prior attempts, J cursor, seed and pre-reservation comparison used by the existing queue comparator. Use only a copied input. Never restore private state for an offline comparison. The module checks the deterministic four-order replay against that witness. Matching orders do not prove identical unseen outsiders. The adapter must bind the entire input at capture, before any result is known. A serialized historical band trace alone cannot recreate it.
 
 Opaque joins, snapshots and even small counts are private. The result is a research record, never a queue of dispatchable candidates. Keep the opaque day, work and revision bindings inside the trusted boundary. They are pseudonyms, not anonymization. Do not write to the frozen tables, share identifiers, install a callback or place this module on the production critical path. A collector would need independent resource limits, storage, immutable input provenance, exactly-once owner and generation checks, a gap register and explicit approval. Failure, lateness or a mismatched witness invalidates only this new comparison. Never catch a fault by substituting the current plan for the hybrid.
 

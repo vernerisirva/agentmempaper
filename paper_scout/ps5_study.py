@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite3
 from contextlib import closing
 
-from experiments.queue_observer_v1 import observer as obs
+from paper_scout import ps5_order as obs
 from paper_scout import queue_aggregate as agg, queue_comparison as q, queue_trace
 from paper_scout.ps5_capture import location
 from paper_scout.queue_report import Checkpoint, check, parse, stamp, unique
@@ -76,7 +76,7 @@ def snapshot(at, pool, selected, known, ids, prior, maximum, original, source=No
     needed.update(x[1] for variant in variants for _, x in variant)
     texts = {k:v for k,v in texts.items() if k in needed}
     result = dict(texts=texts, strata=strata, owner=list(ids), at=at.isoformat(), original=q.token(original), profile=profile,
-                witness=witness, selected=selected_copies, reference=base.reference,
+                witness=witness, nominated_copies=selected_copies, reference=base.reference,
                 plan=q.token(sorted({k for c in selected for k in c.identities})),
                 orders=orders, variants=variants)
     result["sealed"] = q.token(result)
@@ -154,7 +154,7 @@ def validate_execution(db, checkpoint, directory, plan, event):
                              owner[4], checkpoint.captured)))
     check(sorted(times) == times and times[3] < times[4] and
           all(str(t.date()) == day for t in times))
-    selected = set(map(tuple, plan["selected"]))
+    selected = set(map(tuple, plan["nominated_copies"]))
     events = trace["settled"]["events"]
     check(all((x["ref"], x["version"]) in selected for x in events))
     return original, events, [before, after]

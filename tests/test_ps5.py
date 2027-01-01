@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 from paper_scout import ps5_capture as tap, ps5_study as study, ps5_wire as wire
 from paper_scout import queue_trace as trace, queue_comparison as q
-from experiments.queue_observer_v1 import observer as obs
+from paper_scout import ps5_order as obs
 import test_queue_integration as fixture
 from test_queue_comparison import row
 

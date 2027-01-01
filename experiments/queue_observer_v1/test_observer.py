@@ -6,7 +6,7 @@ import json
 import random
 import unittest
 
-from experiments.queue_observer_v1 import observer as obs
+from paper_scout import ps5_order as obs
 from paper_scout import queue_comparison as q
 from paper_scout.operational_eligibility import RetryState
 from paper_scout.operational_run import OperationalCandidate

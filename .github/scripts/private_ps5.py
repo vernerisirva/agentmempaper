@@ -115,7 +115,7 @@ def publish():
     require(capture.location("plan").is_file())
     revision = subprocess.check_output(["git","rev-parse","HEAD"], timeout=4).decode().strip()
     require(not subprocess.check_output(["git","status","--porcelain","--",
-                                         "paper_scout","experiments/queue_observer_v1",
+                                         "paper_scout",
                                          ".github","config"], timeout=5).strip())
     channel = Channel()
     binding, _ = channel.inventory()

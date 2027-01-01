@@ -248,12 +248,52 @@ def transpose(trial, batch, proof, position, lane, revisions, already_walked, at
     return (b,)+lane[1:j]+(a,)+lane[j+1:]
 
 
-def live_lane(trial, batch, proof, position, lane, revisions, already_walked, attempted_aliases):
-    """Hard off in this draft. No activation by runtime input, secret or environment."""
+def live_lane(trial, batch, proof, position, lane, revisions, already_walked, attempted_aliases,
+              *, journal=None, acknowledge=None):
+    """The live path has no enabled commitment or production caller in this draft."""
     if AUTHORIZED_COMMITMENT is None:
         return lane
-    require(trial.commitment()==AUTHORIZED_COMMITMENT)
-    return transpose(trial,batch,proof,position,lane,revisions,already_walked,attempted_aliases)
+    require(trial.commitment()==AUTHORIZED_COMMITMENT and journal is not None)
+    return guarded_offer(trial,batch,proof,position,lane,revisions,already_walked,attempted_aliases,
+                         journal=journal,acknowledge=acknowledge)
+
+
+def guarded_offer(trial, batch, proof, position, lane, revisions, already_walked, attempted_aliases,
+                  *, journal, acknowledge):
+    """Record a unique intent before exposing a changed lane. No dispatch capability."""
+    try:
+        require(journal.key==trial.commitment() and callable(acknowledge))
+        changed=transpose(trial,batch,proof,position,lane,revisions,already_walked,attempted_aliases)
+        if changed==tuple(lane):
+            return lane
+        offer,=[o for o in batch.offers if o.position==position]
+        journal.intend(batch,offer)
+        # A local commit alone does not establish cross-run durability. Require
+        # the trusted writer's durable acknowledgment and a fresh kill check.
+        require(acknowledge(batch.seal,offer) is True)
+        with journal.transaction() as db:
+            journal.check_open(db,batch)
+            require(db.execute("SELECT status FROM journal WHERE day=? AND slot=? AND seal=?",
+                               (batch.owner[0],position,batch.seal)).fetchone()==("intent",))
+        return changed
+    except Exception as exc:
+        try:
+            journal.halt()
+        finally:
+            raise Halt("stop and reconcile before any further service") from exc
+
+
+def rollback(baseline_lane, remaining_lane, attempted, *, reconciled, ordinary_safe):
+    """Restore only the surviving untouched work to A order after a clean stop."""
+    require(reconciled is True and ordinary_safe is True)
+    source=tuple(baseline_lane)
+    remaining=tuple(remaining_lane)
+    original={ref(x):x for x in source}
+    keep={ref(x) for x in remaining}
+    require(len(original)==len(source) and len(keep)==len(remaining))
+    require(all(original.get(ref(x))==x for x in remaining))
+    require(keep.isdisjoint(attempted))
+    return tuple(x for x in source if ref(x) in keep)
 
 
 def close(trial, state, batch, realized, *, settled, incident, mature_safety):

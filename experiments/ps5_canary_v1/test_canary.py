@@ -157,3 +157,39 @@ class Canary(unittest.TestCase):
                             self.assertEqual(new.changes,1)
                         break
                     state=log.finish(batch,state,balanced=True,incident=False,safe=True)
+
+    def test_controller_and_rollback(self):
+        from experiments.ps5_canary_v1.journal import Journal
+        import tempfile
+        for response in ("stop","lost","accepted"):
+            with tempfile.TemporaryDirectory() as root:
+                args=inputs(day=0)
+                for seed in range(32):
+                    t=replace(args[0],seed=seed)
+                    if t.calendar()[0]:
+                        break
+                state=replace(args[1],commitment=t.commitment())
+                call=proposal((t,state,*args[2:]))
+                batch,lane=call[1],call[4]
+                journal=Journal(root,t,initialize=True)
+                journal.pin(batch)
+                def ack(seal,offer):
+                    self.assertEqual(seal,batch.seal)
+                    if response=="stop":
+                        journal.halt()
+                    return response!="lost"
+                if response!="accepted":
+                    with self.assertRaises(p.Halt):
+                        p.guarded_offer(*call,journal=journal,acknowledge=ack)
+                    with self.assertRaises(p.Halt):
+                        journal.intend(batch,batch.offers[1])
+                else:
+                    changed=p.guarded_offer(*call,journal=journal,acknowledge=ack)
+                    self.assertNotEqual(changed,lane)
+                    consumed={p.ref(changed[0])}
+                    restored=p.rollback(lane,changed[1:],consumed,reconciled=True,ordinary_safe=True)
+                    self.assertEqual(restored,tuple(c for c in lane if p.ref(c) not in consumed))
+                    with self.assertRaises(p.Halt):
+                        p.rollback(lane,changed[1:],consumed,reconciled=False,ordinary_safe=True)
+                    with self.assertRaises(p.Halt):
+                        p.rollback(lane,changed,consumed,reconciled=True,ordinary_safe=True)

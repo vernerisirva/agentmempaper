@@ -10,7 +10,7 @@
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 8
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 223
+- **High-scoring agentic-AI papers without explicit memory evidence:** 224
 - **Maybe papers with core memory phrases:** 55
 
 ## Year-Only Publication Dates
@@ -106,7 +106,6 @@
 
 ## High-Scoring Agentic-AI Papers Without Explicit Memory Evidence
 
-- **Computational Reflective Equilibrium for Agentic AI: A Rawlsian Alignment Scaffold for Governance** — relevant, 2026-10-12, precision=day, source=arxiv
 - **Discovering explicit mechanics formulations with agentic AI** — relevant, 2026-12-29, precision=day, source=arxiv
 - **Agentic AI Security: The Emerging Attack Surface of Autonomous AI Agents** — relevant, 2026-12-28, precision=day, source=openalex
 - **SteMy: Designing Agentic AI to Support Biology Lab Workflows** — relevant, 2026-12-28, precision=day, source=arxiv
@@ -156,6 +155,7 @@
 - **A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase** — relevant, 2026-12-14, precision=day, source=arxiv
 - **AGCCD: Agentic Gripper and Controller Co-Design with Causal Failure Tracing** — relevant, 2026-12-14, precision=day, source=arxiv
 - **Standards-Guided Agentic AI for Work-Zone Inspection Using Connected Vehicle Data** — relevant, 2026-12-13, precision=day, source=arxiv
+- **Agentic AI Optimization of a Verifiable $1/\sqrt{x}$ Quantum Circuit** — relevant, 2026-12-12, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

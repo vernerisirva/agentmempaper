@@ -350,6 +350,7 @@ jobs:
       - name: Plan the bounded manuscript batch
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.normal-claim.outputs.ok != 'false' }}
         env:
+          PAPER_SCOUT_PS5_TAP: "v1"
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && 'automatic' || inputs.assessment_paper_ids }}
           MAX_ATTEMPTS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && '300' || inputs.max_attempts }}
         run: python -m paper_scout.daily_budget --plan "$RUNNER_TEMP/assessment-plan.json"
@@ -358,6 +359,7 @@ jobs:
         id: reserve-budget
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.normal-claim.outputs.ok != 'false' }}
         env:
+          PAPER_SCOUT_PS5_TAP: "v1"
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: |
@@ -373,6 +375,7 @@ jobs:
         continue-on-error: true
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.reserve-budget.outputs.owner != '' }}
         env:
+          PAPER_SCOUT_PS5_TAP: "v1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MAX_ATTEMPTS: ${{ (github.event_name == 'schedule' || inputs.trigger == 'clock') && '300' || inputs.max_attempts }}
@@ -409,6 +412,7 @@ jobs:
         id: persist-state
         if: ${{ success() && !inputs.deploy_only }}
         env:
+          PAPER_SCOUT_PS5_TAP: "v1"
           # Scoped to this step only. A fine-grained PAT in a workflow- or job-level env
           # block is handed to every step, including third-party actions, which is a far
           # wider blast radius than the transport needs.
@@ -417,6 +421,12 @@ jobs:
         run: |
           python .github/scripts/paper_scout_state.py persist \
             --report "${RUNNER_TEMP}/state-persist.json"
+          # Separate, best-effort PS5 study. Only after durable settlement, under
+          # the same writer lock. No additional job, permission or credential scope.
+          if [ "$NORMAL_DAILY" = true ] && [ "${{ steps.assess.outcome }}" = success ]; then
+            timeout -k 2 65 python -IB .github/scripts/private_ps5.py >/dev/null 2>&1 ||
+              echo "::warning::PS5 observation unavailable."
+          fi
 
       - name: Report scientific assessment health
         id: health

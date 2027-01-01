@@ -642,6 +642,13 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     selected.extend(_priority_order(recent))
     for candidate in selected:
         summaries[candidate.track].candidates.append(candidate)
+    # Selection is finished. Retain the already ranked source only for the
+    # isolated observation child, without changing frozen comparison tuples.
+    try:
+        if comparison_pool is not None and hasattr(comparison_pool, "ps5_ranked"):
+            comparison_pool.ps5_ranked = ranked_by_track
+    except Exception:
+        pass
     return selected, summaries
 
 

@@ -47,7 +47,8 @@ class Canary(unittest.TestCase):
             for policy in ("D","H"):
                 args=inputs(rate,policy)
                 trial,batch,proof,pos,lane,*other=proposal(args)
-                self.assertEqual(len(batch.offers),cap)
+                # H keeps the higher-ranked incumbent at position 40.
+                self.assertEqual(len(batch.offers),cap-int(policy=="H" and rate>10))
                 self.assertTrue(all(i*100<=rate*o.position for i,o in enumerate(batch.offers,1)))
                 cal=trial.calendar()
                 self.assertTrue(all(cal[i]!=cal[i+7] for i in range(len(cal)) if i%14<7))
@@ -59,6 +60,13 @@ class Canary(unittest.TestCase):
                 self.assertEqual(len(out),len(lane))
                 control=proposal(inputs(rate,policy,treatment=False))
                 self.assertEqual(p.transpose(*control),control[4])
+
+    def test_keep_higher_ranked_incumbent(self):
+        for arm in ("D","H"):
+            args=inputs(arm=arm)
+            args[5][args[4][9].canonical_id]=(100,"topic",0)
+            batch=p.prepare(*args)
+            self.assertNotIn(10,[o.position for o in batch.offers])
 
     def test_guards(self):
         args=inputs(50,locked=True)

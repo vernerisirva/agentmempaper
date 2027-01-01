@@ -199,6 +199,8 @@ def prepare(trial, state, proof, pool, selected, known, prior, phase, credit, ma
         if len(offers)>=LIMITS[trial.percent][1]:
             continue
         for r in ranks[:horizon]:
+            if r.work == key:
+                break  # Only an earlier-ranked alternative can displace this work.
             b=outside.get(r.work)
             if (not b or allowed.get(r.work)!=r.binding or r.mandatory
                     or (b.track,b.queue)!=(c.track,c.queue)):

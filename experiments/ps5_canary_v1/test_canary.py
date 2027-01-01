@@ -161,7 +161,7 @@ class Canary(unittest.TestCase):
     def test_controller_and_rollback(self):
         from experiments.ps5_canary_v1.journal import Journal
         import tempfile
-        for response in ("stop","lost","accepted"):
+        for response in ("stop","lost","changed","accepted"):
             with tempfile.TemporaryDirectory() as root:
                 args=inputs(day=0)
                 for seed in range(32):
@@ -177,6 +177,8 @@ class Canary(unittest.TestCase):
                     self.assertEqual(seal,batch.seal)
                     if response=="stop":
                         journal.halt()
+                    if response=="changed":
+                        call[5][lane[0].track,lane[0].canonical_id]=("late-revision",)
                     return response!="lost"
                 if response!="accepted":
                     with self.assertRaises(p.Halt):

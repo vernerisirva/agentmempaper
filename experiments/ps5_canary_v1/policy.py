@@ -275,6 +275,10 @@ def guarded_offer(trial, batch, proof, position, lane, revisions, already_walked
             journal.check_open(db,batch)
             require(db.execute("SELECT status FROM journal WHERE day=? AND slot=? AND seal=?",
                                (batch.owner[0],position,batch.seal)).fetchone()==("intent",))
+        # A durable write can take time. Fail closed if eligibility, lane,
+        # exact versions or the attempted aliases changed during acknowledgment.
+        require(changed==transpose(trial,batch,proof,position,lane,revisions,
+                                   already_walked,attempted_aliases))
         return changed
     except Exception as exc:
         try:

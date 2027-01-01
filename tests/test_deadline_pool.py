@@ -1,8 +1,10 @@
+from contextlib import closing
+import sqlite3
 from datetime import datetime, UTC, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import call, patch
 import json
 from dataclasses import replace
 import unittest
@@ -120,20 +122,101 @@ class DeadlineTests(unittest.TestCase):
         self.assertTrue(decisions["t","core"]["deadline_nomination"])
         self.assertEqual(selected[0].queue,"backlog")
 
-    def test_both_writer_snapshots_private(self):
-        from paper_scout import discovery_metrics as metrics
+    def _writer_case(self, day, event, enabled, **overrides):
+        from paper_scout import discovery_metrics as metrics, private_shadow, queue_trace
+
+        now = datetime.fromisoformat(day + "T08:30:00+00:00")
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return now.astimezone(tz)
+
         with TemporaryDirectory() as tmp:
-            db=Path(tmp)/"budget.db"
+            root = Path(tmp)
+            db = root / "data" / "budget.db"
+            db.parent.mkdir()
             db.touch()
-            with (patch.dict(metrics.os.environ, RUNNER_TEMP=tmp, GITHUB_ACTIONS="true",
-                             PAPER_SCOUT_WORKLOAD="science"),
-                  patch.object(metrics,"load_config",return_value=SimpleNamespace(sqlite_path=db)),
-                  patch.object(metrics,"snapshot",side_effect=lambda: dict(
-                      at="2026-12-20T08:30:00+00:00",deadline_pool=[["test"]]))):
-                for phase in ("before","discovered"):
+            env = dict(
+                RUNNER_TEMP=tmp, HOME=tmp, GITHUB_ACTIONS="true",
+                GITHUB_REPOSITORY="vernerisirva/agentmempaper", GITHUB_REF="refs/heads/main",
+                GITHUB_RUN_ID="101", GITHUB_RUN_ATTEMPT="1", NORMAL_DAILY="true",
+                GITHUB_EVENT_NAME="workflow_dispatch" if event == "clock" else event,
+                PAPER_SCOUT_TRIGGER="clock" if event == "clock" else "",
+                PAPER_SCOUT_WORKLOAD="science",
+            )
+            env.update(overrides)
+            alias = "canonical:synthetic"
+            aliases = (alias, "canonical:excluded")
+            private = [(now, SimpleNamespace(identities=(key,)), "synthetic-revision") for key in aliases]
+            deadlines_by_phase = iter(("private-before", "private-discovered"))
+
+            def snapshot(*, measurement=None):
+                if measurement is not None:
+                    self.assertEqual(measurement, [])
+                    measurement.extend(private)
+                return dict(at=now.isoformat(), papers=[[[key], True] for key in aliases] if measurement else [],
+                            deadline_pool=[[next(deadlines_by_phase)]])
+
+            with (patch.dict(metrics.os.environ, env, clear=True),
+                  patch.object(queue_trace, "datetime", Clock),
+                  patch.object(metrics, "load_config", return_value=SimpleNamespace(sqlite_path=db)),
+                  patch.object(metrics, "snapshot", autospec=True, side_effect=snapshot) as capture,
+                  patch.object(private_shadow, "safe_pool", autospec=True, return_value=private[:1]) as safe_pool):
+                for phase in ("before", "discovered"):
                     metrics.main(phase)
-                    self.assertNotIn("deadline_pool",(Path(tmp)/f"discovery-{phase}.json").read_text())
-                    self.assertEqual(len(deadlines.events(Path(tmp),datetime(2026,12,20,10,tzinfo=UTC),db)[0]["test"]),1)
+                    raw = (root / f"discovery-{phase}.json").read_text()
+                    self.assertNotIn("deadline_pool", raw)
+                    self.assertNotIn("private-", raw)
+                    self.assertNotIn("synthetic-revision", raw)
+                    stamps = deadlines.events(root, now, db)[0]
+                    if env["GITHUB_ACTIONS"] == "true" and env["PAPER_SCOUT_WORKLOAD"] != "recovery":
+                        self.assertEqual(stamps["private-before"], {now})
+                        if phase == "discovered":
+                            self.assertEqual(stamps["private-discovered"], {now})
+                    else:
+                        self.assertFalse(stamps)
+
+                self.assertEqual(capture.call_args_list, [call(), call(measurement=private) if enabled else call()])
+                if enabled:
+                    safe_pool.assert_called_once_with(private, root.resolve())
+                else:
+                    safe_pool.assert_not_called()
+
+            # A swallowed observer error must not pass as a successful private write.
+            with closing(sqlite3.connect(db)) as conn:
+                present = conn.execute("PRAGMA table_info(queue_trace_v1)").fetchone()
+                if not enabled:
+                    self.assertIsNone(present)
+                    return
+                rows = conn.execute("SELECT day,run,attempt,stage,payload FROM queue_trace_v1").fetchall()
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0][:4], (day, "101", "1", "arrival"))
+            payload = json.loads(rows[0][4])
+            expected = "recovery" if env.get("HISTORY_ONLY") == "true" else "ordinary"
+            self.assertEqual(payload, dict(at=now.isoformat(), lane=expected,
+                                           works=[queue_trace.q.token((alias,))]))
+
+    def test_both_writer_snapshots_private(self):
+        for event in ("clock", "schedule"):
+            for day, enabled in (("2026-12-30", False), ("2026-12-31", True),
+                                 ("2027-01-01", True), ("2027-01-02", True), ("2027-01-03", True),
+                                 ("2027-02-02", True), ("2027-02-03", False)):
+                with self.subTest(event=event, day=day):
+                    self._writer_case(day, event, enabled)
+
+    def test_discovery_observation_requires_the_trusted_context(self):
+        for change in (dict(GITHUB_ACTIONS="false"), dict(GITHUB_REPOSITORY="other/repo"),
+                       dict(GITHUB_REF="refs/pull/42/merge"), dict(NORMAL_DAILY="false"),
+                       dict(PAPER_SCOUT_WORKLOAD="recovery"), dict(GITHUB_RUN_ATTEMPT=""),
+                       dict(PAPER_SCOUT_TRIGGER="manual"), dict(GITHUB_EVENT_NAME="pull_request")):
+            with self.subTest(change=change):
+                self._writer_case("2027-01-01", "clock", False, **change)
+
+    def test_scheduled_historical_writer_records_only_private_arrivals(self):
+        self._writer_case("2027-01-01", "schedule", True, NORMAL_DAILY="false",
+                          PAPER_SCOUT_WORKLOAD="backfill", HISTORY_ONLY="true")
+
 
     def test_generic_copy_cannot_erase_an_eligible_core_deadline(self):
         generic = replace(fixture.paper("a",title="Generic"),doi="10.1000/x")

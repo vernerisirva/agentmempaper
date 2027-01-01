@@ -63,6 +63,10 @@ def observe(path, at, pool, selected, maximum):
         return
     path = Path(path).resolve()
     day = at.date()
+    try:
+        source = getattr(pool, "ps5_ranked", None)
+    except Exception:
+        source = None
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, timeout=.25)) as db:
         db.execute("BEGIN")
         ids = owner(db,day)
@@ -97,3 +101,9 @@ def observe(path, at, pool, selected, maximum):
             inventory(path,at,pool,known,selected,prior,cursor,q.token(ids),maximum,report)
         except Exception:
             pass  # The independent observer never changes the original plan or reservation.
+        # Tee only after the existing observation and trace have finished.
+        try:
+            from paper_scout.ps5_capture import capture
+            capture(at, pool, selected, known, ids, prior, maximum, report, source)
+        except Exception:
+            pass  # The independent study owns its gaps.

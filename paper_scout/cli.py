@@ -8,7 +8,7 @@ import re
 import sys
 from collections.abc import Iterable
 from dataclasses import replace
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from paper_scout.batch_population import (
@@ -506,6 +506,13 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             comparison = []
     except Exception:
         pass
+    if comparison is None and scope == "automatic" and os.getenv("PAPER_SCOUT_DAILY_RESERVATION"):
+        try:
+            from paper_scout import ps5_capture
+            if datetime.now(UTC).date() > queue_trace.LAST and ps5_capture.enabled():
+                comparison = []  # Reuse only the in-memory event counters after trace expiry.
+        except Exception:
+            pass
     try:
         selected, summaries = select_operational_candidates(
             {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
@@ -629,6 +636,11 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         if comparison is not None:
             try:
                 queue_trace.finish(path, day, owner, metrics, budget)
+            except Exception:
+                pass
+            try:
+                from paper_scout.ps5_capture import walk as ps5_walk
+                ps5_walk(day, owner, metrics, budget)
             except Exception:
                 pass
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.

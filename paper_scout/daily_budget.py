@@ -248,6 +248,13 @@ def plan_workflow_batch():
     scope = os.getenv("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
     selection_at = datetime.now(UTC)
     pool = [] if os.getenv("NORMAL_DAILY") == "true" and scope == "automatic" else None
+    if pool is not None and os.getenv("PAPER_SCOUT_PS5_TAP") == "v1":
+        try:
+            from paper_scout.ps5_capture import CapturePool, enabled
+            if enabled(day):
+                pool = CapturePool()
+        except Exception:
+            pass
     maximum = min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY)))))
     try:
         selected, _ = select_operational_candidates(
@@ -297,4 +304,9 @@ if __name__ == "__main__":
             claim(load_config(track_id="agent_memory").sqlite_path, day, owner)
         except Exception:
             pass  # Observation cannot reject or release a claim.
+        try:
+            from paper_scout.ps5_capture import claim as ps5_claim
+            ps5_claim(load_config(track_id="agent_memory").sqlite_path, day, owner)
+        except Exception:
+            pass
         print(owner or "")

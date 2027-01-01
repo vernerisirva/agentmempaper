@@ -1,0 +1,61 @@
+name: Paper Scout accounting preflight
+run-name: "January 1 accounting ${{ inputs.checkpoint }}"
+on:
+  workflow_dispatch:
+    inputs:
+      checkpoint:
+        description: Opaque checkpoint binding for January 1, 2027
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: paper-scout-refs/heads/main
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'vernerisirva/agentmempaper' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && github.run_attempt == 1 &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      deployment: false
+    steps:
+      - name: Require January 1 and a well formed checkpoint
+        env:
+          CHECKPOINT: ${{ inputs.checkpoint }}
+        run: |
+          [[ "$(date -u +%F)" == 2027-01-01 && "$CHECKPOINT" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Verify the current private checkpoint
+        env:
+          CHECKPOINT: ${{ inputs.checkpoint }}
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python -IB .github/scripts/paper_scout_state.py restore --report "$RUNNER_TEMP/state-restore.json" >/dev/null 2>&1
+          python -IB .github/scripts/jan1_preflight.py bind >/dev/null 2>&1
+      - name: Validate stored receipts
+        run: python -IB .github/scripts/check_stored_assessments.py >/dev/null 2>&1
+      - name: Verify admission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOOGLE_PRESENT: ${{ secrets.GEMINI_API_KEY != '' }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -IB .github/scripts/jan1_preflight.py admit >/dev/null 2>&1

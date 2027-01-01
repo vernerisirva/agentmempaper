@@ -530,6 +530,20 @@ def freeze_completed_years(db, today, cfg):
     return frozen
 
 
+def _display_citation(row):
+    # Verified 2027-01-01. https://arxiv.org/abs/2110.14168 identifies Training
+    # Verifiers to Solve Math Word Problems. OpenAlex W3210904070 names a
+    # different work. Do not assign its counts to either paper by guessing.
+    # After sorting only. The stored observations and frozen payloads are unchanged.
+    if (row["work_id"] == "W3210904070"
+            and row["manuscript"] == "https://arxiv.org/abs/2110.14168"
+            and row["title"] == "Socratic guiding questions in synthetic arithmetic data: matched LoRA runs (revision v2)"):
+        return dict(row, title="Unverified title · OpenAlex W3210904070",
+                    status="OpenAlex title conflicts with arXiv. Manuscript link withheld.",
+                    status_key="identity_conflict", manuscript=None, detail=None)
+    return row
+
+
 def citation_board(db, entries, end, cfg=None):
     """Every citation view, computed from stored observations only."""
     cfg = cfg or config()
@@ -547,7 +561,7 @@ def citation_board(db, entries, end, cfg=None):
         counts = {c: sum(c in r["categories"] for r in subset) for c in categories}
         result["views"][key] = dict(label=label, kind=kind, note=note, eligible=len(subset), sorts=sorts, category_counts=counts,
                                     display=limit,
-                                    papers=displayed(subset, categories, sorts, limit), **extra)
+                                    papers=[_display_citation(r) for r in displayed(subset, categories, sorts, limit)], **extra)
 
     current = [r for r in rows if int(r["published"][:4]) == year and not r["earlier_version"]]
     excluded = [r for r in rows if int(r["published"][:4]) == year and r["earlier_version"]]

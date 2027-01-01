@@ -138,6 +138,40 @@ class CitationCollectionTests(unittest.TestCase):
         # No growth is invented from a single reading.
         self.assertTrue(all(p["growth"] is None for v in board["views"].values() for p in v["papers"]))
 
+    def test_conflicting_title_does_not_link_or_reattribute_the_observation(self):
+        title = "Socratic guiding questions in synthetic arithmetic data: matched LoRA runs (revision v2)"
+        record = work(3210904070, title, "2021-10-27", 13402,
+                      doi="10.48550/arXiv.2110.14168", counts={2026: 7801})
+        collect(self.path, [record, *self.works], self.monday)
+        board = self.board(self.monday, [dict(attention_keys=["arxiv:2110.14168"], status="Queued",
+                                            status_key="queued", detail="papers/other.html")])
+        with tempfile.TemporaryDirectory() as root:
+            write_citation_pages(Path(root), board, navigation(""))
+            data = json.loads((Path(root) / "data/citations.json").read_text())
+            for key in ("2021", "classics", "cited-this-year"):
+                rows = data["views"][key]["papers"]
+                row, = [r for r in rows if r["work_id"] == "W3210904070"]
+                self.assertEqual((row["total"], row["this_year"]), (13402, 7801))
+                self.assertEqual(row["status_key"], "identity_conflict")
+                self.assertIsNone(row["manuscript"])
+                self.assertIsNone(row["detail"])
+                html = (Path(root) / f"most-cited-{key}.html").read_text()
+                self.assertNotIn(title, html)
+                self.assertNotIn("arxiv.org/abs/2110.14168", html)
+                self.assertNotIn("papers/other.html", html)
+                self.assertIn("OpenAlex title conflicts", html)
+                self.assertIn("openalex.org/works/W3210904070", html)
+        with sqlite3.connect(self.path) as db:
+            self.assertEqual(db.execute("SELECT title FROM citation_works WHERE work_id='W3210904070'").fetchone(),
+                             (title,))
+
+    def test_corrected_source_title_restores_normal_display(self):
+        title = "Training Verifiers to Solve Math Word Problems"
+        record = work(3210904070, title, "2021-10-27", 13402, doi="10.48550/arXiv.2110.14168")
+        collect(self.path, [record], self.monday)
+        row, = self.board(self.monday)["views"]["2021"]["papers"]
+        self.assertEqual((row["title"], row["manuscript"]), (title, "https://arxiv.org/abs/2110.14168"))
+
     def test_growth_needs_a_previous_weekly_reading(self):
         collect(self.path, self.works, self.monday)
         later = [dict(w, cited_by_count=w["cited_by_count"] + 25) for w in self.works]

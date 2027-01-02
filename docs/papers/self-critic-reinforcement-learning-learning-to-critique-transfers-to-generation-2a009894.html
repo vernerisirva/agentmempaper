@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation</h1>
+          <p class="hero-copy">Jun Qin, Moustafa Alzantot, Zhen Lin, Chu‐Cheng Lin, Yunting Song</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.49345">Open paper</a>
+            <a class="paper-detail-link" href="self-critic-reinforcement-learning-learning-to-critique-transfers-to-generation-2a009894.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Jun Qin, Moustafa Alzantot, Zhen Lin, Chu‐Cheng Lin, Yunting Song</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-30</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-30</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://openalex.org/W7255436314">OpenAlex</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning, Reinforcement learning, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Post-training for large language models (LLMs) usually relies on external supervision signals from stronger teacher models, reward models, or output verifiers. In this paper, we ask if a single model $π_θ$ can drive its own improvement by judging the quality of its own output against a set of well-defined rubrics. W...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The study offers a rigorous, large-scale investigation of representation transfer from internal critic training to unassisted single-pass generation. With solid multi-seed controls, ablations, cross-model replications, and clear negative findings, it meets high scientific standards.</p>
+      <p>The work explicitly documents the higher training wall-clock and rollout cost of online critique, token limits below which longer self-checking hurts math performance, the remaining edge of DPO on AlpacaEval 2.0 length-controlled win rates, and backbone dependencies requiring critic headroom.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:32:28.390268+00:00.</p>
+        <p>Coverage: 191296 of 191296 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Post-training for large language models (LLMs) usually relies on external supervision signals
+from stronger teacher models, reward models, or output verifiers. In this paper, we ask whether
+a single modelπθ can drive its own improvement by judging the quality of its own output against
+a set of well-defined rubrics. We introduceSelf-Critic Reinforcement Learning(Self-Critic RL),
+an online framework that trainsπ θ on structured rubric critiques, either in critic-only mode
+(zero gradient on answers) or jointly with on-policy answer generation. We observe that training
+the model on the critic task alone directly translates into single-pass quality improvement at
+serving time. While online critiques require more training compute than offline Direct Preference
+Optimization (DPO) or outcome-only Group Relative Policy Optimization (GRPO), serving runs
+a single standard critic-free forward pass. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On competition mathematics, label-free critic-only
+grading of original versus automatically corrupted self-solutions raises Qwen3-1.7B accuracy on
+AIME 2024–2026 from 41.3% to 47.2% without reference answers or answer-token gradients,
+whereas ground-truth GRPO yields no gain. These transferred gains hold on held-out AIME
+2024+2025, HMMT 2025, and post-release Math Prize for Girls problems alongside deeper self-
+verification (with cross-model checks on Gemma-4-E2B-it and Qwen3-4B in the appendix). On
+open-ended preference alignment (HelpSteer2), critic-only rubric grading matches DPO&#x27;s final-
+checkpoint length-controlled quality in domain and matches DPO overall out of domain on MT-
+Bench while outperforming it on MT-Bench Coding. It uses 15–17% fewer serving tokens than
+DPO on Qwen3-1.7B and writes 10.3–11.5% shorter visible answers on Gemma-4-E2B-it, </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>though
+DPOretainsanedgeonout-of-domainbenchmarksAlpacaEval2.0andMuSiQueexactmatch. On
+multi-hop question answering (MuSiQue, Qwen3-4B-Thinking-2507), label-free critic-only grading
+matches supervised GRPO on short contexts without gold labels. Full-context joint Self-Critic RL
+matches GRPO in domain with fuller visible explanations and outperforms it out of domain across
+MT-Bench, AlpacaEval 2.0, and HelpSteer2. Across the benchmarks, it raises pooled win rate by
+1.8pp and cuts serving tokens by 3.4–5.6% overall and 11.7–14.4% on MT-Bench. Paired error
+analyses show that these serving-time savings come from rubric critique pruning unproductive
+reasoning loops and cap-truncations without sacrificing answer quality.
+∗Corresponding author:junqin@google.com.
+1
+arXiv:2612.49345v1  [cs.CL]  30 Dec 2026
+Contents</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO + KL
+∇critique tokens
+(+ answers,③)
+SAME TRAINEDθ
+GENERATOR
+πθ
+CRITIC
+OFF
+x y
+Figure 1:Overview of Self-Critic RL. (a)A single policyπθ with shared weightsθacts as both
+generatorandrubric critic, trained with GRPO and a KL penalty under three grading modes:①
+label-free grading of a self-draftyand an auto-corrupted copy˜y;②human preference pairs(y+, y−)
+with no answer rollouts; and③joint on-policy generation with an exact-match verifierg. Modes
+①–②update only critique tokens; mode③also updates answer tokens. Each critique scores rubrics
+sm(c), which are combined with online-learned weightswm that prioritize substantive criteria over
+surface cues such as formatting.(b)At inference, the critic is disabled and the trainedπ θ runs a
+single standard pass.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>translate directly into inference-time savings.
+During training, however, online Self-Critic RL requires more compute than offline DPO or outcome-
+only GRPO. Specifically, training takes roughly∼2.3–2.4×the wall-clock per step of GRPO on Math,
+∼55–65×the wall-clock of DPO on HelpSteer2, and2–3×the rollouts per step of GRPO on MuSiQue.
+Alongside accuracy and quality, we report explicit training costs and every negative or mixed finding
+in Sections 3.5–7 and Appendix C.
+Contributions.Our primary technical and empirical contributions are:
+1.Shared-Parameter Self-Critic RL Paradigm (Section 3):We introduce an online RL
+framework that trains the answering model itself to critique responses against explicit rubrics,
+supporting both a critic-only mode with zero gradient on answers and a joint generator-and-
+critic mode. Disabling all critic paths at serving time isolates how verification skill </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zero-label critic-only training grades clean versus corrupted copies of the model&#x27;s own
+drafts and raises Qwen3-1.7B AIME 2024–2026 accuracy from 41.3% to 47.2% (+5.86pp over
+ground-truth GRPO), whereas GRPO and format or length controls stall. These gains carry
+over to held-out AIME 2024+2025, HMMT 2025, and post-release Math Prize for Girls prob-
+lems, and the same label-free setup matches supervised GRPO on short-context MuSiQue with
+Qwen3-4B-Thinking-2507. Cross-model checks on Gemma-4-E2B-it [13] show that math gains
+require verification headroom.
+4.Serving-Time Token Efficiency and Cost Trade-Offs (Sections 5, 6.3–6.5):Without
+continuous length penalties, explicit rubric critique cuts Qwen3-1.7B serving tokens by 15–17%
+over DPO on HelpSteer2 at matched MT-Bench quality and stronger MT-Bench Coding. On
+full-context MuSiQue, joint training outperforms GRPO out of domain by 1.8 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letπ θ denote a causal language model initialized from a pre-trained reasoning checkpoint that sup-
+ports explicit internal reasoning. Self-Critic RL trainsπ θ using Group Relative Policy Optimiza-
+tion (GRPO) [32] in two complementary modes within one shared-parameter engine: (i)critic-only
+(grading-only) mode(Cases I, II, and IIIa), where gradients update only structured critique tokens
+andthegradedresponsesneverreceivegradient; and(ii)joint generator + self-critic mode(CaseIIIb),
+whereπ θ generates on-policy answers, grades them with a structured rubric, and updates on both
+answer and critique tokens with class-balanced critic advantages. At test time, all self-critic paths
+are turned off andπθ runs standard single-pass generation. Table 1 summarizes how the framework
+is instantiated across our three domains.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Discriminative Margin Loss
+In label-free clean-vs.-corrupted training, letscleani ands noisyi denote the critic&#x27;s rubric scores on the
+clean drafty cleani and mutated drafty noisyi , with margin∆s i =s cleani −s noisyi . Both critiques are
+rewarded by the shared discrimination margin minus formatting and rubber-stamping penalties:
+rcleani = ∆si −P inv I[︁ccleani unparseable]︁ ,(1)
+rnoisyi = ∆si −P inv I[︂cnoisyi unparseable]︂ −P rubber I[︂snoisyi ≥1.0 ]︂ ,(2)
+whereP inv = 2.0andP rubber = 2.0. Because both rows of pairicarry the same margin∆si, centering
+across the pair would cancel∆si to zero. Instead, allBclean critiques in the batch share one role-level
+GRPO groupG clean and allBnoisy critiques share a second groupGnoisy.
+Wrong-Step Reward (Math).Because the damaged copy is constructed, the setDi of lines that
+the damage changed is known from the line-by-line difference </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Common training setup.Every method fine-tunesQwen/Qwen3-1.7B(thinking mode on) with
+LoRA (rank 64,α= 128, all linear layers) on OpenThoughts math problems [26] (siyanzhao/Op
+enthoughts_math_30k_opsd, the subset released with OPSD [48]) for 80 steps. Each step samples
+16 problems×8 answers (128 answers per step; 1,280 problems over training), with learning rate
+10−5 (5 warm-up steps, cosine decay), gradient clipping 0.1, a low-variance KL loss (βKL = 0.1,
+Eq. 10), training temperature 1.0, and answers of up to 32,768 tokens. Each method is trained with
+3 independent seeds on 4 GPUs (A100-80GB or H100-80GB). Appendix D uses the same recipe for
+a cross-model check onGemma-4-E2B-it.
+Baselines.
+•GRPO[32]: reward 1 if the last\boxed{}answer matches the reference undermath_verify, else
+0.
+•GRPO + exact format: a label-free control in the spirit of spurious-reward RLVR [31]—reward
+1 if the </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer contains a non-empty\boxed{}and is not truncated, else 0.
+•GRPO + format 16K: like the exact-format control, but answers of 16,384 tokens or more also
+receive 0 (label-free).
+•GRPO + length penalty: the GRPO reward plus the Kimi k1.5 length reward [17] over the
+8 answers to each problem, from step 1.GRPO + delayed length penalty: the same length
+reward from step 41 onward.
+16
+The two format-only controls address the known effect that format-only rewards can raise the
+math scores ofQwenmodels [31]; the two length-penalty controls serve the accuracy-vs.-token-limit
+analysis (Figure 3).
+Evaluation.We test on AIME 2024, 2025, and 2026 (30 problems each; 90 in total) with 12 samples
+per problem (T= 1.0, top-p 0.95, up to 38,912 new tokens, thinking on), grade the last\boxed{}
+withmath_verify 1, and report avg@12, the percentage of correct answers over all 12 samples per
+problem. Our </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>main results use the final step-80 checkpoint, which involves no checkpoint selection.
+Appendix A adds two selected checkpoints: the best step on a quick AIME 2026 check (&quot;AIME26-
+picked&quot;; scored on AIME 2024+2025 only, because AIME 2026 was used to pick it) and the best
+step on AMC 2023 (&quot;AMC23-picked&quot;; held out). AIME 2024+2025 (60 problems) is never used to
+pick a checkpoint and is therefore a clean test for all three choices. Tables report the mean±SD
+over 3 seeds; differences use a paired bootstrap over problems of the seed means, with 95% intervals.
+Section 4.5 adds newer competitions with the same sampling and grading.</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 2 and 3 and Figure 2 summarize the step-80 results.
+1.Ground-truthGRPOdoesnotmovethemodel.After80steps, GRPOscores41.30±0.61%
+on the 90 problems—exactly the untrained model&#x27;s 41.30%—and42.87±0.45%vs. 43.19% on
+AIME 2024+2025. None of the four GRPO-family controls does better: the length penalty is
+significantlyworsethan GRPO (−2.25pp), the delayed length penalty is worse as well (−1.98
+pp), and the two label-free format rewards are statistically indistinguishable from GRPO.
+1https://github.com/huggingface/Math-Verify
+17
+Table 2:Case I problem-solving accuracy(Qwen3-1.7B, final step-80 checkpoint, 3 training
+seeds): avg@12 in % (each problem answered 12 times), mean±SD over seeds; the untrained model
+is a single model. &quot;GT labels?&quot; indicates whether any training reward uses reference answers. AIME
+2024+2025 is never used for checkpoint selection. Bold = best per column.
+AIME, per </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GT
+labels? 2024 2025 2026
+2024–2026
+(90)
+2024+2025
+(60, held out)
+Untrained – 49.44 36.94 37.50 41.30 43.19
+GRPO Yes 50.37±1.4235.37±2.2638.15±1.1241.30±0.6142.87±0.45
+GRPO + length penalty Yes 46.20±2.8133.52±1.2537.41±1.4039.04±0.2339.86±0.87
+GRPO + delayed length penalty Yes 46.11±3.4134.54±2.7037.32±1.5339.32±1.3940.32±2.13
+GRPO + format 16K No 50.37±1.7035.19±0.1639.44±0.7441.67±0.8342.78±0.91
+GRPO + exact format No 48.70±1.9735.65±2.3638.52±1.0540.96±1.3242.18±2.09
+Ours(grader training) No53.70±0.8543.06±0.2844.72±1.2747.16±0.5448.38±0.40
+Table 3:Case I differencesin pp at step 80 (Qwen3-1.7B). Paired bootstrap over problems of the
+3-seed means, 95% intervals: all twelve intervals (against GRPO, the four GRPO-family controls,
+and the single untrained model) exclude zero. For the untrained row, all 3 training seeds also score
+above the untrained model.
+Comparison (step 80) AIME </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2024–2026 (90) AIME 2024+2025 (60, held out)
+Ours−GRPO +5.86 [+3.70, +8.12] +5.51 [+2.69, +8.47]
+Ours−GRPO + length penalty +8.12 [+5.65, +10.68] +8.52 [+5.46, +11.99]
+Ours−GRPO + delayed length penalty +7.84 [+5.43, +10.34] +8.06 [+5.05, +11.30]
+Ours−GRPO + format 16K +5.49 [+3.52, +7.56] +5.60 [+3.15, +8.38]
+Ours−GRPO + exact format +6.20 [+4.20, +8.36] +6.20 [+3.80, +8.89]
+Ours−untrained +5.86 [+3.09, +8.77] (3/3 seeds higher) +5.19 [+1.85, +8.89] (3/3 seeds higher)
+GRPOLen. pen.DelayedFmt 16KExact fmt Ours
+30
+35
+40
+45
+50
+41.30
+39.04 39.32
+41.67 40.96
+47.16
+avg@12 (%)
+AIME 2024–2026 (90 problems)
+GRPOLen. pen.DelayedFmt 16KExact fmt Ours
+30
+35
+40
+45
+50
+42.87
+39.86 40.32
+42.78 42.18
+48.38
+AIME 2024+2025 (60, never used to pick)
+Figure 2:Case I accuracy at step 80(Qwen3-1.7B; bars = mean of 3 training seeds, error bars =
+±1 SD; dashed red line = the untrained model, one model: 41.30% </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ppover GRPO and the untrained model, and48.38±0.40%on the
+held-out AIME 2024+2025,+5.51 ppover GRPO and+5.19 ppover the untrained model;
+against the four GRPO-family controls the gains are +5.49 to +8.12 pp on the 90 problems.
+All twelve paired 95% intervals in Table 3—against GRPO, all four GRPO-family controls, and
+the untrained model—exclude zero, meaning our method is significantly better than both the
+untrained model and every baseline. All 3 of our runs score above the untrained model on both
+test sets, and each of them (lowest: 46.76%) also scores above every one of the 15 baseline runs
+(5 methods×3 seeds; highest: 42.50%) on the 90 problems.
+3.Gains on every test year.Our method improves over the untrained model on each year
+separately: AIME 2024 by +4.3 pp (53.70% vs. 49.44%), AIME 2025 by +6.1 pp (43.06% vs.
+36.94%), and AIME 2026 by +7.2 pp (44.72% vs. 37.50%), whereas GRPO </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To check that the AIME gains carry over to other competitions, we also tested every run on HMMT
+February 2025 (30 problems, 12 samples each) and the Math Prize for Girls (MPFG) 2025 and 2026
+contests (16 samples each), with the same sampling and grading. Both MPFG contests (12 October
+2025and11October 2026)tookplaceafterQwen3&#x27;srelease, sotheirproblemscannotbeinitstraining
+data; HMMT February 2025 was held before the release. Each MPFG contest has 20 problems (40
+in total across 2025 and 2026). For MPFG 2025 (20 problems) we use the official answer key; MPFG
+2026 had no official key when we evaluated it, so we constructed and independently re-verified keys
+for all 20 problems and excluded two (P12 and P20) whose answers were ambiguous, yielding 38
+scored problems (20 from 2025 and 18 from 2026). Table 4 reports all three checkpoint choices.
+HMMT 2025.Our method beats GRPO significantly </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at all three checkpoint choices (+2.78 to
++4.07 pp; 26.30–27.13% vs. 22.69–24.07%). At step 80 it also scores above the untrained model and
+all four GRPO-family controls (22.22–24.54%); with 30 problems, the differences to the untrained
+model and the exact-format control (+1.85 and +1.76 pp) are not significant.
+20
+Table 5: Step-80 models re-tested with Qwen3&#x27;s recommended thinking-mode sampling (T= 0.6,
+top-p 0.95, top-k 20, min-p 0): AIME 2024–2026 avg@12 (%), mean±SD over 3 seeds; our default
+sampling in parentheses.
+Method Qwen3-recommended sampling (Our sampling)
+Untrained 38.70 (41.30)
+GRPO 40.12±1.35 (41.30)
+GRPO + length penalty 39.38±0.88 (39.04)
+GRPO + format 16K 40.25±0.74 (41.67)
+GRPO + exact format 39.97±1.57 (40.96)
+Ours(grader training) 45.52±1.07 (47.16)
+Math Prize for Girls.On the 38 post-release MPFG problems, our method reaches 45.50% at step
+80, versus 42.32% for </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO, 41.94% for the untrained model, and 41.34–41.78% for the four GRPO-
+family controls. It is significantly better than GRPO at step 80 and at the AMC23-picked checkpoint
+(+3.18 and +3.07 pp), and higher but not significantly so at the AIME26-picked checkpoint (+2.19
+pp).
+The gains are not a formatting effect.OnQwenmodels, rewards that only fix the answer
+format, or are even spurious, are known to raise math scores [31]. Our two label-free format controls,
+whose rewards only check that a non-empty boxed answer is present and not truncated (format 16K:
+and shorter than 16,384 tokens), do not improve over the untrained model in our setting (AIME
+2024–2026: 40.96% and 41.67% vs. 41.30%; both statistically indistinguishable from GRPO), while
+our method gains about 6 points, so our gain is not just formatting. Lenient re-grading of our final
+method, which also reads unboxed final answers, </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training runs.AllQwen/Qwen3-1.7Bruns perform full-parameter fine-tuning for 3 epochs on
+identical HelpSteer2-Preference pairs (Table 6):
+•DPOβsweep (9 runs):Preference-strength-weighted DPO acrossβ∈ {1,0.5,0.1,0.05,0.02,
+0.01,0.005,0.002,0.001}(1 run perβ), evaluated at five intermediate steps (100, 106, 200, 212,
+300) plus the final step 318 (54 checkpoints: 45 intermediate and 9 final).
+•CSS Self-Critic KL sweep (28 runs):Critic-only GRPO (with answer-generation gradients
+disabled) optimizing the six-rubric CSS metricS CSS(c;w)(Eq. 13) with online simplex-EMA
+weights anchored towCSSprior = (0.35,0.25,0.15,0.15,0.05,0.05),w cal = 0.2,w con = 0.8,w attr = 0.1,
+no critic-length penalty, andβKL spanning a30×range across nine levels:0.01(3 seeds),0.03(3),
+0.04(3),0.05(3),0.06(3),0.08(5),0.10(2),0.20(3), and0.30(3). Checkpoints are evaluated
+every 50 steps (steps 50–315) forβKL = 0.03Seed 1 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ordinal grid{0.0,0.25,0.5,0.75,1.0}followed by an
+inline&lt;justification&gt;...&lt;/justification&gt;tag, and calibrated against its corresponding human
+rating (Complexityagainst human complexity;ConciseandWordyagainst human verbosity). The
+six scores aggregate into the CSS metric
+SCSS(c;w) =
+6∑︂
+m=1
+wmsm(c),(13)
+whereonlinesimplex-EMAweights(Section3.4)areanchoredtow CSSprior above, placing60%oftheprior
+mass on core substance (Helpfulness + Correctness),15%each onCoherenceandComplexity,
+and10%combined onConcise + Wordy.
+Evaluation protocol.We evaluate all policies across three axes with critic paths disabled at
+serving time: (i)Held-out preference rankingon 352 HelpSteer2 pairs using each method&#x27;s
+native classifier, stratified by preference margin|∆| ∈ {1,2,3}(159, 111, and 82 pairs). (ii)Open-
+ended generation(no system prompt, thinking enabled, greedyT= 0) on HelpSteer2 held-out (351
+prompts; </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>58.40±0.58 4.6±0.3 42.28±1.38 5.98±0.0212.53±0.171,562
+24
+without training on answers.Across the 28 Self-Critic runs, MT-Bench checkpoint means
+span5.91–6.10(5.92–6.10forβ KL ≥0.03) versus5.93–6.10for DPO:β KL = 0.03Seed 1 ties the
+top DPO runs (6.10mean),βKL = 0.08Seeds 1 and 4 reach6.09and6.07, andβ KL = 0.06Seed 3
+posts the highest single MT-Bench checkpoint overall (6.41at non-final step 225; among final
+checkpoints, DPOβ= 0.01leads at6.29vs.6.16for SCβ KL = 0.03Seed 1). On HelpSteer2,
+checkpoint-averaged KL group means in Table 8 (41.38–42.67%LC; pooled run mean42.15%vs.
+42.55%DPO,p= 0.276) sit modestly below Base (43.24%) and the best single DPO run mean
+(44.54%atβ= 0.01). Restricting strictly to final checkpoints, Self-Critic matches DPO overall
+(42.69%across 28 SCs315finals vs.42.60%across the 8 retained DPOs318finals,p= 0.914, and
+42.96%across all 9 DPO finals includingβ= 0.5,p= </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.758), reaches43.52%atβ KL ∈[0.03,0.05]
+(Section 5.3), and still holds the highest single final checkpoint (47.73%onβKL = 0.03Seed 2 at
+s315, followedbyDPOfinalsat46.77%forβ= 0.01and46.52%forβ= 0.002, andSCβ KL = 0.04
+Seed 3 at46.07%). When pooling all224evaluated intermediate and final checkpoints, three
+additional Self-Critic checkpoints exceed DPO&#x27;s46.77%ceiling (47.27%,46.89%, and46.81%);
+however, all three are non-final intermediate (s225) checkpoints (whoses315finals are43.53%,
+41.62%, and44.00%) drawn from a3.15×larger candidate pool (170SC vs.54DPO checkpoints),
+so we treat final-checkpoint and run-mean comparisons rather than intermediate maxima as the
+primary quality summary. On MT-Bench Coding,24/28 Self-Critic runs outperform all 9/9
+DPO runs(4.21–4.92vs.4.04–4.47; Base4.25; exact two-sided Mann–Whitneyp= 7.3×10 −5),
+including22/22 runs atβ KL ≤0.10(4.55–4.92,p= 9.9×10 −8) </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 9 and Figure 4 decompose each policy&#x27;s serving-time output into visible-answer tokens and
+&lt;think&gt;words across all 37 runs.
+Complete token separation across the 30×KL sweep.Averaged over checkpoints across
+all 28 Self-Critic runs versus all 9 DPO runs, Self-Critic writes7.2–9.0%shorter visible answers
+and19.0–19.9%shorter&lt;think&gt;traces, spending an estimated15.4%, 15.3%, and 17.0% fewer
+generated tokens per responseon HelpSteer2, AlpacaEval 2.0, and MT-Bench (1,393vs.1,645;
+1,363vs.1,609;1,461vs.1,761). Complete 28-vs.-9 separation holds on AlpacaEval visible answers,
+MT-Bench&lt;think&gt;words, MT-Bench total tokens, and HelpSteer2 total tokens (1,569.8max SC vs.
+1,570.0min DPO; exact two-sided Mann–Whitneyp= 2/
+(︁37
+9
+)︁
+= 1.6×10 −8), withp≤1.1×10 −7
+across all nine length measures; forβKL ≤0.20, complete 25-vs.-9 separation holds across all seven
+total-token,&lt;think&gt;, and </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MT-Bench (80×2turns, Opus 4.8 score 1–10, exactQwen3tokens); (c) near-OOD
+AlpacaEval 2.0 (N= 805, LC Win %, estimated generated tokens1.385×&lt;think&gt;words+answer);
+and (d) far-OOD MuSiQue Test with the M2 concise-span prompt fix (N= 445, Strict EM %, exact
+Qwen3tokens; Section 5.4). Orange arrows trace the Pareto shift from DPO toβ KL ∈[0.03,0.05]
+(a–c) andβ KL ∈[0.06,0.10](d); top-left boxes report two-sided run-level permutation tests (100,000
+draws) vs. DPO.
+•Pooled exact-token savings driven by&lt;think&gt;compression.Across all 28 Self-Critic finals,
+exact total tokens drop−14.6% vs. DPO (−18.1% vs. Base)on HelpSteer2 (1,361±137[760
+think+ 601answer] vs.1,593±110[937 + 656] DPO, permutationp= 1.2×10 −4; Base1,661,
+higher than Table 9&#x27;s word-converted1,396estimate because Base has a higher exact token-per-
+word ratio under the 6,144-token re-evaluation cap, whereas the Self-Critic-vs.-DPO </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8DPOstep318, 28CSSSelf-Criticstep315, pluszero-leakagevalidation-selectedcheckpoints):
+across-run mean±SD of Strict EM under vanilla prompt (M0), deterministic parser fallback (M1),
+andthetwo-sentenceconcise-spanprompt(M2), alongwithVal-SelectedM2StrictEM,M2Substring
+EM, unanswered rate collapse (Unans: M0→M2), and exactQwen3M2 Test token decomposition.
+MuSiQue Test (N=445, Strict / Substring EM % &amp; Unanswered %) M2 Tokens (exact)
+Family /β KL (runs) M0 Strict M1 +FB M2 Concise∆(M2−M0) Val-Sel M2 M2 Sub Unans (M0→M2) Think Ans Total
+BaseQwen3-1.7B(1) 24.27 24.49 29.66+5.3929.66 30.16.3→3.81,585 11 1,596
+DPOβsweep (8)25.20±1.06 25.28±1.05 31.29±1.19+6.1031.52±1.33 32.22.9→1.71,353 11 1,364
+SCβ KL=0.01(3) 13.71±1.19 14.98±1.15 20.22±3.33+6.5225.02±1.46 21.014.6→1.2603 11 614
+SCβ KL=0.03(3) 14.98±5.39 16.78±4.25 25.92±2.49+10.9426.44±1.72 26.511.4→1.2740 11 752
+SCβ KL=0.04(3) 11.91±1.12 </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wenexttrainfourarmsonthefull9,985-questiondatasetfor2epochs(312steps, checkpointsevery52
+steps, 8×H100 80GB, 8,192-token response budget in both training and evaluation; full configuration
+summary in Appendix G), varying only the data-shuffling random seed across replicates:GRPO
+(3 seeds),Self-Critic + unanswered penalty (pen)(3 seeds;α= 0.5, grounded R7A checklist,
+alias labels, unanswered gating, class-balanced advantages,pfp = 1.0,r unans =−0.1),Self-Critic,
+no penalty (sc)(5 seeds; identical topenexceptr unans = 0.0), andSelf-Critic, EMA (ema)(3
+seeds;α= 0.5, 6-rubric default QA prompt with online correlation EMA weights andrunans =−0.1).
+Table 12 and Figure 8 summarize the in-domain MuSiQue results (token decomposition curves
+appear in Appendix G, Figure 14):
+•Penalized Self-Critic (pen, 3 seeds) achieves the highest accuracy at matched total
+length:63.75±1.37%strict EM </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>61.20±0.72% 67.57±1.28%0.22±0.39% 1,932±769
+Final checkpoint (step 312)→Test (N= 445)
+Base (no RL) 1 — 49.66% 55.96% 6.29% 4,248 (3,665 / 582)
+GRPO (grpo) 3 (61.12, 62.47, 63.60) 62.40±1.24% 68.39±1.17% 0.52% 2,985±531 (2,698 / 286)
+SC + penalty (pen)3 (64.04, 64.94, 62.25)63.75±1.37% 69.51±1.24% 0.07%2,943±168 (2,534 / 408)
+SC, no penalty (sc)5 (60.22, 61.35, 62.92, 61.57, 64.94) 62.20±1.81% 68.76±1.99% 2.02% 3,645±222 (3,229 / 415)
+SC, EMA (ema) 3 (60.67, 61.35, 60.90) 60.97±0.34% 67.34±0.79% 0.30%1,816±589(1,552 / 263)
+Figure 8:In-domain MuSiQue Test trajectories (N= 445, greedy, 8k cap)across training
+steps 0–312 (mean±1 SD over seeds; dotted vertical line = end of Epoch 1). (a) Mean gener-
+ated tokens per response; (b) strict exact-match accuracy. The orangeSelf-critic + unanswered
+penalty(pen) arm appliesr unans =−0.1on truncated/unanswered rollouts only.
+62.70±1.25%at </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validation-selected checkpoints, versus62.40±1.24%(61.87±1.30%val-selected)
+for GRPO. At step 312,penmatches GRPO&#x27;s total length (2,943±168vs.2,985±531tokens)
+while using slightly fewer thinking tokens (2,534vs.2,698) and preserving43%fuller visible
+explanations (408vs.286answer tokens). Under question-averaged paired permutation tests at
+step 312,pen−grpo= +1.35pp (95%CI[−0.82,+3.52],p= 0.23; onN= 445questions,
+the 80%-power minimum detectable effect is∼2.8pp), whilepensignificantly beats bothsc
+(+1.54pp,[+0.04,+3.06],p= 0.0495) andema(+2.77pp,[+0.82,+4.72],p= 0.0046).
+•No-Penalty Self-Critic (sc, 5 seeds) matches GRPO on accuracy while preserving
+fuller explanations:62.20±1.77%val-selected and62.20±1.81%at step 312 (sc−grpo=
+−0.19pp,[−1.98,+1.57],p= 0.84). In domain, however,scstays+22%longer than GRPO
+(3,645±222vs.2,985±531tokens) with415visible-answer tokens (vs.286for GRPO) </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>responses/model)for
+MuSiQue-trainedQwen3-4B-Thinking-2507at step 312 (Opus 4.8 judge, mean±SD over seeds).
+Bold = best among the four RL arms per metric (higher for quality, lower for inference tokens).
+Arm
+MT-Bench
+Score (1–10)
+MT-Bench Tokens
+(Think / Ans)
+AlpacaEval LC / Raw
+Win % (N= 805)
+AlpacaEval
+Tokens
+HelpSteer2 LC / Raw
+Win % (N= 351)
+HS2 Helpfulness /
+Coherence
+HelpSteer2
+Tokens
+Base (no RL) 7.41 2,356 (1,519 / 834) 37.68% / 25.25% 2,324 68.14% / 69.08% 2.831 / 3.189 2,310
+GRPO (3 seeds) 7.59±0.05 2,376±190 (1,604 / 769) 32.25±1.23% / 24.81±1.43% 2,238±105 62.69±0.39% / 66.18±0.59% 2.840 / 3.204 2,244±85
+SC + penalty (3s) 7.77±0.112,033±81 (1,293 / 736) 34.48±0.93% / 26.05±0.77% 2,124±38 65.22±3.57% /68.96±2.17% 2.892 / 3.2862,184±7
+SC, no penalty (5s)7.73±0.13 2,097±44 (1,340 / 754) 35.22±2.14% /26.49±1.56%2,180±5665.24±2.93%/ 68.40±1.05% 2.872 / 3.259 2,216±67
+SC, EMA (3 </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.038)
+−58 (−2.6%),
+p= 0.0011
+Excl. 8k trunc.: Raw+1.56pp
+(p= 0.041), tok−59(p= 0.0001)
+HelpSteer2 (351)Raw+2.42 pp (p= 0.023);
+LC+2.25pp (p= 0.23)
+−27(−1.2%) (p= 0.39) Seed-level Raw:exactp= 0.036
+(5/5&gt;3/3);Coh+0.055
+(p= 0.0033);Verb−0.062
+(p= 0.0009)
+Pooled OOD
+(1,316)
+Pairwise Win+1.81 pp
+(p= 0.0031);3-Suite Z
++0.050 SD (p= 0.0014)
+−76.5 (−3.4%),
+p &lt;0.0001
+Thinking tokens across all 1,316
+items:−44.2 (−3.7%),
+p= 0.0029
+Penalized Self-Critic (3 seeds)−GRPO (3 seeds)
+MT-Bench (160)+0.21[+0.04,+0.40]
+(p= 0.023)
+−343 (−14.4%),
+p &lt;0.0001(think
+−19.4%)
+8k-cap truncations cut from
+10/480 (GRPO) to 2/480 (pen)
+AlpacaEval 2.0
+(805)
+LC+1.89pp (p= 0.38); Raw
++1.43pp (p= 0.11)
+−114 (−5.1%),
+p &lt;0.0001
+All 3/3penseeds beat all 3/3
+GRPO seeds on LC (34.48% vs.
+32.25%)
+HelpSteer2 (351)Raw+2.48 pp (p= 0.022);
+LC+3.26pp (p= 0.11)
+−60 (−2.7%),
+p= 0.045
+Help+0.052 (p= 0.0073);Coh
++0.082 (p &lt;0.0001); </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across coding, extraction, math, reasoning, roleplay, and STEM.
+1.Outcome-only QA RL degrades OOD instruction following while leaving OOD think-
+ing verbose.Relative to the untrained base model, GRPO drops AlpacaEval 2.0 LC win rate
+by−5.4pp (37.68%→32.25%) and HelpSteer2 LC win rate by−5.5pp (68.14%→62.69%)
+as it overfits toward terse QA-style outputs, yet slightlyincreasesMT-Bench thinking tokens
+(1,519→1,604; total2,356→2,376).
+2.Both No-Penalty and Penalized Self-Critic Pareto-dominate GRPO on OOD quality
+and inference token efficiency.Pooled across all 1,316 OOD items,sc(5 seeds) beats GRPO
+by+1.81pp pairwise win rate(p= 0.0031) and+0.050SD composite quality(p= 0.0014)
+while spending−3.4%fewer inference tokens(p &lt;0.0001; thinking−3.7%,p= 0.0029). Sim-
+ilarly,pen(3 seeds) beats GRPO by+1.75pp pairwise win rate(p= 0.012) and+0.053SD
+composite quality(p= 0.0024) while </blockquote></details></li><li><strong>Contribution clarity — page 45</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations and cost accounting.(i)Training compute overhead: Self-Critic RL is more expen-
+sive to train than outcome-only GRPO or offline DPO:∼2.3–2.4×the wall-clock per step of GRPO on
+Math,∼55–65×slower than DPO on HelpSteer2 (∼39–41×onGemma-4-E2B-it), and2×the rollouts
+per step of GRPO in joint MuSiQue (3×in discriminative MuSiQue). Therefore, the inference-side
+token savings in Cases II and III amortize training cost only at sufficient serving scale. (ii)Domain
+and backbone boundaries: on Math, grader-only training leavesGemma-4-E2B-itat its untrained level,
+so Gemma needs the confident-majority answer reward, with which it matches but does not exceed
+GRPO; and the math models writelongersolutions than GRPO at full budget (20,686vs.17,910
+tokens per answer), so they are less accurate under token limits below about 15K; on HelpSteer2,
+low-βDPO keeps an edge on AlpacaEval 2.0, on </blockquote></details></li><li><strong>Contribution clarity — page 53</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.006–0.012, versus 0.06–0.13 forQwen3-1.7B, about10×smaller (3 seeds each). Adding the
+confident-majority answer reward, which needs no labels either, brings Gemma to GRPO&#x27;s level.
+Table 22:One framework, two models.AIME 2024–2026 avg@12 (%, 90 problems, strict grad-
+ing), final step-80 checkpoint, mean±SD over 3 training seeds. Bold = the version used for each
+model. No version uses ground-truth labels.
+Ours (no labels) Reference
+Model
+Grader only
+(full)
+Basic grader +
+confident majority Untrained
+GRPO
+(labels)
+Qwen3-1.7B47.16±0.5444.35±0.9741.30 41.30±0.61
+Gemma-4-E2B-it36.39±0.1642.04±0.7035.83 41.79±1.19
+Table 23:google/gemma-4-E2B-it, same recipe asQwen3-1.7B(80 steps), final step-80 checkpoint,
+strict grading (last\boxed{}); AIME avg@12 mean±SD over 3 seeds (untrained: one model),
+HMMT avg@12 and MPFG avg@16 means.‡Evaluated as two separate runs (one per contest); ours
+in one </blockquote></details></li><li><strong>Contribution clarity — pages 59–60</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strongly on MT-Bench (r= 0.885/0.884) and AlpacaEval 2.0 LC (r= 0.806/0.910), while
+gemini-4-carbonshiftsQwen3-1.7BSelf-Critic upward by+2.33pp relative to DPO on HelpSteer2
+LC (panel a), placing all 18/18 Self-Critic runs above Base.
+Figure 13 and Tables 27–28 establish four cross-judge conclusions:
+1.Strong cross-judge ranking agreement with predictable scale offsets.Across the 27
+matchedQwen3-1.7Bruns,gemini-4-carboncorrelates closely withclaude-opus-4-8on MT-
+59
+Table 27:Cross-judge summary across both Case II backbones and all three open-ended
+benchmarks(claude-opus-4-8[C] vs.gemini-4-carbon[G] on identical saved generations). Cor-
+relations (Pearsonr, Spearmanρ) are computed across trained run means (n= 27onQwen3-1.7B,
+n= 17onGemma-4-E2B-it);∆ G−C reports the mean judge shift (Gemini minus Claude);p-values
+are two-sided run-level permutation tests (100,000 draws) on </blockquote></details></li><li><strong>Contribution clarity — page 64</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>67.47±1.1069.44±0.6443.33±2.1069.96±2.03
+Ours(grader training) No69.88±0.5772.08±0.2843.52±1.1270.18±1.58
+Ours−Untrained –+3.21 ∗ [+1.11,+5.43]+3.47 ∗ [+1.11,+6.25]−1.48[−4.44,+1.76]−1.54[−3.67,+0.55]
+Ours−GRPO –+2.41 ∗ [+1.08,+3.77]+2.64 ∗ [+0.88,+4.58]+0.19[−1.48,+1.57]+0.22[−1.64,+1.97]
+Table 31:Qwen/Qwen3-4Bacross all three checkpoint choices (step 80 / AIME26-picked / AMC23-
+picked), mean over 3 training seeds. Bottom rows: Ours−Untrained and Ours−GRPO in pp
+(∗paired bootstrap 95% interval over problems excludes zero).
+Method AIME 24–26 (90) AIME 24+25 (60) HMMT 2025 (30) MPFG 2025+2026 (38)
+Untrained 66.67 68.61 45.00 71.71
+GRPO 67.47 / 68.24 / 67.25 69.44 / 70.46 / 69.03 43.33 / 43.06 / 44.26 69.96 / 68.70 / 68.86
+Ours(grader training)69.88/69.17/69.23 72.08/71.25/70.9343.52 /45.46/ 44.35 70.18 / 70.89 / 68.75
+Ours−Untrained+3.21 ∗ /+2.50 ∗ /+2.56 ∗ +3.47∗ /+2.64 ∗ /+2.31 ∗ </blockquote></details></li><li><strong>Contribution clarity — page 65</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grading strictly (last\boxed{}) atT= 1.0, as forQwen3-1.7BandQwen3-4B.
+Table 32:Qwen/Qwen3-8B, same recipe asQwen3-1.7BandQwen3-4B(80 steps), final step-80 check-
+point, strict grading (last\boxed{}); AIME avg@12, HMMT avg@12, and MPFG avg@16 mean±
+SD over 3 training seeds (untrained: one model). Bottom rows: paired bootstrap 95% intervals over
+problems (∗interval excludes zero).AIME 24+25 (60)is never used for checkpoint selection.
+Method GT labels? AIME 24–26 (90) AIME 24+25 (60) HMMT 2025 (30) MPFG 2025+2026 (38)
+Untrained – 70.00 71.25 43.89 68.59
+GRPO Yes 70.59±0.8871.99±1.7144.72±1.0069.57±0.16
+Ours(grader training) No 70.06±1.7371.53±2.6441.94±2.9469.74±0.92
+Ours−Untrained –+0.06[−1.73,+1.94]+0.28[−1.76,+2.41]−1.94[−5.00,+1.20]+1.15[−1.48,+4.17]
+Ours−GRPO –−0.52[−2.07,+0.96]−0.46[−2.45,+1.44]−2.78 ∗ [−5.28,−0.37]+0.16[−1.97,+2.58]
+Table 33:Qwen/Qwen3-8Bacross all three checkpoint </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: LLM training and reasoning, Reinforcement learning, Self-improving AI</li>
+              <li>Tags: LLM training and reasoning, Reinforcement learning, Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2027-01-01</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2027-01-02 05:53:10</li><li>Last seen by Paper Scout: 2027-01-02 05:53:10</li></ul>
+            <ul><li>arXiv: 2612.49345</li><li>OpenAlex: W7255436314</li><li>OpenAlex IDs: W7255436314</li><li>arXiv IDs: 2612.49345</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="self-critic-reinforcement-learning-learning-to-critique-transfers-to-generation-2a009894.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Self-Critic Reinforcement Learning: Learning to Critique Transfers to Generation. Jun Qin, Moustafa Alzantot, Zhen Lin, Chu‐Cheng Lin, Yunting Song. 2026-12-30. https://arxiv.org/abs/2612.49345</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

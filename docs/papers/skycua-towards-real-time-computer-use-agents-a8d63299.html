@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SkyCUA: Towards Real-Time Computer-Use Agents</h1>
           <p class="hero-copy">Yuhan Guo, Pengfei Wang, Qiankun Shi, Feng Ji, Wang Qi, Yidong He, Sicong Xie, Guannan Zhang, Xin Jin, Wenjun Zeng</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.48821">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,280 @@
             <p>Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone. First, learned thinking...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a sound, thoroughly engineered architecture addressing latency bottlenecks in GUI computer-use agents without sacrificing reasoning benefits. Both methodology and experimental configurations across multiple benchmark suites and scales (9B and 27B) are described clearly and rigorously with balanced reporting of successes and limitations.</p>
+      <p>The manuscript candidly acknowledges performance drops on puzzle/game-heavy benchmarks like WebGames-22, minor accuracy reductions on single-screen grounding benchmarks, challenges in continuous real-time execution when screens change during deliberation, and limitations in decoder KV-cache reuse under bidirectional attention.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:21:07.548775+00:00.</p>
+        <p>Coverage: 45447 of 45447 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SkyCUA
+Towards Real-Time Computer-Use Agents
+Yuhan Guo1,2,3 Pengfei Wang2† Qiankun Shi2†‡ Feng Ji2 Wang Qi4 Yidong He2
+Sicong Xie2 Guannan Zhang2 Xin Jin3 Wenjun Zeng3‡
+1Shanghai Jiao Tong University 2Accio Team, Alibaba Group
+3Eastern Institute of Technology, Ningbo 4Institute of Automation, Chinese Academy of Sciences
+† Project Leader ‡ Corresponding Author
+AbstractComputer-use agents rely on vision-language models to map screenshots to actions.
+Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a
+dual-speed framework that learns direct action prediction while preserving explicit reasoning
+on a shared frozen backbone. First, learned thinking slots and structured heads let a fast
+policy predict clicks in one forward pass. Second, we distill a slow teacher&#x27;s pre-action hidden
+state into the fast action slot so the fast policy can act without </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step, a
+frozen teacher reads an explicit rationale, and the fast policy distills the resulting pre-action
+state so it can act without generating a rationale. Across steps, when a decision is ambiguous
+or progress stalls, the frozen slow policy intervenes for one step and passes a short plan to
+guide subsequent fast actions. We also describe an optional training objective for predicting
+the plan-conditioned state from the task and history alone. On Aim Trainer, SkyCUA-9B lowers
+mean response time from 2,091 to 208.3 milliseconds per target relative to native reasoning.
+On WebArena-282, SkyCUA-27B raises task completion from 54.26% to 62.77% while cutting
+model time per task from 134.0 to 32.8 seconds, and reaches 65.62% on OSWorld-50 and
+84.57% on ScaleWoB-162 (Table 4).
+Our contributions span architecture, training, and dual-speed collaboration in three aspects.
+• Unified Dual-Speed </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This module takes the multimodal observation𝑥𝑡 and an optional prior plan𝑝&lt;𝑡 as input, and
+outputs either a compact fast action stateℎ𝑡 with visual features𝐹 on the fast path or an
+explicit command and short plan on the slow path.
+One screen, one action.Let 𝑥𝑡 denote the goal, the current screen, and the available
+interaction history at step𝑡. We allocate most visual tokens to the current screen, which
+supplies all candidate click locations, while earlier screenshots and actions provide temporal
+context. A plan𝑝&lt;𝑡 from an earlier step, if present, enters as a separate segment so that we
+can remove the plan during training without altering the observed history.
+Fast path.We attach low-rank adapters (LoRA) [8] to selected projections of the frozen
+VLM. The full agent processes eight learned thinking slots and a final action slot in one pass.
+We read the language decoder&#x27;s final hidden </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>states at the action slot (ℎ𝑡) and at the current
+screenshot&#x27;s visual tokens (𝐹). SkyCUA-9B uses the 4,096-dimensional output of layer 32 and
+SkyCUA-27B the 5,120-dimensional output of layer 64. During training and inference, the 9B
+model&#x27;s full-attention layers use a bidirectional prefix through the action slot, while recurrent
+layers and the optional text writer remain causal.
+Slow path.When explicit reasoning is needed, we disable the fast adapters, omit the learned
+slots, and restore the backbone&#x27;s original causal attention mask. The unmodified VLM then
+generates a rationale and a command. During training, the hidden state immediately before
+that command serves as the distillation target forℎ𝑡. During deployment, the slow command
+replaces the fast proposal before execution so that only one action reaches the environment.
+LM head
+T ext tokens
+Arguments
+Keys
+Operation
+o = </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train the fast path heads to locate controls in Stage 1 and predict complete actions𝑎𝑡
+across platforms in Stage 2.
+Stage 1. Spatial grounding.We first train four thinking slots and a spatial head on about
+89,000 grounding examples while keeping the backbone frozen. The spatial head selects a
+coarse image patch and refines a click point within it (Figure 3). Negative examples teach the
+head to detect when a requested control is absent from the screen.
+Signed attention fusion.The location query𝑞=ℎ 𝑡+𝑒 𝑜 adds an embedding of operation𝑜 to
+the action state. The pointer scores patch𝑗 by the scaled dot product of projections of𝑞 and
+𝐹𝑗. In parallel, we reuse the normalized queries and keys from every full-attention layer. After
+applying rotary position embeddings, we compute scaled dot products between the action
+slot query and current patch keys for each query head. This yields 128 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we
+retrieve four 1,152-dimensional features from the final vision encoder block (layer 27) before
+merging. The offset head combines these features with𝑞, the selected patch feature, and
+local scores from a3× 3neighborhood. These include standardized attention scores and
+patch scores relative to the winner. The head selects a cell on an8× 8grid and returns its
+center. This gives a 4-pixel spacing along each axis of the resized image. If the selected cell
+contains the target point, the quantization error is at most 2 pixels per axis. For a 9B drag,
+the endpoint query also receives a projection of the starting patch (Appendix A.1).
+Stage 2. Fast action modeling.We activate the fast adapters and train on approximately
+96,000 sample exposures across desktop, web, and mobile tasks. The operation head readsℎ𝑡
+to score the operations valid on the current platform. Conditioned on the selected </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To supply the missing rationale supervision identified in Stage 2, Stage 3 takes the Stage 2 fast
+policy and paired step data(𝑥𝑡,𝑟𝑡) as input, and outputs a rationale-informed fast stateℎ𝑡 that
+feeds directly into the existing action heads without generating reasoning text at inference
+time.
+What the teacher sees.Consider two download icons in adjacent rows. A slow teacher can
+explicitly identify the row matching the requested month before selecting the icon. Given a
+step rationale𝑟𝑡, we run the frozen teacher on(𝑥𝑡,𝑟𝑡) and extract its hidden stateℎ𝑠(𝑥𝑡,𝑟𝑡)
+immediately before the first token of the command. This pre-action boundary yields a single
+fixed-size vector regardless of how long𝑟𝑡 is.
+What the fast policy learns.We expand the thinking slots from four to eight and retain up
+to three recent screenshots. The fast policy reads𝑥𝑡 and its learned slots with no current
+rationale in </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the prompt, predicting the demonstrated action while aligning its action slot
+state ℎ𝑡 to ℎ𝑠(𝑥𝑡,𝑟𝑡). Because all action heads readℎ𝑡, this distillation directly shapes the
+execution representation while gradients flow only through the fast path. The 27B training
+5
+set for this stage contains 71,827 rows, of which 39,612 include teacher fields. We apply
+state matching only to examples with a valid teacher state and retain action supervision for
+all examples. Even with single-step rationales internalized, however, decisions that depend
+on earlier screens or strategic shifts still require cross-step guidance, which we address next.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Taking the Stage 3 fast policy, the frozen slow policy, and an extended history window of up
+to ten screenshots, Stage 4 orchestrates dual-speed inference and plan-conditioned training
+to output the final executed action𝑎𝑡 at every step.
+One-step handoff.When the controller detects high uncertainty in a proposal or stalled
+progress in the interaction history, it invokes the slow policy for one step (Algorithm 1). The
+slow policy outputs a replacement command and, when helpful, a short plan𝑝𝑡 for subsequent
+steps. Control then returns immediately to the fast policy on the next observation, where it
+grounds the plan onto the fresh screen. For example, a plan to select PDF does not hard-code
+where that option will appear in the newly opened menu.
+Algorithm 1 SkyCUA Dual-Route Inference Loop
+InputGoal, initial screen and empty history. Start with no plan.
+whilethe task is activedo
+Predict </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one action from the current screen, history and any applicable plan.
+ifthe controller detects uncertainty or stalled progressthen
+Run the original model with fast adapters and learned slots disabled.
+Replace the proposal with its action and retain its short plan, if any.
+end if
+Execute one action, observe the new screen and update the history.
+Return control to the fast policy for the next observation.
+end while
+Following a plan.Given a plan𝑝&lt;𝑡 from an earlier intervention, we supervise the fast policy
+to predict the next correct action𝑎𝑡 from(𝑥𝑡,𝑝 &lt;𝑡), prioritizing successful trajectories where an
+intervention helped the fast policy resume progress. This plan-following supervision formed
+the primary Stage 4 training signal for the 27B checkpoint.
+Acting without the plan.In an optional training variant, we construct paired views from the
+same state(𝑥𝑡,𝑎𝑡), keeping the task, screenshots, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and past actions identical while providing
+𝑝&lt;𝑡 to one fast pass and withholding it from the other. Both passes predict𝑎𝑡, and the plan-
+conditioned action state supervises the plan-free pass. We form a pair only when the task and
+retained history specify the target action.
+A unified distillation objective.Both Stage 3 and the Stage 4 paired objective share one
+formulation. Letℎ𝑓 denote the fast action state andℎ𝑠 the slow pre-action state. The target𝑢𝑡
+and student state𝑣𝑡 depend only on which context is withheld.
+Stage 3𝑢 𝑡 =ℎ 𝑠(𝑥𝑡,𝑟𝑡), 𝑣 𝑡 =ℎ 𝑓(𝑥𝑡),
+Stage 4 pair𝑢 𝑡 =ℎ 𝑓(𝑥𝑡,𝑝 &lt;𝑡), 𝑣 𝑡 =ℎ 𝑓(𝑥𝑡). (2)
+For both pairs in Equation(2), the loss combines action supervision with a masked state-
+alignment penalty,
+L=L act+𝜆𝑚 𝑡 𝐷
+(︁
+𝑣𝑡,sg(𝑢 𝑡))︁.(3)
+In Equation (3), sg stops gradients through the target,𝑚𝑡 masks missing targets, and𝐷
+measures disagreement between decision states. When a Stage 4 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backbonesandbaselines.WebuildSkyCUAonUI-Venus-2-9B,avision-languagemodelpost-
+trained for GUI tasks [23], andQwen3.8-27B, a general-purpose vision-language model [20].
+At each scale, we compare SkyCUA with two native decoding modes of the same frozen
+backbone.Native Reasoning (Think)generates an explicit reasoning trace before each
+action.Native Direct (Direct)skips the rationale and decodes the action autoregressively.
+For reactive tasks and live games, we also compare withSkydive, a real-time computer-use
+agent [18].
+Benchmarks.We evaluate response speed, multi-step task completion, and single-screen
+grounding.
+• Real-time reactive tasks and games.We measure sustained multi-target throughput on
+Click Grid16× 16and single-target response latency onAim Trainer[18], where each
+target appears only after the previous one is hit. We also evaluate three selected games from
+QuickGameBench[22] </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 summarizes throughput, response latency, and live game performance on dynamic
+screens.
+Table 2.Reactive tasks and real-time games.Arrows indicate the preferred direction.
+Benchmark Metric Skydive SkyCUA-9B SkyCUA-27B
+Click Grid16×16Clicks/min↑153 558 262
+Aim Trainer ms/target↓504 208.3 315.3
+Marsh Shot Seconds↓10.88 1.25 1.84
+Reef Keeper Score↑0.533 1.00 1.00
+Bounce Catch Score↑1.00 1.00 0.03
+Skydive-Arena Visual-3 score↑807.3 76.7 45.0
+Both SkyCUA models click more targets per minute and respond faster to individual targets
+than Skydive (Table 2). On Click Grid, SkyCUA-9B reaches 558 clicks per minute at a 100%
+hit rate, compared with 309 for native direct prediction and 26 for native reasoning. At 27B,
+SkyCUA reaches 262 clicks per minute, up from 57 with direct prediction and 12 with native
+reasoning. Throughput exceeds Skydive by factors of3.65and1.71, respectively.
+On Aim </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each suite, we report the mean task score and mean model time per task. Task time sums
+inference over all policy calls, including slow interventions.
+Table 4.Comparison on multi-step interactive benchmarks. Δ denotes percentage-point
+change relative to the same-backbone native reasoning baseline.
+Score (%)↑Model time (s)↓
+Backbone Benchmark Native SkyCUAΔNative SkyCUA Speedup
+UI-Venus-2-9B OSWorld-50 51.62 53.62+2.00138.1 35.13.93×
+ScaleWoB-162 74.07 77.78+3.7118.73 2.786.74×
+WebArena-282 55.32 58.16+2.8438.77 21.21.83×
+WebGames-2245.45 40.91−4.54217.2 31.46.92×
+Qwen3.8-27B OSWorld-50 57.62 65.62+8.00307.1 75.94.04×
+ScaleWoB-162 77.78 84.57+6.7935.74 8.234.34×
+WebArena-282 54.26 62.77+8.51134.0 32.84.09×
+WebGames-2263.64 54.55−9.09687.4 151.84.53×
+SkyCUA improves scores and reduces model time on OSWorld-50, ScaleWoB-162, and
+WebArena-282 at both scales (Table 4, Figure 4). On </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OSWorld-50, the 27B score rises from
+57.62% to65.62%asmodel timefalls from 307.1to 75.9 secondsper task. On WebArena-282,
+27B completion rises from 54.26% to 62.77% while model time falls from 134.0 to 32.8
+seconds. At 9B, SkyCUA cuts model time from 38.77 to 21.2 seconds on WebArena-282
+(1.83×) and from 18.73 to 2.78 seconds on ScaleWoB-162 (6.74×).
+Native direct prediction.Without explicit reasoning, UI-Venus-2-9B completes 41.49%
+of WebArena-282, 61.73% of ScaleWoB-162, and 36.36% of WebGames-22 tasks. The
+corresponding rates for Qwen3.8-27B are 40.78%, 60.49% and 40.91%. SkyCUA improves
+on direct prediction across all three suites at both scales.
+Web games.SkyCUA-27B solves 12 tasks on WebGames-22 (54.55%), three more than native
+direct prediction and two fewer than native reasoning. Model time falls from 687.4 to 151.8
+seconds per task (4.53×). At 9B, SkyCUA solves nine tasks </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(40.91%), one more than direct
+prediction and one fewer than native reasoning.
+8
+Faster and more accurate
+6 of 8 comparisons
+Faster , less accurate
+Native reasoning
+same backbone, 1×
+WebArena 27B
++8.51 pp, 4.09×
+OSWorld 27B
++8.00 pp, 4.04×
+ScaleWoB 27B
++6.79 pp, 4.34×
+ScaleWoB 9B
++3.71 pp, 6.74×
+WebArena 9B
++2.84 pp, 1.83× OSWorld 9B
++2.00 pp, 3.93×
+WebGames 9B
+−4.54 pp, 6.92×
+WebGames 27B
+−9.09 pp, 4.53×
+−10
+−5
+0
++5
++10
+1× 2× 3× 4× 6× 8× 10×
+Speedup in model time per task over native reasoning (log scale)
+Score change (pp)
+SkyCUA on UI-Venus-2-9B SkyCUA on Qwen3.8-27B Native reasoning on the same backbone
+Figure 4.Task score and speedup relative to native reasoning.Each arrow compares SkyCUA
+with its own backbone on one benchmark. Scores increase in six of eight comparisons.
+Long-historyservingefficiency.Onfixedhistoriesof80to99interactionsteps, theoptimized
+engine reduces replay </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare SkyCUA with native direct prediction on OSWorld-G, ScreenSpot-Pro and
+ScreenSpot-v2 [30, 11, 29]. OSWorld-G tests both target localization and refusal when
+the requested control is absent.
+Table 6.Single-screen grounding.Model time is measured per example.
+Score (%)↑Model time (ms)↓
+Backbone Benchmark Native SkyCUAΔNative SkyCUA Speedup
+UI-Venus-2-9B OSWorld-G74.29 65.60−8.69461 1213.81×
+ScreenSpot-Pro70.84 60.59−10.25618 2132.90×
+ScreenSpot-v296.15 94.10−2.05535 1862.88×
+Qwen3.8-27B OSWorld-G70.39 69.15−1.24915 2873.19×
+ScreenSpot-Pro66.86 66.79−0.071,146 5282.17×
+ScreenSpot-v296.54 94.50−2.041,055 4852.18×
+SkyCUA is2.17–3.81× faster than native direct prediction (Table 6). On ScreenSpot-Pro, the
+score gap narrows from 10.25 percentage points at 9B to 0.07 at 27B.
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From Reactive Actions to Continuous Interaction.SkyCUA enables rapid action prediction
+within a discrete observation–action loop. In continuously evolving environments, however,
+the screen may change while an agent is still reasoning or executing an action. Moving
+towards continuous interaction raises a fundamental question of how perception, reasoning,
+and action can operate concurrently while maintaining coherent behavior over time.
+Learning When to Think.The computational demands of computer use vary considerably
+across tasks and interaction steps. Routine operations often require little deliberation, whereas
+strategic decisions may benefit from additional reasoning. An important direction is to
+understand how agents can autonomously determine when to reason, how much computation
+to allocate, and when to act, balancing decision quality against the cost of delayed execution.
+Efficient </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SkyCUA combines one-pass click prediction with on-demand reasoning on a shared frozen
+vision-language backbone. The fast policy learns from a teacher&#x27;s pre-action state, and the
+slow policy can intervene for one step and leave a plan for subsequent actions. Across both
+model scales, SkyCUA reduces model time on all eight multi-step comparisons and improves
+scores in six. WebGames-22 favors native reasoning at both scales. On single-screen tasks,
+the speed–accuracy trade-off varies across backbones and benchmarks.
+10</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 covers four suites. Depending on the benchmark, we hold out individual tasks, entire
+applications, or game families.
+• OSWorld-50.We use the OSWorld [31] subset fromcua-speedrun[1]. Its selection pro-
+cedure minimizes the energy distance between agent score distributions on the subset
+and the full benchmark. We follow the manifest order fortest_nogdrive at commit
+315a7603. The subset contains 45 feasible and 5 infeasible tasks across ten domains. It
+covers LibreOffice Calc (10), Impress (7), multi-application tasks (7), Chrome (5), Writer
+(5), Thunderbird (5), GIMP (4), VLC (3), VS Code (3), and OS tasks (1).
+• ScaleWoB-162.We use all 162 tasks across 66 mobile web applications in the official vali-
+dation split [15]. The default training and validation splits share no(env_id, task_id)
+pairs.
+• WebArena-282.We construct this suite from 13 WebArena-Infinity applications [36]. </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OSWorld-50 averages fractional credit across 50 desktop tasks. ScaleWoB-162, WebArena-282,
+and WebGames-22 report the fraction of tasks completed. Native reasoning on UI-Venus-2-9B
+uses an 8,192-token budget.
+ForTable4, wesummodeltimeacrossalldecisionsinataskandaveragethesetotalsovertasks.
+We exclude time spent waiting for the environment. For Table 6, each example requires one
+prediction. The OSWorld-G score is the fraction of correct responses across 510 localization
+examples and 54 refusal examples.
+In Table 3, the games run at 60 frames per second. Each policy plays one timed episode per
+game from the same initial state with random seed 42. We measure model time per decision
+and record the score at the end of the episode.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +346,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +362,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-30</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-31 05:45:36</li><li>Last seen by Paper Scout: 2026-12-31 05:52:58</li></ul>
-            <ul><li>arXiv: 2612.48821</li><li>arXiv IDs: 2612.48821</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-30</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-31 05:45:36</li><li>Last seen by Paper Scout: 2027-01-02 05:54:12</li></ul>
+            <ul><li>arXiv: 2612.48821</li><li>arXiv IDs: 2612.48821</li><li>Hugging Face Daily Papers IDs: 2612.48821</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

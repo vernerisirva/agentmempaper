@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/hybrid-reasoning-agents-1613dcc2.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Hybrid Reasoning Agents</h1>
           <p class="hero-copy">Jiaru Zou, Yunzhe Qi, Sirui Chen, Federico Bianchi, Shang Zhu, Pan Lu, Jingrui He, James Zou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,390 @@
             <p>How can we build an agent that thinks beyond human language, yet still acts through it in the external environment? Modern LLM agents still reason and interact through text, while latent reasoning offers an efficient internal medium but lacks native tool access and reasoning transparency. We bridge these two directi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a well-motivated and mathematically grounded framework addressing clear architectural and optimization hurdles in combining latent thinking with interactive agents, verified through rigorous empirical experiments and controls.</p>
+      <p>The manuscript discusses infrastructure requirements for serving multi-turn hybrid KV memory, tool-call constraints, and the reliance on provider-side adapter checkpoints for inspecting latent traces.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:33:05.857069+00:00.</p>
+        <p>Coverage: 135056 of 135056 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A B S T R A C T
+How can we build an agent that thinks beyond human language, yet still acts through it in the external
+environment? Modern LLM agents still reason and interact through text, while latent reasoning offers
+an efficient internal medium but lacks native tool access and reasoning transparency. We bridge these
+two directions withHybrid Reasoning Agents (HybridAgents), which dynamically navigate between
+latent reasoning and text-based interaction throughout a unified generation process. Architecturally, a
+lightweight HybridLink enables seamless transitions between text and latent modes, while the agent&#x27;s
+continuous working memory preserves lossless hybrid context across multiple turns. These designs preserve
+tool-integrated agentic capabilities while making latent thoughts directly inspectable. Building on this
+architecture, we further develop dedicated post-training algorithms </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for hybrid reasoning:HybridSFT
+stabilizes tool-integrated hybrid generation by teaching the backbone to coordinate with HybridLink, then
+HybridRLscales reasoning by learning when to think in latent space and when to act through text. We
+evaluate HybridAgent at 3 model scales across 11 benchmarks covering mathematics, science, medicine,
+search, and agentic reasoning. Compared with frontier LLM Agents and agentic frameworks spanning
+both text-based and latent methods, HybridAgent consistently improves performance by 10.4%, while
+delivering 35.5%–54.7% token reduction, 1.8×–2.6×faster inference, and 2.7×–3.7×cost savings.
+Code:https://github.com/togethercomputer/HybridAgent
+Correspondence:jiaru@stanford.edu, jamesz@stanford.edu
++
+ℛh
+Linear W!
+GELU
+Linear W&quot;
+Residual
+Connection
+Next-step Emb
+Last-layer State
+h
+HybridAgentHybridLink
+e e e e e e e…
+Last-layer
+hidden statesh h h h h
+x1 x2 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing latent reasoning models typically feed the last-layer hidden stateℎ𝑡 directly back as the
+next-step input𝑒𝑡+1. This design is not well suited to hybrid generation, as substitutingℎ𝑡 for a token
+embedding creates a representation mismatch with the pretrained input space, making transitions
+between continuous latent states and discrete tokens difficult. To support both latent and text modes
+in a shared input interface, we add a lightweight adapterHybridLinkto work alongside the backbone.
+HybridLink as a Bridge.An LLM agent&#x27;s last-layer hidden states naturally encode the semantics of
+its current generation, so the HybridLinkR is designed to carry this information from the hidden
+representation space back into the input embedding space. Formally, given any last-layer hidden
+stateℎ 𝑡, HybridLink simulates its corresponding next-step input embedding as:
+𝑒𝑡+1 =R(ℎ 𝑡)=ℎ 𝑡+𝑊 2𝜎(𝑊1ℎ𝑡), </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In standard LLM agents, each turn&#x27;s generated content and tool outputs are appended to the textual
+context and re-encoded as the next turn&#x27;s input prefix. Hybrid trajectories, however, interleave text
+tokenswithlatentvectorsandcan&#x27;tbereconstructedthroughconventionaltokenizationalone. Instead,
+HybridAgent carries the complete context across turns through its continuous working memory.
+Cross-Turn Working Memory.Recall that a single-turn hybrid trajectory𝜏 in Eq. 3 consists of
+model-generated text, latent thoughts, and external tool interactions. During input construction,
+all contents are mapped into the same input space through either the input embedding layer or
+HybridLink. This shared space allows the Transformer to process all three components uniformly
+and collect their KV entries throughout generation. We leverage these accumulated KV entries as the
+HybridAgent&#x27;s continuous working </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>emitting the two special anchor tokens. We then
+freeze the backbone and train HybridLink to align last-layer hidden states at latent positions with
+their target input embeddings. For a training instance(𝑥,𝑦)∈D SFT, the activation objectives are:
+LBackbone =CE 𝑓𝜃(𝑥), 𝑦,
+LHybridLink =𝜆 cos
 
-        <ul></ul>
+1−cos R(ℎlat),Emb(𝑦 lat)+𝜆 mse
+
+R(ℎlat)−Emb(𝑦 lat)
+
+22, (7)
+where ℎlat is the last-layer hidden states at latent positions,𝑦lat is the corresponding ground-truth
+text tokens, and𝜆cos,𝜆 mse balance directional and magnitude alignment, respectively.
+Self-Conditioned HybridSFT.The activation provides a well-aligned initialization, but the backbone
+has not yet learned to reason over latent thoughts produced by its own HybridLink (see Appendix B.1
+for details on this train-inference mismatch). We therefore adopt atwo-pass self-conditioned training
+scheme as illustrated in Figure 4. In the first pass, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confined to model-generated text
+positions. To justify why policy optimization needs only to operate over these sampled positions, we
+formalize thehybrid policy factorizationbelow with detailed theoretical analyses.
+Proposition 4.1(Hybrid Policy Factorization).Let 𝜏 be a hybrid trajectory generated by the policy
+𝜋𝜃 (induced by𝑓𝜃) with fixed HybridLinkR. Then the hybrid policy factorizes as:
+𝜋𝜃(𝜏|𝑥)=
+Ö
+𝑡∈T
+𝜋𝜃
+
+𝑦𝑡|𝑥, 𝜏&lt;𝑡
+
+, (10)
+whereTis the set of sampled text positions of trajectory𝜏.
+The proof and additional theoretical justifications are provided in Appendix C. Proposition 4.1 shows
+that likelihood-ratio updates over sampled text positions are sufficient to optimize the full hybrid
+trajectory, making the importance ratio in Eq. 9 well-defined for the HybridAgent policy.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as:
+𝑟(𝜏)=𝑟 correct+𝑟 format+𝑟 tool,(11)
+where𝑟correct measures answer correctness,𝑟format penalizes invalid formatting, and𝑟tool encourages
+multi-tool use. We impose no explicit reward for mode usage, allowing HybridAgent to adaptively
+balance text and latent generation and discover effective hybrid reasoning strategies during RL.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and Datasets.We conduct comprehensive evaluations of HybridAgent on 11 benchmarks
+across various domains: (i)Mathematical Reasoning, including AIME 25 (math ai, 2025), AIME
+26 (MathArena, 2026), and MATH500 (HuggingFaceH4, 2023); (ii)Knowledge-Intensive Reasoning,
+including GPQA-Diamond (Rein et al., 2023), MedQA (Yang et al., 2024), and MuSiQue (Trivedi
+et al., 2022); and (iii)Agentic Reasoning, including General AI Assistants (GAIA) (Mialon et al., 2024),
+Humanity&#x27;s Last Exam (HLE) (Center for AI Safety et al., 2026), WebWalker (Wu et al., 2025),
+SealQA (Pham et al., 2026), and DeepSearchQA (DSQA) (Gupta et al., 2026). We adopt the standard
+evaluation metric for each dataset. Additional benchmark details are in Appendix H.1.
+Baselines.For baseline comparisons, we evaluate HybridAgent against (i)Text-based Agentic </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Methods,
+coveringstandardtextSFT(withtools)andmulti-turntool-integratedRLmethodssuchasGRPO(Shao
+et al., 2024) and ARPO (Dong et al., 2025b); (ii)Latent Reasoning Methods, including SoftThinking
+(Zhang et al., 2025), Coconut (Hao et al., 2024), and SoftCoT (Xu et al., 2025b); (iii)Frontier LLM
+Agents, including GPT-5.6-Luna (OpenAI, 2026), Kimi-K3 (Team, 2026), GLM-5.3-Flash (GLM-5-Team
+et al., 2026), DeepSeek-V4.1-Flash (DeepSeek-AI, 2026), QwQ-32B (Team, 2025); and (iv)Agentic
+Frameworks, including ReAct (Yao et al., 2023), Search-o1 (Li et al., 2025a), and WebThinker (Li
+et al., 2025b). Additional baseline details are provided in Appendix H.2.
+Models and Training Setups.We instantiate HybridAgent with Qwen3-Base backbones (Yang et al.,
+2025a) at three scales of 4B, 8B, and 14B. We then apply HybridSFT with 54K hybrid trajectories
+curated through our automatic annotation pipeline, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>followed by HybridRL with 12K deep reasoning
+examples (Yu et al., 2025) and 1K agentic search examples (Dong et al., 2025b). During RL, we set
+rollout batches of 512 trajectories (64×8), followed by one optimization pass over 8 minibatches.
+Implementation Details.HybridAgent interacts with external environments primarily through two
+typesoftools: aPythoninterpreterwithinsandboxenvironmentsandalivesearchengine(e.g., Tavily).
+We cap tool usage at 10 calls per trajectory and retrieve the top 10 snippets for each search query.
+As current serving engines do not support multi-turn hybrid generation, we extend the training and
+inference infrastructure to enable text, latent, and tool-calling transitions and persistent KV working-
+memory transfer. RL rollouts use a sampling temperature of 1.0, and evaluation uses temperature
+0.6, top-p 0.95, and top-k 20. We conduct experiments on H100 GPUs </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>using five independent seeds.
+Additional training/inference details and hyperparameter setups are provided in Appendix H.3.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid Reasoning Agents
+Table 1| Main Results of HybridAgent over Agentic Reasoning Tasks.We report GAIA and
+WebWalker by difficulty level, HLE by category (NS/CE/SF), SealQA on the Seal-0 (&quot;S-0&quot;) and Seal-
+Hard (&quot;Hard&quot;) splits, and DSQA by full-correct rate (&quot;Acc.&quot;) and F1 score. Across 5 independent runs,
+the average standard deviations of HybridAgent are±0.014 in accuracy, with a corresponding 95%
+CI of±0.017. At 8B and 14B scales, HybridAgent consistently outperforms advanced LLM agents,
+agentic frameworks, and matched text and latent baselines. Best performance ishighlighted.
+Method GAIA WebWalker HLE SealQA DSQA
+Lv.1 Lv.2 Lv.3 Avg. Easy Med. Hard Avg. NS CE SF Avg. S-0 Hard Acc. F1
+Frontier LLM Agents
+QwQ-32B 30.9 6.5 5.2 18.9 7.5 2.1 4.6 4.3 11.5 7.3 5.2 9.6 1.8 10.6 11.3 23.9
+GLM-5.3-Flash 38.5 28.8 8.3 30.1 8.9 8.3 9.9 9.0 13.3 14.7 16.8 14.2 9.0 22.0 16.0 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>38.5
+DeepSeekV4.1-Flash 43.6 42.3 16.7 39.8 22.2 16.7 12.7 16.5 28.5 25.3 30.5 28.4 14.4 33.5 19.3 38.6
+Kimi-K3 46.2 42.3 25.0 41.7 11.1 11.9 7.0 10.0 29.4 32.0 37.9 31.4 11.7 28.0 21.7 46.0
+GPT-5.6-Luna 48.7 32.7 25.0 37.9 15.6 8.3 11.3 11.0 30.9 25.3 25.3 29.0 11.7 29.1 23.3 49.4
+Agentic Frameworks
+Search-o1 46.2 23.1 0.0 29.1 11.1 21.4 16.9 17.5 6.4 4.0 10.5 6.8 3.6 11.8 12.3 25.3
+WebThinker 48.7 26.9 8.3 33.0 13.3 23.8 18.3 19.5 7.0 4.0 9.5 7.0 4.5 12.6 11.7 24.7
+ReAct 48.7 25.0 8.3 32.0 11.1 20.2 12.7 15.5 5.8 5.3 10.5 6.6 7.2 15.0 14.6 32.3
+8B-level Latent &amp; Text Methods
+Qwen3-8B (thinking) 28.1 15.4 16.7 20.4 0.0 2.4 2.8 2.0 3.9 2.7 8.4 4.6 2.7 5.9 3.3 14.6
+Coconut 7.7 1.9 0.0 3.9 0.0 1.2 0.0 0.5 1.5 0.0 1.1 1.2 0.0 1.6 1.7 6.1
+SoftThinking 23.1 9.6 8.3 14.6 0.0 1.2 1.4 1.0 3.6 2.7 6.3 4.0 0.0 3.9 2.3 11.2
+GRPO 48.7 25.0 8.3 32.0 28.9 32.1 28.2 30.0 7.9 4.0 10.5 7.8 15.3 23.6 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>17.3 33.8
+ARPO 53.932.7 16.7 38.8 31.1 35.7 28.2 32.0 7.3 6.7 15.8 8.8 18.9 26.0 18.0 37.2
+HybridAgent (8B)51.3 44.2 25.0 43.7 48.9 45.2 35.2 42.5 14.2 8.0 20.0 14.4 22.5 35.8 20.0 40.7
+14B-level Latent &amp; Text Methods
+Qwen3-14B (thinking) 33.3 13.5 0.0 19.4 6.7 2.4 4.2 4.0 5.5 6.7 11.6 6.8 3.6 7.9 4.0 15.1
+Coconut 10.3 5.8 0.0 6.8 2.2 2.4 1.4 2.0 3.9 4.0 5.3 4.2 0.0 2.8 2.0 7.5
+SoftThinking 23.1 11.5 8.3 15.5 6.7 3.6 7.0 5.5 3.9 5.3 9.5 5.2 2.7 6.3 5.7 15.4
+GRPO 51.3 34.6 0.0 36.9 35.6 42.9 35.2 38.5 7.9 6.7 12.6 8.6 17.1 24.4 18.6 43.9
+ARPO 56.440.4 16.7 43.7 40.0 44.1 36.6 40.5 10.3 10.7 13.7 10.0 17.1 22.8 16.3 38.2
+HybridAgent (14B)53.8 55.8 33.3 52.4 48.9 52.4 46.5 49.5 16.1 13.3 17.9 16.0 24.3 37.8 21.7 46.8
+Figure5|ScalabilityofHybridAgentatTest-time.Weevaluatepass@k(4 , 8, 16, 32, 64)performance
+on 100 hard math and science questions and compare with text agents trained with </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main Results.Tables 1 and 2 report the overall performance of HybridAgent across 11 benchmarks
+spanning math, science, medicine, and knowledge search domains. On challenging agentic reasoning
+benchmarks, HybridAgent delivers competitive performance over larger frontier LLM agents and spe-
+cialized tool-use frameworks, with HybridAgent (14B) improving over the strongest agentic baseline
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid Reasoning Agents
+Table 2| Main Results of HybridAgent on Math and Knowledge-Intensive Search.We evaluate
+performance across both SFT and RL stages. Small-size benchmarks like AIME25/26 are reported on
+avg@16 accuracy. Across all tasks, HybridAgent yields an average std. of±0.031 (math) and±0.018
+(search), with corresponding 95% CI of±0.038 and±0.022. Under the same training budgets and
+model setups, HybridSFT and HybridRL improve both text-based and latent reasoning methods.
+Method AIME25 AIME26 MATH500 GPQA-D MedQA MuSiQue
+Qwen3-8B-Base
+Coconut 13.1 9.6 51.4 26.8 61.7 14.0
+SoftCoT 16.5 17.9 63.6 28.9 62.0 19.5
+Standard Text SFT 30.0 28.3 78.2 32.3 69.7 23.5
+HybridAgent (SFT)30.8 29.2 78.4 31.8 70.0 26.5
+GRPO 36.3 39.4 82.0 43.9 74.3 27.5
+ARPO 37.1 41.5 82.8 46.5 74.7 28.5
+HybridAgent (RL) 39.2 43.3 84.6 48.0 75.3 32.0
+Qwen3-14B-Base
+Coconut 16.3 15.2 61.2 29.3 65.3 17.5
+SoftCoT </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.7 23.8 74.0 36.4 67.7 20.0
+Standard Text SFT 30.8 31.7 83.8 43.9 78.0 28.0
+HybridAgent (SFT)32.5 31.7 84.2 45.5 78.7 29.5
+GRPO 40.8 42.5 87.4 52.5 81.0 32.0
+ARPO 42.1 43.3 87.0 54.0 80.3 31.5
+HybridAgent (RL) 43.3 45.8 88.2 55.1 81.7 34.5
+2.2 xfewer tokens 2.9 xfewer tokens 3.1 xfewer tokens
+Figure 6| Efficient Hybrid Generation of HybridAgent across Model Scales.HybridAgent reduces
+both text-token usage and total generation steps compared with matched text-based LLM agents.
+by an average of 17.4%. In addition, under matched model sizes and training budgets, HybridSFT and
+HybridRL demonstrate consistent training effectiveness and improve over corresponding text/latent
+baselines by 18.5% at the SFT stage and 10.4% at the RL stage. Together, HybridAgent combines the
+strengths of text-based agentic tool use with faster and more expressive latent reasoning, allowing
+the agent to </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interact externally while achieving deeper thinking depth internally.
+Scaling Hybrid Reasoning at Test Time.To further examine the test-time scalability of our hybrid
+reasoningparadigm, weincreaseinferencecomputebudgetsthroughadditionalsamplingandevaluate
+pass@k performance. Figure 5 shows that HybridAgent exhibits a clear upward trend as sampling
+10
+Hybrid Reasoning Agents
+increases across all model scales, while benefiting more from increased test-time compute than agents
+with text-only RL. Additional 4B-scale experiments and case studies are in Appendix G and J.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.1 xfaster inference
+Figure 7| Inference time speedup of Hy-
+bridAgent across all model scales.
+Beyond performance effectiveness, a key architectural
+advantage of HybridAgent is that latent mode enables ef-
+ficient generation without costly explicit token decoding.
+We evaluate this property empirically along three comple-
+mentary dimensions: (i)token throughput, (ii)wall-clock
+inference time, and (iii)actual computation cost. As shown
+in Figures 6 and 7, HybridAgent adaptively balances its
+hybrid reasoning across text and latent modes by using
+2.7× fewer text tokens, reducing total generation steps
+by up to 54%, and achieving2.1× faster inference than
+text-based baselines. Together with the cost analyses in Table 9 (see Appendix G.2), HybridAgent
+generates more concise and refined reasoning trajectories, reducing inference overhead and cost.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoadMap.We further analyze HybridAgent from 3 complementary perspectives to assess the method
+design and better understand its hybrid reasoning behavior.(i) Training Dynamics: We study how
+self-conditioning in HybridSFT improves reasoning performance (Table 3) and latent interpretability
+(Figure 8), and how HybridRL shifts more reasoning into latent mode while strengthening tool
+interaction (Figure 9).(ii) Latent-Mode: We intervene on latent content, ordering, and reasoning
+depth to examine HybridAgent&#x27;s causal reliance on latent thoughts (Table 5), and ablate HybridLink
+architectures to assess the benefits of residual alignment (Table 6).(iii) Text-Mode: We evaluate text-
+based agentic tool use (Figure 10) and auditability of HybridAgent (Table 7) to verify that text-mode
+supports reliable environment interaction and remains informative for external monitoring/debugging.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method AIME25 AIME26 MATH500
+Coconut 16.3 15.2 61.2
+Standard Text SFT 30.831.783.8
+Qwen3-14B-Base 4.9 3.0 47.0
++ Format Activation 20.6 19.8 62.4
++ HybridLink Activation 23.8 22.5 73.8
++ Self-Condition (HybridSFT) 32.5 31.7 84.2
+0 0.2 0.4 0.6 0.8 1
+Readability
+1×
+3×
+10×
+30×
+100×Context Specificity
+random noise
+exact token
+Meaningful Region
+n = 200
+Self-Condition (HybridSFT)
+HybridLink Activation
+Format Activation
+Coconut
+/ mean
+Table 3 and Figure 8| Effectiveness and Interpretability of Self-Conditioned HybridSFT.Left:
+We compare successive HybridSFT stages with latent and text training baselines using the same
+Qwen3-14B-Base backbone.Right:We evaluate the readability and context-specificity across 200
+downstream questions, showing how self-conditioning improves latent transparency.
+Self-Conditioning Enables Effective and Interpretable HybridSFT.To understand why self-
+conditioned </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training is necessary for HybridAgent during SFT, we compare HybridSFT against
+variants with only format and HybridLink activations as well as latent SFT baselines like Coconut,
+from both performance and interpretability perspectives. As shown in Table 3, although all SFT
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid Reasoning Agents
+variants improve the original shared Qwen3-14B-Base backbone, activation alone remains insufficient.
+Self-conditioned supervision further improves performance by an average of 30.5% over HybridLink
+activation, bringing HybridSFT to parity with standard text SFT across all three math benchmarks.
+We further probe the semantics of the latent thoughts produced by each method over 200 questions
+spanning all downstream domains. Figure 8 reveals a clear progression, where HybridLink activation
+first makes latent contents more interpretable, and the additional self-conditioned training sharpens
+the latent readability and semantic informativeness. We then take a closer look to examine individual
+test instances through detailed case studies in Appendix J. Specifically, methods with low faithfulness
+and specificity generally produce largely unreadable artifacts of the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>embedding geometry, whereas the
+complete HybridSFT yields clear and semantically coherent latent readouts. Overall, these analyses
+reveal that self-conditioned training is essential to HybridSFT for making the latent reasoning traces
+in HybridAgent fully transparent and directly interpretable.
+Figure 9| Training Dynamics of HybridRL.As training progresses, HybridAgent shifts more gen-
+eration from text to latent mode while increasing reward and tool use. These trends reflect how
+HybridAgent adaptively learns to allocate its reasoning and tool calling efforts across the two modes.
+Training Dynamics of HybridRL.We analyze HybridAgent&#x27;s training behaviors to examine how it
+dynamically shifts and allocates reasoning effort across text/latent modes under HybridRL. In Figure
+9, as the training step increases, our 14B agent progressively allocates more generation to latent mode
+while </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simultaneously strengthening its tool-invocation capability. Through training, HybridAgent
+adaptively learns to better utilize its two modes, shifting more reasoning into faster latent thinking
+while selectively exposing only key steps for external auditing and tool use through the text interface.
+Table 4|Ablation on HybridRL rewards.
+Reward DesignMATH500 GAIA WebWalker
+HybridRL (8B)84.6 43.7 42.5
+w/o𝑟 correct 79.2 35.9 37.5
+w/o𝑟 format 80.6 40.7 40.5
+w/o𝑟 tool 84.2 38.8 41.0
+Reward Shaping in HybridRL.We ablate each reward
+component in Eq. 11 using HybridAgent (8B), remov-
+ing one term at a time under otherwise identical setups.
+In Table 4, all three components provide complemen-
+tary supervision. Excluding𝑟correct causes the largest
+overall degradation, reducing performance by 6.4%-
+17.8%, while removing𝑟format consistently lowers per-
+formance by 4.7%-6.9%. The benefit of𝑟tool is </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most
+pronounced on agentic benchmarks such as GAIA and
+WebWalker. Since the reward is granted only to trajectories that invoke both Python and search tools,
+removing𝑟tool has a minor effect on MATH500, where Python alone is typically sufficient, but reduces
+GAIA and WebWalker by 11.2% and 3.5%. Overall, each reward component provides complementary
+supervision for answer correctness, format structure, and effective multi-tool use.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid Reasoning Agents
+Table 5| Causal Interventions on HybridAgent Latent Mode.We report MATH500 accuracy (%) for
+8B and 14B scales under different interventions on latent-mode thoughts generated by HybridAgent.
+Performance drops substantially when latent semantics or structure are disrupted, indicating that
+HybridAgent causally relies on semantically meaningful latent-mode thoughts. Here,𝑣 denotes the
+original latent vector and𝑣′ denotes the intervened counterpart. The relative perturbation strength𝑑
+is computed as∥𝑣′−𝑣∥/∥𝑣∥, averaged over latent steps, where𝑑=0means no intervention.
+Latent-Mode
+Intervention Setup Description Strength𝑑8B-Scale 14B-Scale
+Noise Perturbation
+Gaussian Noise
+(𝜎=0.5)
+Add perturbation with random noise of
+magnitude0.5∥𝑣∥before latent feedback. 0.5 72.6 75.0
+Gaussian Noise
+(𝜎=2.0)
+Add perturbation with random noise of
+magnitude2.0∥𝑣∥before latent feedback. </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid Reasoning Agents
+Table 7| Monitorability and Debuggability through HybridAgent Text-Mode.We compare Hy-
+bridAgent with matched same-size text agents to examine whether its exposed text remains sufficient
+for external monitoring, debugging, correction, and rationale-based inspection under hybrid reasoning.
+All comparisons are evaluated using paired bootstrap 95% confidence intervals.
+Metric Measurement 8B Scale 14B ScaleHybridAgent Text Agent HybridAgent Text Agent
+Text-Mode tokens per instance 302 596 284 497
+Latent-Mode steps per instance 170 – 183 –Visible Trace
+Key reasoning steps per 100 visible tokens↑ 0.72 0.57 0.86 0.67
+Weak-monitor AUROC (MATH500)↑ 0.840 0.772 0.860 0.818Monitoring Strong-monitor AUROC (all tasks)↑ 0.961 0.935 0.989 0.990
+First error correctly localized (%)↑ 99.2 94.2 98.1 100.0
+Error diagnosis matches reference (%)↑ 97.6 93.5 97.2 96.3Debugging
+Useful </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. Multi-turn Continuation over Working Memory
+Following our notation in Section 2, denote the input sequence𝐸≤𝑡 =[𝑒 1,...,𝑒 𝑡] and working memory
+M𝑡 =[𝐾 ≤𝑡,𝑉≤𝑡]at step𝑡, where𝐾and𝑉collect the keys and values across all layers.
+Theorem A.1(Lossless Multi-Turn Working Memory).Given the multi-turn generation process in
+Section 3.2, consider the fixed HybridAgent𝑓𝜃 and HybridLinkR under consistent inference settings.
+At step𝑡, letℎ𝑡+1 be the hidden output obtained by processing𝑒𝑡+1 with the complete working memory
+M𝑡. Then,
+ℎ𝑡+1
+|{z}
+process𝑒 𝑡+1 usingM 𝑡
+=𝑓 𝜃([𝐸≤𝑡 ;𝑒𝑡+1])|            {z            }
+apply the complete hybrid prefix
+.(12)
+Thus, workingmemorypreservesthetext, latent, andtoolobservationsforcontinuedreasoning, without
+converting latent thoughts into text.
+RemarkA.2.Theorem A.1 shows that retaining complete working memory preserves the effect of
+the full hybrid history on </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following our notation in Algorithm 1, denote𝜏=(𝑧,𝑦,𝑜) as a hybrid trajectory, whereT is the set of
+sampled text positions. Here,𝜋𝜃(𝜏|𝑥) denotes the likelihood of the agent&#x27;s outputs along trajectory
+𝜏, given input𝑥. Meanwhile, tool observations are generated by the environment and serve as context
+for subsequent model decisions. We formalize the factorization of the hybrid policy below.
+Proposition C.1(Restatement of Hybrid Policy Factorization).Let𝜏 be a hybrid trajectory generated
+by the policy𝜋𝜃 (induced by𝑓𝜃) with fixedR. Then the hybrid policy factorizes as:
+𝜋𝜃(𝜏|𝑥)=
+Ö
+𝑡∈T
+𝜋𝜃
+
+𝑦𝑡|𝑥, 𝜏&lt;𝑡
+
+,(13)
+whereTis the set of sampled text positions of trajectory𝜏.
+Proof. Fix𝜃 and a realized trajectory𝜏. At a latent continuation, we havePr(𝑒𝑡 =R(ℎ 𝑡−1)|𝑥,𝜏 &lt;𝑡)= 1
+with a fixed HybridLinkR. Deterministic reasoning mode transitions (without sampling) also have
+conditional mass1. The probability </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid Reasoning Agents
+and tool-call limits. We further estimate monetary costs assuming $2.50 per H100-hour and 10%
+utilization of peak BF16 throughput. These estimates cover generation compute and exclude prompt
+prefill, context-dependent attention, and external tool execution. As shown in Table 9, HybridAgent
+consistently reduces estimated decoding compute across all three model scales, from 51.2–66.9
+TFLOP to 13.9–25.1 TFLOP per question, corresponding to reductions of 62.5%–72.9%. Under the
+stated pricing and utilization assumptions, the estimated cost of answering one million questions
+decreases from $359 to $98 at 4B, from $439 to $121 at 8B, and from $470 to $176 at 14B, yielding
+cost reduction factors of3.7×,3 .6×, and2.7×, respectively. Together with the shorter generation
+trajectories in Figure 6, these results demonstrate that hybrid reasoning reduces overall </blockquote></details></li><li><strong>Contribution clarity — pages 39–40</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interacts with external environments primarily through two types
+of tools: a Python interpreter within sandbox environments and a live search engine (e.g., Tavily).
+We cap tool usage at 10 calls per trajectory and retrieve the top 10 snippets for each search query. We
+utilize GPT-5.6-Luna as both the search-page summarizer and LLM judge. All training and inference
+39
+Hybrid Reasoning Agents
+Table 12|Hyperparameter Setups of HybridRL on Deep Reasoning.
+Hyperparameter Value
+Initialization 4B/8B/14B HybridSFT checkpoint
+Unique prompts per rollout batch 64
+Rollouts per prompt (group size) 8
+Minibatches per rollout batch 8
+Optimization epochs per rollout batch 1
+Total rollout batch size 512 trajectories (64×8)
+Optimization per rollout batch 1 pass over 8 minibatches
+Rollout sampling temperature 1.0
+Rollout sampling top-𝑝1.0
+Reward𝑟 correct Math Verify (0/1)
+Reward𝑟 format 0/−1
+Reward𝑟 tool </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +456,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

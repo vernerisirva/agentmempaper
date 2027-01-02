@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Toward Long-Horizon Embodied Decision-Making with Multimodal Memory Management</h1>
           <p class="hero-copy">Bingxuan Li, Rui Yang, Cheng Qian, Ruida Wang, Jiateng Liu, Jeonghwan Kim, Kong Luyang, Zhenhailong Wang, Huan Zhang, Manling Li, Heng Ji, Tong Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,438 @@
             <p>Agents are increasingly expected to make decisions on behalf of their users, not only to execute tasks. In the physical world, this requires exploring several environments, accumulating multimodal evidence over a long horizon, interpreting implicit preferences, and comparing candidates that differ in a few details....</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous benchmark addressing multi-candidate embodied selection, provides detailed error diagnosis, and demonstrates a well-characterized memory enhancement method with thorough statistical analysis.</p>
+      <p>MeMento was trained on evidence targets derived from the benchmark&#x27;s simulator predicates and evaluated on open-weight backbones due to requiring soft prompt injection, leaving closed API model integration unaddressed.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:29:48.615285+00:00.</p>
+        <p>Coverage: 82548 of 82548 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents are increasingly expected to make decisions on behalf
+of their users, not only to execute tasks. In the physical world,
+this requires exploring several environments, accumulating
+multimodal evidence over a long horizon, interpreting im-
+plicit preferences, and comparing candidates that differ in a
+few details. Existing benchmarks do not measure this ability:
+embodied benchmarks evaluate goal completion or ques-
+tion answering within a single environment, and preference-
+centric benchmarks lack embodied exploration. In this work,
+we introduce DunphyBench, a benchmark grounded in a
+realistic decision-making task where an embodied agent ex-
+plores multiple candidate houses within 1,200 steps to select
+the one that best satisfies a user&#x27;s explicit or implicit pref-
+erences. Evaluating ten frontier vision-language models
+across 12 memory and tool configurations (18,000 sessions),
+we </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>find that current agents fall short on these fine-grained
+decisions: the strongest models, even with their best mem-
+ory and tool settings, reach only 60.0% and 56.0% against
+near-miss distractors, whereas human participants without
+tools reach 95.0% on the same near-miss sessions. Our anal-
+1
+arXiv:2608.01456v2  [cs.CV]  30 Dec 2026
+ysis identifies the primary bottleneck in multimodal memory
+management: embodied agents struggle to translate raw ob-
+servations into per-requirement judgments and to maintain
+them across candidate houses. Motivated by this finding, we
+propose MeMento, an improved baseline that maintains a
+dedicated evidence-state token for each house-requirement
+pair. With the same frozen Qwen3.8-27B backbone, Me-
+Mento reaches 72% averaged over two runs, against 66%
+for the strongest memory management baseline.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate houses from first-person
+views and a minimap and, within at most 1,200 steps, must
+submit the one house that meets every requirement of the
+user. Three design choices make this decision both demand-
+ing and objectively scorable. First, every requirement is
+verified by a simulator predicate. Second, explicit and im-
+plicit tracks separate requirement checking from preference
+interpretation (&quot;I need two bedrooms&quot; versus &quot;I love long
+dinners with friends&quot;). Third, distractor tiers control how
+close the other houses come to the requirements, down to
+near-misses that fail only two or three of seven.
+Evaluating ten vision-language models across 12 mem-
+ory and tool configurations (18,000 sessions), we find that
+current agents fall short on exactly the decisions the task
+is about. The strongest models, Claude Opus 5.5 and GPT-</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best memory and tools against near-miss distractors, and in
+50.0% and 45.2% averaged over all configurations. Human
+participants without tools choose correctly in 95.0% of these
+near-miss sessions with a similar number of steps.
+Our analysis locates the bottleneck in turning observa-
+tions into per-requirement judgments and keeping them or-
+ganized across houses. On the one hand, retained evidence
+governs how much of a backbone&#x27;s ability is realized: a re-
+cency window lifts both models to 80–81% overall, whereas
+GPT, which visits every candidate, scores only 28.0% with-
+out memory. On the other hand, raw histories retain evidence
+without organizing it: in 76.9% of the strongest models&#x27;
+wrong near-miss choices, the evidence that rules out the
+chosen house had been observed and was still inside the
+memory window. Given ground-truth evidence states for
+its own observations, a frozen </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.8-27B policy reaches
+96%.
+As an improved baseline that targets this bottleneck, we
+provide MeMento, a preference-conditioned multimodal
+memory. For every house the agent leaves, a trained selector
+picks frames relevant to the requirements, the frozen VLM
+reads them with the house&#x27;s log, and a trained adapter turns
+the result into one token per requirement that encodes its
+evidence state (unchecked, confirmed, excluded or doubtful)
+for the frozen policy. MeMento reaches 71.3% on Qwen3.8-
+27B, and raises Gemma-4-26B-A4B from 20.0% to 60.0%.
+In summary, our contributions are:
+• We propose DunphyBench, a testbed for preference-
+aligned decisions across separately explored embodied
+environments, with verifiable requirements and controlled
+near-miss distractors.
+• We evaluate ten VLMs in 120 configurations and trace
+their failure on fine-grained decisions to how they turn
+observations </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task Formulation.We formulate long-horizon human-
+centered embodied decision-making as house selection. A
+user states R requirements, and the agent must find the one
+candidate house that satisfies all of them. Each session pairs
+this golden house with one tier of M distractors (Figure 2).
+By default, R= 7 and M= 19, giving 20 candidates. The
+agent may spend at most 60 steps per house and 1,200 per
+session. Agents use 163 to 874 steps per session on average
+(Table 2). At every step, it receives an egocentric frame,
+a minimap, the requirements and its budget status, and it
+can navigate, switch houses, or submit a final choice. The
+minimap shows the whole house with room types, room
+areas, doors and the agent&#x27;s pose, while objects, materials
+and windows must be checked in the first-person view. The
+agent writes its own observation at every step, and memories
+store these notes. House labels </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>do not reveal which house is
+golden.
+Preference Formulation.To make every decision objec-
+tively scorable, each ProcTHOR house [9] is represented by
+structural and object features on which deterministic pred-
+icates are evaluated, and every requirement is tied to one
+predicate. Preferences are posed in two independent tracks
+that separate requirement checking from preference interpre-
+tation. In theexplicittrack, the statement directly exposes
+a constraint, such as a bedroom count. In theimplicittrack,
+the statement expresses a lifestyle preference, and the agent
+must infer the predicate it implies. Each track has its own
+golden houses and distractor pools.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requirementsr 1 . . . r7 satisfied
+goldenh ⋆ 7 of 7
+hard 4–5
+medium 2–3
+easy 0–1
+Excluded:houses failing
+exactly one requirement,
+so one misjudged
+predicate never decides a
+session.
+Instance:h ⋆ + 19
+distractors per tier.
+Session:h ⋆ + one tier
+= 20 candidates.
+satisfied violated
+Figure 2. Dataset Construction Pipeline of DunphyBench.
+they satisfy: 0–1 of 7 for easy, 2–3 for medium and 4–5
+for hard. Houses that fail exactly one requirement are ex-
+cluded, so that a single misjudged predicate never decides
+a session. Every session contains exactly one house that
+meets all requirements. This keeps the evaluation fair: every
+agent faces the same well-defined decision, and accuracy
+needs no judgment of how to trade off partially satisfied pref-
+erences. This design isolates whether an agent can gather,
+retain and compare evidence across environments, which ev-
+ery preference-driven decision </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requires, including those with
+trade-offs. The test split contains 25 explicit and 25 implicit
+instances, each evaluated at all three tiers, which gives 150
+sessions per configuration. This scale resolves the effects we
+study. Each configuration is evaluated on 50 sessions per tier,
+each model on 600 hard-tier sessions across its configura-
+tions, and the full sweep comprises 18,000 sessions. Each of
+the 50 instances has its own golden house, requirements and
+distractors, and all intervals are clustered by instance, so our
+statistics reflect 50 independent problems rather than 18,000
+independent sessions. The instance-clustered 95% intervals
+in Table 2 are narrower than the gains of up to 53 points
+from memory and the 22–31-point drop from easy to hard
+distractors. Its 350 requirements use 163 distinct explicit
+and 175 distinct implicit statements over 18 predicate types.
+Objects, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report three metrics.Accuracyis the fraction of sessions
+in which the agent chooses the golden house. Our main
+metric,Fine-Grained Decision Accuracy, restricts accuracy
+to the hard tier, where every distractor is a near-miss that fails
+only two or three requirements, and thus measures whether
+an agent can tell apart candidates that differ in a few details.
+Stepsper session measure the cost of exploration.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and configurations.We evaluate ten VLMs, each
+with three memory settings (none, text, multimodal) and
+four tool settings (none, sketchpad, retriever, both), for
+10×12×150 = 18,000 sessions. Text memory keeps
+the last 50 observation/action steps, and multimodal mem-
+ory additionally keeps thumbnails of the first-person views
+of the last ten steps. We refer to both as recency windows.
+The sketchpad is a persistent text workspace, and the re-
+triever searches recorded observations. Claude Opus 5.5
+and GPT-6.1 Sol are the latest available versions, queried
+with medium reasoning effort. The open-weight models use
+greedy decoding with thinking disabled. Table 2 reports all
+120 configurations, and Figure 4 relates accuracy to explo-
+ration cost.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Near-miss candidates defeat the strongest models.Over
+their 600 hard-tier sessions in all twelve configurations, the
+two strongest models reach a Fine-Grained Decision Accu-
+racy of only 50.0% (Claude Opus 5.5) and 45.2% (GPT-6.1
+Sol), and even their best memory and tool settings raise it
+only to 60.0% and 56.0% (Table 2). The other eight models
+remain between 9.2% and 26.8%. The weakest models also
+exhaust their budget more often: 35% of Qwen3-VL-8B and
+24% of GLM-4.6V sessions end in a forced choice (when
+the 1,200-step budget runs out, the house the agent is in is
+submitted), compared with 2% for Claude. The difficulty
+lies in the near-misses rather than in the task itself. Across
+the ten models, explicit-track accuracy falls from 58.4% with
+easy distractors to 27.1% with hard ones, and implicit-track
+accuracy from 41.6% to 19.1% (Figure 3). Agents thus sepa-
+rate the golden house </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from clearly worse candidates far more
+reliably than from near-misses.
+Humans solve the task.Three participants, playing without
+tools through the same interface and budget as the agents,
+each completed the same 20 hard-tier sessions per track,
+drawn at random from the 25 instances, against the same
+near-miss distractors. They chose the golden house in 95.0%
+of sessions, 91.7% on the explicit track and 98.3% on the im-
+plicit track, using 180 steps per session on average. Humans
+thus spend a budget similar to the strongest agent in its best
+setting, which uses 232 steps on the hard tier (Claude Opus
+5.5 with multimodal memory and both tools), but decide far
+4
+/timesNo Memory /f⌢ntText Recent Memory ⊷Multimodal Recent Memory Fine-Gr. Avg.
+Tool: /times None ♂pen Sketch ♂search Retr. ♂pen+♂search Both /times None ♂pen Sketch ♂search Retr. ♂pen+♂search Both /times None ♂pen Sketch ♂search </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>29.322–37 34.027–41 38.730–47 32.025–39 12.8 324.4
+○ Gemma-4-26B-A4B 15.39–22 30.021–39 12.05–19 22.015–29 23.314–33 20.012–29 23.314–33 27.319–36 20.713–29 18.011–26 22.015–31 16.711–23 17.3 874.4
+○ GLM-4.6V 8.74–15 10.75–17 8.73–15 9.34–16 22.014–31 22.014–31 18.011–26 16.79–25 24.717–34 20.012–29 22.013–32 20.013–29 13.2 693.5
+○ GLM-4.6V-Flash 16.010–23 16.710–24 13.37–19 10.75–17 18.713–25 16.711–23 20.013–27 14.09–19 18.011–25 15.310–21 15.39–22 16.710–24 9.2 171.1
+○ Qwen3-VL-8B 16.010–22 15.310–22 13.38–19 13.37–20 14.09–20 16.711–23 14.79–21 12.77–18 16.09–23 18.712–26 18.712–26 18.013–23 10.7 786.9
+/userHumanthree participants with their own memory and no tools, 20 hard-tier sessions per track each 95.0180.0
+Table 2. Decision accuracy (%) with 95% CI below, 150 sessions per cell. Bold marks each model&#x27;s best. Recent memory keeps the last 50
+steps. Fine-Gr. Acc.: Fine-Grained </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent holds but does not use. We trace each
+wrong hard-tier choice under a recency window to the simu-
+lator record of the agent&#x27;s steps. A perceptual requirement
+counts as observed from the first step at which the simulator
+marks the relevant object, material or window as visible. A
+wrong choice counts as in-window if evidence against any
+requirement the chosen house fails was observed within the
+window before submission. For the two API models, the
+strongest agents, this holds for 76.9% of their 376 wrong
+choices. The evidence had already left the window in only
+3.5%, and in more than half of the in-window cases it was a
+first-person observation rather than a minimap fact. Across
+all ten models, the deciding evidence was still in the window
+in 59.6% of wrong choices, mostly minimap facts such as
+a room count, area or adjacency, had left it in 11.7%, and
+was never observed in 28.7%. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across houses, not
+how much the agent keeps: given ground-truth evidence
+states for its own observations, frozen Qwen3.8-27B
+reaches96.0%.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mento
+Section 5.3 shows that the strongest agents mostly fail with
+the deciding evidence still in their window, and that raw
+multimodal histories leave it unorganized. Motivated by this
+finding, we propose MeMento, an improved baseline for
+DunphyBench trained on its requirement types, to turn each
+house&#x27;s observations into per-requirement judgments and
+keep them organized across houses. For each house h the
+agent leaves and each requirement j, it keeps one token th,j
+6
+Exploring househ Preference-conditioned multimodal memory management Deciding with managed memory
+User requirements
+r1, . . . , r7
+&quot;at least 3 bedrooms&quot;
+&quot;I often cook for friends&quot; . . .
+obs. + action
+step 1
+obs. + action
+step 2
+obs. + action
+step n
+...
+first-person view and log per step</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>U C E D
+pj
+tj = ∑︁c pj,c Ec
+7 memory tokens for househ
+Memory of left houses
+House A
+House B
+House C
+one token per
+requirement
+Current house:view, map, last 10 steps
+Frozen VLM policy❄
+move / turn · switch house · submit a house
+🔥trained❄frozen U / C / E / D: unchecked, confirmed, excluded, doubtful
+Figure 6. MeMento. A selector keeps the key frames of each house, the frozen VLM reads them with the log, and an adapter organizes the
+result into one evidence-state token per requirement for the frozen policy.
+that encodes what the evidence establishes about j in h, in
+the input space of the frozen policy. As shown in Figure 6,
+the memory is built in three stages: itselectsthe observations
+relevant to the requirements andintegratesthem with the
+frozen VLM (Section 6.1), and thenorganizesthe result into
+requirement-indexed tokens (Section 6.2). Only the selector
+and the adapter are trained, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Select: preference-conditioned evidence selection.Each
+requirement is rewritten into visual search keywords, whose
+embeddings form a preference vector. Conditioned on this
+vector, learned queries cross-attend over the steps of the visit,
+each encoded from its first-person view and observation/ac-
+tion text, and the four highest-scoring steps and the final step
+become the key frames.
+Integrate: reading the house with the frozen VLM.When
+the agent leaves house h, the frozen VLM reads the require-
+ments, the house&#x27;s log (latest 60 steps) and the key frames,
+followed by one cue per requirement. A first pass drafts a
+judgment for each requirement, and a second pass re-reads
+the cues with these drafts in context, so that each requirement
+is judged in light of the others. The VLM&#x27;s representation
+at cue j, taken from four layers, and its draft logits form the
+inputu h,j.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Transformer adapter over the requirement slots maps
+uh,j to logits ℓh,j,c over four evidence states C=
+{unchecked,confirmed,excluded,doubtful} , for missing
+evidence, positive evidence, structural counter-evidence such
+as a room count or area, and perceptual counter-evidence,
+which a single view can misjudge and which therefore low-
+ers a house&#x27;s standing rather than ruling it out.Unchecked
+versusexcludedseparates a property not yet seen from one
+that fails. With a calibration offset βc and the frozen policy&#x27;s
+input embeddingE c of the single-word name of statec, the
+adapter computes ph,j,c = softmaxc(ℓh,j,c +β c) and the
+memory token th,j = ∑︁c∈C ph,j,c Ec. A confident token is
+thus exactly its state word&#x27;s embedding, and an uncertain
+one lies between words. Because each house occupies R
+tokens, memory grows with the number of houses rather
+than with the number of steps.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The selector and adapter are trained on 744 sessions from
+a separate split whose houses are disjoint from the test
+set, played by the backbone&#x27;s own Recent-50 agents, with
+evidence-state targets from the simulator. We hold out 70
+of these sessions for validation and select the offsets βc on
+out-of-fold training predictions. At inference, the memory
+uses the agent&#x27;s own observations alone, at one prefill of the
+frozen backbone per left house (about 0.8 s), whereas text
+summarization and judgment records generate text for every
+house. The supplement gives full details.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare MeMento with six memories of left houses: a
+text Recent-50 window, text summarization and judgment
+records written by the backbone for each house, the whole
+log (32k context), multimodal retrieval per requirement, and
+no memory of left houses. All memories use the 150 test
+7
+Memory of left houses Run 1 Run 2
+MeMento 71.3 72.7
+Text summarization 66.7 64.0
+Whole log (32k) 65.3 65.5
+Multimodal retrieval 65.3 64.7
+Text judgment records 64.7 67.3
+Text Recent-50 59.3 59.3
+No memory of left houses 42.0 43.3
+Oracle evidence states 96.0–
+Table 3. Decision accuracy (%) of memories on frozen Qwen3.8-
+27B in two runs on balanced 104 instances subset. Oracle: ground-
+truth evidence states in MeMento&#x27;s token format.
+Memory Qwen3.8-27B Gemma-4-26B-A4B Qwen3-VL-8B
+MeMento 71.3 60.0 21.3
+Text Recent-50 59.3 20.0 15.3
+No memory of left houses 42.0 8.0 12.0
+Table 4. Decision accuracy (%) across </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backbones, with the Run 1
+protocol of Table 3. Each backbone is both policy and MeMento&#x27;s
+frozen reader.
+sessions of Section 5, the same frozen policy, budgets and
+house order, and no tools, so that only the memory of left
+houses differs. Run 2 repeats the whole pipeline from train-
+ing to evaluation, with the sessions of Table 2 as its recency
+rows. Since MeMento writes into input embeddings, we
+evaluate it on open-weight backbones, with Qwen3.8-27B
+as the main backbone.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MeMento improves over every baseline on Qwen3.8-27B.
+It reaches 71.3% and 72.7% in the two runs (Table 3), 72.0%
+on average against 66.0% for the best baseline. With Holm
+correction, it improves significantly over Text Recent-50 in
+both runs, over no memory in Run 1, and over text summa-
+rization and the whole log in Run 2. Its margin over the
+strongest training-free memory, 4.6 points in Run 1 and 5.4
+in Run 2, holds in both independent runs with a frozen policy.
+Instance-clustered 95% bootstrap intervals of its Run 1 gains
+over Text Recent-50 and no memory (12.0 and 29.3 points)
+exclude zero.
+The gain holds across backbones.Trained separately for
+each backbone, MeMento is the most accurate memory in
+Table 4 on all three. The gain is largest on Gemma-4-26B-
+A4B, where the recency window fails: from 20.0% to 60.0%.
+On the smaller Qwen3-VL-8B, all memories stay between
+12.0% and 21.3%, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with MeMento highest. Without memory
+of left houses, Gemma-4-26B-A4B is near chance (8.0%).
+Training is stable.We retrain MeMento with three seeds.
+Because of our limited computational budget, we evaluate
+the seeds on a balanced subset of 104 of the 150 test sessions,
+which is enough for this experiment, whereas Tables 2 and 3
+0 20 40 60 80
+Decision accuracy (%)
+T ask-agnostic gist (8 tokens)
+Generic soft tokens (128)
+VLM&#x27;s own judgment words
+LoRA text writer
+Student network
+Indexed by requirement?
+Learned evidence states?
+VLM integration?
+70.7
+44.0
+28.7
+70.7
+58.7
+64.7
+71.3
+65.3
+MeMento
+Figure 7. Alternative memory designs (Qwen3.8-27B). Dark ticks:
+MeMento evaluated in the same batch as each group.
+use all 150 sessions. The three seeds reach 76.9%, 80.8%
+and 75.0% on this subset (77.6±2.9% ), close to the 79.8%
+of the Table 3 run and above the 74.0% of Text Recent-50
+on the same </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sessions.
+Headroom.Ground-truth evidence states for all observa-
+tions, in the same token format, give 96.0%. On fixed tra-
+jectories, where only the final decision changes, they give
+83.3%, so correct judgments also guide exploration. On the
+same trajectories, MeMento reaches 67.3%, against 60.7%
+for judgment records from the same observations and 58.7%
+for the frozen VLM&#x27;s judgment words. On held-out sessions,
+MeMento&#x27;s states agree with the ground truth on 86% of
+requirements. Once every house is judged correctly, compar-
+ing the 20 candidates is nearly solved, so the remaining errors
+lie in turning each house&#x27;s observations into per-requirement
+judgments.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 7 replaces each stage of MeMento with an alternative
+built from the same trajectories, which yields three conclu-
+sions. First,indexing by requirement matters: eight task-
+agnostic gist tokens per house reach 44.0%, close to no
+memory, and 128 generic soft tokens fall to 28.7%. Second,
+the VLM should integrate the whole visit: a student network
+replacing the VLM&#x27;s joint reading of log and frames reaches
+65.3%. Third,learned evidence states beat the VLM&#x27;s own
+judgments: MeMento outperforms the trained LoRA text
+writer with the same supervision (64.7%).
+To understand what MeMento keep, we further probe
+every memory with questions about houses the agent has
+left (see the supplement). MeMento answers 83.7% of
+requirement-judgment questions, far more than every text
+memory.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce DunphyBench, a benchmark for long-horizon
+embodied decision-making, whose verifiable requirements,
+8
+controlled near-miss distractors and human reference
+make fine-grained embodied decisions measurable. Across
+ten VLMs, retained evidence governs performance, and
+even the strongest agents remain far below humans on
+near-miss decisions. Our analysis shows that agents
+often hold the deciding evidence but do not turn it into
+organized per-requirement judgments. As an improved
+baseline, MeMento keeps one evidence-state token per
+house and requirement and raises decision accuracy
+over the recency window on all three backbones we test.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This supplement reports the complete model sweep, the window analysis, the memory comparisons, and further diagnostics.
+We use R= 7k for total requirements and M for distractors per tier. Stored instances contain all three distractor tiers
+(1 + 3Mhouses), whereas an evaluated session contains only one tier (1 +M houses). The default is seven requirements, 19
+distractors, 60 steps per house, and 1,200 total steps. Explicit and implicit sets each contain 25 instances and are evaluated
+separately at all three tiers. Thus, each full configuration contains 150 sessions, with 75 per track and 50 per tier. Cells pooled
+over all 12 configurations of one model contain 300 sessions per track and tier, and the ten-model sweep totals 18,000 sessions.
+The eight open-weight models (96 configurations, 14,400 sessions) use greedy decoding with thinking disabled. GPT-6.1 Sol
+and Claude Opus 5.5 (latest </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +516,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

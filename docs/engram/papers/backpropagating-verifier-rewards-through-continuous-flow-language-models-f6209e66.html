@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Backpropagating Verifier Rewards Through Continuous Flow Language Models</h1>
           <p class="hero-copy">Xu Han, Jiajing Hu, Li-Ping Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,394 @@
             <p>Reinforcement learning (RL) has substantially improved the reasoning of autoregressive and discrete-diffusion language models. Language models that generate continuous token embeddings are emerging as a strong alternative, but RL post-training for them remains understudied. We propose CFRL, a post-training framework...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a clearly motivated, mathematically rigorous, and extensively validated framework addressing RL post-training in continuous flow language models, featuring exhaustive empirical ablations and complete experimental details.</p>
+      <p>The authors explicitly acknowledge key limitations, including restricting evaluation to four programmatic verifiable reasoning tasks, leaving natural language tasks with learned reward models unaddressed, and noting that gains can remain tied to specific samplers unless amortized.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:31:56.847713+00:00.</p>
+        <p>Coverage: 121057 of 121057 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) has substantially improved the reasoning of autore-
+gressive and discrete-diffusion language models. Language models that gener-
+ate continuous token embeddings are emerging as a strong alternative, but RL
+post-training for them remains understudied. We propose CFRL, a post-training
+framework for continuous flow language models. Such a model denoises token
+embeddings over multiple steps and decodes them into discrete tokens only at the
+last step. To obtain pathwise gradients, which backpropagate through continuous
+actions and have much lower variance than REINFORCE, we introduce a critic
+that estimates the value of intermediate token embeddings, bypassing the non-
+differentiable decoding step. The critic must also keep track of the value function
+as the policy changes; to this end, we design a critic that predicts a value from
+every token representation and </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this work, we proposeContinuousFlowReinforcement learning forLanguage models (CFRL), a
+post-training framework for improving CLM reasoning. We first adapt group-relative REINFORCE
+(Yao et al., 2026) to CLM post-training, using a verifier applied to the decoded response as the re-
+ward. We then exploit the differentiability of the continuous trajectory. Because the CLM&#x27;s decoder
+is not differentiable, we train a critic to predict the expected verifier outcome from intermediate de-
+noising states. Near the end of the trajectory, the critic can predict this outcome accurately because
+∗Equal contribution
+1
+arXiv:2610.19080v3  [cs.LG]  17 Dec 2026
+Published as a conference paper at ICLR 2027
+the state contains nearly all the information needed to determine the decoded response. Its prediction
+is a differentiable reward estimate that can be backpropagated through a flow transition. We </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>further
+design a novel critic architecture that propagates reward feedback to each token representation: it
+predicts a value from every token representation and trains each prediction against the sequence-
+level verifier outcome. This design turns the verifier signal into position-specific gradients, enabling
+more effective policy optimization.
+We evaluate our framework under a unified protocol on four program-verifiable reasoning tasks:
+Countdown, Sudoku, Knights-and-Knaves, and Game24. Our models perform comparably to or
+better than baselines of similar or larger size. Our contributions are as follows.
+• To the best of our knowledge, we demonstrate the first reliable improvement in the reason-
+ing capabilities of a CLM through pathwise reinforcement learning.
+• We propose a novel critic architecture that consistently improves RL performance and can
+be readily adapted to other </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>terminal rewardR(s K+1 )is
+provided by a verifier that evaluates the decoded responsew. The reinforcement learning objective
+is to maximize the expected terminal reward over trajectories induced by the policy:
+max
+θ
+Es0∼p0,ak∼πθ(·|sk),sk+1∼p(·|sk,ak)[R(sK+1 )].(4)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>V erifierK
+0
+The answer is 3 … 8
+k mean
+𝐿𝜃 = −𝑉𝜙
+Denoiser
+CriticBackbone
+Copy
+Head
+r𝑘,0
+r𝑘,i
+r𝑘,L
+R
+𝑉𝜙
+𝐿𝜙 = BCE 𝑉𝜙, R + mean BCE(r𝑘,𝑖, R)
+1
+Figure 1:Joint actor–critic training.The de-
+noiser serves as the actor. The critic uses a frozen
+copy of the denoiser backbone and a value head
+trained jointly with the actor.
+In our MDP formulation, only the last decoding
+step blocks gradient flow from the reward to the
+policy. We use stochastic value gradients (SVG)
+(Heess et al., 2015) and learn a critic to back-
+propagate the reward signal in denoising steps.
+The value functionV ⋆k (sk) =E[R(s K+1)|s k]
+of a states k is the expected reward of all con-
+tinuations from that state. Since the reward
+R(sK+1)is binary, the valueV ⋆k (sk)is the
+probabilityp θ(R(sK+1)|sk)of success froms k.
+Note that the MDP problem here has a finite
+horizon so the value function is relatively easy
+to learn.
+We train a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>criticV ϕ to predict the value function
+V ⋆k (sk)from the states k. The critic is trained
+with a binary cross-entropy loss against the veri-
+fier rewardR(s K+1)at the end of the trajectory.
+The minimization objective is:
+Lcritic(ϕ) =E sk,sK+1
+[︂
+BCE(Vϕ(sk), R(sK+1))
+]︂
+.(6)
+HereBCE(V ϕ(sk), R(sK+1))is the binary cross-entropy loss ofV ϕ(sk)with the true binary label
+R(sK+1). The loss is consistent here: the true probabilityp θ(R(sK+1)|sk)receives the lowest
+expected loss.
+The critic can learn the value function fairly accurately. Since the FM model is trained to generate
+accurate token embeddings that can be decoded without much ambiguity. We further freeze the
+decoder so that denoised token embeddings keep the same semantic. The critic can read out the
+information about the response from these embeddings at the later denoising stage.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A plain design of the critic architecture needs to aggregate transformer outputsh= (h 1, . . . , hL)
+into a single vector and then compute the value from it. The aggregation can be mean pooling (our
+method) or weighted average with attention weights from a special class token. In either case, the
+aggregation creates a bottleneck for information flow. From the perspective of gradient calculation,
+the signal from the reward is distributed to multiple tokens. In this subsection, we design a special
+architecture that allows reward signal to directly pass to single tokens.
+In the new neural architecture, we compute a prediction of the rewardrk,i for each token and aggre-
+gate these token-wise predictions to get the critic output.
+Vϕ(sk) = sigmoid
+(︄
+1
+L
+L∑︂
+i=1
+fϕ(hi)
+)︄
+, r k,i = sigmoid(fϕ(hi)).(10)
+Hereh i is the output embedding for tokeniwhen the transformer takess k as the input. The </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>function
+fϕ(·)is an MLP head.
+During model training, we compare both the token predictionr k,i and the final predictionV ϕ(sk)
+against the rewardR(s k). The loss for fitting the new critic is:
+L2D(ϕ) =E sk,sK+1
+[︂
+BCE
+(︁
+Vϕ(sk), R(sK+1 )
+)︁
++ 1L ∑︁Li=1 BCE(︁rk,i, R(sk+1))︁]︂.(11)
+In this new design, each token vector receives the reward signal directly.
+5
+Published as a conference paper at ICLR 2027
+Algorithm 1Joint training of the policy and critic.
+Require:policy parametersθ; pre-trained criticV ϕ with trainable head parametersϕon a fixed copy of the
+denoiser; verifierR; sampler(γ, K); windowWwith top stepk hi; bufferBand its sizeN B; iterationsT,
+prompts per iterationB, critic minibatchB ′ and stepsm c, AUC check everyn q iterations on the newest
+Nq states with floora 0 andm ′c extra steps; learning ratesη θ, ηϕ
+1:foriteration= 1, . . . , Tdo
+2:Actor.ForBprompts and onek∼ U(W): roll </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each task, we first perform supervised fine-tuning (SFT) on the pre-trained ELF model to obtain
+a task-specific policy. We then pre-train the critic on this policy&#x27;s own rollouts: we generate full
+trajectories with the task-SFT sampler, evaluate each decoded response with the task verifier to
+obtain its terminal rewardR(s K+1 ), and pair a subset of intermediate statess k of every trajectory
+with that reward. The critic starts from a copy of the task-SFT denoiser backbone with an added
+value headf ϕ, and backbone and head are both trained on these state–reward pairs with the BCE
+loss (6) or (11).
+We then train the policy and the critic jointly, alternating one policy update with a few critic updates
+(Algorithm 1); the critic backbone stays frozen and only its head is updated. A policy update picks
+one denoising step from the middle of the trajectory, where the state already carries </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>information
+about the outcome but the generation has not yet committed to it. We roll out the current policy
+up to that step without gradients, then differentiate through the single denoiser call at that step and
+updateθto increaseV ϕ: the policy learns to move the trajectory toward states of higher predicted
+reward. A critic update uses fresh rollouts of the updated policy, decoded and verified, and refits the
+head to their states and outcomes.
+After RL, we add an optional self-training loop. Each round samples the RL policy on unlabelled
+problems, keeps the answers the verifier accepts, and fine-tunes the model on them with ELF&#x27;s
+supervised loss. Since that loss trains the whole denoiser, the gain becomes a property of the model
+rather than of the sampler used in RL, so faster samplers benefit too.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate CFRL on four reasoning tasks with program verifiers.Countdown: combine four or
+five given integers with arithmetic operations to reach a target.Sudoku: complete a9×9grid
+from its givens.Knights-and-Knaves(K&amp;K): from the statements of four to six characters who
+each always tell the truth or always lie, decide who is which.Game24: reach 24 from four given
+numbers, each used once.
+Setup.Every model is first fine-tuned on each task (task SFT); the ELF-B (105M) task-SFT model
+is the base of all flow runs. Held-out prompts are split into a validation half, on which check-
+points are selected, and a test half, on which every accuracy is reported. The deployment sampler
+isγ56@64 (churnγ=56,K=64steps;γ28@32 on Sudoku) and the cheap samplerγ4@16, both
+through the same denoiser. As references from other architectures we train GPT-2 (Radford et al.,
+2019) with token-level GRPO/PPO and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLaDA-8B-Instruct (Nie et al., 2025) with d1&#x27;s diffu-GRPO
+(Zhao et al., 2025) on the same data. More details are in Appendices A and D.
+Main results.Table 1 compares the three CFRL variants with the two references. Every vari-
+ant raises the accuracy of the base model over the four tasks; CFRL-GRR, which needs no critic,
+provides the least improvement and CFRL-SVG-2D is the best flow row on every task. Across
+6
+Published as a conference paper at ICLR 2027
+Model Countdown Sudoku K&amp;K Game24
+GPT-2 (124M, autoregressive)
+released model 0.0 0.0 0.0 0.0
++ task SFT 45.1 0.8 92.7 28.0
++ token GRPO/PPO 60.9(+15.8)0.8(+0.0) 92.8(+0.1)46.7(+18.7)
+LLaDA-8B-Instruct (masked diffusion)
+released model 1.4 0.0 5.4 1.6
++ task SFT 12.1 0.5 61.4 15.9
++ diffu-GRPO 14.9(+2.8)0.8(+0.3)63.2(+1.8)18.8(+2.9)
+ELF-B (105M, continuous flow)
+released model 0.0 0.0 0.0 0.0
++ task SFT (base) 42.8 64.0 68.2 44.0
++ </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CFRL-GRR 42.6(−0.2)67.9(+3.9)71.4(+3.2)47.4(+3.4)
++ CFRL-SVG-1D 47.4(+4.6)64.1(+0.1)76.5(+8.3)51.2(+7.2)
++ CFRL-SVG-2D 49.7(+6.9) 68.7(+4.7) 77.5(+9.3) 58.2(+14.2)
+256 1024 2048
+rollouts N
+0.0
+0.5
+1.0half-split cosine
+1/256 1/64 1/16 1/4 1
+length of one step (units of Λ)
+−3
+0
+3
+6
+Δ accuracy (pts)
+CFRL-GRR
+control
+pathwise (2D)
+GPT-2
+Table 1:Main results. Left:accuracy (%) under the deployment sampler, with the gain over task
+SFT in parentheses; shaded: recommended; bold: best flow row; blue: best per task.Right:gradient
+estimates on Game24 base rollouts: half-split cosine (top) and accuracy after one step (bottom).
+Task SFT base CFRL-GRR CFRL-SVG-1D CFRL-SVG-2D
+Countdown 60.5 63.3(+2.8)72.6(+12.1)74.4(+13.9)
+Sudoku 71.0 70.3(−0.7)79.3(+8.3)77.9(+6.9)
+Game24 58.6 66.9(+8.3)70.5(+11.9)71.0(+12.4)
+K&amp;K 100.0 – – –
+Table 2:Results on ELF-L (652M).Test accuracy (%). Bold: best flow </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>row.
+architectures, GPT-2 leads on Countdown and K&amp;K, which require longer derivations, whereas the
+flow model leads on Game24 and Sudoku, the latter of which neither reference model learns. The
+8B masked-diffusion model stays far below the flow model on every task, and CFRL-SVG-2D gains
+more than diffu-GRPO on every task. Two patterns emerge. Score-function methods appear capped:
+CFRL-GRR on the flow model and diffu-GRPO on the 8B masked model improve by only a few
+points on any task, regardless of model size, whereas the critic-based variants achieve substantially
+larger, task-dependent gains. Critic resolution also matters: the 1D critic does not consistently out-
+perform CFRL-GRR, whereas the 2D critic outperforms both methods across all four tasks. The
+gains are substantial: CFRL-SVG-2D improves Game24 by 14.2 points and reaches 68.7 on Su-
+doku, making the 105M flow model the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strongest model on both tasks. Figure 3 plots accuracy
+versus FLOPs across CFRL variants on all four datasets, showing that SVG-2D consistently outper-
+forms GRR at matched compute. Scaling from ELF-B (105M) to ELF-L (652M) raises CFRL-SVG
+accuracy on all three non-saturated tasks (Table 2). Despite stronger SFT baselines, ELF-L retains
+comparable or larger RL gains and outperforms CFRL-GRR, suggesting that increased model ca-
+pacity complements CFRL and supports its scaling potential.
+Effect of the gradient estimator.The right panels of Table 1 test the two estimators at the same
+point, before any training moves the policy. We take the Game24 task-SFT model, sampleNcom-
+plete rollouts under the deployment sampler and score them with the verifier. On these rollouts we
+form, at one fixed flow step (24 of 64), one gradient per rollout with respect to both the score-function
+gradient of </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CFRL-GRR and the pathwise gradient of 2D critic. A control sets every advantage to
+1, which gives an estimator whose expectation is exactly 0. GPT-2 is measured the same way on its
+own task-SFT model, with its token-level gradient.Top:theNrollouts are split at random into two
+halves, the gradients of each half are averaged, and the cosine between the two averages is plotted.
+Two halves of an estimator with a non-zero expectation agree more asNgrows, and the cosine
+rises towards 1; two halves of noise are unrelated, and the cosine stays near 0.Bottom:from the
+base model we take one AdamW-normalized parameter update along each estimator&#x27;s mean gradient
+over 1,024 rollouts; the unitΛis the distance in parameter space that the 2D-critic policy of Table 1
+7
+Published as a conference paper at ICLR 2027
+0 25 50 75 100 125 150 175 200
+cumulative training PFLOPs (critic stage </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>13.426.9
+Game24 13.6 15.323.1
+Table 3:Self-conditioning gradient.Held-out accuracy (%).Left:omit the second gradient term
+of CFRL-SVG-2D (25) with the estimate ˆxdetached.Right:self-conditioning removed for the
+base model and for both SVG and GRR.
+travels from the base over its training. Each updated model is evaluated on the held-out prompts
+with the same random numbers as the base, and the change in accuracy is shown with a paired 95%
+interval; a random direction of the same lengths is the control.
+The score-function gradient of the flow model does not separate from the zero-mean control at any
+Nup to 2,048, whereas the pathwise gradient agrees with itself from 256 rollouts on. GPT-2&#x27;s token
+gradient separates from the control at 1,024 rollouts: indicating that the limitation lies not only in
+the score-function estimator itself but also in the flow model&#x27;s action space. The one-step </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test says
+the same in accuracy: a single step along the pathwise direction, at a quarter or a half ofΛ, raises
+held-out accuracy by about 4 points, whereas the score-function step and the random step stay within
+about 1 point of the base at every length. The two panels tell a consistent story. Relative to its mean,
+the flow model&#x27;s score-function gradient has high variance that independent estimates disagree and
+a single update has no measurable effect, even at practical rollout budgets. By contrast, pathwise
+estimates agree within a few hundred rollouts, and one update recovers a substantial fraction of the
+full-training gain. Because this difference appears before training, it reflects the estimators rather
+than their training recipes.
+Effect of the self-conditioning gradient.Table 3 separates the two sources of SVG-2D&#x27;s ad-
+vantage over GRR.Left:omitting the second gradient term of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(25), by detaching ˆxat the critic&#x27;s
+input, costs SVG-2D 6.5 and 5.7 points, leaving it level with GRR on Countdown and+6.0ahead
+on Game24.Right:we retrain the task-SFT base of ELF-B with self-conditioning disabled, with
+the same supervised budget as Table 1, and rerun the whole pipeline without self-conditioning:
+rollout collection, critic pre-training, RL and evaluation. The base drops by about 30 points, so
+self-conditioning matters greatly for the model, yet SVG-2D still leads GRR by+13.5and+7.8.
+The SVG gain thus comes from both reduced variance and reduced bias.
+Effect of the critic design.Table 4 varies one critic component at a time. Removing the estimate
+xtk−1or omitting backbone fine-tuning reduces offline outcome prediction and causes the policy to
+improve briefly before collapsing; random initialization never surpasses the base. Thus, the outcome
+is encoded inx tk−1 and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requires pretrained denoiser features to interpret. Updating the backbone
+during RL provides no benefit, so joint training refits only the head. Without refit, the actor exploits
+the critic: its predicted value approaches certainty while the same batch&#x27;s true success falls to zero.
+1D versus 2D critic.Figure 4 follows the 1D- and 2D-critic runs of Table 1 on Game24; the two
+recipes differ only in the critic&#x27;s head, one reading of the pooled features against one reading per
+position.Left:the 2D critic rises faster from the first checkpoint on and plateaus well above the
+1D critic, which levels off early.Right:to tell whether this is the critic&#x27;s doing or a better start, the
+two critics are exchanged at iteration 250, while the two policies are still close. Each exchanged run
+ends where the critic now in charge takes it, whichever policy it inherited: the run that switches to
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Published as a conference paper at ICLR 2027
+Critic Pearson pick@V ϕ max. final
+critic input and initialisation
+fine-tuned copy, reads(y k, xtk−1 ) 0.93 0.94 58.2 57.5
+withoutx tk−1 in the input 0.53 0.59 47.0 12.9
+copy not fine-tuned 0.65 0.82 51.7 13.4
+random initialisation 0.43 0.67 37.9 4.1
+same critic, trained differently in RL
+copy also trained in RL 0.93 0.94 49.7 49.3
+head not refit in RL 0.93 0.94 49.3 0.5
+0 500 1000 1500
+actor iteration
+0
+50
+100%
+0
+50
+100
+logit
+batch success
+held-out acc.
+critic value
+base
+Table 4:Critic design. Left:the 2D critic on Game24 (shaded) and variants. Offline: correlation
+of the value with the outcome, and success of its top-ranked rollout (chance0.55). Online: RL
+accuracy (%), max. and final.Right:the last row over training.
+250 500 750 1000 1250 1500
+actor iteration
+40
+45
+50
+55
+60held-out acc. (%)
+1D critic 2D critic base
+250 500 750 1000 1250 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1500
+actor iteration
+1D throughout
+1D → 2D at 250
+2D throughout
+2D → 1D at 250
+Figure 4:1D versus 2D critic.Game24 accuracy (%) over training.Left:1D- and 2D-critic runs
+(thin) and their means (thick).Right:critics exchanged at iteration 250 (dashed) or not (solid);
+colour: the critic in charge afterwards.
+the 2D critic climbs to the 2D level, the run that switches to the 1D critic falls to the 1D level. The
+advantage is therefore made during joint training, by the gradient the critic hands the actor, not by a
+head start; one reading per position steers the policy further than one reading of the whole state.
+Effect of the objective, the pooling and the sampler.Table 5 takes the full 2D-critic recipe on
+Game24 and changes one choice at a time, keeping the base, the critic, the window and the budget
+fixed; each row reports how much the change costs at the best checkpoint and at the last </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one. Each
+choice matters. Ascending the success probability instead of its log-odds lowers both numbers, and
+the final accuracy more than the best: the probability&#x27;s gradient fades on states whose outcome is
+nearly decided, which is exactly where the log-odds still amplify it, so the policy stops learning from
+its most informative states and levels off earlier. Pooling the positions by their minimum instead of
+their mean costs less: the gradient of a minimum reaches only the single lowest position of a state,
+so each update teaches fewer positions, but the positions it teaches are the right ones. Training under
+the cheap 16-step sampler and evaluating under the deployment sampler costs the most, two thirds
+of the full gain: the critic&#x27;s value is defined by the sampler that produces the states, and a policy
+improved for one sampler is not thereby improved for another. This is why actor </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Variant∆max.∆final
+objective actor ascendsV ϕ instead oflogit(V ϕ)−4.0−6.1
+pooling actor ascends the minimum over positions instead of the mean−3.1−2.5
+sampler trained under the cheap sampler, read at deployment −9.4 −9.4
+Model Countdown K&amp;K
+cheap deploy cheap deploy
+base 23.8 42.8 58.6 68.2
+2D-critic ckpt (loop start) 24.3 50.5 68.8 79.8
++ amortization loop 45.6 51.4 93.8 99.1
+16 32 ODE 64
+20
+30
+40
+50accuracy (%)
+Countdown
+16 32 ODE 64
+60
+80
+100
+K&amp;K
+sampler steps (ODE: 64 steps)
+base 2D-critic ckpt + loop
+Table 6:Amortization loop. Left:accuracy (%) under the cheap and the deployment sampler
+before and after the loop; bold: over 1.0 point above the loop start; shaded: the full pipeline.Right:
+the same three models across sampler cost.
+sampler. RL alone improves the deployment sampler, by about 8 points on Countdown and 12 on
+K&amp;K, but on Countdown it leaves the cheap sampler where the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We propose CFRL, RL post-training for continuous flow language models in three variants and an
+amortisation loop. CFRL-GRR is the score-function estimator on the chain&#x27;s exact density; CFRL-
+SVG-1D and CFRL-SVG-2D are stochastic value gradients with one value per state, or per state and
+token position. CFRL-GRR gains little: one reward bit is spread over the chain&#x27;s noise coordinates,
+and its gradient agrees with itself no better than a zero-mean control, whereas GPT-2&#x27;s gradient, with
+one score term per token decision, does. Differentiating the chain through a critic removes the noise
+factor. The critic must read the denoiser&#x27;s estimate through a copy of the pre-trained denoiser and
+be refit after every actor step, or it is exploited. With one value per position the policy rises faster
+and further than with a scalar value, and exchanging the critics mid-training shows that the critic </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+charge decides. The loop carries the gain into a cheap chain.
+10
+Published as a conference paper at ICLR 2027
+Limitations.Our results cover four synthetic reasoning tasks with exact verifiers; natural-
+language tasks and learned rewards remain untested. The RL gain is tied to the sampler used in
+training, and carrying it to cheaper samplers requires the amortization loop and a pool of unlabelled
+problems. Finally, the autoregressive reference still leads on two of the four tasks, so the advantage
+of a flow model with RL is task-dependent rather than uniform.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A DATASETS AND VERIFIERS
+All tasks are generated programmatically; every prompt has a program verifier that decides correct-
+ness of a model output without reference to the gold answer, so rewards are exact and label-free.
+Countdown.Following the Countdown formulation of Gandhi et al. (2024), a prompt is four or
+five integers and a target; the model emits a derivation as a sequence of binary operations (12-5=7
+, 4 *7=28 , 28-3=25for the numbers 12, 5, 4, 3 and the target 25). The verifier parses the
+derivation, checks that every operation is arithmetically correct, that each input number is used
+exactly once, and that the last result equals the target. The supervised set is 500k examples, one gold
+derivation each; the loop&#x27;s pool is a disjoint set of 50k unlabelled problems; evaluation uses 2,000
+held-out problems. Sequence length is 72 embedding positions (16 for the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +460,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

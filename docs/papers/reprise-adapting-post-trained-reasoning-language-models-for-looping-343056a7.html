@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Reprise: Adapting Post-Trained Reasoning Language Models for Looping</h1>
           <p class="hero-copy">Miles Williams, Rui Li, Young D. Kwon, Stylianos I. Venieris</p>
           <div class="paper-detail-actions">
@@ -39,8 +39,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.48999">arXiv</a></div>
+            <ul><li>arXiv</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.48999">DOI</a><a href="https://arxiv.org/abs/2612.48999">arXiv</a><a href="https://openalex.org/W7255419538">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,315 @@
             <p>Looping offers a parameter-efficient approach for scaling language models. Through repeatedly applying a range of layers in latent space, the computational depth of the model can be expanded without increasing the model size. However, prior work primarily focuses on either training looped language models from scratc...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-controlled experimental design addressing a clear technical challenge in parameter-efficient model scaling. Baselines isolate both training technique and looping architecture, and results generalize across distinct model families without evident confounding factors.</p>
+      <p>The authors clearly state key limitations: evaluations are limited to models up to 1.7B due to computational resources, training runs were not repeated across random seeds, evaluations focus almost exclusively on English, and safety/refusal dynamics were not benchmarked.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:32:12.780822+00:00.</p>
+        <p>Coverage: 61783 of 61783 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looping offers a parameter-efficient approach for scaling language models. Through repeatedly
+applyingarangeoflayersinlatentspace,thecomputationaldepthofthemodelcanbeexpanded
+without increasing the model size. However, prior work primarily focuses on either training
+looped language models from scratch or adapting pre-trained base models. Training from
+scratch requires enormous computational resources, while adapting base models fails to meet
+theperformanceofpost-trainedmodels. Instead,wepresentReprise,anovelapproachtoconvert
+existing language models into looped models. To the best of our knowledge, this is the first
+approach to adapt existing post-trained reasoning language models into looped models that
+outperform them on challenging reasoning tasks. Reprise comprises (1)Loop Residual Injection,
+an architectural mechanism to enable looping within existing models, and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(2)Initial-policy
+Distillation, a training method to adapt models via distillation on their own reasoning traces.
+Across a diverse suite of reasoning benchmarks, our approach improves average accuracy by
+10.5 points over Qwen3-0.6B and 5.0 points over Qwen3-1.7B.
+Correspondence:mil.williams@samsung.com
+Models:https://huggingface.co/collections/dai-cambridge/reprise</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preliminaries.We partition an LM with𝑁 decoder layers into three sections at indices0&lt;𝑎&lt;𝑏&lt;𝑁 ,
+following Geiping et al. (2025). First, theprelude𝑃 applies the embedding layer followed by the decoder
+layers 0 to 𝑎−1 . Second, thelooped core 𝐿 applies decoder layers𝑎 to 𝑏−1 , which share the same
+parameters across loop iterations. Finally, thecoda𝐶 applies decoder layers𝑏 to 𝑁−1 followed by
+normalization and unembedding. Given input tokensx, the original model therefore computes output
+3
+Embed
+Layer\(\rlap{_0}\)
+Layer\(\rlap{_{a-1}}\)
+Layer\(\rlap{_{a}}\)
+Layer\(\rlap{_{b}}\)
+Layer\(\rlap{_{N-1}}\)
+Unembed
+Layer\(\rlap{_{a+1}}\)
+Layer\(\rlap{_{b-1}}\)
+Prelude Looped Core Coda
+LRI
+\(\mathbf{x}\) \(\mathbf{Z}_T\)
+(a) Looped model architecture.
+\(L(\textbf{h}_t)\) \(\textbf{e}\)
+\(\textbf{h}_{t+1}\)
+RMSNorm
+Linear (b) Loop Residual Injection (LRI).
+Figure 2: Overview of the looped model </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>architecture. (a) The looped core is applied𝑇 times between the
+prelude and coda of an existing LM, with LRI forming the input to each subsequent loop iteration. (b)
+LRI adds a learned projection of the normalized loop residual to the prelude outpute.
+logits Z=𝐶(𝐿(𝑃(x))) . In the looped model (Figure 2a), the looped core is applied𝑇 times forming the
+output logitsZ𝑇 =𝐶(𝐿(h 𝑇)), whereh𝑡 denotes the input to loop iteration𝑡.
+Feedback mechanism.To incorporate looping within an existing model, we require a method to pass
+information from one loop iteration to the next. We refer to this as thefeedback mechanism. Perhaps the
+most natural feedback mechanism is to supply the hidden states from the previous loop iteration directly
+as the input to the next,h𝑡+1 =𝐿(h 𝑡). However, this poses a problem when adapting existing models, as
+𝐿 has been trained to receive only the prelude output. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supplying𝐿 with its own outputs as inputs can
+introduce a substantial distribution shift.
+Loop residuals.Instead, we start from the prelude outpute=𝑃(x) at every loop iteration. For loop
+iterations beyond the first, we combine the prelude output with a learned projection of the information
+accumulated from previous loop iterations (Figure 2b). We call this information theloop residual∆𝑡, the
+change in the residual stream relative to the prelude output. This yields the update:
+h1 =e
+∆𝑡 =𝐿(h 𝑡)−e
+h𝑡+1 =e+WRMSNorm (∆𝑡).
+Notably, the projection matrixW is initialized to0 prior to training. This ensures that the model will
+initially reproduce the output of the original model, regardless of the number of loop iterations. We
+normalize the loop residual before projection to account for the growth in hidden state magnitude
+with layer depth (Csordás et al., 2025). We report the additional </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preliminaries.Having adapted the architecture of an existing LM𝑞0 to incorporate looping, we seek to
+train the adapted LM𝑞 such that looping improves downstream task performance, while preserving
+performanceattheoriginalcomputationaldepth. Tothisend,weemploydistillationfromamorecapable
+teacher LM𝑝. We denote the output distribution of𝑞at loop iteration𝑡by𝑞(𝑡).
+4
+\(q_0\)
+Original LM
+\(y \sim q_0(\cdot \mid x)\)
+Sampling
+\(q\)
+Looped LM
+\(p\)
+Teacher LM
+\(\mathrm{KL}(q \,\|\,p)\)
+Token-level
+\(x\)
+(a) Sampling and distillation.
+Prelude
+Looped Core
+Coda
+Looped Core
+Coda
+\(\mathcal{L}_\mathrm{IPD}(q^{(1)})\) \(\mathcal{L}_\mathrm{IPD}(q^{(T)})\)
+\(\frac{1}{T}\sum^T_{t=1}\mathcal{L}_\mathrm{IPD}^{(t)}\)
+\(\ldots\)
+\(\ldots\)
+\(t=1\) \(t=T\)\(\ldots\)
+\(\ldots\) (b) Loss across loop iterations.
+Figure3: Overviewof Initial-policy Distillation (IPD). (a)Responses are sampled from the original </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LM𝑞0
+before training. The looped LM𝑞 is trained to minimize the token-level reverse KL divergence to the
+teacher LM𝑝 on these responses. (b) The loss is computed at every loop iteration and averaged with
+equal weighting.
+Distillationobjective.WhendistillingalargerLMintoasmallerone,theteachermaygeneratecomplex
+reasoning traces that the student is not capable of reproducing (Agarwal et al., 2024). Training on such
+traces may therefore degrade existing reasoning capabilities. Instead, we seek to refine the reasoning
+capabilities that the student model has already acquired during post-training. To this end, we sample a
+response𝑦 for each prompt𝑥 from𝑞0 (Figure 3a). As LRI ensures that𝑞(𝑡) =𝑞 0 at the start of training,
+these responses are also samples from the looped model at every loop iteration. This enables the teacher
+model to provide supervision across reasoning traces that the model </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is already capable of generating.
+Specifically, we minimize the reverse KL divergence between the student and teacher distributions,
+averaged over all response tokens:
+ℒIPD(𝑞)=E 𝑥,𝑦∼𝑞 0,𝑖
+[︁
+KL
+(︁
+𝑞(·|𝑐 𝑖)∥𝑝(·|𝑐 𝑖)
+)︁]︁
+where 𝑐𝑖 =(𝑥,𝑦 &lt;𝑖) denotes the prompt and the response before token𝑖. We name this approach
+Initial-policy Distillation as the responses are sampled from the original model, which is identical to the
+looped model at the start of training.
+Training across loop iterations.To improve the performance of the model through looping, while also
+preserving performance at the original computational depth, we apply IPD at every loop iteration with
+equal weighting (Figure 3b):
+ℒ(𝑞)= 1𝑇
+𝑇∑︂
+𝑡=1
+ℒIPD(𝑞(𝑡))
+Following our principle of refining the original model, we opt to fine-tune the model with low-rank
+adapters (Hu et al., 2022). We emphasize that unlike prior work (Bae et al., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.We adapt two existing post-trained models into looped models, Qwen3-0.6B and Qwen3-
+1.7B (Yang et al., 2025). We select the Qwen3 family of models to enable comparison with prior work
+towards adapting existing LMs (Fu et al., 2026; Park et al., 2026; You et al., 2026). For both models,
+we loop the middle 12 layers (𝑎=8 ,𝑏=20 ) of the 28 total decoder layers. For training, we use IPD
+with a Qwen3-8B teacher. As training data, we use Dolci-Think-SFT (Ettinger et al., 2025) as prepared
+by OpenEuroLLM (2026).
+Evaluation.Toevaluateallmodels,weuseachallengingbenchmarksuiteconsistingoftendiversetasks.
+Formathematicalreasoning,theserangefromarithmeticwordproblemswithGSM8K-Platinum(Vendrow
+et al., 2025) to competition mathematics with MATH-500 (Lightman et al., 2024), AIME 2024 (MAA,
+2024), and AIME 2025 (MAA, 2025). To evaluate multi-step logical, symbolic, and linguistic reasoning,
+we </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adopt BIG-Bench Hard (Suzgun et al., 2023). For code and algorithmic reasoning, we employ
+CRUXEval-O (Gu et al., 2024a) and LeetCode-O (Li et al., 2025). Finally, our suite also covers expert-level
+scientific reasoning with GPQA-Diamond (Rein et al., 2024), multidisciplinary knowledge and reasoning
+with MMLU-Pro (Wang et al., 2024), and instruction following with IFEval (Zhou et al., 2023).
+Baselines.For each model size, we report (1) the originally released model (Qwen3), (2) the looped
+model at one and two loop iterations (Reprise,𝑇=1 and𝑇=2 ), and (3) a non-looped model trained in
+the same way. The latter separates the performance gains from the training process from the gains of
+looping. Wedenoteallnon-loopedmodelsbyN/L,includingtheoriginalQwen3models. Weadditionally
+evaluatethereleasedmodelsfromLoopUS(Parketal.,2026), TaH(Fuetal.,2026), TaH2(Youetal.,2026),
+and Ouro (Zhu et al., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reprise outperforms the original post-trained model.Table 1 presents the accuracy across benchmark
+tasks for 1.7B looped models adapted from Qwen3. We observe that Reprise outperforms the original
+post-trained Qwen3 model on all benchmark tasks, by an average of 5.04 points (70.20 versus 65.16).
+The largest improvements are from the AIME 2025 and AIME 2024 competition mathematics tasks, at
++12.82 and +6.87, respectively. This is followed by +5.31 for IFEval, +5.17 for LeetCode-O, and +4.66 for
+CRUXEval-O. Smaller gains can be seen for the knowledge-intensive MMLU-Pro and GPQA-Diamond
+tasks, at +2.37 and +2.46, respectively. GSM8K-Platinum sees an increase of +2.46, although Qwen3-1.7B
+already scores 93.26. For Qwen3-0.6B, Reprise gains an average of 10.54 points, with losses on only
+GPQA-Diamond (Table 5, Appendix B.1).
+Looping improves over identical training across tasks.We further </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compare Reprise to a non-looped
+model that has otherwise been trained identically (Table 1). This baseline isolates the contribution of
+looping with LRI. Reprise also outperforms this baseline across all tasks, with an average improvement
+of 3.21 points. Looping therefore contributes a substantial proportion of the overall performance gain.
+For example, Reprise outperforms Qwen3-1.7B by 12.82 points on AIME 2025, 9.27 points of which are
+due to looping.
+Reprise is comparable to the non-looped model at the original computational depth.When using a
+single loop iteration (𝑇=1 ), Reprise has an identical computational graph to the non-looped baseline.
+6
+Qwen3 LoopUS TaH TaH2 Reprise (Ours)
+N/L𝑇=4N/L𝑀=2N/L𝑀=2𝑀=4𝑀=8N/L𝑇=1𝑇=2
+Relative Depth 1.00 3.68 1.00 1.09 1.00 1.21 1.46 2.20 1.00 1.00 1.43
+AIME 2024 46.15 4.79 9.27 12.50 11.77 14.48 14.37 15.21 48.96 47.7153.02
+AIME 2025 35.62 8.23 10.31 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16.04 13.02 16.88 18.44 16.98 39.17 39.3848.44
+BIG-Bench Hard 74.56 52.34 52.25 59.76 50.90 53.31 54.06 59.55 75.23 75.1678.45
+CRUXEval-O 75.62 32.78 38.91 53.37 37.19 44.16 46.47 46.59 78.28 78.5680.28
+GPQA-Diamond 37.63 22.85 31.06 33.40 17.74 20.08 20.27 22.54 37.69 36.6840.09
+GSM8K-Platinum 93.26 74.92 84.88 86.52 89.78 91.83 89.97 91.98 94.15 94.4895.72
+IFEval 70.38 55.68 24.58 32.72 37.80 39.60 38.40 38.82 75.05 75.1875.69
+LeetCode-O 78.18 30.85 13.00 39.35 34.84 37.80 39.28 41.66 78.40 78.4083.35
+MATH-500 82.85 53.10 67.35 69.10 71.95 74.25 73.70 76.20 85.75 83.9587.25
+MMLU-Pro 57.31 39.55 47.14 51.20 46.97 49.09 49.24 50.49 57.24 57.3859.68
+Average65.16 37.51 37.88 45.40 41.20 44.15 44.42 46.00 66.99 66.6970.20
+Change –−27.65−27.28−19.76−23.96−21.01−20.74−19.16 +1.83 +1.53 +5.04
+Table 1: Accuracy of 1.7B looped models adapted from Qwen3, with the original post-trained model
+for </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively. However, the performance of these models falls far short of Qwen3,
+with an average loss of 19.76 and 19.16 points for TaH (𝑀=2 ) and TaH2 (𝑀=8 ), respectively. This
+indicates that a custom SFT stage is not a substitute for wider post-training. Similarly, LoopUS sees an
+averagelossof27.65pointscomparedtoQwen3. Thissuggeststhatthegainsreportedonmultiple-choice
+tasks (Park et al., 2026) do not extend to chain-of-thought reasoning. We note that these results compare
+complete adaptation approaches, not just architectural choices, as the training and budget also differ.
+IPD outperforms conventional training methods.Table 2 presents the average benchmark accuracy
+across different training methods for Qwen3-1.7B. We compare IPD with (1) SFT (Ouyang et al., 2022)
+on the reference responses, (2) sequence-level distillation (Kim and Rush, 2016) on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher-generated
+responses,(3)logitdistillation(Hintonetal.,2015)onteacher-generatedresponses,and(4)OPD(Agarwal
+et al., 2024) with reverse KL on responses sampled from the model during training. We use the same
+source dataset across all methods, and the same teacher model for the distillation methods. We perform
+OPD for a comparable number of GPU hours to IPD (Appendix B.2). Comparing the resulting looped
+model (𝑇=2 ) to Qwen3-1.7B, SFT leads to a severe degradation of 12.95 points on average. Distillation
+on teacher-generated responses substantially narrows the performance gap. However, sequence-level
+distillationstillloses1.43pointsonaverage,whilelogitdistillationloses0.94and3.65pointswithforward
+and reverse KL, respectively. OPD is the only other method to outperform Qwen3-1.7B, gaining 2.77
+points at𝑇=2 , but less than one point in the other settings. IPD achieves the highest </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy in every
+setting, outperforming SFT and distillation on teacher-generated responses, as well as OPD given a
+comparable number of GPU hours.
+The gain from looping is consistent across training methods.We observe substantial gains in
+performance from looping that are not specific to IPD. Comparing the non-looped baseline with the
+looped model using LRI at𝑇=2 , we see gains across every training method (Table 2). Specifically,
+7
+Accuracy
+Training Method Non-looped Looped,𝑇=1Looped,𝑇=2
+Supervised Fine-tuning 45.47 (−19.69) 47.93 (−17.23) 52.21 (−12.95)
+Sequence-level Distillation 59.36 (−5.80) 59.29 (−5.87) 63.73 (−1.43)
+Logit Distillation (Forward KL) 59.83 (−5.33) 59.53 (−5.63) 64.22 (−0.94)
+Logit Distillation (Reverse KL) 56.47 (−8.69) 56.56 (−8.60) 61.51 (−3.65)
+On-policy Distillation 65.90 (+0.74) 65.42 (+0.26) 67.93 (+2.77)
+Initial-policy Distillation </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Ours)66.99(+1.83)66.69(+1.53)70.20(+5.04)
+Table 2: Average benchmark accuracy of Qwen3-1.7B adapted with different training methods. The
+non-loopedmodelistrainedinthesamewaywithoutlooping. Bracketedvaluesshowthechangerelative
+to Qwen3-1.7B.
+Variant Feedback Mechanism Accuracy Change
+Loop Residual Injectionh 𝑡+1 =e+WRMSNorm(∆ 𝑡)70.20–
+−Normalizationh 𝑡+1 =e+W∆ 𝑡 68.40−1.80
+−Channel Mixingh 𝑡+1 =e+w⊙RMSNorm(∆ 𝑡)68.86−1.34
+−Loop Residualh 𝑡+1 =e+WRMSNorm(e)66.71−3.49
+Non-looped – 66.99−3.21
+Plain Loopingh 𝑡+1 =𝐿(h 𝑡)66.90−3.30
+Input Injectionh 1 =W[e;s],s∼𝒩(0,𝜎 2I)67.29−2.91
+h𝑡+1 =W[e;𝐿(h 𝑡)]
+Table 3: Average benchmark accuracy of Qwen3-1.7B adapted with IPD using different feedback
+mechanisms (𝑇=2 ). The upper group ablates individual components of LRI, while the lower group
+compares with the non-looped baseline and prior feedback mechanisms.
+looping offers an average gain of 3.21 points </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LRI outperforms prior feedback mechanisms.Table 3 presents the average benchmark accuracy of
+Qwen3-1.7B adapted for looping with IPD across several feedback mechanisms. We compare LRI with
+two commonly adopted feedback mechanisms. First, plain looping, where the model takes the output of
+oneloopiterationastheinputforthenext. ThiswasproposedbyDehghanietal.(2019)andlateradopted
+by looped LMs including Ouro (Zhu et al., 2025). Second, input injection, which has been adopted by
+looped LMs including Huginn (Geiping et al., 2025) and subsequent adapted LMs (McLeish et al., 2026).
+Compared to LRI, plain looping loses an average of 3.30 points, while input injection loses 2.91 points.
+LRI benefits from each of its core components.For Qwen3-1.7B, Table 3 also presents an ablation
+of three core components from LRI. First, we consider the removal of the loop residual, replacing the
+linear </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projection input with the prelude output. This also serves as a parameter-matched control for
+LRI. Compared to LRI, we observe an average loss of 3.49 points. This indicates the importance of the
+information provided by the loop residual, while additionally showing that the performance gains are
+not due to the additional parameters of the linear projection. Second, we examine the contribution of
+the linear projection. We replace this with a channel-wise scalew, removing the possibility of channel
+mixing. This results in an average loss in accuracy of 1.34 points, demonstrating the benefit of a linear
+projection. Finally, we consider the removal of the normalization of the loop residual, which leads to an
+average loss of 1.80 points.
+8
+0 2 4 6
+0.14
+0.16
+0.18
+0.20
+0.22Training Loss
+0 2 4 6
+Training Tokens (B)
+2.36
+2.38
+2.40
+2.42
+2.44
+2.46
+2.48Held-out Perplexity
+0 2 4 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reprisegeneralizestoothermodels.Toevaluateourapproachonanothermodelfamily,weadditionally
+adapt MiniCPM5-1B (Xiao et al., 2025). We follow the same experimental setup as Qwen3, albeit with a
+MiniCPM5-2B teacher model. Similarly, we opt to match the relative depth by looping the middle 10
+layers (𝑎=7 ,𝑏=17 ) of the total 24 decoder layers. Table 4 presents the average benchmark accuracy.
+We observe that Reprise outperforms the original post-trained model by an average of 4.76 points, with
+losses on only BIG-Bench Hard (Table 6, Appendix B.1). Since the non-looped model improves by only
+0.45 points, we can attribute most of this gain to looping.
+Repriseismoredata-efficientthanthenon-loopedbaseline.Figure4showsthetrainingloss,held-out
+perplexity, and average accuracy during training for Qwen3-1.7B, comparing Reprise with a non-looped
+baseline. We observe that after approximately 1B training </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inthisstudy, wedonotexperimentwithadaptingexistingmodelslargerthan1.7B,duetocomputational
+resource constraints. For the same reason, each model is trained once and we do not repeat training runs
+to measure variance, nor do we tune hyperparameters per model or method. While our benchmark suite
+covers a diverse set of tasks, it is predominantly in English, and therefore does not sufficiently evaluate
+multilingual capabilities. Additionally, we do not evaluate the safety of the resulting looped models,
+including refusal behavior and social biases.
+Ethics Statement
+We believe that looped LMs offer a promising path towards improving the efficiency of LMs, which may
+benefit environmental sustainability and the democratization of AI. However, lowering the barrier to
+training more capable LMs could also facilitate malicious use. Beyond these dual-use considerations, we
+believe that looped LMs </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results for 0.6B looped models.In addition to Table 1, which covers 1.7B looped models, we also
+present results for 0.6B looped models adapted from Qwen3 in Table 5. We observe that Reprise
+outperforms Qwen3-0.6B across all but one task, seeing an average improvement of 10.54 points. The
+exception is GPQA-Diamond, with a loss of 4.99 points. However, the non-looped model sees a greater
+lossof6.57points,suggestingthatthisisduetotrainingratherthanlooping. Comparedtothenon-looped
+baseline, Reprise improves accuracy on every task, by an average of 4.12 points.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResultsforMiniCPM5-1B.Table6presentstheaccuracyacrossbenchmarktasksforMiniCPM5-1B.We
+observe that Reprise outperforms the original model across all but one task. The exception is BIG-Bench
+Hard, with a loss of 6.16 points. Similarly, the non-looped model sees a greater loss of 8.61 points.
+Compared to the non-looped model, Reprise improves accuracy on every task, by an average of 4.31
+points.
+MiniCPM5 Reprise (Ours)
+N/L N/L𝑇=1𝑇=2
+Relative Depth 1.00 1.00 1.00 1.42
+AIME 2024 36.77 39.58 39.3849.69
+AIME 2025 29.06 32.60 33.5441.67
+BIG-Bench Hard73.3164.70 65.63 67.15
+CRUXEval-O 61.94 67.72 67.8871.91
+GPQA-Diamond 24.18 25.76 25.0629.48
+GSM8K-Platinum 87.34 89.16 88.9290.86
+IFEval 79.57 79.67 80.2280.96
+LeetCode-O 74.35 72.69 72.9578.51
+MATH-500 85.85 85.90 84.4088.75
+MMLU-Pro 48.12 47.27 46.5549.10
+Average60.05 60.50 60.4564.81
+Change – +0.45 +0.40 +4.76
+Table 6: Accuracy of MiniCPM5-1B </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 10 lists the sampling parameters used for evaluation and training. For evaluation, we use the
+parameters recommended for each model family, namely Qwen3 in thinking mode (Yang et al., 2025),
+19
+MiniCPM5-1B (Xiao et al., 2025), and Ouro (Zhu et al., 2025). For the models adapted from Qwen3
+(LoopUS, TaH, TaH2, and Reprise), we follow the same sampling parameters. We sample up to 32,768
+tokensperresponse. Table12liststhenumberofproblems, repeats,andsamplesforeachevaluationtask.
+Task Problems Repeats Samples</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +381,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +397,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-30</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-31 05:45:29</li><li>Last seen by Paper Scout: 2026-12-31 05:52:54</li></ul>
-            <ul><li>arXiv: 2612.48999</li><li>arXiv IDs: 2612.48999</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-30</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-31 05:45:29</li><li>Last seen by Paper Scout: 2027-01-02 05:53:13</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.48999</li><li>arXiv: 2612.48999</li><li>OpenAlex: W7255419538</li><li>arXiv IDs: 2612.48999</li><li>OpenAlex IDs: W7255419538</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

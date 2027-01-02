@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks</h1>
           <p class="hero-copy">Longchao Da, Yuying Wang, Peiyang Hong, Abhishek Tiwari, Mengnan Zhao, Juan Carlos Angeles Ceron, Nandhini Kohareswaran, Ritwik Saxena</p>
           <div class="paper-detail-actions">
@@ -39,8 +39,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.48121">arXiv</a></div>
+            <ul><li>arXiv</li><li>OpenAlex</li></ul>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.48121">DOI</a><a href="https://arxiv.org/abs/2612.48121">arXiv</a><a href="https://openalex.org/W7255281185">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,307 @@
             <p>As small language models (SLMs) are shown to have strong semantic understanding across various tasks, they are increasingly deployed in service scenarios (SLM-as-Service), placing stringent requirements on inference throughput. However, the commonly used reasoning-first paradigm introduces substantial autoregressive...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a compelling and well-controlled study demonstrating that reasoning can serve as privileged training-time supervision rather than an inference-time prerequisite. The evaluation includes thorough ablations, data-efficiency scaling, teacher-strength analysis, leakage-free data partitioning, and clear throughput profiling across multiple domains.</p>
+      <p>The authors explicitly acknowledge limitations, including restriction to discrete/canonical-label decision spaces rather than open-ended generation, increased memory footprint during large-batch prefill with unoptimized logit projections, and seed sensitivity in baseline listwise ranking comparisons.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:31:39.661224+00:00.</p>
+        <p>Coverage: 110247 of 110247 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remaining mandatoryduring inference.
+To achieve this, we proposeReasoning-Privileged Answer-First(RPAF), a training framework in which a frozen
+teacher predicts after observing a rationale, while an answer-first student must predict directly from the
+original input. RPAF transfers the teacher&#x27;s reasoning-informed distribution only over the task labels at the
+decision position. We further introduce a correctness gate that suppresses distillation when the teacher&#x27;s
+predicted class disagrees with the ground-truth label. The student is therefore trained to benefit from
+reasoning-informed supervision without requiring the rationale before making its own decision. Unlike
+rationale distillation methods that teach a smaller model to reproduce or shorten reasoning traces (Hsieh et al.,
+2023; Ho et al., 2023; Magister et al., 2023; Chen et al., 2025), RPAF moves rationale generation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exploits this new output structure to address theinference
+cost. The framework is also orthogonal to serving optimizations such as speculative decoding and efficient
+KV-cache management (Leviathan et al., 2023; Kwon et al., 2023): these methods accelerate autoregressive
+generation, whereas our default decision path removes autoregressive generation altogether.
+Our main contributions are:
+• We identifyoutput orderingas an inference-design dimension for language-model decision tasks and
+show how answer-first prediction moves reasoning outside the decision-time critical path.
+• We proposeReasoning-Privileged Answer-First(RPAF), which transfers a reasoning-informed teacher
+distribution to an answer-first student using restricted task-label distillation and a correctness gate.
+• We introducePrefill-Softmax Inference(PSI), which directly reads the task-label distribution from
+a single prefill </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RPAF transfers the reasoning-informed decision distribution of a privileged teacher into an answer-first
+student. The teacher is allowed to condition on the training rationale ri before predicting the label, while the
+student must predict the same label directly fromx i.
+The resulting asymmetric training problem is
+pS(y|x)≈p T(y|x,r),
+where the privileged variableris available only during training.
+Reasoning-privileged teacher.We first obtain a reasoning-first teacher fθT using the conventional output
+ordering
+ψRF(y,r):=ϕ(&quot;Reasoning: &quot;)∥ϕ(r)∥ϕ(&quot;\nAnswer: &quot;)∥ϕ(ν(y)). (5)
+After training, the teacher parametersθ T are frozen.
+During RPAF training, the teacher does not autoregressively generate a rationale. Instead, the annotated
+training rationale ri is supplied directly as privileged teacher-forced context. The teacher therefore provides a
+reasoning-conditioned decision distribution </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks8
+Answer-first student.The student receives no rationale before its decision. Its label-position prefix is
+˜︁x Si :=π(x i)∥αmodel∥ϕ(&quot;Answer:&quot;), (9)
+with next-token logits
+ℓSi :=f θ(︁˜︁x Si )︁[−1, :]. (10)
+The corresponding student posterior over task labels is
+pSi (yc):=p S(yc |x i) = exp(ℓSi,vc )∑Cj=1 exp(ℓSi,vj ) ,c=1, . . . ,C. (11)
+For each training example i, pTi and pSi are distributions over the same C-class output space. The teacher
+evaluates the decision after conditioning on the privileged rationale ri, whereas the student produces its
+decision distribution directly fromx i in the answer-first setting.
+Correctness-gated distillation.Although privileged reasoning generally provides a stronger basis for the
+decision, the teacher may still make mistakes. Unconditionally imitating its </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distribution could therefore
+transfer an incorrect class preference to the student.
+We introduce a correctness gate
+gi :=1{arg max
+y∈Y
+pTi (y) =yi}, (12)
+whereg i =1 only when the teacher&#x27;s restricted task-label argmax agrees with the ground-truth class.
+The reasoning-privileged distillation loss is
+LKD = ∑Ni=1 gi KL (︁pTi ∥p Si )︁
+max
+(︂
+1, ∑Ni=1 gi
+)︂ . (13)
+If the teacher is incorrect, gi = 0 and its distillation contribution is removed. The student nevertheless
+continues to receive direct supervision from the ground-truth label. We normalize the distillation loss by the
+number of teacher-correct examples rather than by the full batch size, so that the effective strength of the KD
+term is not coupled to the fraction of examples that survive the correctness gate. If no example survives the
+gate, the KD term is set to zero.
+Importantly, eq. (13) transfers only the teacher&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distribution over the C task classes. RPAF therefore distils
+the teacher&#x27;sdecision geometryrather than attempting to reproduce its complete language-model distribution.
+This restricted output space also exactly matches the logits consumed later by PSI.
+Answer-first supervised objective.We retain the supervised objective defined in Eq. (4) with the answer-
+first target ψAF(yi, ri). Prompt tokens are excluded from the loss, and all unmasked response tokens, including
+the answer, rationale, and formatting tokens, receive equal per-token weights.
+RPAF objective.The complete training objective combines answer-first supervised fine-tuning with
+correctness-gated reasoning-privileged distillation:
+LRPAF =L AF-SFT +βL KD. (14)
+We use β= 1.0 in all main experiments. Setting β= 0 removes the privileged teacher signal and recovers
+ordinary answer-first supervised fine-tuning. We do not introduce or </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The answer-first structure places the class decision immediately after the fixed &quot;Answer:&quot; prefix. We exploit
+this property withPrefill-Softmax Inference(PSI), which directly reads the class posterior from the prefill logits
+without generating any output token.
+Prefill prefix.For a test inputx, define
+˜︁x:=π(x)∥α model∥ϕ(&quot;Answer:&quot;)∈ VL, (15)
+whereL=| ˜︁x|.
+By construction, the next token after ˜︁xis the canonical task label in the answer-first training target.
+Single forward pass.We perform one forward pass and read the logits at the final prefix position:
+ℓ:=f θ(˜︁x)[−1, :]∈R |V |. (16)
+No output token is sampled or generated, no autoregressive decode loop is entered, and the KV cache
+produced during prefill may be discarded immediately.
+Restricted softmax over task labels.We extract theClogits corresponding toV Y and compute
+pθ(yc |x) = exp(ℓvc )∑Cj=1 exp(ℓvj ) ,c=1, . . . ,C. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>entity-matching studies (Mudgal et al., 2018; Li et al., 2020). The original
+data are distributed through the pyJedAI benchmark collection.2
+A naive dataset-wise random split is unsafe because several benchmarks reuse records from the same source
+tables. We therefore canonicalize shared records across all eight datasets, join gold links into global connected
+components, and assign each component to exactly one split. This produces 32,340 training pairs, 4,744
+2https://github.com/AI-team-UoA/pyJedAI</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>class-token mappingν
+21: ˜︁x←π(x)∥α model∥ϕ(&quot;Answer:&quot;)
+22:ℓ←f θ(˜︁x)[−1, :]▷single prefill
+23:forc=1, . . . ,Cdo
+24:z c ←ℓ ν(yc)
+25:end for
+26:p←softmax([z 1, . . . ,zC])
+27: ˆ︁y←arg max yc∈Y p(yc)
+28:c←max yc∈Y p(yc)
+29:return( ˆ︁y,c)▷zero autoregressive decode
+validation pairs, and 9,712 test pairs, with approximately 25% positive and 75% negative pairs in each
+split. The resulting split has zero cross-split overlap in exact entity identifiers, content-identical entities,
+ordered pairs, and unordered or reversed pairs. All rationale generation, pseudo-labeling, self-supervised
+pretraining, vocabulary construction, threshold tuning, and checkpoint selection are restricted to the training
+and validation partitions; the test set is used only for the final evaluation.
+Evaluation metrics.For each benchmark, we report positive-class precision, recall, and F1, using &quot;same
+entity&quot; as the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks13
+Method AB AG DA DS IM IT TT WA Mean
+Traditional Teacher 96.074 91.684 99.056 96.849 99.256 86.708 92.543 91.195 94.170
+Answer-only SFT 95.260 92.85799.37097.495 99.382 87.366 92.898 92.903 94.691
+Answer-first SFT 94.907 88.000 99.368 97.332 99.007 86.938 92.070 91.694 93.665
+RPAF Decode (Ours) 96.347 92.662 99.370 97.561 99.379 88.344 92.720 93.464 94.981
+RPAF PSI (Ours) 96.347 92.693 99.370 97.458 99.379 88.344 92.720 93.160 94.934
+GPT-5.697.011 97.08399.058 96.888 98.893 86.000 91.08297.764 95.472
+AttendEM-DeBERTa (clean-room)† 94.945 92.897 99.29897.850 99.50586.756 92.753 93.178 94.648
+LEMONADE-local (corrected)† 93.473 91.315 98.887 97.013 99.098 87.069 92.270 93.456 94.073
+Flan-T5-BL (label-only control)‡ 93.210 80.339 99.227 97.291 98.758 85.830 91.615 92.461 92.341
+Ditto 90.708 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with training, threshold tuning,
+and checkpoint selection conducted without access to the test set. We preserve the intended supervision
+regime of each baseline to ensure a fair comparison. For AttendEM, we construct an independent reproduc-
+tion following its published architecture and training protocol. For LEMONADE, we adapt the released
+implementation and correct evaluation issues related to counterfactual embeddings, checkpoint selection,
+and threshold tuning. Both methods retain their original training protocol for individual datasets and are
+evaluated across three random seeds.
+RPAF training setup.The reasoning-first teacher, Answer-only SFT, Answer-first SFT, and RPAF student all
+start from Gemma-3-1B-it and use the same LoRA configuration: rank 256, scaling parameter 512, dropout
+0.05, learning rate 10 −4, 3% warmup, maximum sequence length 1,024, and seed 42. Training uses </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generating an output token. Since both interfaces use the same trained student,
+their comparison isolates the effect of replacing decoding with PSI.
+Results.Table 1 shows that GPT-5.6 obtains the highest overall mean F1 (95.472), while RPAF Decode
+ranks second overall and first among locally deployable models (94.981), only 0.491 percentage points
+behind the frontier model. RPAF PSI reaches 94.934 mean F1, a reduction of only 0.047 points from full
+answer-first decoding despite generating no output token. RPAF Decode outperforms AttendEM-DeBERTa,
+LEMONADE-local, Sudowoodo, Flan-T5-BL, HierGAT, and Ditto in Mean F1. RPAF PSI also achieves higher
+Mean F1 than all evaluated locally deployable baselines while eliminating autoregressive decoding. Both
+RPAF variants improve over the reasoning-first teacher and Answer-first SFT.
+Although Answer-only SFT provides a strong baseline for entity </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PSI
+generates zero output tokens. Peak memory is measured as the maximum allocated GPU memory across the
+evaluated batch sizes.
+For a benchmark containingNqueries and measured inference timeT, we define throughput as
+QPS= NT . (30)
+At each batch size, the relative speedup of PSI over ordinary RPAF decoding is defined as
+Speedup(B) = QPS(RPAF PSI,B)QPS(RPAF Decode,B) . (31)
+All throughput values reported in Figure 3 are directly measured rather than extrapolated from smaller batch
+configurations.
+Throughput scaling.As shown in Figure 3(a), RPAF PSI achieves the highest throughput at every evaluated
+batch size. In the online setting (B= 1), PSI processes 36.188 queries per second, compared with 0.718 QPS
+for ordinary RPAF Decode, yielding a 50.38× speedup. Figure 3(b) further shows that the speedup remains
+50.42× at B= 8 and 32.34× at B= 16. At larger batch sizes, autoregressive decoding </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RPAF PSI
+36.19
+203.63
+240.68 226.60 211.59
+193.47
+8.53
+60.21
+102.78
+147.70
+181.94 190.79
+1 8 16 32 64 128
+Batch size (ordered settings)
+50.4× 50.4×
+32.3×
+16.8×
+9.2×
+4.7×
+(b) Speedup over RPAF Decode
+Figure 3: Inference throughput and relative speedup across different batch sizes on a single AMD MI300X
+GPU.(a)Throughput scaling of five inference methods using the same Gemma-3-1B backbone and identical
+evaluation inputs. Each point represents the mean throughput over three runs, with error bars indicating one
+standard deviation. RPAF PSI achieves the highest throughput at every evaluated batch size and reaches a
+peak of 240.68 QPS at batch size 16.(b)Relative speedup of RPAF PSI over ordinary RPAF decoding using
+the same trained checkpoint. The throughput advantage is particularly pronounced at small batch sizes,
+reaching approximately 50.4× at batch sizes 1 and 8, while remaining </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>versus 94.981), while generating zero output tokens and improving
+throughput by 16.83× at batch size 32 and 50.38 × at batch size 1. The benefit of RPAF therefore extends
+beyond reordering the answer and rationale. By exposing the decision directly through the output probability
+distribution, RPAF enables efficient inference without autoregressive generation, while preserving the option
+to generate a rationale when needed.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks17
+Table 2: Ablation of output order, rationale supervision, reasoning-privileged distillation, and PSI on the
+leakage-free V2 benchmark. R denotes the rationale and A denotes the answer. ∆ Macro is relative to ordinary
+Answer-first SFT. Bold and underline denote the best and second-best quality, respectively.
+Method Training target Privileged KD Decision interface Macro-F1 Micro-F1∆Macro Tokens/query
+Traditional TeacherR→ANo Decode 94.170 95.269+0.506 44.559
+Answer-only SFTANo Decode 94.691 95.786+1.027 3.000
+Answer-first SFTA→RNo Decode 93.665 95.021 0.000 44.158
+RPAF DecodeA→RYes Decode94.981 95.945+1.31645.586
+RPAF PSIA→RYes PSI 94.934 95.908 +1.2690.000
+responsible for these results:How do output ordering, rationale supervision, reasoning-privileged distillation, and
+zero-decode </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaching 94.691
+macro-F1 and 95.786 micro-F1. It outperforms ordinary Answer-first SFT by 1.027 macro-F1 points while
+generating only three tokens per query. This shows that adding a post-answer rationale does not by itself
+improve the decision boundary; in fact, the longer generative target can make ordinary answer-first training
+harder. Consequently, RPAF&#x27;s gain should not be attributed merely to retaining a rationale in the output.
+The rationale is useful when it acts as privileged teacher information during training, rather than simply as
+additional tokens for the student to generate.
+Effect of reasoning-privileged distillation.Adding the correctness-gated privileged KL term to Answer-
+first SFT increases macro-F1 from 93.665 to 94.981 and micro-F1 from 95.021 to 95.945. The gains of 1.316
+macro points and 0.924 micro points constitute the largest controlled improvement in the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>micro-F1 by 0.037 points, while reducing generated tokens from 45.586
+to zero. The two interfaces agree on 99.959% of the 9,712 test predictions; Decode is uniquely correct on three
+pairs and PSI is uniquely correct on one pair. Dataset-level F1 is identical on five of the eight benchmarks,
+with only small differences on Amazon–Google, DBLP–Scholar, and Walmart–Amazon.
+This near-equivalence confirms that PSI is primarily an inference-interface optimization rather than a separate
+quality-enhancement component. The quality gain comes from RPAF training, while PSI exposes that learned
+decision through a zero-decode path. Together with the throughput results in Figure 3, this yields a clean
+decomposition: privileged distillation recovers and improves answer-first quality, and PSI converts the
+resulting answer position into a high-throughput decision interface.
+Answer to RQ3.The ablation </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>collapse under extremely limited data and optimization budgets.
+Second, Figure 4(b) illustrates rapid performance recovery followed by diminishing returns. With only 25%
+of the training data, RPAF recovers nearly 99% of its full-data F1, suggesting that most of its decision quality
+can be achieved with substantially fewer student training examples.
+Third, RPAF achieves the highest observed F1 among the evaluated methods at every training fraction from
+5% to 100%. Notably, RPAF trained with only 25% of the student training data surpasses all evaluated
+baselines trained with the complete dataset.
+Answer to RQ4.Reasoning privileged supervision improves student data efficiency, allowing RPAF to
+achieve competitive decision quality with substantially fewer training examples, although its effectiveness
+remains limited under the evaluated extreme low resource setting.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks22
+Table 6: Four-class test accuracy (%). Trained methods report mean ± sample standard deviation over three
+seeds. Untouched base results are single evaluations. AO, AF, and RPAF use direct four-way readout; RF and
+the reasoning-first base generate a rationale before the answer. ScienceQA uses the four-choice official-caption
+text protocol. Bold indicates the highest mean accuracy, not statistical significance.
+Method ScienceQA LogiQA 2.0
+Base, direct classification 49.60 34.03
+Base, reasoning-first decoding 53.88 31.23
+AO SFT 82.27±1.21 41.20±1.70
+RF SFT 79.71±0.55 40.18±1.61
+AF SFT, no KD 79.65±0.60 45.59±1.06
+RPAF–PSI82.40±1.9750.04±0.51
+tion of full multimodal ScienceQA. The matched training, validation, and test sets contain 2,467/890/1,004
+examples for ScienceQA and </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one canonical answer token. PSI obtains the prediction
+directly from the four next-token logits:
+ˆyPSI =arg maxc∈C zc(x). (32)
+Thus, extending RPAF to four classes does not require an additional classification head or any generated
+output tokens.
+Accuracy results.Table 6 shows that RPAF remains effective in the four-class setting, although the accuracy
+benefit depends on the benchmark. The clearest improvement occurs on LogiQA 2.0, where RPAF reaches
+50.04 ± 0.51%, compared with 41.20± 1.70% for AO and 45.59± 1.06% for AF without KD. The corresponding
+improvements are 8.84 and 4.45 percentage points. Using 10,000 paired bootstrap resamples over training
+seeds and option-order-invariant test-case clusters, the adjusted intervals are [5.53, 12.03] and [1.47, 7.32]
+percentage points, respectively. Both intervals exclude zero. The statistical analysis retains the original
+within-dataset </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>family-wise correction over all three prespecified contrasts.
+The ScienceQA result is more modest. RPAF obtains 82.40 ± 1.97%, only 0.13 percentage points above AO.
+Although its mean accuracy exceeds AF without KD by 2.76 points, the adjusted interval for that difference is
+[−0.23, 5.76] and includes zero. Consequently, ScienceQA does not establish a robust accuracy advantage.
+These results support the applicability of RPAF to four-class decisions, but not a claim of uniform quality
+improvement across all multi-class tasks.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks23
+Table 7: Four-class inference efficiency on one AMD MI300X GPU per dataset, using BF16 inference with
+unmerged LoRA adapters. QPS is synchronized model-call throughput. The same 64 label-independent
+test IDs are used for all readouts, with three excluded warmup batches. Values are averaged over three
+seeds. One-token comparisons use the same RPAF checkpoints; RF denotes the RF-SFT baseline with full
+reasoning-first generation. Speedups are means of paired per-seed ratios, not ratios of rounded mean QPS.
+Dataset Batch PSI QPS↑One-token QPS↑Speedup vs. one-token Speedup vs. RF
+ScienceQA 1 17.58 15.73 1.12×47.00×
+ScienceQA 8 128.08 117.01 1.10×138.30×
+ScienceQA 32 271.63 253.95 1.07×95.64×
+LogiQA 2.0 1 17.85 16.31 1.10×121.17×
+LogiQA 2.0 8 132.63 125.28 1.06×154.16×
+LogiQA 2.0 32 240.87 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>main AO and AF baselines on LogiQA 2.0,
+while ScienceQA shows no robust accuracy improvement. PSI preserves the constrained one-token decisions
+and offers a modest additional throughput benefit over that decoding baseline, alongside much larger
+savings relative to full reasoning generation. The supported conclusion is thereforefunctional generalization to
+four-class decisions with task-dependent quality gains, rather than universal superiority across arbitrary class
+counts, benchmarks, or backbone families.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning-Privileged Answer-First Tuning: Zero-Decode Language Models for Efficient Decision Tasks25
+Table 8: Listwise relevance ranking performance measured by nDCG@10 ×100. All learned methods use the
+same Gemma-3-1B backbone and training setup. Results are reported as mean ± sample standard deviation
+over three seeds. The original first stage retrieval performance serves as an external reference target rather
+than a baseline using the same backbone. Bold indicates the highest mean among the evaluated learned
+rerankers in each column. Bold does not indicate statistical significance or state of the art performance.
+Custom12 is reported separately from official benchmarks.
+Method TREC-DL5 BEIR4 BRIGHT12 R2MED8 Custom12
+First stage retrieval reference (target)
+BM25 / Dense Retrieval 39.26 47.83 30.44 24.92 –
+Learned rerankers using Gemma-3-1B
+AF SFT 31.83±4.42 26.00±7.57 8.72±1.89 </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>collections.
+Results and interpretation.Table 8 shows that RPAF achieves the highest mean nDCG@10 across three
+seeds among all evaluated learned rerankers using the same Gemma backbone in each of the five benchmark
+groups.
+Compared with conventional answer first SFT, RPAF improves nDCG@10 from 31.83 to 39.96 on TREC-DL5
+and from 26.00 to 43.77 on BEIR4, corresponding to relative improvements of 25.5% and 68.3%, respectively.
+The gains also extend to BRIGHT12 (97.2%), R2MED8 (48.8%), and Custom12 (73.2%).
+These results show that reasoning privileged supervision consistently improves the observed listwise ranking
+performance of the 1B student compared with conventional answer first SFT. RPAF also achieves the highest
+mean performance across the three seeds among the evaluated alternative ranking objectives.
+The original retrieval rankings provide an additional perspective on the achieved </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ranking quality. RPAF
+exceeds the original retrieval ranking on TREC-DL5 and approaches its performance on BEIR4, while
+remaining below the retrieval references on BRIGHT12 and R2MED8. The latter benchmarks use larger dense
+retrieval models, including ReasonIR-8B and E5-Mistral-7B. These comparisons provide performance targets
+rather than evidence of equivalent model capacity or overall retrieval efficiency.
+The results also have limitations. FIRST exhibits substantial variation across random seeds, and its model
+trained with seed 43 outperforms the corresponding RPAF model in every reported group. Consequently,</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.While RPAF demonstrates promising results across different decision tasks, several limitations
+remain. First, the current formulation primarily targets tasks with well-defined decision spaces and canonical
+label tokens. Extending this paradigm to open-ended generation and sequential decision making requires
+further investigation. Second, the observed quality improvements vary across tasks, and further evaluation
+across student architectures, model scales, and supervision regimes would help establish the broader
+applicability of RPAF.
+Comparison with emerging decision models.Recent decision models, such as Jev and Microsoft-Decision-
+1.1, have demonstrated the practical value of directly producing structured decisions without autoregressive
+text generation. While these models offer fast and cost-efficient inference, their decision-oriented interfaces
+do not natively support </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +373,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +389,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-30</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-31 05:45:59</li><li>Last seen by Paper Scout: 2026-12-31 05:53:14</li></ul>
-            <ul><li>arXiv: 2612.48121</li><li>arXiv IDs: 2612.48121</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-30</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-31 05:45:59</li><li>Last seen by Paper Scout: 2027-01-02 05:53:15</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.48121</li><li>arXiv: 2612.48121</li><li>OpenAlex: W7255281185</li><li>arXiv IDs: 2612.48121</li><li>OpenAlex IDs: W7255281185</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

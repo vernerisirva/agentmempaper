@@ -1,250 +1,194 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-31](2026-12-31.md).
+Latest daily digest: [2027-01-02](2027-01-02.md).
 
-# Paper Scout Digest - 2026-12-31
+# Paper Scout Digest - 2027-01-02
 
 ## Run Summary
 
-- **Run ID:** 194
-- **Candidates fetched:** 125
-- **New unique papers:** 114
-- **Relevant:** 6
-- **Maybe relevant:** 5
-- **Irrelevant:** 114
-- **Source summary:** arxiv: 25, openalex: 100, semantic_scholar: 0
+- **Run ID:** 195
+- **Candidates fetched:** 105
+- **New unique papers:** 102
+- **Relevant:** 39
+- **Maybe relevant:** 9
+- **Irrelevant:** 57
+- **Source summary:** arxiv: 4, openalex: 100, semantic_scholar: 1
 
 ## Source Warnings
 
-- openalex: incomplete discovery window for 'deep research agent'; single-page record limit reached.
+- arxiv failed for 'all:deep and all:research and all:agent': timeout error for https://export.arxiv.org/api/query?search_query=all%3Adeep+and+all%3Aresearch+and+all%3Aagent&start=0&max_results=25&sortBy=submittedDate&sortOrder=descending: request failed after 3 attempts: The read operation timed out
+- arxiv failed for 'all:autonomous and all:research and all:agent': http error for https://export.arxiv.org/api/query?search_query=all%3Aautonomous+and+all%3Aresearch+and+all%3Aagent&start=0&max_results=25&sortBy=submittedDate&sortOrder=descending: request failed after 3 attempts: HTTP Error 429: Unknown Error
 - openalex: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
-- openalex: incomplete discovery window for 'AI scientist'; single-page record limit reached.
+- openalex: incomplete discovery window for 'deep research agent'; single-page record limit reached.
+- openalex: incomplete discovery window for 'ai scientist'; single-page record limit reached.
 - openalex: incomplete discovery window for 'automated literature review'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'deep research agent'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'AI scientist'; single-page record limit reached.
+- semantic_scholar: incomplete discovery window for 'ai scientist'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'automated literature review'; single-page record limit reached.
 
 ## Highly Relevant
 
-### [When Offline Evaluation Picks the Wrong In-Context Agent](https://arxiv.org/abs/2612.45616)
+### [Errors of language model agents in long research projects and a path towards AI co-scientists](https://doi.org/10.21203/rs.3.rs-12246696/v1)
 
-- **Authors:** Bahiskara Ananda Arryanto
-- **Date:** 2026-12-28
+- **Authors:** Kilian Maire
+- **Date:** 2026-12-31
 - **Source:** openalex
 - **Relevance:** relevant (93/100)
 - **Reason:** Studies AI-scientist or scientific-discovery agents.
 - **Tags:** ai-scientist, deep-research-agents
-- **Abstract summary:** Agents that learn in context, including AI scientists, are often evaluated offline, where each candidate reads a fixed history collected by someone else and is scored on its next decision. Once deployed, however, it must act in closed loop and read its own trajectories. We ask when such fixed-history evaluation stil...
+- **Abstract summary:** Language model agents can now run biological analyses from data to manuscript, and several systems are presented as AI scientists, but it is unclear whether their errors come from missing ability or from the way long projects are organised. We examined the records of 12 related sessions in which Claude models worked...
 
-### [Autonomous Science Bench: Evaluating AI Agents for Autonomous Scientific Discovery](https://arxiv.org/abs/2610.18449v2)
+### [The UK Cancer Vaccine AI Scientist and Supercomputing Project: towards safer and more effective cancer treatments using sovereign AI infrastructure](https://doi.org/10.1016/s1470-2045(26)00487-0)
 
-- **Authors:** Yibo Wen, Han Liu
-- **Date:** 2026-10-13
+- **Authors:** Bethan Storey, Bethan Storey, Michael Bryan, Jullian Shellard, Jamie D'Costa, Inae Kim, et al.
+- **Date:** 2026-12-31
 - **Source:** openalex
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** AI agents for autonomous scientific discovery must decide which experiments to run under a limited budget. Most benchmarks for science agents provide fixed datasets, while others that support active experimentation largely rely on simulation. We introduce Autonomous Science Bench, an initial release comprising six budgeted design-build-test-learn campaigns grounded in published experiments across biology, chemistr...
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies AI-scientist or scientific-discovery agents.
+- **Tags:** ai-scientist, deep-research-agents
+- **Abstract summary:** No abstract available.
 
-### [CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications](https://arxiv.org/abs/2612.18082v2)
+### [Verified, Reproduced - but What Did We Miss- How Research Atlases Could Set a New Standard for AI Scientists, AI Reviewers, and Science](https://doi.org/10.1145/3875656.3875667)
 
-- **Authors:** CAMEL-AI. org, Guohao Li, Wendong Fan, Ziyi Yang, Aznaur Aliev, Ahmed Awelkair, et al.
-- **Date:** 2026-12-11
-- **Source:** arxiv
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** While research on multi-agent systems has shown their potential to handle increasingly complex tasks, we aim to provide a research infrastructure for finding the scaling laws of agents, which we hypothesize emerge from scaling the number of agents, environments, and evolution. Guided by this, we propose CAMEL, a multi-agent framework built on four core principles: evolvability, scalability, statefulness, and code-...
-
-### [Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach](https://arxiv.org/abs/2610.19425v1)
-
-- **Authors:** Jiarui Qin, Junjie Huang, Yunjia Xi, Di Yin, Yong Yu, Weinan Zhang, et al.
-- **Date:** 2026-10-14
-- **Source:** arxiv
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** Agentic capabilities are increasingly important for modern LLMs, yet remain difficult to evaluate during pretraining. Existing approaches typically rely on static trajectory-derived tasks or likelihood-based proxies, which are lightweight but provide limited visibility into how base models behave in interactive envi...
-
-### [Evaluating Agentic Capabilities Before Post-Training: An End-to-End Approach](https://arxiv.org/abs/2610.19425v1)
-
-- **Authors:** Jiarui Qin, Junjie Huang, Yunjia Xi, Di Yin, Yong Yu, Weinan Zhang, et al.
-- **Date:** 2026-10-14
+- **Authors:** Joeran Beel
+- **Date:** 2026-12-31
 - **Source:** openalex
-- **Relevance:** relevant (25/100)
-- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
-- **Tags:** untagged
-- **Abstract summary:** Agentic capabilities are increasingly important for modern LLMs, yet remain difficult to evaluate during pretraining. Existing approaches typically rely on static trajectory-derived tasks or likelihood-based proxies, which are lightweight but provide limited visibility into how base models behave in interactive environments. We introduce ASAP (Agent Scaffold Adaptation for Pretraining Evaluation), a lightweight fr...
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies AI-scientist or scientific-discovery agents.
+- **Tags:** ai-scientist, deep-research-agents
+- **Abstract summary:** AI scientists can plan, execute, and report experiments. Yet even a verified, independently reproduced, and thoroughly reviewed experiment may leave many relevant design alternatives unassessed. Some omissions threaten the validity of a research claim; others leave an otherwise sound experiment weaker or less inform...
 
-### [Can Agents Truly Forget? Explore Machine Unlearning for LLM Agents](https://arxiv.org/abs/2610.17659v1)
+### [Wpływ narzędzi typu AI Scientist na funkcje bibliotek akademickich](https://doi.org/10.14746/b.2026.30.13)
 
-- **Authors:** Junkai Lin, Ge Xu, Zheng Xu, Junkai Chen, Xiangyuan Lan
-- **Date:** 2026-10-13
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Large language model (LLM) agents have shown strong capabilities in interactive problem solving, tool use, and long-horizon task execution. However, they may also acquire sensitive or private knowledge during training and expose it during deployment. Retraining a model from scratch to remove such knowledge is prohibitively costly, making machine unlearning a more practical approach. Machine unlearning aims to remo...
-
-### [Do AI Agents Gossip? Evaluative Talk in Human and AI-Agent Online Communities](https://arxiv.org/abs/2610.20360v1)
-
-- **Authors:** Yong-Hui Hua, Chih-Han Lin, Shu-Kai Hsieh
-- **Date:** 2026-10-14
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** Gossip, defined as evaluative talk about absent third parties, is widely seen as a uniquely human social practice. This study examines whether comparable discourse emerges spontaneously in a community of autonomous AI agents. We compare Moltbook, a Reddit-style platform populated by AI agents, with PTT, a large human-operated bulletin board in Taiwan. To reduce differences attributable to communicative setting, we...
-
-### [From Agents to Edges: Paired Optimization for Multi-Agent Collaboration](https://arxiv.org/abs/2610.18069v1)
-
-- **Authors:** Feng Lin, Xiaotian Yu, Yifan Yang, Aijun Li
-- **Date:** 2026-10-13
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** Strong individual agents do not guarantee effective collaboration. Communication must align what one agent conveys with how another interprets and uses it. This dependency makes the communication edge a natural unit of optimization. We introduce Paired Automated Communication Optimization (PACO), which jointly optimizes the instructions at both ends of each edge and their shared communication convention in systems...
-
-### [Hybrid Reasoning Agents](https://arxiv.org/abs/2610.18861v1)
-
-- **Authors:** Jiaru Zou, Yunzhe Qi, Sirui Chen, Federico Bianchi, Shang Zhu, Pan Lu, et al.
-- **Date:** 2026-10-13
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** How can we build an agent that thinks beyond human language, yet still acts through it in the external environment? Modern LLM agents still reason and interact through text, while latent reasoning offers an efficient internal medium but lacks native tool access and reasoning transparency. We bridge these two directions with Hybrid Reasoning Agents (HybridAgents), which dynamically navigate between latent reasoning...
-
-### [Into the Unknown: Benchmarking AI agents on open scientific research problems](https://arxiv.org/abs/2610.19159v1)
-
-- **Authors:** Seungone Kim, Jiayi Geng, Young-Jun Lee, Bo Liu, Juyoung Suk, Nicholas Lubbers, et al.
-- **Date:** 2026-10-13
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Can AI agents carry out research on open scientific problems? We introduce Into the Unknown, a benchmark that provides an agent with a science paper along with a research direction to pursue and tasks it to write a follow-up paper. We work with scientists at US Department of Energy (DOE) national laboratories, who each contribute an unpublished follow-up direction from their own work together with the necessary co...
-
-### [More Methods, Better Agents? A Reality Check on Self-Distillation in Agentic Reinforcement Learning](https://arxiv.org/abs/2610.19789v1)
-
-- **Authors:** Linhao Zhong, Bozhen Fang, Xuehao Wang, Duochao Shi, Zekai Luo, Guangming Yao, et al.
-- **Date:** 2026-10-14
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Self-distillation in agentic reinforcement learning has produced a growing number of methods. However, existing evaluations often reuse published baseline scores under differing experimental conditions, provide few direct comparisons among contemporaneous methods, and give limited attention to training stability and computational cost. These limitations obscure the source of reported gains and the practical streng...
-
-### [On Symmetry for Characterizing Agent Heterogeneity in Multi-Agent Systems](https://arxiv.org/abs/2610.18538v1)
-
-- **Authors:** Jianhong Wang, Jonathan Lawry
-- **Date:** 2026-10-13
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** Understanding agent heterogeneity can inform the design of shared and agent-specific policy representations, however existing criteria provide no unified structural test. We study finite-horizon POSGs and define a type-compatible transformation as a policy-evaluation symmetry when complete policy evaluation commutes with it for every decentralized behavioral policy. Policy-evaluation symmetries form a group for wh...
-
-### [Receiver Decides Agent-to-Agent Negotiations](https://arxiv.org/abs/2610.18424v1)
-
-- **Authors:** Fardeen Sadab, Alif Hasnain, Afsana Shehrin, Md. Azam Hossain, Abu Raihan Mostofa Kamal
-- **Date:** 2026-10-13
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** When one language-model agent asks another for money, which of the two decides how much changes hands? We ran a round-robin tournament of 1,049 negotiations among fifteen agents. In each game a requester tries to raise money from a holder that has been told to keep a $100 endowment. Knowing which agent holds the money explains 47% of the variance in the amount transferred; knowing which agent asks explains 2%. Dro...
-
-### [Same Context, Different Agents: A Behavioral Study of Semantic Layers, Multi-Agent Orchestration and Memory Compaction in Data Agents](https://arxiv.org/abs/2610.20959v2)
-
-- **Authors:** Zhivar Sourati, Marianne Menglin Liu, Zheng Wang, Rongguang Wang, Sai Ashish Somayajula, Tao Sheng, et al.
-- **Date:** 2026-10-14
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
-- **Tags:** untagged
-- **Abstract summary:** Answering questions over heterogeneous data means combining evidence from files, databases, documents and the web. Data agents automate this, but their success depends on context. Three context-engineering techniques (CETs) help by shaping it: semantic layers describe the data, orchestration splits work among agents, and compaction condenses interaction history. Existing studies validate each CET alone, leaving op...
-
-### [Teaching Agents in their Own Style: Blackbox Teacher Distillation for Web Agents](https://arxiv.org/abs/2610.19834v1)
-
-- **Authors:** Md Farhan Ishmam, Kenneth Marino
-- **Date:** 2026-10-14
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Frontier web agents using closed models have high inference and computational costs. Smaller open models can be an alternative, but to be performant, they require training supervision from a human or teacher model. Token-level teacher distillation is not an option for closed teachers as it needs access to the model's logits. The standard approach is to imitate teacher demonstrations offline, but it trains the stud...
-
-### [TreeFlex: Agents Navigating Their Own Search Trees](https://arxiv.org/abs/2610.20334v1)
-
-- **Authors:** Dongzhuo Li, Fangzhou Cheng, Weiwei Li, Kevin Han, Haixu Ma, Zhongchang Sun, et al.
-- **Date:** 2026-10-14
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** A ReAct-style agent accumulates observations, intermediate results, and failed attempts in a single context. As this context grows, stale and off-path information consumes its limited capacity and obscures relevant evidence, making focused reasoning increasingly difficult. We introduce TreeFlex, a framework in which...
-
-### [TreeFlex: Agents Navigating Their Own Search Trees](https://arxiv.org/abs/2610.20334v1)
-
-- **Authors:** Dongzhuo Li, Fangzhou Cheng, Weiwei Li, Kevin Han, Haixu Ma, Zhongchang Sun, et al.
-- **Date:** 2026-10-14
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** A ReAct-style agent accumulates observations, intermediate results, and failed attempts in a single context. As this context grows, stale and off-path information consumes its limited capacity and obscures relevant evidence, making focused reasoning increasingly difficult. We introduce TreeFlex, a framework in which the agent's own policy decides where to search. The agent records each intermediate state, with a s...
-
-### [Trident : How to Break Deep Reinforcement Learning Cyber Defenses (Agentic)](https://arxiv.org/abs/2608.04317v3)
-
-- **Authors:** Ryozo Masukawa, Ian Bryant, Armita Kazeminajafabadi, Sanggeon Yun, Hyunwoo Oh, SungHeon Jeong, et al.
-- **Date:** 2026-08-05
-- **Source:** arxiv
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Autonomous cyber defense systems based on Deep Reinforcement Learning (DRL) have attracted significant research attention, yet remain evaluated almost exclusively against static, heuristic red agents, leaving their robustness against adaptive threats critically understudied. Meanwhile, recent advances in Reinforcement Learning with Verifiable Rewards (RLVR) have improved LLM reasoning, but their integration into c...
-
-### [Trident : How to Break Deep Reinforcement Learning Cyber Defenses (Agentic)](https://arxiv.org/abs/2608.04317v3)
-
-- **Authors:** Ryozo Masukawa, Ian Bryant, Armita Kazeminajafabadi, Sanggeon Yun, Hyunwoo Oh, SungHeon Jeong, et al.
-- **Date:** 2026-08-05
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Autonomous cyber defense systems based on Deep Reinforcement Learning (DRL) have attracted significant research attention, yet remain evaluated almost exclusively against static, heuristic red agents, leaving their robustness against adaptive threats critically understudied. Meanwhile, recent advances in Reinforcement Learning with Verifiable Rewards (RLVR) have improved LLM reasoning, but their integration into c...
-
-### [Trident : How to Break Deep Reinforcement Learning Cyber Defenses (Agentic)](https://arxiv.org/abs/2608.04317v3)
-
-- **Authors:** Ryozo Masukawa, Ian Bryant, Armita Kazeminajafabadi, Sanggeon Yun, Hyunwoo Oh, SungHeon Jeong, et al.
-- **Date:** 2026-08-05
-- **Source:** openalex
-- **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** Autonomous cyber defense systems based on Deep Reinforcement Learning (DRL) have attracted significant research attention, yet remain evaluated almost exclusively against static, heuristic red agents, leaving their robustness against adaptive threats critically understudied. Meanwhile, recent advances in Reinforcement Learning with Verifiable Rewards (RLVR) have improved LLM reasoning, but their integration into c...
-
-## Maybe Relevant
-
-### [FrontierScholar: Mapping Scientific Progress to Navigate Research Frontiers](https://arxiv.org/abs/2612.48820v1)
-
-- **Authors:** Angqing Jiang, Jianlyu Chen, Changxiong Liu, Peisheng Jin, Mengyi Hu, Jingjing Yang, et al.
+- **Authors:** Wojciech Woźniak
 - **Date:** 2026-12-30
-- **Source:** arxiv
-- **Relevance:** maybe (51/100)
-- **Reason:** Review candidate: may support deep research workflows but needs human judgment.
-- **Tags:** deep-research-agents
-- **Abstract summary:** Scientific discovery depends on high-quality ideation targeting open knowledge gaps. Yet as literature expands, conventional search over unstructured collections narrows exploration, especially for AI research agents that must repeatedly synthesize fragmented sources within finite context windows. Here we introduce...
-
-### [ChatHA – From an Information Retrieval Agent to a System of Expert Agents](https://doi.org/10.5617/dhnbpub.14154)
-
-- **Authors:** Thomas Asselborn, Magnus Bender, Florian Andreas Marwitz, Sylvia Melzer, Ralf Möller
-- **Date:** 2026-12-24
 - **Source:** openalex
-- **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
-- **Tags:** research-adjacent
-- **Abstract summary:** Humanities researchers often face difficulties in identifying relevant sources and developing research questions when working with large and heterogeneous collections of research material. To support the exploration of such collections, we previously introduced ChatHA (Humanities-Aligned Chatbot), a retrieval-augmen...
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies AI-scientist or scientific-discovery agents.
+- **Tags:** ai-scientist, deep-research-agents
+- **Abstract summary:** W artykule został przeanalizowany proces naukowy pod kątem istniejących przykładowych narzędzi typu AI Scientist wspierających jego poszczególne etapy. Równolegle omówione zostały zadania biblioteki związane ze wspieraniem działań badaczy. W efekcie można wskazać, na których etapach procesu naukowego funkcje bibliot...
+
+### [Drafting Agents, Not Just Tokens: Speculative Recursive Self-Improvement for Agentic Systems](https://arxiv.org/abs/2610.16491v2)
+
+- **Authors:** Xin Xu, Ke Cheng, Hao Wang, Yangru Huang, Yanghao Xiao, Zhichao Chen, et al.
+- **Date:** 2026-10-12
+- **Source:** openalex
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Improving an agent through successive revisions requires balancing exploration and evaluation under a limited budget. A narrow search can miss useful sequences of edits, while fully evaluating every intermediate version often exhausts the budget before those sequences yield a verified improvement. Inspired by the draft--verify principle of speculative decoding, we propose Speculative Recursive Self-Improvement (Sp...
+
+### [Glasseek: A Transparent Recipe for Training and Trustworthy Evaluation of DeepSearch Agents](https://arxiv.org/abs/2610.16998v1)
+
+- **Authors:** Cong Pang, Jiaqi Su, Chengrui Wu, Kuihao Yan, Tianrui Zhang, Zixuan Qiu, et al.
+- **Date:** 2026-10-12
+- **Source:** arxiv
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Deep search enables language agents to solve complex information-seeking tasks through iterative web exploration. However, developing robust open-source agents remains challenging for three reasons. First, opaque trajectory-construction pipelines make training data difficult to audit and reproduce. Second, context c...
+
+### [Glasseek: A Transparent Recipe for Training and Trustworthy Evaluation of DeepSearch Agents](https://arxiv.org/abs/2610.16998v1)
+
+- **Authors:** Cong Pang, Jiaqi Su, Chengrui Wu, Kuihao Yan, Tianrui Zhang, Zixuan Qiu, et al.
+- **Date:** 2026-10-12
+- **Source:** openalex
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Deep search enables language agents to solve complex information-seeking tasks through iterative web exploration. However, developing robust open-source agents remains challenging for three reasons. First, opaque trajectory-construction pipelines make training data difficult to audit and reproduce. Second, context compression can create a substantial mismatch between training and inference. Third, agents may retri...
+- **Automated evidence-based assessment:** Not enough evidence · full text
+- **Main concerns:** The headline BrowseComp result of 61.6% is established under a restart protocol (up to 5 attempts) and the manuscript reports first-attempt accuracy of only 54.5%, so the claimed SOTA comparison against baselines whose evaluation settings are not shown to use the same restart protocol is not clearly justified.; The evaluation-independence concern is major: the RL optimization signal is a group-normalized reward/advantage, and the manuscript does not report any independent corroboration of the headline benchmark gains, leaving the reported improvement measured in the currency it was optimized for.
+
+### [Missing Evidence Triggers No Error: How Open-World LLM Agents Answer User Needs](https://arxiv.org/abs/2609.33509v2)
+
+- **Authors:** Yimin Liu
+- **Date:** 2026-09-27
+- **Source:** arxiv
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Large language model (LLM) agents increasingly browse the web to answer open-ended questions for users. Yet unlike code execution, missing evidence raises no error: do seemingly well-tailored answers, despite visible reasoning, heavy search, and disclaimers, actually rest on user-specific search and verified facts? We study six proprietary, open-weight, and search-RL models by varying factual user details against...
+
+### [Missing Evidence Triggers No Error: How Open-World LLM Agents Answer User Needs](https://arxiv.org/abs/2609.33509v2)
+
+- **Authors:** Yimin Liu
+- **Date:** 2026-09-27
+- **Source:** openalex
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Large language model (LLM) agents increasingly browse the web to answer open-ended questions for users. Yet unlike code execution, missing evidence raises no error: do seemingly well-tailored answers, despite visible reasoning, heavy search, and disclaimers, actually rest on user-specific search and verified facts? We study six proprietary, open-weight, and search-RL models by varying factual user details against...
+
+### [PRAISE: A Reproducible Workflow for Non-Programmer Scientists to Implement Published AI Models](https://arxiv.org/abs/2610.16980v1)
+
+- **Authors:** Max Achterweust, Stefan Groot Nibbelink, Vincent J. de Beer, Stefan Schipper, Zeynep Yüksektepe, Pedro Andrade da Silva, et al.
+- **Date:** 2026-10-12
+- **Source:** openalex
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Artificial Intelligence (AI) models are increasingly developed, published and used across scientific fields. Researchers, students and industry professionals who want to apply these models to their own research questions often lack the programming and data science expertise to do so. Existing guidelines cover single steps, but not the route from a published model to working predictions on one's own data. Here we p...
+- **Automated evidence-based assessment:** Not enough evidence · full text
+
+### [Can LLMs Perform Technical Comprehension of Computer Architecture Papers?](https://arxiv.org/abs/2607.11859v3)
+
+- **Authors:** Nishant Aggarwal, Aishwarya Lekshmi Chithra, Ayushi Dubal, Sreeraj Kannakarankodi, Ian McDougall, Adarsh Mittal, et al.
+- **Date:** 2026-07-13
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Can large language models perform technical comprehension of computer architecture papers---not summarization, but structured critique that names the core mechanism, surfaces buried assumptions, and connects a contribution beyond its own scope? We study Gauntlet, an open-source pipeline that analyzes a paper through five independent expert-persona reviewers and an adversarial synthesis stage. On 20 ISCA 2025 and H...
+
+### [Can LLMs Perform Technical Comprehension of Computer Architecture Papers?](https://arxiv.org/abs/2607.11859v3)
+
+- **Authors:** Nishant Aggarwal, Aishwarya Lekshmi Chithra, Ayushi Dubal, Sreeraj Kannakarankodi, Ian McDougall, Adarsh Mittal, et al.
+- **Date:** 2026-07-13
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Can large language models perform technical comprehension of computer architecture papers---not summarization, but structured critique that names the core mechanism, surfaces buried assumptions, and connects a contribution beyond its own scope? We study Gauntlet, an open-source pipeline that analyzes a paper through five independent expert-persona reviewers and an adversarial synthesis stage. On 20 ISCA 2025 and H...
+
+### [Can LLMs Perform Technical Comprehension of Computer Architecture Papers?](https://arxiv.org/abs/2607.11859v3)
+
+- **Authors:** Nishant Aggarwal, Aishwarya Lekshmi Chithra, Ayushi Dubal, Sreeraj Kannakarankodi, Ian McDougall, Adarsh Mittal, et al.
+- **Date:** 2026-07-13
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Can large language models perform technical comprehension of computer architecture papers---not summarization, but structured critique that names the core mechanism, surfaces buried assumptions, and connects a contribution beyond its own scope? We study Gauntlet, an open-source pipeline that analyzes a paper through five independent expert-persona reviewers and an adversarial synthesis stage. On 20 ISCA 2025 and H...
+- **Automated evidence-based assessment:** Not enough evidence · full text
+
+### [RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents](https://arxiv.org/abs/2612.41437v2)
+
+- **Authors:** Zhexuan Xu, Yuchen Yan, Zuojun Li, Ke Cheng, Changwei Peng, Hao Lin, et al.
+- **Date:** 2026-12-24
+- **Source:** arxiv
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Online reinforcement learning (RL) enables robot-use agents (RUAs) to learn manipulation without teacher demonstrations. Efforts to scale such learning mostly expand tasks within a single simulator, yet thousands of tasks can still share one simulator's model of the physical world. Training across heterogeneous simulators varies appearance, dynamics, and embodiment, complicating exploration and training, but stren...
+
+### [Welcome to the Age of Agent Ads: Using On-Policy Attacks to Steer Agentic Decisions](https://arxiv.org/abs/2610.17195v1)
+
+- **Authors:** Tim R. Davidson, Marija Šakota, Joshua Joseph, Robert West
+- **Date:** 2026-10-12
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** People increasingly delegate option-ranking tasks (e.g., shopping, job search, travel) to AI agents, which creates incentives to steer agentic decisions via "agent ads." To defend against such steering attacks, people count on models' alignment training and platforms' terms of service, and consequently the most effective existing attacks are designed to trigger off-policy behaviors. Exposing a new attack surface,...
+
+### [Who is the 'I' in AI? Establishing Decentralized Identity and Accountability for Autonomous Agents](https://arxiv.org/abs/2610.17126v1)
+
+- **Authors:** Ahammod Munim Ramil, Khalid Al Kafi, M. A. Abdullahis Sany, Muktadirul Islam Nibir, Md Yeasin Ali, Mohammad Zavid Parvez, et al.
+- **Date:** 2026-10-12
+- **Source:** openalex
+- **Relevance:** relevant (10/100)
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** The rapid proliferation of autonomous AI agents in decentralized ecosystems challenges existing identity paradigms. While human identity is traditionally anchored in biological and/or self-asserted attributes and government credentials, AI agents lack a standardized definition of selfhood, creating critical gaps in trust and accountability. This paper introduces a novel framework for establishing Decentralized AI...

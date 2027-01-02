@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>SQLAct: SQL as the Action Space for Web Agents</h1>
           <p class="hero-copy">Renjie Liu, Jinkun Lin, Ding Ding, Zhuohan Gu, Jinyang Li, Michael Cafarella, Samuel Madden</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,434 @@
             <p>LLM-based web agents carry out user tasks on websites through UI actions, code, site-specific tools, or compiled programs. However, none of these action spaces is both expressive, i.e., able to express almost any task that a website supports, and succinct, i.e., the intent of a task easily maps onto a short sequence...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents an elegant conceptual reframing of web agent navigation as declarative querying, supported by solid systems implementation, comprehensive empirical validation on benchmark suites, and insightful ablation studies.</p>
+      <p>The approach assumes database-backed websites and requires an initial offline builder phase taking several hours per site, though this is amortized across subsequent tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2027-01-02T06:33:25.548381+00:00.</p>
+        <p>Coverage: 81282 of 81282 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based web agents carry out user tasks on websites through UI
+actions, code, site-specific tools, or compiled programs. However,
+none of these action spaces is bothexpressive, i.e., able to express
+almost any task that a website supports, andsuccinct, i.e., the intent
+of a task easily maps onto a short sequence of actions. As a result,
+existing agents either yield long trajectories or fail to express un-
+seen tasks, leading to low success rates, high latency, and high cost.
+Our key insight is that many websites are backed by databases,
+so the tasks on them are representable as SQL statements. Based
+on this insight, we present SQLAct, a web agent paradigm whose
+action space is SQL. SQLAct models a website as virtual web tables
+through a table spec, which binds SQL operations to the actions of
+the website and is generated automatically by a builder agent, once
+for each website. At run </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time, the agent works in a loop whose
+only action is a SQL statement, and a web SQL engine executes
+each statement on the live website with query optimizations such
+as predicate pushdown, order pushdown, and incremental replay.
+On all 1,344 tasks of WebArena and WebChoreArena with 5 LLMs,
+SQLAct forms a new Pareto frontier of success rate, cost, and la-
+tency. With each model, it achieves the highest success rate on
+both benchmarks. Overall, SQLAct beats the strongest baselines in
+success rate by up to 5.2 percentage points while running 2.5× to
+3× faster at as little as 1/5 of the cost. The source code is available
+at https://github.com/Liu-rj/SQLAct.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>websites
+support have such a formulation, as discussed in Section 3.2.
+SQLAct.We argue that web tasks on database-backed websites are
+representable as SQL statements, and that SQL is an action space
+that is both expressive and succinct. As a declarative abstraction,
+SQL separates what a web task asks for (the intent) from how the
+data is reached (the website&#x27;s interface), just as databases did when
+they evolved from navigational to relational models [4, 9, 46].
+Based on this insight, we present SQLAct, a web agent paradigm
+whose action space is SQL. Figure 4 gives an overview of the system.
+SQLAct is guided by atable spec(Section 3), which declares the data
+the site displays as (virtual) relational tables, and specifies how SQL
+statements over the tables map to actions on the website. At runtime
+2
+SQLAct works in a loop, as earlier agents do [52, 59], but its only
+actions are generating </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SQL statements over these tables, and its
+observations are the result tables from executing them (Section 4).
+While this addresses the question of expressiveness and succinct-
+ness, there are several challenges that remain:
+(1) A website publishes no schemas: websites do not natively expose
+their tables, columns, or the requests that serve them. SQLAct
+therefore generates the table spec once for each site by auto-
+matically exploring the site offline (Section 6), without a person
+in the loop and without seeing the tasks that it will later serve.
+(2) A website does not natively support SQL queries: it is accessed
+through HTTP requests and graphical operations on its pages,
+not through a query interface. SQLAct therefore needs aweb
+SQL engine(Section 5), a SQL mapping layer that translates SQL
+into the site&#x27;s requests, extracts the data from the webpages,
+and makes query processing over </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the live site efficient.
+(3) A query is written before the data is seen: given the table spec, the
+agent can still write an incorrect query that does not match the
+site&#x27;s data. For example, it may ask for a branch that does not
+exist or filter on a category that is spelled differently. As such,
+an agent loop (Section 4) is necessary to correct and extend its
+queries against the site&#x27;s live data.
+We implemented the web SQL engine, built an agentic loop,
+and evaluated SQLAct on 812 WebArena [63] and 532 WebChore-
+Arena [34] tasks across 5 frontier LLMs. We compared SQLAct
+against the leading industrial agents, Claude Code [2], Codex [35],
+and OpenAI&#x27;s computer use [ 36], and WALT [42] and agent JIT
+compilation [56], which are state of the art research techniques.
+Our experiments show that SQLAct dominates existing methods,
+forming a Pareto frontier of success rate, latency, and cost, as </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shown
+in Figure 1. In particular, compared with the strongest baseline on
+the same model, SQLAct improves the success rate of every model
+on both benchmarks by 2 to 18 percentage points, while running
+2.5–9× faster at 1.5–13× lower cost. Moreover, with DeepSeek-V4.1-
+Flash, SQLAct achieves success rates comparable to those of the
+strongest coding agents with GPT-6.1 Sol and Claude Opus-5.5,
+while running 2–3× faster at less than 1/10 of the cost. With GPT-6
+Luna, SQLAct comes within 3 points of the success rate of Claude
+Code with Opus-5.5 on WebArena, while running 2× faster at less
+than 1/40 of the cost. Meanwhile, by introducing a SQL engine over
+websites, SQLAct opens the door to advanced query processing
+optimizations that further reduce latency and cost.
+In summary, we make the following contributions:
+• We show that web tasks on database-backed websites are repre-
+sentable as SQL </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>queries, and propose the table spec of a website.
+• We implement a web SQL engine that faithfully executes SQL on
+live websites, and apply classic query optimization techniques
+including predicate and order pushdown.
+• We propose SQLAct, a general agent loop whose only action is
+SQL and whose observations are result tables.
+• We evaluated SQLAct on all 812 WebArena and 532 WebChore-
+Arena tasks, showing thatSQLAct achieves a new Pareto frontier
+in accuracy, latency, and cost across 5 frontier LLMs.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We model a website as a set ofweb tables, each of which is a virtual
+view over the live data of the website. The rows of a web table are
+the records that the website displays, such as the rows of a listing
+or the fields of a detail page, and its columns are the attributes of
+these records. A web table contains no data permanently; its rows
+are fetched on demand through itsaction bindings, which translate
+SQL clauses into concrete web actions. The web tables and their
+action bindings form thetable spec, which we define as follows.
+Definition 3.1 (Table spec).Thetable specof a website is a set
+𝑆={(𝑅 1,𝐵 1),...,(𝑅 𝑚,𝐵 𝑚)}. Each𝑅𝑖 is a virtualweb tableschema
+𝑅𝑖(𝐴1:𝜏1,...,𝐴 𝑛:𝜏𝑛), where𝐴 𝑗 is a column and𝜏 𝑗 is its type. Each
+𝐵𝑖 =(SELECT,INSERT,UPDATE,DELETE) holds theaction bindings
+of𝑅𝑖. The SELECT binding is a triple(𝑢,𝑃,𝑒) :𝑢 is the entry URL
+template over columns of𝑅𝑖;𝑃 is a set of </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameter bindings, each
+of which maps a WHERE or ORDER BY clause template to request
+parameters; and 𝑒 is a script that extracts rows of 𝑅𝑖 from the
+response. Each write binding is a script that performs the operation
+and returns, for each row, whether the website confirmed it.
+A table spec is written as a JSON document that holds, for each
+web table, a CREATE TABLE statement followed by its action bind-
+ings as key-value fields. It is built once for each site (Section 6) and
+shared by every task and every model. Figure 6 shows a table spec
+snippet for a shopping website along with its real webpages, and
+we walk through its two parts in the following.
+4
+q order, dir
+name
+price
+CREATE TABLEproducts (page_url TEXTPRIMARY KEY, SKU TEXTUNIQUE,
+name TEXTUNIQUE, category TEXT, price DOUBLE);
+SELECTGET /catalogsearch/result/ -- fixed entry url
+binding nameILIKE&#x27;%$v%&#x27;-&gt; q=$v
+bindingORDER BY$col </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Though expressed in standard SQL, not every random statement
+over web tables can be executed like one over stored tables, because
+every web table has to be fetched from the website through its own
+binding, and joins between web tables are not natively supported
+on the websites. Therefore, the engine regulates the form of a valid
+input SQL statement with one simple rule: a SQL statement should
+be composed of a series of CTEs, with each CTE querying exactly
+one web table in its FROM clause. Under this rule, a table filtered
+by keys from another web table, for example joins, receives the
+key values through an IN subquery over an earlier CTE. The joins,
+aggregates, and set operations appear locally over the results of
+earlier CTEs. Step 4 of Figure 7 shows the SQL statement of Figure 2
+in the executable form. The executable form is typically longer,
+but the agent does not have to write it </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state-
+ment after them as a web read, a local step, or a web write. It rejects
+a statement that it cannot execute faithfully, such as a read that
+joins two web tables, a read that lacks its entry key, or a write to a
+table that does not have write bindings. The engine also compares
+the rewritten statement with the original one, and rejects a rewrite
+which changes the semantics of a statement, e.g., a condition whose
+literal has disappeared or a reversed ordering. In our experiments,
+this check rejected the rewrite in 15 of the 812 WebArena tasks.
+The reasons are returned before any request is sent, and the agent
+fixes the statement in the next turn, as in steps 5 and 6 of Figure 7.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We implement the web SQL engine following the materialization
+model of query processing. Specifically, it executes a statement
+CTE by CTE, and materializes the complete result of each CTE as
+a table before the next one starts. Every materialized CTE result
+is registered in DuckDB [ 43] under the name of the CTE, and a
+later CTE sees the earlier results as local tables. A read whose
+filter depends on an earlier CTE obtains its keys by running its IN
+subquery over these local tables, which amounts to a bind join [19].
+For example, in Figure 7, the items are fetched only for the two
+rows from the march_orders table, and the food only for six rows
+from the items table. A CTE over a web table runs in three phases.
+(i)planning: the engine matches the conditions of the WHERE and
+ORDER BY clause against the SELECT action bindings of the table. A
+condition either fixes an entry URL, matches a </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Executing a SQL statement over web tables naively can be inef-
+ficient, since even a simple SELECT statement may page through
+thousands of webpages to obtain a full table. As the dominant
+cost of a read is the number of pages it fetches, we apply query
+optimizations that reduce this number while preserving the result.
+7
+Predicate pushdown.The simplest way to execute a SQL state-
+ment over a web table is to first fetch all of its rows from the website,
+and then apply the SQL clauses locally. However, fetching all rows is
+often impractical. For example, the shopping website in WebArena
+lists about 100,000 products across 2,800 pages, which takes a long
+time to fetch and yields a huge table. Therefore, the engine pushes
+the conditions of a statement down to the website. The predicates
+are matched against the parameter bindings of the web table, and
+sent to the website as request parameters, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so that the website itself
+narrows down the pages to fetch. For instance, a condition on the
+name of a product is sent as the search parameterq in Figure 6, and
+a condition on its category fetches products only of that category.
+Since the local replay evaluates every condition again, pushing a
+predicate down preserves the query result as long as the site filter
+returns every row that satisfies the pushed-down predicate.
+Order pushdown and early termination.Many tasks ask for
+the top rows of an ordering, e.g., the latest order, the cheapest
+product, or the three most recent issues, where fetching all rows
+would be a waste of time. When the website can sort by the ORDER
+BY key through a binding, the engine requests that order from
+the website, and stops paging once enough rows have passed the
+WHERE clause of the read to fill its LIMIT and OFFSET, following the
+standard stopping rule of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As the table spec only states explicit facts that can be observed on
+the website, SQLAct is able to automatically generate the table spec
+in an offline exploration phase. An agent in this phase explores the
+website, writes the spec, and tests it, without a person in the loop
+and without seeing any task that the spec will later serve.
+Figure 8 depicts the iteration workflow of this offline generation
+phase. The agent, which we call thebuilder, is a coding agent work-
+ing in a sandbox whose network only reaches the website and the
+model API. It is given a read-only copy of the web SQL engine, a
+template of the table spec, and a budget of time and model spend.➊
+In the first iteration, we prompt the builder to survey the website,
+Table Spec
+Survey
+the live website
+Propose
+its own tasks
+Test
+via web SQL engine
+web table schema + action bindings
+initial spec Refine↻ loop
+Output final spec </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when no new gaps appear or budget ends
+1 2 3
+4
+5
+Figure 8: Workflow of the automatic table spec generation.
+synthesize an initial web table schema describing the observed web-
+pages, and bind SQL operations to the available actions on those
+pages. This schema and its action bindings serve as the starting
+point of the table spec optimization. ➋ Later iterations start with a
+batch of new tasks that the current spec has never been tested on.
+Following Self-Instruct [53], we let the builder propose these tasks
+itself, around 100 in each iteration by default. ➌ The self-proposed
+tasks are run against the web SQL engine. The engine serves as
+the verifier: it rejects a malformed spec, exercises every binding
+against the live website, and requires a write to confirm its effect.➍
+With observations from the self-proposed tasks, the builder further
+improves the spec by introducing missing tables </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or fixing errors
+in scripts. It is also prompted to double-check the previously gen-
+erated tasks to avoid regressions. ➎ The builder stops when new
+batches no longer reveal gaps, or when its budget ends. On the
+six WebArena websites, the whole offline generation phase took
+around four hours per website. However, this cost is paid only once;
+afterwards, the table spec serves an unlimited number of tasks on
+the website, with any model and without further exploration.
+Task overlap.Although the builder never sees the benchmark
+tasks, the tasks that it composes may overlap with them, either
+by coincidence or from what the model remembers of a public
+benchmark. We compared the wording of the 1,490 tasks that the
+builder composed for the six websites with the benchmark tasks
+in WebArena and WebChoreArena. Only 5 of the 1,344 benchmark
+tasks appeared with the same wording among them, and </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluated on 2 public benchmarks over self-
+hosted websites. WebArena [63] contains 812 tasks across 6 web-
+sites, including 48 tasks that span 2 websites. The websites are
+shopping, its administration panel, GitLab, Reddit, OpenStreetMap,
+and Wikipedia. WebChoreArena [34] contains 532 tasks on the same
+websites except the map. Its tasks focus on more complex chores,
+such as collecting and aggregating data over many pages. We cor-
+rected tasks with incorrect ground truth and evaluation checks. All
+methods were evaluated on the same corrected benchmarks.
+8
+$0.01 $0.1$0.002 $0.005 $0.02 $0.05 $0.2 $0.5
+Cost per task (log scale)
+50
+60
+70
+80
+90Success rate (%)
+Pareto frontier
+20 s 50 s 100 s 200 s
+Latency per task (log scale)
+50
+60
+70
+80
+90Success rate (%)
+Pareto frontier
+$0.01 $0.1$0.002 $0.005 $0.02 $0.05 $0.2 $0.5
+Cost per task (log scale)
+20
+40
+60
+80Success rate (%)
+Pareto </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fore built a more comprehensive tool set for every website with
+the offline generation process of SQLAct (Section 6), prompting
+the builder to generate function tools instead of a table spec.
+Models and platform.We ran SQLAct with five LLMs: Claude
+Opus 5.5 [3] (Opus), Claude Sonnet 5.5 [3] (Sonnet), GPT-6.1 Sol [38]
+(Sol), GPT-6 Luna [ 38] (Luna), and DeepSeek-V4.1-Flash [ 11]
+(DeepSeek), all at low reasoning effort. We registered two semantic
+operators in SQLAct, semantic_like() and satisfy(), both
+using DeepSeek. For the baselines, we ran OpenAI&#x27;s computer use
+and Codex with Sol and Luna, Claude Code with Opus and Sonnet,
+and WALT and Agent JIT with Sol, Luna, and DeepSeek. We did
+not run WALT and Agent JIT with the Claude models, as these
+runs would be too expensive. All baselines were run at both low
+and high reasoning effort, except WALT, which would take too
+long at high effort. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All experiments ran on a Linux [50] server with
+384 GB memory and two Intel Xeon Gold 6230 20-core CPUs [24],
+inside a Docker [33] container running Ubuntu 24.04 [7].
+Metrics.We report three metrics:
+• Success rate: The share of tasks with a reward of 1.0 from the
+benchmarks&#x27; evaluators, which check an answer by exact or
+fuzzy matching, the URL of the final page, or the website&#x27;s state
+after a change. Fuzzy matching used GPT-6.1 Sol for all methods.
+• Latency: The wall-clock time of the agent from receiving a task
+until it returns, excluding site resets, sign-in, and grading.
+• Cost: The dollar cost per task at the providers&#x27; list prices.
+We report the warm-start cost, which assumes that the task-
+independent prompt prefix of a method is already cached.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 9 reports the success rate against cost and latency per task.
+SQLAct used one fixed table spec per website produced by the
+builder, for every model and task. Together, the specs contain 100
+web tables, from 3 for Wikipedia to 38 for GitLab. Every system
+was given the same task text and a limit of 20 minutes per task.
+Success rate vs. cost.The left column of Figure 9 shows that
+SQLAct is Pareto-optimal across the entire range of both bench-
+marks. SQLAct with Opus achieves the highest success rate, 90.3%
+on WebArena and 89.8% on WebChoreArena, while the strongest
+baseline, Claude Code with Opus at high effort, reaches 85.1% and
+87.0% at 1.5× and 1.6× the cost. With cheaper models, the difference
+in cost grows: SQLAct with DeepSeek reaches 87.2% on WebArena,
+above every baseline with any model, at 1/14 of the strongest base-
+line&#x27;s cost, and SQLAct with Sol reaches 88.3% on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebChoreArena,
+again above every baseline, at 1/5 of the strongest baseline&#x27;s cost.
+With the same model, SQLAct achieves a higher success rate than
+every baseline, by at least 5 percentage points on WebArena and 2
+points on WebChoreArena, and it is 1.05× to 27× cheaper. Claude
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks.
+Every configuration of SQLAct is faster than every configuration
+of computer use, Claude Code, Codex, and WALT, which take 38 to
+180 seconds per task on WebArena and 57 to 354 seconds on Web-
+ChoreArena. With the same model,SQLAct is 1.3× to 5× faster than
+computer use, Claude Code, and Codex, and 7× to 9× faster than
+WALT. This is because computer use, Codex, and WALT still yield
+long trajectories, calling the LLM 8 to 37 times per task, and Claude
+Code, although it makes few calls, spends 58% to 74% of its time
+running scripts in a browser to explore the website (Section 7.3). In
+contrast, SQLAct makes only 4 to 5 model calls per task, regardless
+of how many pages the task touches, as one statement reads as
+many pages as it needs. Moreover, the web SQL engine reads the
+website through direct requests and fetches only the pages that
+remain after pushdown and early </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seconds faster than SQLAct, and on Reddit, Codex with Luna
+lies on the cost frontier, but all at a lower success rate. We attribute
+these results to two properties of SQL as the action space. First, a
+task takes only a few SQL statements whose intermediate data stays
+in the web SQL engine, so it consumes few tokens (Section 7.3).
+Second, the model only writes SQL statements over a compact
+schema, and the engine does what weaker models do worse, e.g.,
+finding an access path and combining data from many pages. The
+success rate of SQLAct is therefore much less sensitive to the model.
+10
+Table 3: Ablation study of SQLAct with DeepSeek. Each row
+adds one component. Requests are # of HTTP requests.
+Configuration Success (%) Requests Latency (s) Cost ($)
+WebArena (812 tasks)
+Naive 69.5 136.5 101.4 0.0057
++ Predicate pushdown 73.6 24.7 37.2 0.0094
++ Order pushdown 73.6 23.9 36.7 0.0095
++ </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To measure the contribution of each component of Sections 4 and 5,
+Table 3 adds them one at a time to a naive execution.Naivegenerates
+a single SQL statement for each task and fetches the whole web
+table for every read, without any query optimization. This results in
+a low success rate and a long latency, because it reads all webpages
+of a table, as its large number of HTTP requests shows. For example,
+it requests over 2,800 pages for the products table of the shopping
+website, which cannot finish within the 20-minute limit. Its cost
+is the lowest because such reads time out before the local replay
+evaluates the SQL clauses, which contain the semantic operators.
+Predicate pushdownraises the success rate considerably, and cuts
+the HTTP requests by about 85% and the latency by about 70%,
+as a read now fetches only the listing of a filter that the website
+applies, e.g., a search term or a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>category, instead of the whole web
+table.Order pushdownalone changes little, as a read can stop early
+only once the desired number of rows has passed the local replay.
+Incremental replayevaluates the remaining clauses page by page,
+so that a read stops as soon as the rows of the fetched pages fill
+its LIMIT. This cuts the requests by another 40% to 53%, halves the
+latency, and reduces the cost. Finally, theagent loopcontributes
+the largest gain in success rate, 14 points on both benchmarks, at 9
+to 11 more seconds per task. This is because a single statement is
+written before the agent has seen any data of the website, whereas
+in the loop, the agent corrects a statement after seeing its result
+and extends it with further statements. Overall, the success rate of
+SQLAct comes mainly from the agent loop, and its efficiency from
+the optimizations of the web SQL engine.</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the advantage of SQLAct comes from SQL or from
+the website knowledge in its table specs, we gave Codex the same
+table specs in the form of Python functions. A deterministic gen-
+erator turns each web table into a read function, whose keyword
+arguments are the filters of the table, and eachINSERT, UPDATE, and
+DELETE operation into a write function. Codex can combine these
+functions freely, but without SQL and the web SQL engine, it must
+decide itself which pages to read, when to stop, and how to combine
+the results. As Table 4 shows, the functions make Codex 1.8× faster
+11
+0 100 200 300
+Tasks
+0
+50
+100
+150
+200
+250Tasks solved WA WCA
+217
+243
+250
+252
+0 100 200 300
+Tasks
+0
+3
+6
+9
+12Spec refinements</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 11 further studies how a table spec is refined while it serves
+a stream of tasks (Section 4). We started from two table specs: the
+main specused in the main experiments above, and asurvey spec,
+which the builder wrote in a single survey of the website without
+later rounds of refinement. We served the 304 shopping tasks to
+SQLAct with DeepSeek as a stream, first those of WebArena and
+then those of WebChoreArena, each in random order. When a task
+failed, the builder of Section 6, running Opus at high effort, decided
+whether to refine the table spec, e.g., for a missing column or an
+incorrect action binding. Figure 11(a) counts first attempts only,
+that is, a failed task is not rerun after the refinement. The refined
+survey spec solves 26 more tasks than the unchanged one and
+reaches a success rate comparable to that of the main spec. As these
+gains are on later tasks that the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>builder had not seen when the
+spec was improved, they suggest that the refinement can actually
+improve the table spec itself instead of fitting it to the task that
+failed. Meanwhile, the refined main spec performs on par with its
+unchanged version. The difference is small because the main spec
+already captures the website comprehensively through the offline
+generation phase. Moreover, Figure 11(b) shows that the survey
+spec received more refinement steps than the main spec for most
+of the stream. This also validates that our offline phase yields a
+generally more comprehensive table spec than its starting one.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +500,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
